@@ -404,9 +404,9 @@ def handle_analysis_request(
             return f"### AI 實時問答暫時失敗\n\n- 錯誤原因：`{ai_err}`\n- 請稍後再試，或於 AI 對話中通知處理請求 #{issue_number or ''}。"
 
         return (
-            f"### 待即時情報搜集（尚未設定 GEMINI_API_KEY）\n\n"
+            f"### 待即時情報搜集（尚未設定 AI_API_KEY）\n\n"
             f"- **你的提問**：{question_txt}\n"
-            f"- **點樣開通 24/7 網站自由問答**：只需到 GitHub 倉庫 `Settings → Secrets and variables → Actions` 新增一條免費 `GEMINI_API_KEY`（Google AI Studio 免費領取），以後喺網站輸入任何自由問題，雲端都會喺 15–30 秒內自動上網查資料並即時覆你！\n"
+            f"- **香港免 VPN 開通 24/7 網站自由問答**：只需到 GitHub 倉庫 `Settings → Secrets and variables → Actions` 新增一條 **`AI_API_KEY`**（支援香港 100% 免 VPN 直連之 **OpenRouter 免費額度** `sk-or-...` 或 **DeepSeek** `sk-...`，系統會自動識別並搭配實時網頁搜尋回答！）。\n"
             f"- 未設定前，你亦可直接喺 AI 對話講「處理網站請求 #{issue_number or ''}」。"
         )
 
