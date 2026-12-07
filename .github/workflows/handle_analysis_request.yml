@@ -2,7 +2,7 @@ name: Handle Website Analysis Request & Follow-up Comments
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened]
   issue_comment:
     types: [created]
 
@@ -52,7 +52,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh issue comment "${{ github.event.issue.number }}" --body-file /tmp/reply.md
-          gh issue edit "${{ github.event.issue.number }}" --add-label "completed"
+          if grep -q "待即時情報搜集" /tmp/reply.md; then
+            gh issue edit "${{ github.event.issue.number }}" --add-label "needs-ai-intel" || true
+          else
+            gh issue edit "${{ github.event.issue.number }}" --add-label "completed"
+          fi
 
   answer_followup_comment:
     if: github.event_name == 'issue_comment' && github.event.comment.user.type != 'Bot' && contains(github.event.issue.labels.*.name, 'analysis-request')
