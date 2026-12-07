@@ -8,15 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2.2" />
+  <link rel="stylesheet" href="./styles.css?v=2.3" />
 </head>
 <body>
   <header class="masthead">
     <div class="container">
       <div class="masthead-top">
         <div class="brand-group">
-          <h1>Argon 純足球情報與預測站 v2.2</h1>
-          <p class="brand-sub">支援全球 25 大結構聯賽＋任意自訂賽事｜100% 賠率盲測 × 跨季防污染驗證 × 雙向追問</p>
+          <h1>Argon 純足球情報與預測站 v2.3</h1>
+          <p class="brand-sub">全球 25 大結構聯賽＋24/7 自由問答｜100% 賠率盲測 × 跨季防污染 × 私人直連</p>
         </div>
         <div class="masthead-meta">
           <span class="audit-tag">100% 賠率盲測・防賽果污染</span>
@@ -61,16 +61,40 @@
     <!-- 分頁 1：互動溝通與最新分析動態 -->
     <section id="panel-hub" class="tab-panel active">
       <div class="hub-grid">
-        <!-- 左側：雙向要求新分析表單 -->
+        <!-- 左側：雙向要求新分析與自由問答表單 -->
         <aside class="surface-card" aria-labelledby="req-form-title">
-          <h2 id="req-form-title" class="section-heading">向引擎要求新分析／提問</h2>
+          <h2 id="req-form-title" class="section-heading">分析請求與自由問答</h2>
           <p class="section-desc">
-            支援歐洲五大聯賽快選、全球 20+ 主流聯賽（歐聯／亞冠／英冠／日職／澳職等）及任意自訂球賽；送出後雲端引擎約 1 分鐘內回覆，亦可在回覆下直接留言追問。
+            可揀 25 大聯賽即算、輸入全球任何賽事，或者直接切換「自由問問題」用粵語問任何球賽、陣容、戰術或盤口疑問。
           </p>
+
+          <!-- 私人直連設定（只存於你與朋友本機瀏覽器 localStorage，絕唔上傳公開） -->
+          <details class="optional-drawer" style="margin:0 0 14px;padding:8px 10px;background:var(--bg-inset);border:1px solid var(--border-hairline);border-radius:var(--radius-sm);">
+            <summary id="direct-mode-status">私人直連模式：未啟用（點此貼上專屬連線碼，免跳轉 GitHub 直接喺網頁收發）</summary>
+            <div style="margin-top:10px;">
+              <label class="field-label" for="direct-gh-token">私人 GitHub 連線碼（僅勾選本倉庫 Issues 讀寫權限，只存本機瀏覽器）</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="direct-gh-token" placeholder="貼上 github_pat_...（只存你部機）" />
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-save-token" style="white-space:nowrap;">儲存</button>
+              </div>
+              <p class="helper-note" style="margin-top:6px;">
+                儲存後，你同你朋友送出請求或追問留言都**唔使跳轉去 GitHub**，直接喺呢頁送出兼自動倒數刷新睇回覆。
+              </p>
+            </div>
+          </details>
 
           <form id="analysis-request-form">
             <div class="form-group">
-              <label class="field-label" for="req-action">要求類型</label>
+              <label class="field-label">互動模式</label>
+              <div class="filter-pills" id="scope-mode-switch">
+                <button type="button" class="pill-btn active" data-scope="top5">歐洲五大聯賽</button>
+                <button type="button" class="pill-btn" data-scope="global">全球 20+ 聯賽</button>
+                <button type="button" class="pill-btn" data-scope="free_qa">自由問問題</button>
+              </div>
+            </div>
+
+            <div class="form-group" id="req-action-wrap">
+              <label class="field-label" for="req-action">執行動作</label>
               <select id="req-action">
                 <option value="match">指定一場球賽深度分析／刷新官方正選</option>
                 <option value="refresh_all">全面刷新未來 5 日五大聯賽與最新賽果</option>
@@ -79,15 +103,6 @@
             </div>
 
             <div id="match-selector-fields">
-              <!-- 醒目雙模式切換掣：無需拉下拉選單即可即刻切換全球任何賽事 -->
-              <div class="form-group">
-                <label class="field-label">賽事範圍模式</label>
-                <div class="filter-pills" id="scope-mode-switch">
-                  <button type="button" class="pill-btn active" data-scope="top5">歐洲五大聯賽快選</button>
-                  <button type="button" class="pill-btn" data-scope="global">全球 20+ 聯賽／任意球賽</button>
-                </div>
-              </div>
-
               <!-- 模式 A：歐洲五大聯賽下拉快選 -->
               <div id="top5-selector-wrap">
                 <div class="form-group">
@@ -220,10 +235,11 @@
             </details>
 
             <button type="submit" class="btn btn-primary" id="btn-submit-request">
-              送出分析請求（觸發雲端引擎自動回覆）
+              送出分析請求／提問
             </button>
+            <div id="submit-feedback-banner" style="display:none;margin-top:10px;padding:9px 12px;border-radius:6px;background:var(--accent-pine-soft);color:var(--accent-pine);font-size:0.83rem;font-weight:600;"></div>
             <p class="helper-note">
-              按送出後會打開預填好參數嘅專屬請求頁，按一下「Create」即自動啟動雲端純足球引擎；約 60 秒後點擊右方「刷新即時回覆」即可喺呢個網頁直接睇到完整中文報告。
+              若已於上方「私人直連模式」貼上連線碼，送出後**直接留喺本頁**等待約 20–45 秒自動彈出回覆；未設定則會開啟預填好嘅請求頁按一下 Create 即可。
             </p>
           </form>
         </aside>
@@ -362,6 +378,6 @@
     <span>所有分析僅供足球數據研究參考。</span>
   </footer>
 
-  <script src="./app.js?v=2.2"></script>
+  <script src="./app.js?v=2.3"></script>
 </body>
 </html>

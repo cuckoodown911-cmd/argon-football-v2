@@ -240,6 +240,18 @@ class TestV2PureFootballEngine(unittest.TestCase):
         self.assertIsNone(p_none)
         self.assertIsNotNone(err_msg)
 
+    def test_free_qa_parsing_and_ai_hype_sanitizer(self) -> None:
+        from football_v2.ai_responder import sanitize_hype_words
+        from football_v2.request_handler import parse_request_payload
+
+        p_free = parse_request_payload("[提問] 點解馬會開 -0.5？", '```json\n{"action": "free_qa", "notes": "點解馬會開 -0.5？"}\n```')
+        self.assertEqual(p_free["action"], "free_qa")
+        self.assertIn("-0.5", p_free["notes"])
+
+        cleaned = sanitize_hype_words("呢場係必中穩膽推介")
+        for w in FORBIDDEN_HYPE_WORDS:
+            self.assertNotIn(w, cleaned)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -149,6 +149,26 @@
       `半衰期 ${ep.half_life_days} 日 ｜ xG 權重 ${ep.xg_blend_weight} ｜ L2 ${ep.l2_regularization}`;
   }
 
+  function getDirectToken() {
+    try {
+      return (localStorage.getItem("argon_v2_gh_token") || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function updateDirectModeBanner() {
+    const el = document.getElementById("direct-mode-status");
+    const inp = document.getElementById("direct-gh-token");
+    const tok = getDirectToken();
+    if (inp && tok && !inp.value) inp.value = tok;
+    if (el) {
+      el.textContent = tok
+        ? "私人直連模式：已啟用（送出請求與追問免跳轉 GitHub，直接喺本頁收發）"
+        : "私人直連模式：未啟用（點此貼上專屬連線碼，免跳轉 GitHub 直接喺網頁收發）";
+    }
+  }
+
   function populateTeamSelectors() {
     const leagueSel = document.getElementById("req-league");
     const homeSel = document.getElementById("req-home");
@@ -156,6 +176,9 @@
     const top5Wrap = document.getElementById("top5-selector-wrap");
     const customBox = document.getElementById("custom-team-inputs");
     const prevBox = document.getElementById("instant-preview-box");
+    const actionWrap = document.getElementById("req-action-wrap");
+    const hkjcDrawer = document.getElementById("req-hkjc-drawer");
+    const notesBox = document.getElementById("req-notes");
     const globalSel = document.getElementById("req-global-league");
     const otherWrap = document.getElementById("custom-other-league-wrap");
 
@@ -163,9 +186,18 @@
 
     const applyScopeUI = () => {
       const isGlobal = STATE.scopeMode === "global";
-      if (top5Wrap) top5Wrap.style.display = isGlobal ? "none" : "block";
+      const isFree = STATE.scopeMode === "free_qa";
+      if (actionWrap) actionWrap.style.display = isFree ? "none" : "block";
+      if (top5Wrap) top5Wrap.style.display = (!isGlobal && !isFree) ? "block" : "none";
       if (customBox) customBox.style.display = isGlobal ? "block" : "none";
-      if (prevBox) prevBox.style.display = isGlobal ? "none" : "block";
+      if (prevBox) prevBox.style.display = (!isGlobal && !isFree) ? "block" : "none";
+      if (hkjcDrawer) hkjcDrawer.style.display = isFree ? "none" : "block";
+      if (notesBox) {
+        notesBox.placeholder = isFree
+          ? "隨便用粵語或英文問任何足球問題（例如：點解巴蜀咁多利好馬會都係開 -0.5？／今晚歐聯阿仙奴有冇傷停輪換？）"
+          : "例如：請刷新今場官方 22 人正選，檢查主力前鋒缺陣與體能影響…";
+        notesBox.style.minHeight = isFree ? "120px" : "76px";
+      }
       if (isGlobal && otherWrap && globalSel) {
         otherWrap.style.display = globalSel.value === "CUSTOM_OTHER" ? "block" : "none";
       }
@@ -184,6 +216,20 @@
         otherWrap.style.display = globalSel.value === "CUSTOM_OTHER" ? "block" : "none";
       });
     }
+
+    const saveBtn = document.getElementById("btn-save-token");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        const val = (document.getElementById("direct-gh-token").value || "").trim();
+        try {
+          if (val) localStorage.setItem("argon_v2_gh_token", val);
+          else localStorage.removeItem("argon_v2_gh_token");
+        } catch (_) {}
+        updateDirectModeBanner();
+        renderFeed();
+      });
+    }
+    updateDirectModeBanner();
 
     const updateTeams = () => {
       const lg = leagueSel.value;
@@ -360,8 +406,15 @@
                   ? `<div class="post-body">${renderSimpleMarkdown(latestReply.body)}</div>`
                   : `<p class="post-summary">請求已送達雲端引擎，通常 45–90 秒內自動完成分析並貼出回覆，請稍後點擊上方「刷新即時回覆」。</p>`
               }
-              <div style="margin-top:10px;text-align:right;">
-                <a class="btn btn-secondary btn-sm" href="${escHtml(r.html_url)}#new_comment_field" target="_blank" rel="noopener">繼續追問此場（雲端自動回覆）↗</a>
+              <div style="margin-top:10px;">
+                ${
+                  getDirectToken()
+                    ? `<div class="inline-reply-box" style="display:flex;gap:6px;">
+                        <input type="text" placeholder="直接喺度打追問問題（例如：點解讓到 -0.5？／刷新正選）" />
+                        <button type="button" class="btn btn-secondary btn-sm btn-inline-reply" data-issue="${r.number}" style="white-space:nowrap;">站內直接追問</button>
+                      </div>`
+                    : `<div style="text-align:right;"><a class="btn btn-secondary btn-sm" href="${escHtml(r.html_url)}#new_comment_field" target="_blank" rel="noopener">繼續追問此場（雲端自動回覆）↗</a></div>`
+                }
               </div>
             </article>
           `;
@@ -621,12 +674,15 @@
       matchBox.style.display = actSel.value === "match" ? "block" : "none";
     });
 
-    /* 提交分析請求 -> 打開預填結構化 GitHub Issue 觸發 GitHub Actions 自動回覆 */
-    document.getElementById("analysis-request-form").addEventListener("submit", (e) => {
+    /* 提交分析請求／自由提問：已啟用私人直連時直接 API 送出免跳轉並自動輪詢，否則開啟預填頁 */
+    document.getElementById("analysis-request-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const action = actSel.value;
+      const isFree = STATE.scopeMode === "free_qa";
+      const action = isFree ? "free_qa" : actSel.value;
       const isGlobal = STATE.scopeMode === "global";
       const globalSel = document.getElementById("req-global-league");
+      const notes = document.getElementById("req-notes").value.trim();
+
       let league = "";
       let lgZh = "";
       let homeId = "";
@@ -634,31 +690,32 @@
       let hZh = "";
       let aZh = "";
 
-      if (isGlobal) {
-        const gVal = globalSel.value;
-        if (gVal === "CUSTOM_OTHER") {
-          league = document.getElementById("req-custom-league").value.trim() || "全球自訂聯賽";
-          lgZh = league;
+      if (action === "match") {
+        if (isGlobal) {
+          const gVal = globalSel.value;
+          if (gVal === "CUSTOM_OTHER") {
+            league = document.getElementById("req-custom-league").value.trim() || "全球自訂聯賽";
+            lgZh = league;
+          } else {
+            league = gVal;
+            lgZh = globalSel.options[globalSel.selectedIndex].text.split("（")[0];
+          }
+          homeId = document.getElementById("req-custom-home").value.trim();
+          awayId = document.getElementById("req-custom-away").value.trim();
+          hZh = homeId || "主隊";
+          aZh = awayId || "客隊";
         } else {
-          league = gVal;
-          lgZh = globalSel.options[globalSel.selectedIndex].text.split("（")[0];
+          league = document.getElementById("req-league").value;
+          homeId = document.getElementById("req-home").value;
+          awayId = document.getElementById("req-away").value;
+          const hp = STATE.data.ratings.find((t) => t.team_id === homeId);
+          const ap = STATE.data.ratings.find((t) => t.team_id === awayId);
+          hZh = hp ? hp.team_zh : (homeId || "主隊");
+          aZh = ap ? ap.team_zh : (awayId || "客隊");
+          lgZh = STATE.data.league_baselines[league]?.name_zh || league;
         }
-        homeId = document.getElementById("req-custom-home").value.trim();
-        awayId = document.getElementById("req-custom-away").value.trim();
-        hZh = homeId || "主隊";
-        aZh = awayId || "客隊";
-      } else {
-        league = document.getElementById("req-league").value;
-        homeId = document.getElementById("req-home").value;
-        awayId = document.getElementById("req-away").value;
-        const hp = STATE.data.ratings.find((t) => t.team_id === homeId);
-        const ap = STATE.data.ratings.find((t) => t.team_id === awayId);
-        hZh = hp ? hp.team_zh : (homeId || "主隊");
-        aZh = ap ? ap.team_zh : (awayId || "客隊");
-        lgZh = STATE.data.league_baselines[league]?.name_zh || league;
       }
 
-      const notes = document.getElementById("req-notes").value.trim();
       const hkMkt = document.getElementById("req-hkjc-market").value;
       const hkSide = document.getElementById("req-hkjc-side").value;
       const hkLineRaw = document.getElementById("req-hkjc-line").value;
@@ -666,7 +723,13 @@
 
       let title = "";
       const payload = { action, notes };
-      if (action === "match") {
+      if (action === "free_qa") {
+        if (!notes) {
+          alert("請先輸入你想問嘅足球問題！");
+          return;
+        }
+        title = `[提問] ${notes.slice(0, 42)}`;
+      } else if (action === "match") {
         title = `[分析請求][${lgZh}] ${hZh} vs ${aZh}`;
         payload.league = league;
         payload.home = homeId;
@@ -677,7 +740,7 @@
         title = "[分析請求] 執行完場核銷與五大聯賽跨季盲測自我進化";
       }
 
-      if (hkMkt && hkLineRaw && hkOddsRaw) {
+      if (action === "match" && hkMkt && hkLineRaw && hkOddsRaw) {
         payload.hkjc_market = hkMkt;
         payload.hkjc_side = hkSide;
         payload.hkjc_line = parseFloat(hkLineRaw);
@@ -685,22 +748,106 @@
       }
 
       const bodyLines = [
-        "由 Argon 純足球情報與預測站 v2 自動生成之請求（送出後 GitHub Actions 會於約 1 分鐘內自動計算並回覆）：",
+        "由 Argon 純足球情報與預測站 v2.3 生成之請求（雲端引擎會於約 20–60 秒內自動回覆）：",
         "",
         "```json",
         JSON.stringify(payload, null, 2),
         "```",
       ];
       if (notes) {
-        bodyLines.push("", `補充問題：${notes}`);
+        bodyLines.push("", `提問內容：${notes}`);
+      }
+      const bodyStr = bodyLines.join("\n");
+      const repo = STATE.data.meta.repo;
+      const token = getDirectToken();
+      const banner = document.getElementById("submit-feedback-banner");
+
+      if (token) {
+        const submitBtn = document.getElementById("btn-submit-request");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "正直接送出至雲端引擎…";
+        try {
+          const resp = await fetch(`https://api.github.com/repos/${repo}/issues`, {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ title, body: bodyStr, labels: ["analysis-request"] }),
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const created = await resp.json();
+          document.getElementById("req-notes").value = "";
+          if (banner) {
+            banner.style.display = "block";
+            banner.textContent = `已直接送出請求 #${created.number}！雲端運算中，本頁每 10 秒自動刷新等回覆…`;
+          }
+          fetchLiveRequestsFromGitHub();
+          let polls = 0;
+          const timer = setInterval(async () => {
+            polls += 1;
+            await fetchLiveRequestsFromGitHub();
+            const found = STATE.liveRequests.find((r) => r.number === created.number);
+            if ((found && found.replies && found.replies.length > 0) || polls >= 8) {
+              clearInterval(timer);
+              if (banner && found && found.replies.length > 0) {
+                banner.textContent = `請求 #${created.number} 已收到雲端回覆（見右方動態牆）！`;
+              }
+            }
+          }, 10000);
+        } catch (err) {
+          if (banner) {
+            banner.style.display = "block";
+            banner.textContent = `直連送出失敗（${err.message}），請檢查連線碼權限，或暫以預填頁送出。`;
+          }
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "送出分析請求／提問";
+        }
+        return;
       }
 
-      const repo = STATE.data.meta.repo;
       const url =
         `https://github.com/${repo}/issues/new?labels=analysis-request` +
         `&title=${encodeURIComponent(title)}` +
-        `&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+        `&body=${encodeURIComponent(bodyStr)}`;
       window.open(url, "_blank", "noopener");
+    });
+
+    /* 站內直接追問留言送出（私人直連模式） */
+    document.getElementById("feed-container").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".btn-inline-reply");
+      if (!btn) return;
+      const issueNum = Number(btn.dataset.issue);
+      const wrap = btn.closest(".inline-reply-box");
+      const inp = wrap.querySelector("input");
+      const txt = (inp.value || "").trim();
+      const token = getDirectToken();
+      if (!txt || !token) return;
+      btn.disabled = true;
+      btn.textContent = "送出中…";
+      try {
+        const resp = await fetch(`https://api.github.com/repos/${STATE.data.meta.repo}/issues/${issueNum}/comments`, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ body: txt }),
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        inp.value = "";
+        btn.textContent = "已送出，等待回覆…";
+        setTimeout(fetchLiveRequestsFromGitHub, 15000);
+        setTimeout(fetchLiveRequestsFromGitHub, 35000);
+      } catch (err) {
+        alert(`送出追問失敗：${err.message}`);
+      } finally {
+        btn.disabled = false;
+        setTimeout(() => { btn.textContent = "站內直接追問"; }, 2500);
+      }
     });
 
     /* 動態牆篩選 */

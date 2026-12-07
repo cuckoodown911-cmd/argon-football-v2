@@ -1,4 +1,4 @@
-name: Handle Website Analysis Request & Follow-up Comments
+name: Handle Website Analysis Request & Free AI Q&A
 
 on:
   issues:
@@ -23,11 +23,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run pure-football analysis engine
+      - name: Run pure-football analysis & AI Q&A engine
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           printf '%s' "$ISSUE_BODY" > /tmp/issue_body.txt
           python3 -m football_v2.request_handler \
@@ -70,20 +71,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Answer user follow-up question in real time
+      - name: Fetch multi-turn thread history and answer in real time
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           COMMENT_BODY: ${{ github.event.comment.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           printf '%s' "$ISSUE_BODY" > /tmp/issue_body.txt
           printf '%s' "$COMMENT_BODY" > /tmp/comment_body.txt
+          gh api "repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments" \
+            --jq '[.[:-1][] | {role: (if .user.type == "Bot" then "model" else "user" end), text: .body}]' \
+            > /tmp/history.json || echo '[]' > /tmp/history.json
           python3 -m football_v2.request_handler \
             --mode comment \
             --title "$ISSUE_TITLE" \
             --body-file /tmp/issue_body.txt \
             --comment-file /tmp/comment_body.txt \
+            --history-file /tmp/history.json \
             --issue-number "$ISSUE_NUMBER" \
             --reply-out /tmp/comment_reply.md
 

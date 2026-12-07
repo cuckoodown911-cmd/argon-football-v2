@@ -111,10 +111,15 @@ def parse_request_payload(title: str, body: str) -> dict[str, Any]:
 
     act = str(parsed["action"]).lower()
     combined = f"{title} {body}".lower()
-    if "settle" in act or "evolve" in act or "核銷" in combined or "自我進化" in combined:
+    if "free_qa" in act or "自由問答" in combined or "[提問]" in title or "[追問]" in title:
+        parsed["action"] = "free_qa"
+    elif "settle" in act or "evolve" in act or "核銷" in combined or "自我進化" in combined:
         parsed["action"] = "settle_evolve"
-    elif "refresh" in act or "全部" in act or "刷新全部" in combined or (not parsed["home"] and not parsed["away"]):
+    elif "refresh" in act or "全部" in act or "刷新全部" in combined:
         parsed["action"] = "refresh_all"
+    elif not parsed["home"] and not parsed["away"]:
+        # 沒填對賽隊名但有問題文字 -> 當作自由問答處理
+        parsed["action"] = "free_qa" if (parsed["notes"] or body.strip()) else "refresh_all"
     else:
         parsed["action"] = "match"
 
@@ -279,24 +284,44 @@ def handle_followup_comment(
     issue_body: str,
     comment_body: str,
     issue_number: int | None = None,
+    history: list[dict[str, str]] | None = None,
 ) -> str:
-    """處理用戶喺分析請求串下留言追問（24/7 自動即時回覆定量追問與情境重算）。"""
+    """處理用戶喺分析請求串下留言追問（支援 Gemini AI 實時搜尋自由答問＋純數學重算）。"""
+    from football_v2.ai_responder import ask_gemini_with_search, is_ai_configured
+
     req = parse_request_payload(issue_title, issue_body)
     params = load_model_params()
     q = comment_body.strip()
 
-    if req["action"] != "match" or not req["home"] or not req["away"]:
-        return (
-            "收到你嘅追問留言！由於呢條請求唔係單場指定賽事，如果你想即時重算某場對賽，可以直接寫低"
-            "「`[聯賽] 主隊 vs 客隊`」或開一條新指定場次請求。"
+    # 若屬 25 個結構聯賽單場賽事，先跑自家純足球數學模型提供精準數據底座
+    math_context = ""
+    pred = None
+    if req["action"] == "match" and req["home"] and req["away"]:
+        force_ref = any(k in q for k in ("刷新", "正選", "最新", "重算", "更新"))
+        pred, _ = _evaluate_any_supported_league_match(
+            req["league"], req["home"], req["away"], params, force_refresh=force_ref
         )
+        if pred is not None:
+            math_context = _format_single_match_markdown(pred)
 
-    force_ref = any(k in q for k in ("刷新", "正選", "最新", "重算", "更新"))
-    pred, err = _evaluate_any_supported_league_match(
-        req["league"], req["home"], req["away"], params, force_refresh=force_ref
-    )
-    if err or pred is None:
-        return f"### 追問回覆\n\n{err}"
+    # 優先使用 Gemini + Google Search 進行自由多輪對話回覆（若已設定 GEMINI_API_KEY）
+    if is_ai_configured():
+        ai_reply, ai_err = ask_gemini_with_search(
+            user_question=f"原主題：{issue_title}\n用戶追問：{q}",
+            model_context_md=math_context,
+            conversation_history=history,
+        )
+        if ai_reply:
+            return f"### AI 即時追問回覆\n\n{ai_reply}"
+
+    # 若尚未設定 GEMINI_API_KEY，退回純數學定量回覆
+    if pred is None:
+        return (
+            "### 收到你嘅自由追問留言\n\n"
+            f"> 「{q}」\n\n"
+            "- 目前雲端尚未設定 `GEMINI_API_KEY`，純 Python 引擎只支援 25 個主流聯賽嘅數學重算（如「刷新正選」、「列出讓球表」、「對比馬會 主 -0.5 1.85」）。\n"
+            "- **想開通 24/7 自由中文問答**：只需到倉庫 Settings → Secrets → Actions 新增一條免費嘅 `GEMINI_API_KEY`，之後每一條自由追問都會於 15 秒內由 AI 實時搜尋回答！"
+        )
 
     blocks: list[str] = [f"### 即時追問回覆：{pred.home_name_zh} vs {pred.away_name_zh}", ""]
     blocks.append(
@@ -305,7 +330,6 @@ def handle_followup_comment(
         f"正選狀態：`{'官方 22 人已核實' if pred.official_xi_confirmed else '賽前預估'}`"
     )
 
-    # 1. 若追問讓球／大小完整機率表
     if any(k in q for k in ("讓球", "盤口", "大細", "大小", "全表", "波膽", "詳細")):
         ah_rows = " ｜ ".join(
             f"主`{ln}` `{v['effective_home_prob']*100:.1f}%` (公賠 `{v['fair_home_odds']}`)"
@@ -320,7 +344,6 @@ def handle_followup_comment(
         blocks.append(f"- **完整主隊讓球公平表**：{ah_rows}")
         blocks.append(f"- **完整入球大細公平表**：{ou_rows}")
 
-    # 2. 若追問包含馬會賠率檢核（例如 "主 -0.5 1.85" 或 "大 2.5 1.90"）
     m_ov = re.search(r"(主|客|大|細|over|under|home|away)\s*([+-]?\d+(?:\.\d+)?)\s*[@\s]\s*(\d+\.\d+)", q, re.IGNORECASE)
     if m_ov:
         side_raw, line_s, odds_s = m_ov.group(1).lower(), m_ov.group(2), m_ov.group(3)
@@ -335,12 +358,11 @@ def handle_followup_comment(
         except Exception as exc:
             blocks.append(f"- 賠率對照格式提示：{exc}")
 
-    # 3. 補充戰術與陣容歸因
     if pred.home_lineup_notes or pred.away_lineup_notes or pred.tactical_notes_zh:
         blocks.append("- **陣容與戰術補充**：" + "；".join(pred.home_lineup_notes[:1] + pred.away_lineup_notes[:1] + pred.tactical_notes_zh[:2]))
 
     blocks.append(
-        "\n> *（備註：此回覆由雲端純足球引擎 24/7 自動生成；如屬開放式場外新聞／換帥等質性深度問題，亦已同步保留於請求紀錄供 AI 對話覆核。）*"
+        "\n> *（備註：如欲啟用自由中文問答與實時新聞搜尋，只需於 GitHub Secrets 新增免費 `GEMINI_API_KEY` 即可 24/7 自動啟用。）*"
     )
     return "\n".join(blocks)
 
@@ -352,10 +374,41 @@ def handle_analysis_request(
     force_refresh: bool = True,
 ) -> str:
     """執行分析請求、更新網站動態牆與 site_data.json，並回傳中文 Markdown 回覆。"""
+    from football_v2.ai_responder import ask_gemini_with_search, is_ai_configured
+
     req = parse_request_payload(title, body)
     histories = load_all_top5_histories(force_refresh=force_refresh)
     params = load_model_params()
     sheet_url = load_sheets_state().get("url")
+
+    # === 自由問答模式（任何足球問題、冷門球賽、戰術或盤口疑問）===
+    if req["action"] == "free_qa":
+        question_txt = req["notes"] or body.strip() or title.strip()
+        if is_ai_configured():
+            ai_reply, ai_err = ask_gemini_with_search(user_question=f"{title}\n\n{question_txt}")
+            if ai_reply:
+                reply_md = f"### AI 即時足球問答\n\n{ai_reply}"
+                append_analysis_post(
+                    title=title.replace("[提問]", "").strip() or "自由問答分析",
+                    summary_zh=question_txt[:110],
+                    body_markdown=reply_md,
+                    category="自由問答",
+                    tags=["AI即時解答"],
+                    source_issue_number=issue_number,
+                )
+                metrics = run_walk_forward_backtest(histories, params, eval_season="2627")
+                models = build_current_ratings(histories, params)
+                preds = generate_upcoming_predictions(models, params, days_ahead=5, force_refresh=False, log_to_ledger=False)
+                publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
+                return reply_md
+            return f"### AI 實時問答暫時失敗\n\n- 錯誤原因：`{ai_err}`\n- 請稍後再試，或於 AI 對話中通知處理請求 #{issue_number or ''}。"
+
+        return (
+            f"### 待即時情報搜集（尚未設定 GEMINI_API_KEY）\n\n"
+            f"- **你的提問**：{question_txt}\n"
+            f"- **點樣開通 24/7 網站自由問答**：只需到 GitHub 倉庫 `Settings → Secrets and variables → Actions` 新增一條免費 `GEMINI_API_KEY`（Google AI Studio 免費領取），以後喺網站輸入任何自由問題，雲端都會喺 15–30 秒內自動上網查資料並即時覆你！\n"
+            f"- 未設定前，你亦可直接喺 AI 對話講「處理網站請求 #{issue_number or ''}」。"
+        )
 
     if req["action"] == "settle_evolve":
         settled = settle_predictions_from_history(histories)
@@ -410,11 +463,10 @@ def handle_analysis_request(
         publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
         return reply_md
 
-    # === 單場指定對賽即時分析（支援全部 25 個全球驗證聯賽＋冷門防亂算保護）===
+    # === 單場指定對賽即時分析（支援 25 聯賽數學模型 ＋ 若屬冷門聯賽或附有自由問題則由 Gemini 實時搜尋補強）===
     leagues_cfg = load_leagues_config()["leagues"]
     league = req["league"]
     if league not in leagues_cfg:
-        # 嘗試從核心五大聯賽隊名自動反查
         h_cid = canonical_team_id(req["home"])
         a_cid = canonical_team_id(req["away"])
         for lg_code, mod in models.items():
@@ -426,11 +478,33 @@ def handle_analysis_request(
         league, req["home"], req["away"], params, force_refresh=force_refresh
     )
     if err or pred is None:
+        # 冷門聯賽（例如泰超）：若有 GEMINI_API_KEY，直接啟用 Google Search 實時查最新賽績、傷停、陣容並回答！
+        if is_ai_configured():
+            q_full = (
+                f"請以純足球情報原則分析 [{req['league_raw'] or league}] {req['home']} vs {req['away']}，"
+                f"先上網核實最新積分榜、主客攻守、近況、傷停正選與體能賽程，再回應補充問題：{req.get('notes', '無')}"
+            )
+            ai_reply, _ = ask_gemini_with_search(user_question=q_full)
+            if ai_reply:
+                reply_md = f"### [{req['league_raw'] or league}] {req['home']} vs {req['away']} — AI 實時情報分析\n\n{ai_reply}"
+                append_analysis_post(
+                    title=f"[{req['league_raw'] or league}] {req['home']} vs {req['away']}（AI 實時情報分析）",
+                    summary_zh=f"透過實時網路情報核實 {req['home']} vs {req['away']} 賽績、正選與提問回覆。",
+                    body_markdown=reply_md,
+                    category="全球即時情報",
+                    tags=[req['league_raw'] or league, req['home'], req['away']],
+                    source_issue_number=issue_number,
+                )
+                preds = generate_upcoming_predictions(models, params, days_ahead=5, force_refresh=False, log_to_ledger=False)
+                publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
+                return reply_md
+
         return (
             f"### 待即時情報搜集（拒絕假數據亂算）\n\n"
             f"- **請求賽事**：`{req['league_raw'] or league}` — {req['home']} vs {req['away']}\n"
             f"- **系統說明**：{err}\n"
-            f"- **建議下一步**：請喺 AI 對話中直接講「處理網站請求 #{issue_number or ''}」，我會即時上網搜集該冷門聯賽真實數據、陣容同賽程並發佈返上網站。"
+            f"- **開通冷門聯賽全自動實時分析**：只需喺 GitHub Secrets 新增免費 `GEMINI_API_KEY`，雲端就會自動上網查任何冷門聯賽（如泰超）同直接回答你嘅補充問題！\n"
+            f"- 未設定前，可喺 AI 對話中直接講「處理網站請求 #{issue_number or ''}」。"
         )
 
     upsert_prediction_ledger(pred)
@@ -455,6 +529,15 @@ def handle_analysis_request(
             pass
 
     reply_md = _format_single_match_markdown(pred, extra_notes=str(req.get("notes", "")), hkjc_block=hkjc_block)
+    # 若用戶同時附帶自由中文補充問題且已設定 GEMINI_API_KEY，追加 AI 針對性解答
+    if req.get("notes") and is_ai_configured():
+        ai_extra, _ = ask_gemini_with_search(
+            user_question=f"針對 {pred.home_name_zh} vs {pred.away_name_zh}，請回答用戶補充問題：{req['notes']}",
+            model_context_md=reply_md,
+        )
+        if ai_extra:
+            reply_md += f"\n\n---\n#### AI 針對你補充問題嘅即時解答\n\n{ai_extra}"
+
     lg_zh = leagues_cfg[league]["name_zh"]
     append_analysis_post(
         title=f"[{lg_zh}] {pred.home_name_zh} vs {pred.away_name_zh}（應網站要求即時分析）",
@@ -473,12 +556,13 @@ def handle_analysis_request(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="處理網站提交之純足球分析請求與追問留言")
+    parser = argparse.ArgumentParser(description="處理網站提交之純足球分析請求與自由追問留言")
     parser.add_argument("--mode", choices=("issue", "comment"), default="issue")
     parser.add_argument("--title", default="")
     parser.add_argument("--body", default="")
     parser.add_argument("--body-file", default="")
     parser.add_argument("--comment-file", default="")
+    parser.add_argument("--history-file", default="")
     parser.add_argument("--issue-number", type=int, default=None)
     parser.add_argument("--reply-out", default="")
     parser.add_argument("--no-refresh", action="store_true")
@@ -487,11 +571,17 @@ def main() -> None:
     body = Path(args.body_file).read_text(encoding="utf-8") if args.body_file else args.body
     if args.mode == "comment":
         comment = Path(args.comment_file).read_text(encoding="utf-8") if args.comment_file else ""
+        history = (
+            json.loads(Path(args.history_file).read_text(encoding="utf-8"))
+            if args.history_file and Path(args.history_file).exists()
+            else None
+        )
         reply = handle_followup_comment(
             issue_title=args.title,
             issue_body=body,
             comment_body=comment,
             issue_number=args.issue_number,
+            history=history,
         )
     else:
         reply = handle_analysis_request(
