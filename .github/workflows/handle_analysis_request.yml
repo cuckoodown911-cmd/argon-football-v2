@@ -1,8 +1,10 @@
-name: Handle Website Analysis Request
+name: Handle Website Analysis Request & Follow-up Comments
 
 on:
   issues:
     types: [opened, labeled]
+  issue_comment:
+    types: [created]
 
 permissions:
   contents: write
@@ -10,7 +12,7 @@ permissions:
 
 jobs:
   analyze_and_publish:
-    if: contains(github.event.issue.labels.*.name, 'analysis-request') && !contains(github.event.issue.labels.*.name, 'completed')
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'analysis-request') && !contains(github.event.issue.labels.*.name, 'completed')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,6 +31,7 @@ jobs:
         run: |
           printf '%s' "$ISSUE_BODY" > /tmp/issue_body.txt
           python3 -m football_v2.request_handler \
+            --mode issue \
             --title "$ISSUE_TITLE" \
             --body-file /tmp/issue_body.txt \
             --issue-number "$ISSUE_NUMBER" \
@@ -50,3 +53,38 @@ jobs:
         run: |
           gh issue comment "${{ github.event.issue.number }}" --body-file /tmp/reply.md
           gh issue edit "${{ github.event.issue.number }}" --add-label "completed"
+
+  answer_followup_comment:
+    if: github.event_name == 'issue_comment' && github.event.comment.user.type != 'Bot' && contains(github.event.issue.labels.*.name, 'analysis-request')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Answer user follow-up question in real time
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > /tmp/issue_body.txt
+          printf '%s' "$COMMENT_BODY" > /tmp/comment_body.txt
+          python3 -m football_v2.request_handler \
+            --mode comment \
+            --title "$ISSUE_TITLE" \
+            --body-file /tmp/issue_body.txt \
+            --comment-file /tmp/comment_body.txt \
+            --issue-number "$ISSUE_NUMBER" \
+            --reply-out /tmp/comment_reply.md
+
+      - name: Reply to user comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --body-file /tmp/comment_reply.md

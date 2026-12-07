@@ -224,7 +224,9 @@ def sync_football_data_league(
 ) -> list[MatchRecord]:
     """下載並快取單一聯賽多季純足球歷史資料（絕不儲存賠率欄）。"""
     cfg = load_leagues_config()["leagues"][league]
-    fd_code = cfg["fd_code"]
+    fd_code = cfg.get("fd_code")
+    if not fd_code:
+        return []
     seasons = cfg["seasons_history"]
     out_dir = cache_dir / "fd" / league
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -241,7 +243,6 @@ def sync_football_data_league(
         try:
             csv_text = _http_get_text(url)
             recs = parse_football_data_csv(csv_text, league=league, season=season)
-            # 寫入已剝離賠率之純足球 JSON 快取
             cache_file.write_text(
                 json.dumps([asdict(r) for r in recs], ensure_ascii=False),
                 encoding="utf-8",
@@ -254,6 +255,80 @@ def sync_football_data_league(
     return all_records
 
 
+def fetch_espn_season_history(
+    league: str,
+    cache_dir: Path = CACHE_DIR,
+    force_refresh: bool = False,
+) -> list[MatchRecord]:
+    """針對無 football-data CSV 之全球／洲際聯賽（如歐聯、亞冠、日職、澳職、美職等），由 ESPN 各隊賽程彙整本季純足球賽果。"""
+    cfg = load_leagues_config()["leagues"][league]
+    slug = cfg.get("espn_slug")
+    if not slug:
+        return []
+    cache_file = cache_dir / "espn" / f"{league}_season_history.json"
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+    if cache_file.exists() and not force_refresh:
+        raw_list = json.loads(cache_file.read_text(encoding="utf-8"))
+        return [MatchRecord(**item) for item in raw_list]
+
+    teams_data = json.loads(
+        _http_get_text(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams", timeout=8)
+    )
+    team_items = teams_data.get("sports", [{}])[0].get("leagues", [{}])[0].get("teams", [])
+    by_eid: dict[str, MatchRecord] = {}
+
+    for t_wrap in team_items:
+        tid = str(t_wrap.get("team", {}).get("id", ""))
+        if not tid:
+            continue
+        try:
+            sch = json.loads(
+                _http_get_text(
+                    f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams/{tid}/schedule",
+                    timeout=6,
+                )
+            )
+        except Exception:
+            continue
+        for ev in sch.get("events", []):
+            eid = str(ev.get("id", ""))
+            if not eid or eid in by_eid:
+                continue
+            comp = (ev.get("competitions") or [{}])[0]
+            state = comp.get("status", {}).get("type", {}).get("state", "")
+            if state != "post":
+                continue
+            comps = comp.get("competitors", [])
+            home_c = next((c for c in comps if c.get("homeAway") == "home"), None)
+            away_c = next((c for c in comps if c.get("homeAway") == "away"), None)
+            if not home_c or not away_c:
+                continue
+            h_sc = home_c.get("score")
+            a_sc = away_c.get("score")
+            hg = _parse_int(h_sc.get("value") if isinstance(h_sc, dict) else h_sc)
+            ag = _parse_int(a_sc.get("value") if isinstance(a_sc, dict) else a_sc)
+            if hg is None or ag is None:
+                continue
+            m_date = str(ev.get("date", ""))[:10]
+            h_id = canonical_team_id(home_c["team"]["displayName"])
+            a_id = canonical_team_id(away_c["team"]["displayName"])
+            by_eid[eid] = MatchRecord(
+                match_id=f"{league}|{m_date}|{h_id}|{a_id}",
+                league=league,
+                season="2627",
+                match_date=m_date,
+                home_team=h_id,
+                away_team=a_id,
+                home_goals=hg,
+                away_goals=ag,
+                source="espn-season",
+            )
+
+    records = sorted(by_eid.values(), key=lambda x: (x.match_date, x.home_team))
+    cache_file.write_text(json.dumps([asdict(r) for r in records], ensure_ascii=False), encoding="utf-8")
+    return records
+
+
 def fetch_espn_recent_completed_matches(
     league: str,
     days_back: int = 8,
@@ -263,7 +338,9 @@ def fetch_espn_recent_completed_matches(
 ) -> list[MatchRecord]:
     """由 ESPN 補齊最近數日剛完場、football-data 尚未更新嘅純足球賽果與技術統計。"""
     cfg = load_leagues_config()["leagues"][league]
-    slug = cfg["espn_slug"]
+    slug = cfg.get("espn_slug")
+    if not slug:
+        return []
     cache_file = cache_dir / "espn" / f"{league}_recent_completed.json"
     cache_file.parent.mkdir(parents=True, exist_ok=True)
 
@@ -376,13 +453,18 @@ def load_merged_league_history(
     include_espn_recent: bool = True,
     force_refresh: bool = False,
 ) -> list[MatchRecord]:
-    """合併 football-data 歷史（含 26/27 真實 xG）及 ESPN 最新剛完場賽果，按日期排序並去重。"""
-    fd_recs = sync_football_data_league(league, cache_dir=cache_dir, force_refresh=force_refresh)
+    """合併 football-data 歷史（含 26/27 真實 xG）及 ESPN 賽季／最新剛完場賽果，按日期排序並去重。"""
+    cfg = load_leagues_config()["leagues"][league]
+    if cfg.get("fd_code"):
+        base_recs = sync_football_data_league(league, cache_dir=cache_dir, force_refresh=force_refresh)
+    else:
+        base_recs = fetch_espn_season_history(league, cache_dir=cache_dir, force_refresh=force_refresh)
+
     by_key: dict[tuple[str, str, str], MatchRecord] = {}
-    for r in fd_recs:
+    for r in base_recs:
         by_key[(r.match_date, r.home_team, r.away_team)] = r
 
-    if include_espn_recent:
+    if include_espn_recent and cfg.get("espn_slug"):
         try:
             espn_recs = fetch_espn_recent_completed_matches(
                 league,

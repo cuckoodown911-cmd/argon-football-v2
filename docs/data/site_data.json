@@ -1,8 +1,8 @@
 {
   "meta": {
     "engine_name": "Argon 純足球情報與賽果預測引擎 v2（歐洲五大聯賽・100% 獨立於莊家賠率）",
-    "updated_at_hkt": "2026-12-07 19:56 HKT",
-    "updated_at_utc": "2026-12-07T11:56:13+00:00",
+    "updated_at_hkt": "2026-12-07 20:19 HKT",
+    "updated_at_utc": "2026-12-07T12:19:23+00:00",
     "strict_odds_blind": true,
     "repo": "cuckoodown911-cmd/argon-football-v2",
     "repo_url": "https://github.com/cuckoodown911-cmd/argon-football-v2",
@@ -11850,44 +11850,6 @@
   ],
   "ledger": [
     {
-      "prediction_id": "THAI_L1|2026-12-07|pt_prachuap|bg_pathum_utd",
-      "logged_at_utc": "2026-12-07T11:56:13+00:00",
-      "league": "THAI_L1",
-      "league_zh": "泰超",
-      "match_date": "2026-12-07",
-      "kickoff_utc": "2026-12-07T12:00:00Z",
-      "home_team": "pt_prachuap",
-      "away_team": "bg_pathum_utd",
-      "home_name_zh": "巴蜀",
-      "away_name_zh": "巴吞聯",
-      "official_xi_confirmed": false,
-      "lambda_home": 1.239,
-      "lambda_away": 0.798,
-      "prob_home_win": 0.453,
-      "prob_draw": 0.3208,
-      "prob_away_win": 0.2262,
-      "prob_over_25": 0.333,
-      "prob_btts_yes": 0.404,
-      "top_scorelines": [
-        {
-          "score": "1:0",
-          "prob_pct": 14.86
-        },
-        {
-          "score": "0:0",
-          "prob_pct": 14.33
-        },
-        {
-          "score": "1:1",
-          "prob_pct": 14.19
-        }
-      ],
-      "primary_leaning_zh": "純球賽偏向主隊不敗（巴蜀 45.3% / 和 32.1% / 客 22.6%）及偏細球（細 2.5 66.7%）",
-      "confidence_band_zh": "中分化度（防線與跨洲體能優勢明顯）",
-      "settled": false,
-      "settlement": null
-    },
-    {
       "prediction_id": "SERIEA|2026-12-12|lecce|sassuolo",
       "logged_at_utc": "2026-12-07T11:46:35+00:00",
       "league": "SERIEA",
@@ -13468,6 +13430,44 @@
       "settled": false,
       "settlement": null,
       "league_zh": "西甲"
+    },
+    {
+      "prediction_id": "THAI_L1|2026-12-07|pt_prachuap|bg_pathum_utd",
+      "logged_at_utc": "2026-12-07T11:56:13+00:00",
+      "league": "THAI_L1",
+      "league_zh": "THAI_L1",
+      "match_date": "2026-12-07",
+      "kickoff_utc": "2026-12-07T12:00:00Z",
+      "home_team": "pt_prachuap",
+      "away_team": "bg_pathum_utd",
+      "home_name_zh": "巴蜀",
+      "away_name_zh": "巴吞聯",
+      "official_xi_confirmed": false,
+      "lambda_home": 1.239,
+      "lambda_away": 0.798,
+      "prob_home_win": 0.453,
+      "prob_draw": 0.3208,
+      "prob_away_win": 0.2262,
+      "prob_over_25": 0.333,
+      "prob_btts_yes": 0.404,
+      "top_scorelines": [
+        {
+          "score": "1:0",
+          "prob_pct": 14.86
+        },
+        {
+          "score": "0:0",
+          "prob_pct": 14.33
+        },
+        {
+          "score": "1:1",
+          "prob_pct": 14.19
+        }
+      ],
+      "primary_leaning_zh": "純球賽偏向主隊不敗（巴蜀 45.3% / 和 32.1% / 客 22.6%）及偏細球（細 2.5 66.7%）",
+      "confidence_band_zh": "中分化度（防線與跨洲體能優勢明顯）",
+      "settled": false,
+      "settlement": null
     },
     {
       "prediction_id": "SERIEA|2026-12-07|venezia|sassuolo",

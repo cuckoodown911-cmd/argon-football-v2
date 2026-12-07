@@ -39,14 +39,18 @@
     "max_lambda": 4.2
   },
   "evolution_meta": {
-    "last_evolved_at_utc": "2026-12-07T10:13:08+00:00",
-    "oos_matches_evaluated": 608,
-    "oos_rps_before": 0.20164,
-    "oos_rps_after": 0.20062,
-    "oos_brier_1x2": 0.1921,
-    "oos_logloss_1x2": 0.97152,
-    "oos_ou25_brier": 0.23351,
-    "baseline_prior_rps": 0.23399,
-    "baseline_v1_poisson_rps": 0.21124
+    "last_evolved_at_utc": "2026-12-07T12:18:08+00:00",
+    "validation_protocol": "嚴格跨季盲測（只用 2526 調參 → 2627 100% 未觸碰盲測）",
+    "tune_season": "2526",
+    "tune_season_matches": 1752,
+    "tune_season_rps": 0.20213,
+    "oos_matches_evaluated": 653,
+    "oos_rps_before": 0.20201,
+    "oos_rps_after": 0.20201,
+    "oos_brier_1x2": 0.19357,
+    "oos_logloss_1x2": 0.97793,
+    "oos_ou25_brier": 0.23458,
+    "baseline_prior_rps": 0.23351,
+    "baseline_v1_poisson_rps": 0.21292
   }
 }

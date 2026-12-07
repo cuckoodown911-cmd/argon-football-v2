@@ -48,7 +48,8 @@ def _guard_no_hype_words(text: str) -> None:
 
 
 def load_all_top5_histories(force_refresh: bool = False) -> dict[str, list[MatchRecord]]:
-    leagues = list(load_leagues_config()["leagues"].keys())
+    leagues_cfg = load_leagues_config()["leagues"]
+    leagues = [lg for lg, meta in leagues_cfg.items() if meta.get("tier") == "core_top5"]
     return {
         lg: load_merged_league_history(lg, include_espn_recent=True, force_refresh=force_refresh)
         for lg in leagues

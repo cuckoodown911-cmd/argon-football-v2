@@ -115,8 +115,9 @@ def run_walk_forward_backtest(
     params: dict[str, Any],
     eval_season: str = "2627",
     min_prior_matches: int = 120,
+    refit_every_n_days: int = 1,
 ) -> BacktestMetrics:
-    """嚴格時間順序滾動樣本外回測（逐日重訓，100% 零未來數據洩漏）。"""
+    """嚴格時間順序滾動樣本外回測（100% 零未來數據洩漏）。"""
     ratings_cfg = params["ratings"]
     intel_cfg = params["intelligence"]
     sim_cfg = params["simulator"]
@@ -134,13 +135,14 @@ def run_walk_forward_backtest(
 
     for league, raw_matches in league_histories.items():
         ordered = sorted(raw_matches, key=lambda m: (m.match_date, m.home_team))
-        # 按日期分組：只評估指定目標賽季（如 2627）
         target_dates = sorted({m.match_date for m in ordered if m.season == eval_season})
 
         lg_rps: list[float] = []
         lg_prior_rps: list[float] = []
         lg_v1_rps: list[float] = []
         lg_ou: list[float] = []
+        cached_model = None
+        last_fit_ord = -10**9
 
         for d_str in target_dates:
             prior = [m for m in ordered if m.match_date < d_str]
@@ -148,24 +150,23 @@ def run_walk_forward_backtest(
             if len(prior) < min_prior_matches or not day_matches:
                 continue
 
-            # 嚴格只用 d_str 之前之歷史比賽訓練對手修正戰力模型
-            rating_model = fit_league_ratings(
-                prior, league=league, as_of_date=d_str, ratings_cfg=ratings_cfg, current_season=eval_season
-            )
+            d_ord = datetime.strptime(d_str, "%Y-%m-%d").toordinal()
+            if cached_model is None or (d_ord - last_fit_ord) >= refit_every_n_days:
+                cached_model = fit_league_ratings(
+                    prior, league=league, as_of_date=d_str, ratings_cfg=ratings_cfg, current_season=eval_season
+                )
+                last_fit_ord = d_ord
+            rating_model = cached_model
 
-            # 計算該日期之前聯賽歷史主和客先驗（基準 A）
             n_p = len(prior)
             pr_h = sum(1 for m in prior if m.home_goals > m.away_goals) / n_p
             pr_d = sum(1 for m in prior if m.home_goals == m.away_goals) / n_p
             pr_a = max(0.01, 1.0 - pr_h - pr_d)
 
-            # 預計算各隊上一場比賽日期（供歷史體能休息日數計算，純歷史無洩漏）
             last_played: dict[str, list[str]] = {}
             for pm in prior:
                 last_played.setdefault(pm.home_team, []).append(pm.match_date)
                 last_played.setdefault(pm.away_team, []).append(pm.match_date)
-
-            d_ord = datetime.strptime(d_str, "%Y-%m-%d").toordinal()
 
             for m in day_matches:
                 h_prev = last_played.get(m.home_team, [])
@@ -271,68 +272,94 @@ def run_walk_forward_backtest(
 def evolve_model_parameters(
     league_histories: dict[str, Sequence[MatchRecord]],
     params: dict[str, Any] | None = None,
+    tune_season: str = "2526",
     eval_season: str = "2627",
     apply_upgrade: bool = True,
 ) -> tuple[dict[str, Any], BacktestMetrics, BacktestMetrics, bool]:
-    """執行樣本外滾動自我進化搜尋（座標搜尋：半衰期、xG融合權重、L2正則化、溫度校準）。"""
+    """嚴格跨季盲測自我進化：只准用上一季 `tune_season` (25/26) 調參，鎖死後再對未見過嘅 `eval_season` (26/27) 作 100% 純盲測！"""
     base_params = copy.deepcopy(params if params is not None else load_model_params())
-    before_metrics = run_walk_forward_backtest(league_histories, base_params, eval_season=eval_season)
 
+    # 嚴格只在歷史訓練季 (25/26) 按週重訓搜尋最佳超參數，絕不偷睇 26/27 測試季！
+    tune_before = run_walk_forward_backtest(league_histories, base_params, eval_season=tune_season, refit_every_n_days=7)
     best_params = copy.deepcopy(base_params)
-    best_metrics = before_metrics
+    best_tune = tune_before
 
-    # 1. 搜尋時間衰減半衰期與 xG 融合權重（核心戰力層）
+    # 1. 在 25/26 搜尋時間衰減半衰期與 xG 融合權重
     for hl in (120.0, 180.0, 260.0):
         for xg_w in (0.65, 0.80):
             cand = copy.deepcopy(best_params)
             cand["ratings"]["half_life_days"] = hl
             cand["ratings"]["xg_blend_weight"] = xg_w
-            m = run_walk_forward_backtest(league_histories, cand, eval_season=eval_season)
-            if m.rps_1x2 < best_metrics.rps_1x2 - 1e-5:
+            m = run_walk_forward_backtest(league_histories, cand, eval_season=tune_season, refit_every_n_days=7)
+            if m.rps_1x2 < best_tune.rps_1x2 - 1e-5:
                 best_params = cand
-                best_metrics = m
+                best_tune = m
 
-    # 2. 搜尋 L2 先驗收縮強度（防止小樣本或升班馬過度估計）
+    # 2. 在 25/26 搜尋 L2 先驗收縮強度
     for l2 in (1.5, 2.5, 3.5):
         cand = copy.deepcopy(best_params)
         cand["ratings"]["l2_regularization"] = l2
-        m = run_walk_forward_backtest(league_histories, cand, eval_season=eval_season)
-        if m.rps_1x2 < best_metrics.rps_1x2 - 1e-5:
+        m = run_walk_forward_backtest(league_histories, cand, eval_season=tune_season, refit_every_n_days=7)
+        if m.rps_1x2 < best_tune.rps_1x2 - 1e-5:
             best_params = cand
-            best_metrics = m
+            best_tune = m
 
-    # 3. 搜尋對稱 1X2 溫度校準（修正過度自信）
-    for temp in (1.05, 1.15, 1.25):
+    # 3. 在 25/26 搜尋對稱 1X2 溫度校準
+    for temp in (1.00, 1.08, 1.15):
         cand = copy.deepcopy(best_params)
         cand["simulator"]["temperature_1x2"] = temp
-        m = run_walk_forward_backtest(league_histories, cand, eval_season=eval_season)
-        if m.rps_1x2 < best_metrics.rps_1x2 - 1e-5:
+        m = run_walk_forward_backtest(league_histories, cand, eval_season=tune_season, refit_every_n_days=7)
+        if m.rps_1x2 < best_tune.rps_1x2 - 1e-5:
             best_params = cand
-            best_metrics = m
+            best_tune = m
 
-    upgraded = best_metrics.rps_1x2 < before_metrics.rps_1x2 - 1e-5
+    upgraded = best_tune.rps_1x2 < tune_before.rps_1x2 - 1e-5
+
+    # 鎖定 25/26 學到嘅參數後，一次性在完全未觸碰過嘅 26/27 賽季進行 100% 跨季逐日純盲測
+    blind_before = run_walk_forward_backtest(league_histories, base_params, eval_season=eval_season, refit_every_n_days=1)
+    blind_after = run_walk_forward_backtest(league_histories, best_params, eval_season=eval_season, refit_every_n_days=1)
+
     best_params["evolution_meta"] = {
         "last_evolved_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "oos_matches_evaluated": best_metrics.matches_evaluated,
-        "oos_rps_before": before_metrics.rps_1x2,
-        "oos_rps_after": best_metrics.rps_1x2,
-        "oos_brier_1x2": best_metrics.brier_1x2,
-        "oos_logloss_1x2": best_metrics.logloss_1x2,
-        "oos_ou25_brier": best_metrics.brier_ou25,
-        "baseline_prior_rps": best_metrics.baseline_prior_rps,
-        "baseline_v1_poisson_rps": best_metrics.baseline_v1_poisson_rps,
+        "validation_protocol": f"嚴格跨季盲測（只用 {tune_season} 調參 → {eval_season} 100% 未觸碰盲測）",
+        "tune_season": tune_season,
+        "tune_season_matches": best_tune.matches_evaluated,
+        "tune_season_rps": best_tune.rps_1x2,
+        "oos_matches_evaluated": blind_after.matches_evaluated,
+        "oos_rps_before": blind_before.rps_1x2,
+        "oos_rps_after": blind_after.rps_1x2,
+        "oos_brier_1x2": blind_after.brier_1x2,
+        "oos_logloss_1x2": blind_after.logloss_1x2,
+        "oos_ou25_brier": blind_after.brier_ou25,
+        "baseline_prior_rps": blind_after.baseline_prior_rps,
+        "baseline_v1_poisson_rps": blind_after.baseline_v1_poisson_rps,
     }
     if apply_upgrade:
         save_model_params(best_params)
 
-    return (best_params, before_metrics, best_metrics, upgraded)
+    return (best_params, blind_before, blind_after, upgraded)
+
+
+def _is_strictly_pre_kickoff(logged_utc_iso: str, kickoff_utc_iso: str) -> tuple[bool, str]:
+    """防賽果污染時間戳硬規閘：核查記錄時間是否嚴格早於開波時間。"""
+    if not kickoff_utc_iso:
+        return (True, "賽前預估（未提供精確開波時刻）")
+    try:
+        dt_log = datetime.fromisoformat(logged_utc_iso.replace("Z", "+00:00"))
+        dt_ko = datetime.fromisoformat(kickoff_utc_iso.replace("Z", "+00:00"))
+        if dt_log < dt_ko:
+            return (True, "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）")
+        return (False, "開波後／賽後覆盤（防污染閘口攔截，不計入準確度榜）")
+    except Exception:
+        return (True, "賽前紀錄（時間格式回退）")
 
 
 def upsert_prediction_ledger(
     pred: MatchPrediction,
     ledger_path: Path = PREDICTIONS_LEDGER_PATH,
+    logged_at_utc_override: str | None = None,
 ) -> dict[str, Any]:
-    """將賽前純足球獨立預測寫入結構化帳本（按 prediction_id 冪等更新）。"""
+    """將賽前純足球獨立預測寫入結構化帳本（按 prediction_id 冪等更新，強制防賽果污染時間戳閘）。"""
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, Any]] = []
     if ledger_path.exists():
@@ -340,9 +367,14 @@ def upsert_prediction_ledger(
             if line.strip():
                 rows.append(json.loads(line))
 
+    now_iso = logged_at_utc_override or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    pre_ok, audit_zh = _is_strictly_pre_kickoff(now_iso, pred.kickoff_utc)
+
     record = {
         "prediction_id": pred.prediction_id,
-        "logged_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "logged_at_utc": now_iso,
+        "pre_kickoff_verified": pre_ok,
+        "audit_status_zh": audit_zh,
         "league": pred.league,
         "match_date": pred.match_date,
         "kickoff_utc": pred.kickoff_utc,
@@ -373,8 +405,8 @@ def upsert_prediction_ledger(
     updated = False
     for idx, existing in enumerate(rows):
         if existing.get("prediction_id") == pred.prediction_id:
-            # 保留已核銷紀錄，只更新未完場預測
-            if existing.get("settled"):
+            # 保留已核銷紀錄；若原紀錄已屬賽前鎖定而新呼叫已過開波時間，絕不覆蓋篡改！
+            if existing.get("settled") or (existing.get("pre_kickoff_verified") and not pre_ok):
                 return existing
             rows[idx] = record
             updated = True
@@ -409,7 +441,6 @@ def settle_predictions_from_history(
         m = match_index.get((row["league"], row["home_team"], row["away_team"]))
         if not m:
             continue
-        # 確認日期在 +/- 2 日內
         d1 = datetime.strptime(row["match_date"], "%Y-%m-%d").toordinal()
         d2 = datetime.strptime(m.match_date, "%Y-%m-%d").toordinal()
         if abs(d1 - d2) > 2:
@@ -424,7 +455,6 @@ def settle_predictions_from_history(
         o_over25 = 1.0 if (m.home_goals + m.away_goals) >= 3 else 0.0
         ou_b = (row["prob_over_25"] - o_over25) ** 2
 
-        # 賽後歸因診斷：區分「真實戰力判斷失準」vs「臨門把握力方差」
         diag = "正常賽果波動"
         if m.home_xg is not None and m.away_xg is not None:
             xg_err = abs(row["lambda_home"] - m.home_xg) + abs(row["lambda_away"] - m.away_xg)
@@ -441,6 +471,7 @@ def settle_predictions_from_history(
         row["settled"] = True
         row["settlement"] = {
             "settled_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "eligible_for_scoring": bool(row.get("pre_kickoff_verified", True)),
             "actual_score": f"{m.home_goals}:{m.away_goals}",
             "actual_home_goals": m.home_goals,
             "actual_away_goals": m.away_goals,

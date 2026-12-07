@@ -207,6 +207,39 @@ class TestV2PureFootballEngine(unittest.TestCase):
             with self.assertRaises(ValueError):
                 append_analysis_post("必中標題", "摘要", "內文", posts_path=pfile)
 
+    def test_pre_kickoff_anti_pollution_gate_and_niche_league_guard(self) -> None:
+        import tempfile
+        from football_v2.evolution import upsert_prediction_ledger
+        from football_v2.request_handler import _evaluate_any_supported_league_match
+
+        params = load_model_params()
+        model = fit_league_ratings([], "EPL", as_of_date="2026-12-07", ratings_cfg=params["ratings"])
+        pred = predict_match_pure_football(
+            model, "arsenal", "chelsea", "2026-12-07", params["simulator"],
+            kickoff_utc="2026-12-07T15:00:00Z",
+        )
+        with tempfile.TemporaryDirectory() as td:
+            lpath = Path(td) / "ledger.jsonl"
+            # 開波前紀錄 -> 通過防污染鎖
+            rec_pre = upsert_prediction_ledger(pred, ledger_path=lpath, logged_at_utc_override="2026-12-07T14:00:00+00:00")
+            self.assertTrue(rec_pre["pre_kickoff_verified"])
+            # 開波後嘗試覆蓋 -> 不得覆蓋已鎖定之賽前紀錄
+            rec_after = upsert_prediction_ledger(pred, ledger_path=lpath, logged_at_utc_override="2026-12-07T18:00:00+00:00")
+            self.assertTrue(rec_after["pre_kickoff_verified"])
+
+            # 全新賽事若開波後才首次紀錄 -> 必須標記為 False（防污染攔截）
+            pred2 = predict_match_pure_football(
+                model, "liverpool", "everton", "2026-12-07", params["simulator"],
+                kickoff_utc="2026-12-07T12:00:00Z",
+            )
+            rec_late = upsert_prediction_ledger(pred2, ledger_path=lpath, logged_at_utc_override="2026-12-07T14:30:00+00:00")
+            self.assertFalse(rec_late["pre_kickoff_verified"])
+
+        # 未涵蓋冷門聯賽絕不可亂出默認機率
+        p_none, err_msg = _evaluate_any_supported_league_match("UNKNOWN_NICHE_LEAGUE", "TeamX", "TeamY", params, force_refresh=False)
+        self.assertIsNone(p_none)
+        self.assertIsNotNone(err_msg)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -8,21 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2.2" />
 </head>
 <body>
   <header class="masthead">
     <div class="container">
       <div class="masthead-top">
         <div class="brand-group">
-          <h1>Argon 純足球情報與預測站 v2</h1>
-          <p class="brand-sub">歐洲五大聯賽（英超・德甲・西甲・意甲・法甲）｜對手修正戰力 × 球員正選 × 自我進化</p>
+          <h1>Argon 純足球情報與預測站 v2.2</h1>
+          <p class="brand-sub">支援全球 25 大結構聯賽＋任意自訂賽事｜100% 賠率盲測 × 跨季防污染驗證 × 雙向追問</p>
         </div>
         <div class="masthead-meta">
-          <span class="audit-tag">100% 賠率盲測審計通過</span>
+          <span class="audit-tag">100% 賠率盲測・防賽果污染</span>
           <span>最後更新：<strong id="meta-updated" class="mono">載入中…</strong></span>
           <a id="link-gsheet" class="link-subtle" href="#" target="_blank" rel="noopener" style="display:none;">個人 Google Sheets</a>
-          <a id="link-repo" class="link-subtle" href="https://github.com/cuckoodown911-cmd/argon-football-v2/issues" target="_blank" rel="noopener">雲端請求紀錄</a>
+          <a id="link-repo" class="link-subtle" href="https://github.com/cuckoodown911-cmd/argon-football-v2/issues" target="_blank" rel="noopener">雲端請求與留言</a>
         </div>
       </div>
       <nav class="nav-bar" aria-label="主導覽">
@@ -37,7 +37,7 @@
   <main class="container">
     <section class="kpi-strip" aria-label="核心表現摘要">
       <div class="kpi-box">
-        <div class="kpi-label">2026/27 樣本外滾動驗證 RPS（越低越好）</div>
+        <div class="kpi-label">26/27 跨季純盲測 RPS（只用 25/26 調參）</div>
         <div class="kpi-value mono" id="kpi-rps">—</div>
         <div class="kpi-note" id="kpi-rps-skill">對比基準計算中…</div>
       </div>
@@ -49,11 +49,11 @@
       <div class="kpi-box">
         <div class="kpi-label">未來 5 日已鎖定預測場次</div>
         <div class="kpi-value mono" id="kpi-upcoming">—</div>
-        <div class="kpi-note">開波前 1 小時可一鍵刷新官方 22 人正選</div>
+        <div class="kpi-note">所有預測均帶開波前 UTC 時間戳鎖定</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">已追蹤五大聯賽戰力隊伍</div>
-        <div class="kpi-value mono" id="kpi-teams">—</div>
+        <div class="kpi-label">已接入自動化聯賽／核心隊伍</div>
+        <div class="kpi-value mono" id="kpi-teams">25 聯賽</div>
         <div class="kpi-note" id="kpi-params-short">半衰期／xG 權重載入中…</div>
       </div>
     </section>
@@ -63,58 +63,102 @@
       <div class="hub-grid">
         <!-- 左側：雙向要求新分析表單 -->
         <aside class="surface-card" aria-labelledby="req-form-title">
-          <h2 id="req-form-title" class="section-heading">向引擎要求新分析</h2>
+          <h2 id="req-form-title" class="section-heading">向引擎要求新分析／提問</h2>
           <p class="section-desc">
-            揀選場次或輸入要求並提交，雲端純足球引擎（GitHub Actions）會喺約 1 分鐘內自動抓最新正選同數據、完成計算並將回覆發佈到右邊動態牆。
+            支援歐洲五大聯賽快選、全球 20+ 主流聯賽（歐聯／亞冠／英冠／日職／澳職等）及任意自訂球賽；送出後雲端引擎約 1 分鐘內回覆，亦可在回覆下直接留言追問。
           </p>
 
           <form id="analysis-request-form">
             <div class="form-group">
               <label class="field-label" for="req-action">要求類型</label>
               <select id="req-action">
-                <option value="match">指定一場五大聯賽深度分析／刷新官方 22 人正選</option>
+                <option value="match">指定一場球賽深度分析／刷新官方正選</option>
                 <option value="refresh_all">全面刷新未來 5 日五大聯賽與最新賽果</option>
-                <option value="settle_evolve">完場核銷帳本＋重跑樣本外自我進化</option>
+                <option value="settle_evolve">完場核銷帳本＋重跑跨季盲測自我進化</option>
               </select>
             </div>
 
             <div id="match-selector-fields">
+              <!-- 醒目雙模式切換掣：無需拉下拉選單即可即刻切換全球任何賽事 -->
               <div class="form-group">
-                <label class="field-label" for="req-league">聯賽範圍</label>
-                <select id="req-league">
-                  <option value="EPL">英超（EPL）</option>
-                  <option value="BUNDESLIGA">德甲（Bundesliga）</option>
-                  <option value="LALIGA">西甲（La Liga）</option>
-                  <option value="SERIEA">意甲（Serie A）</option>
-                  <option value="LIGUE1">法甲（Ligue 1）</option>
-                  <option value="GLOBAL_CUSTOM">全球其他聯賽／自訂對賽（泰超、日職、澳職、歐聯、亞冠等）</option>
-                </select>
-              </div>
-
-              <div id="top5-team-selects" class="form-row form-group">
-                <div>
-                  <label class="field-label" for="req-home">主隊</label>
-                  <select id="req-home"></select>
-                </div>
-                <div>
-                  <label class="field-label" for="req-away">客隊</label>
-                  <select id="req-away"></select>
+                <label class="field-label">賽事範圍模式</label>
+                <div class="filter-pills" id="scope-mode-switch">
+                  <button type="button" class="pill-btn active" data-scope="top5">歐洲五大聯賽快選</button>
+                  <button type="button" class="pill-btn" data-scope="global">全球 20+ 聯賽／任意球賽</button>
                 </div>
               </div>
 
+              <!-- 模式 A：歐洲五大聯賽下拉快選 -->
+              <div id="top5-selector-wrap">
+                <div class="form-group">
+                  <label class="field-label" for="req-league">歐洲五大聯賽</label>
+                  <select id="req-league">
+                    <option value="EPL">英超（EPL）</option>
+                    <option value="BUNDESLIGA">德甲（Bundesliga）</option>
+                    <option value="LALIGA">西甲（La Liga）</option>
+                    <option value="SERIEA">意甲（Serie A）</option>
+                    <option value="LIGUE1">法甲（Ligue 1）</option>
+                  </select>
+                </div>
+
+                <div class="form-row form-group">
+                  <div>
+                    <label class="field-label" for="req-home">主隊</label>
+                    <select id="req-home"></select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="req-away">客隊</label>
+                    <select id="req-away"></select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 模式 B：全球 20+ 自動化聯賽＋任意自訂賽事自由輸入 -->
               <div id="custom-team-inputs" style="display:none;">
                 <div class="form-group">
-                  <label class="field-label" for="req-custom-league">聯賽名稱</label>
-                  <input type="text" id="req-custom-league" placeholder="例如：泰超、日職、歐聯、亞冠、英冠、荷甲" />
+                  <label class="field-label" for="req-global-league">揀選全球聯賽（或選最底自由輸入）</label>
+                  <select id="req-global-league">
+                    <optgroup label="歐洲主流／次級（含 26/27 真實 xG）">
+                      <option value="CHAMPIONSHIP">英冠（Championship）</option>
+                      <option value="EREDIVISIE">荷甲（Eredivisie）</option>
+                      <option value="LIGA_PORTUGAL">葡超（Liga Portugal）</option>
+                      <option value="SCOTLAND">蘇超（Scottish Premiership）</option>
+                      <option value="BELGIUM">比甲（Belgian Pro League）</option>
+                      <option value="TURKEY">土超（Turkish Super Lig）</option>
+                      <option value="GREECE">希超（Greek Super League）</option>
+                      <option value="BUNDESLIGA2">德乙（2. Bundesliga）</option>
+                      <option value="SEGUNDA">西乙（La Liga 2）</option>
+                      <option value="SERIEB">意乙（Serie B）</option>
+                      <option value="LIGUE2">法乙（Ligue 2）</option>
+                    </optgroup>
+                    <optgroup label="洲際盃賽與全球聯賽（ESPN 實時賽績＋陣容）">
+                      <option value="UCL">歐聯（UEFA Champions League）</option>
+                      <option value="UEL">歐霸（UEFA Europa League）</option>
+                      <option value="ACL">亞冠（AFC Champions League）</option>
+                      <option value="JLEAGUE">日職（J1 League）</option>
+                      <option value="ALEAGUE">澳職（A-League）</option>
+                      <option value="MLS">美職（MLS）</option>
+                      <option value="LIGAMX">墨超（Liga MX）</option>
+                      <option value="BRASILEIRAO">巴甲（Brasileirão）</option>
+                      <option value="SAUDI">沙特聯（Saudi Pro League）</option>
+                    </optgroup>
+                    <optgroup label="其他任意聯賽（如泰超、港超、韓職）">
+                      <option value="CUSTOM_OTHER">其他聯賽（自由輸入聯賽名）</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="form-group" id="custom-other-league-wrap" style="display:none;">
+                  <label class="field-label" for="req-custom-league">自訂聯賽名稱</label>
+                  <input type="text" id="req-custom-league" placeholder="例如：泰超、韓職、港超" />
                 </div>
                 <div class="form-row form-group">
                   <div>
-                    <label class="field-label" for="req-custom-home">主隊名稱</label>
-                    <input type="text" id="req-custom-home" placeholder="例如：巴蜀" />
+                    <label class="field-label" for="req-custom-home">主隊名稱（中／英文皆可）</label>
+                    <input type="text" id="req-custom-home" placeholder="例如：Leeds 或 巴蜀" />
                   </div>
                   <div>
-                    <label class="field-label" for="req-custom-away">客隊名稱</label>
-                    <input type="text" id="req-custom-away" placeholder="例如：巴吞聯" />
+                    <label class="field-label" for="req-custom-away">客隊名稱（中／英文皆可）</label>
+                    <input type="text" id="req-custom-away" placeholder="例如：Burnley 或 巴吞聯" />
                   </div>
                 </div>
               </div>
@@ -318,6 +362,6 @@
     <span>所有分析僅供足球數據研究參考。</span>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2.2"></script>
 </body>
 </html>

@@ -143,7 +143,7 @@
       `嚴格樣本外測試 ${evolution.matches_evaluated} 場（命中率 ${evolution.accuracy_1x2_pct}%）`;
 
     document.getElementById("kpi-upcoming").textContent = `${predictions.length} 場`;
-    document.getElementById("kpi-teams").textContent = `${ratings.length} 隊`;
+    document.getElementById("kpi-teams").textContent = `25 聯賽／${ratings.length} 隊`;
     const ep = meta.evolved_params;
     document.getElementById("kpi-params-short").textContent =
       `半衰期 ${ep.half_life_days} 日 ｜ xG 權重 ${ep.xg_blend_weight} ｜ L2 ${ep.l2_regularization}`;
@@ -153,18 +153,40 @@
     const leagueSel = document.getElementById("req-league");
     const homeSel = document.getElementById("req-home");
     const awaySel = document.getElementById("req-away");
-    const top5Box = document.getElementById("top5-team-selects");
+    const top5Wrap = document.getElementById("top5-selector-wrap");
     const customBox = document.getElementById("custom-team-inputs");
     const prevBox = document.getElementById("instant-preview-box");
+    const globalSel = document.getElementById("req-global-league");
+    const otherWrap = document.getElementById("custom-other-league-wrap");
+
+    STATE.scopeMode = "top5";
+
+    const applyScopeUI = () => {
+      const isGlobal = STATE.scopeMode === "global";
+      if (top5Wrap) top5Wrap.style.display = isGlobal ? "none" : "block";
+      if (customBox) customBox.style.display = isGlobal ? "block" : "none";
+      if (prevBox) prevBox.style.display = isGlobal ? "none" : "block";
+      if (isGlobal && otherWrap && globalSel) {
+        otherWrap.style.display = globalSel.value === "CUSTOM_OTHER" ? "block" : "none";
+      }
+    };
+
+    document.querySelectorAll("#scope-mode-switch .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.scopeMode = btn.dataset.scope;
+        document.querySelectorAll("#scope-mode-switch .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        applyScopeUI();
+      });
+    });
+
+    if (globalSel && otherWrap) {
+      globalSel.addEventListener("change", () => {
+        otherWrap.style.display = globalSel.value === "CUSTOM_OTHER" ? "block" : "none";
+      });
+    }
 
     const updateTeams = () => {
       const lg = leagueSel.value;
-      const isCustom = lg === "GLOBAL_CUSTOM";
-      if (top5Box) top5Box.style.display = isCustom ? "none" : "grid";
-      if (customBox) customBox.style.display = isCustom ? "block" : "none";
-      if (prevBox) prevBox.style.display = isCustom ? "none" : "block";
-      if (isCustom) return;
-
       const teams = STATE.data.ratings
         .filter((t) => t.league === lg)
         .sort((a, b) => a.rank - b.rank);
@@ -184,6 +206,7 @@
     homeSel.addEventListener("change", updateInstantPreview);
     awaySel.addEventListener("change", updateInstantPreview);
     updateTeams();
+    applyScopeUI();
   }
 
   function updateInstantPreview() {
@@ -290,6 +313,10 @@
         if (item.kind === "post") {
           const p = item.data;
           const tagsHtml = (p.tags || []).map((t) => `<span class="badge">${escHtml(t)}</span>`).join(" ");
+          const repo = STATE.data.meta.repo;
+          const qaUrl = p.source_issue_number
+            ? `https://github.com/${repo}/issues/${p.source_issue_number}#new_comment_field`
+            : `https://github.com/${repo}/issues/new?labels=analysis-request&title=${encodeURIComponent("[追問] " + p.title)}&body=${encodeURIComponent("關於呢篇分析我想追問：\n\n")}`;
           return `
             <article class="post-item">
               <div class="post-meta">
@@ -302,10 +329,13 @@
               </div>
               <h3 class="post-title">${escHtml(p.title)}</h3>
               <p class="post-summary">${escHtml(p.summary_zh)}</p>
-              <details>
-                <summary style="cursor:pointer;font-size:0.84rem;font-weight:600;color:var(--accent-pine);">展開完整純足球分析報告</summary>
-                <div class="post-body">${renderSimpleMarkdown(p.body_markdown)}</div>
-              </details>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <details style="flex:1;">
+                  <summary style="cursor:pointer;font-size:0.84rem;font-weight:600;color:var(--accent-pine);">展開完整純足球分析報告</summary>
+                  <div class="post-body">${renderSimpleMarkdown(p.body_markdown)}</div>
+                </details>
+                <a class="btn btn-secondary btn-sm" href="${escHtml(qaUrl)}" target="_blank" rel="noopener">留言追問 ↗</a>
+              </div>
             </article>
           `;
         } else {
@@ -330,6 +360,9 @@
                   ? `<div class="post-body">${renderSimpleMarkdown(latestReply.body)}</div>`
                   : `<p class="post-summary">請求已送達雲端引擎，通常 45–90 秒內自動完成分析並貼出回覆，請稍後點擊上方「刷新即時回覆」。</p>`
               }
+              <div style="margin-top:10px;text-align:right;">
+                <a class="btn btn-secondary btn-sm" href="${escHtml(r.html_url)}#new_comment_field" target="_blank" rel="noopener">繼續追問此場（雲端自動回覆）↗</a>
+              </div>
             </article>
           `;
         }
@@ -592,40 +625,56 @@
     document.getElementById("analysis-request-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const action = actSel.value;
-      const league = document.getElementById("req-league").value;
-      const isCustom = league === "GLOBAL_CUSTOM";
-      const homeId = isCustom
-        ? document.getElementById("req-custom-home").value.trim()
-        : document.getElementById("req-home").value;
-      const awayId = isCustom
-        ? document.getElementById("req-custom-away").value.trim()
-        : document.getElementById("req-away").value;
-      const customLg = isCustom
-        ? (document.getElementById("req-custom-league").value.trim() || "全球賽事")
-        : "";
+      const isGlobal = STATE.scopeMode === "global";
+      const globalSel = document.getElementById("req-global-league");
+      let league = "";
+      let lgZh = "";
+      let homeId = "";
+      let awayId = "";
+      let hZh = "";
+      let aZh = "";
+
+      if (isGlobal) {
+        const gVal = globalSel.value;
+        if (gVal === "CUSTOM_OTHER") {
+          league = document.getElementById("req-custom-league").value.trim() || "全球自訂聯賽";
+          lgZh = league;
+        } else {
+          league = gVal;
+          lgZh = globalSel.options[globalSel.selectedIndex].text.split("（")[0];
+        }
+        homeId = document.getElementById("req-custom-home").value.trim();
+        awayId = document.getElementById("req-custom-away").value.trim();
+        hZh = homeId || "主隊";
+        aZh = awayId || "客隊";
+      } else {
+        league = document.getElementById("req-league").value;
+        homeId = document.getElementById("req-home").value;
+        awayId = document.getElementById("req-away").value;
+        const hp = STATE.data.ratings.find((t) => t.team_id === homeId);
+        const ap = STATE.data.ratings.find((t) => t.team_id === awayId);
+        hZh = hp ? hp.team_zh : (homeId || "主隊");
+        aZh = ap ? ap.team_zh : (awayId || "客隊");
+        lgZh = STATE.data.league_baselines[league]?.name_zh || league;
+      }
+
       const notes = document.getElementById("req-notes").value.trim();
       const hkMkt = document.getElementById("req-hkjc-market").value;
       const hkSide = document.getElementById("req-hkjc-side").value;
       const hkLineRaw = document.getElementById("req-hkjc-line").value;
       const hkOddsRaw = document.getElementById("req-hkjc-odds").value;
 
-      const hp = isCustom ? null : STATE.data.ratings.find((t) => t.team_id === homeId);
-      const ap = isCustom ? null : STATE.data.ratings.find((t) => t.team_id === awayId);
-      const hZh = hp ? hp.team_zh : (homeId || "主隊");
-      const aZh = ap ? ap.team_zh : (awayId || "客隊");
-      const lgZh = isCustom ? customLg : (STATE.data.league_baselines[league]?.name_zh || league);
-
       let title = "";
       const payload = { action, notes };
       if (action === "match") {
         title = `[分析請求][${lgZh}] ${hZh} vs ${aZh}`;
-        payload.league = isCustom ? customLg : league;
+        payload.league = league;
         payload.home = homeId;
         payload.away = awayId;
       } else if (action === "refresh_all") {
         title = "[分析請求] 全面刷新五大聯賽未來 5 日情報與最新賽果";
       } else {
-        title = "[分析請求] 執行完場核銷與五大聯賽自我進化";
+        title = "[分析請求] 執行完場核銷與五大聯賽跨季盲測自我進化";
       }
 
       if (hkMkt && hkLineRaw && hkOddsRaw) {

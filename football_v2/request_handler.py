@@ -1,12 +1,14 @@
-"""雙向網站請求自動處理引擎（由 GitHub Actions 或本機指令自動執行）。
+"""雙向網站請求與追問留言自動處理引擎（支援 25 個全球驗證聯賽＋冷門聯賽防亂算保護）。
 
-當用戶喺網站透過「要求新分析」表單提交請求（GitHub Issue 帶 `analysis-request` 標籤）：
-1. 自動解析請求類型：
-   - `match`（指定一場五大聯賽對賽分析／刷新官方 22 人正選）
-   - `refresh_all`（全面刷新未來 5 日五大聯賽賽程與最新數據）
-   - `settle_evolve`（核銷已完場預測並重跑樣本外自我進化）
-2. 執行 100% 獨立於莊家賠率嘅純足球情報與預測計算（若用戶額外填入馬會實盤賠率，先喺最後一步附加可選派彩檢核）。
-3. 自動將最新分析發佈到網站動態牆（`docs/data/posts.json` 與 `docs/data/site_data.json`），並輸出完整中文回覆內容貼返該請求留言區，形成真正 24/7 雙向互動。
+功能：
+1. 新請求處理（`issues` opened / labeled `analysis-request`）：
+   - 原生即時支援 **25 個全球已驗證結構化數據聯賽**：
+     - 歐洲五大聯賽（英超、德甲、西甲、意甲、法甲）
+     - 11 個歐洲主流／次級聯賽（英冠、德乙、西乙、意乙、法乙、荷甲、葡超、蘇超、比甲、土超、希超，全部含 26/27 真實 xG）
+     - 9 個全球與洲際聯賽（歐聯、歐霸、亞冠、美職、日職、澳職、墨超、巴甲、沙特聯）
+   - 若用戶輸入上述 25 個聯賽以外嘅超冷門賽事（如泰超、港超），系統**絕不以假默認值亂計**，而係誠實標記待即時情報搜集。
+2. 追問留言處理（`issue_comment` created）：
+   - 用戶喺任何分析請求下直接留言追問（例如「刷新正選」、「如果缺前鋒會點」、「幫我睇大細 2.5」、「對比馬會 1.85 賠率」），雲端引擎即刻重算並直接喺該留言下回覆！
 """
 
 from __future__ import annotations
@@ -31,12 +33,35 @@ from football_v2.evolution import (
     upsert_prediction_ledger,
 )
 from football_v2.hkjc_overlay import check_hkjc_payout_against_prediction
-from football_v2.ingestion import fetch_upcoming_fixtures
+from football_v2.ingestion import fetch_upcoming_fixtures, load_merged_league_history
 from football_v2.intelligence import build_match_intelligence
 from football_v2.predictor import MatchPrediction, predict_match_pure_football
+from football_v2.ratings import fit_league_ratings
 from football_v2.sheets_sync import load_sheets_state
-from football_v2.team_names import canonical_team_id, team_display_zh
+from football_v2.team_names import canonical_team_id
 from football_v2.web_publish import append_analysis_post, publish_site_data
+
+
+def _build_league_alias_map() -> dict[str, str]:
+    leagues_cfg = load_leagues_config()["leagues"]
+    mp: dict[str, str] = {}
+    for code, meta in leagues_cfg.items():
+        mp[code.upper()] = code
+        mp[str(meta.get("name_zh", "")).upper()] = code
+    # 常見別名
+    mp.update({
+        "英冠": "CHAMPIONSHIP", "CHAMPIONSHIP": "CHAMPIONSHIP",
+        "德乙": "BUNDESLIGA2", "西乙": "SEGUNDA", "意乙": "SERIEB", "法乙": "LIGUE2",
+        "荷甲": "EREDIVISIE", "葡超": "LIGA_PORTUGAL", "蘇超": "SCOTLAND",
+        "比甲": "BELGIUM", "土超": "TURKEY", "希超": "GREECE",
+        "歐聯": "UCL", "歐冠": "UCL", "CHAMPIONS LEAGUE": "UCL",
+        "歐霸": "UEL", "歐聯盃": "UEL", "EUROPA LEAGUE": "UEL",
+        "亞冠": "ACL", "亞冠精英": "ACL", "AFC CHAMPIONS": "ACL",
+        "美職": "MLS", "日職": "JLEAGUE", "J1": "JLEAGUE",
+        "澳職": "ALEAGUE", "A聯": "ALEAGUE", "墨超": "LIGAMX",
+        "巴甲": "BRASILEIRAO", "沙特聯": "SAUDI", "沙職": "SAUDI",
+    })
+    return mp
 
 
 def parse_request_payload(title: str, body: str) -> dict[str, Any]:
@@ -44,6 +69,7 @@ def parse_request_payload(title: str, body: str) -> dict[str, Any]:
     parsed: dict[str, Any] = {
         "action": "match",
         "league": "",
+        "league_raw": "",
         "home": "",
         "away": "",
         "notes": "",
@@ -53,7 +79,6 @@ def parse_request_payload(title: str, body: str) -> dict[str, Any]:
         "hkjc_odds": None,
     }
 
-    # 1. 優先解析 ```json ... ``` 區塊
     m_json = re.search(r"```json\s*(\{.*?\})\s*```", body, re.DOTALL)
     if m_json:
         try:
@@ -64,7 +89,6 @@ def parse_request_payload(title: str, body: str) -> dict[str, Any]:
         except Exception:
             pass
 
-    # 2. 解析 key: value 行
     patterns = {
         "action": r"(?:action|請求類型)\s*[:：]\s*(.+)",
         "league": r"(?:league|聯賽)\s*[:：]\s*(.+)",
@@ -80,18 +104,11 @@ def parse_request_payload(title: str, body: str) -> dict[str, Any]:
                 if val:
                     parsed[key] = val
 
-    # 3. 聯賽名稱標準化
-    lg_raw = str(parsed["league"]).upper().strip()
-    lg_map = {
-        "英超": "EPL", "EPL": "EPL",
-        "德甲": "BUNDESLIGA", "BUNDESLIGA": "BUNDESLIGA",
-        "西甲": "LALIGA", "LALIGA": "LALIGA",
-        "意甲": "SERIEA", "SERIEA": "SERIEA",
-        "法甲": "LIGUE1", "LIGUE1": "LIGUE1",
-    }
-    parsed["league"] = lg_map.get(lg_raw, lg_raw)
+    lg_raw = str(parsed["league"]).strip()
+    parsed["league_raw"] = lg_raw
+    alias_map = _build_league_alias_map()
+    parsed["league"] = alias_map.get(lg_raw.upper(), lg_raw.upper())
 
-    # 4. 判斷動作類型
     act = str(parsed["action"]).lower()
     combined = f"{title} {body}".lower()
     if "settle" in act or "evolve" in act or "核銷" in combined or "自我進化" in combined:
@@ -101,7 +118,6 @@ def parse_request_payload(title: str, body: str) -> dict[str, Any]:
     else:
         parsed["action"] = "match"
 
-    # 5. 若標題有 "A vs B" 且尚未抽出隊名，自動抽出
     if parsed["action"] == "match" and (not parsed["home"] or not parsed["away"]):
         m_vs = re.search(r"([^\[\]｜|]+?)\s+vs\.?\s+([^\[\]｜|（(]+)", f"{title}\n{body}", re.IGNORECASE)
         if m_vs:
@@ -114,7 +130,7 @@ def parse_request_payload(title: str, body: str) -> dict[str, Any]:
 def _format_single_match_markdown(pred: MatchPrediction, extra_notes: str = "", hkjc_block: str = "") -> str:
     leagues_cfg = load_leagues_config()["leagues"]
     lg_zh = leagues_cfg.get(pred.league, {}).get("name_zh", pred.league)
-    xi_str = "官方 22 人正選已核實" if pred.official_xi_confirmed else "賽前預估（開波前約 1 小時公佈官方正選後可再點刷新）"
+    xi_str = "官方 22 人正選已核實" if pred.official_xi_confirmed else "賽前預估（開波前約 1 小時公佈官方正選後可再留言「刷新正選」）"
     top5_str = " ｜ ".join(f"`{s['score']}` ({s['prob_pct']}%)" for s in pred.top_scorelines[:5])
 
     best_ah = min(
@@ -151,96 +167,69 @@ def _format_single_match_markdown(pred: MatchPrediction, extra_notes: str = "", 
         lines.append(f"- **用戶提問備註**：{extra_notes}")
     if hkjc_block:
         lines.extend(["", hkjc_block])
+    lines.extend([
+        "",
+        "> **想追問呢場波？** 直接喺下面留言（例如：「刷新正選」、「列出完整讓球／大小線」、「對比馬會 主 -0.5 1.85 賠率」），雲端引擎會自動即時回覆！",
+    ])
     return "\n".join(lines)
 
 
-def handle_analysis_request(
-    title: str,
-    body: str,
-    issue_number: int | None = None,
+def _evaluate_any_supported_league_match(
+    league: str,
+    home_raw: str,
+    away_raw: str,
+    params: dict[str, Any],
     force_refresh: bool = True,
-) -> str:
-    """執行分析請求、更新網站動態牆與 site_data.json，並回傳中文 Markdown 回覆。"""
-    req = parse_request_payload(title, body)
-    histories = load_all_top5_histories(force_refresh=force_refresh)
-    params = load_model_params()
-    sheet_url = load_sheets_state().get("url")
-
-    if req["action"] == "settle_evolve":
-        settled = settle_predictions_from_history(histories)
-        params, before_m, metrics, upgraded = evolve_model_parameters(histories, params=params, apply_upgrade=True)
-        models = build_current_ratings(histories, params)
-        preds = generate_upcoming_predictions(models, params, days_ahead=5, force_refresh=False, log_to_ledger=True)
-        reply_md = (
-            f"### 完場核銷與自我進化完成\n\n"
-            f"- **新核銷賽果場數**：`{len(settled)}` 場\n"
-            f"- **2026/27 五大聯賽樣本外驗證**：共 `{metrics.matches_evaluated}` 場｜"
-            f"進化前 RPS `{before_m.rps_1x2:.5f}` → 進化後 **`{metrics.rps_1x2:.5f}`**（參數升級：`{'是' if upgraded else '維持現行最佳'}`）\n"
-            f"- **對比雙基準**：領先聯賽歷史先驗 `{metrics.rps_skill_vs_prior_pct:+.2f}%` ｜ 領先舊版簡易泊松 `{metrics.rps_skill_vs_v1_pct:+.2f}%`\n"
-            f"- **網站已同步更新**：最新 `{len(preds)}` 場未來賽事預測與 100 隊戰力榜已發佈。"
+) -> tuple[MatchPrediction | None, str | None]:
+    """支援全部 25 個已驗證全球聯賽即時建模預測；遇未覆蓋冷門聯賽誠實回傳錯誤原因，絕不亂估。"""
+    leagues_cfg = load_leagues_config()["leagues"]
+    if league not in leagues_cfg:
+        return (
+            None,
+            f"聯賽 `{league}` 暫未列入 25 個自動化結構數據聯賽（目前原生支援歐洲五大＋11個歐洲主流聯賽＋歐聯/歐霸/亞冠/美職/日職/澳職/墨超/巴甲/沙特聯）。為杜絕假數據亂算，系統已標記為「待即時情報搜集」，請通知 AI 搜集真實最新賽績與陣容後發佈。",
         )
-        append_analysis_post(
-            title=f"自我進化與核銷報告（樣本外 RPS {metrics.rps_1x2:.4f}）",
-            summary_zh=f"完成 {len(settled)} 場完場核銷與 {metrics.matches_evaluated} 場五大聯賽樣本外滾動驗證。",
-            body_markdown=reply_md,
-            category="自我進化",
-            tags=["五大聯賽", "自我進化"],
-            source_issue_number=issue_number,
-        )
-        publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
-        return reply_md
 
-    # 非進化模式：直接計算最新戰力與現有基準指標
-    metrics = run_walk_forward_backtest(histories, params, eval_season="2627")
-    models = build_current_ratings(histories, params)
-
-    if req["action"] == "refresh_all":
-        settled = settle_predictions_from_history(histories)
-        preds = generate_upcoming_predictions(models, params, days_ahead=5, force_refresh=force_refresh, log_to_ledger=True)
-        top_lines = "\n".join(
-            f"- **[{load_leagues_config()['leagues'][p.league]['name_zh']}] {p.home_name_zh} vs {p.away_name_zh}**（`{p.match_date}`）："
-            f"預期 `{p.lambda_home:.2f}:{p.lambda_away:.2f}`｜主 `{p.prob_home_win*100:.1f}%` / 和 `{p.prob_draw*100:.1f}%` / 客 `{p.prob_away_win*100:.1f}%`"
-            for p in preds[:8]
+    recs = load_merged_league_history(league, include_espn_recent=True, force_refresh=force_refresh)
+    if len(recs) < 10:
+        return (
+            None,
+            f"聯賽 `{leagues_cfg[league]['name_zh']}` 目前僅抓取到 `{len(recs)}` 場歷史紀錄，樣本不足以建立可靠對手修正評分，已安全暫停自動推算以防雜訊污染。",
         )
-        reply_md = (
-            f"### 五大聯賽純足球情報已全面刷新\n\n"
-            f"- 已補齊最新完場賽果（新核銷 `{len(settled)}` 場），並更新未來 5 日共 **`{len(preds)}`** 場五大聯賽預測。\n\n"
-            f"#### 焦點場次速覽\n{top_lines or '- 目前未來 5 日暫無未開波賽事。'}"
-        )
-        append_analysis_post(
-            title=f"五大聯賽全線情報刷新（{len(preds)} 場最新預測）",
-            summary_zh=f"已更新未來 5 日共 {len(preds)} 場歐洲五大聯賽純足球預測與 100 隊對手修正戰力榜。",
-            body_markdown=reply_md,
-            category="全面刷新",
-            tags=["五大聯賽", "情報更新"],
-            source_issue_number=issue_number,
-        )
-        publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
-        return reply_md
 
-    # === 單場指定對賽即時分析（自動尋找 ESPN 官方 22 人正選／陣容／休息日數）===
-    home_id = canonical_team_id(req["home"])
-    away_id = canonical_team_id(req["away"])
-    league = req["league"]
-    if league not in models:
-        # 自動從五大聯賽戰力榜推斷所屬聯賽
-        for lg_code, mod in models.items():
-            if home_id in mod.teams or away_id in mod.teams:
-                league = lg_code
-                break
-        if league not in models:
-            league = "EPL"
+    tomorrow = (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat()
+    model = fit_league_ratings(recs, league=league, as_of_date=tomorrow, ratings_cfg=params["ratings"], current_season="2627")
 
-    model = models[league]
+    home_id = canonical_team_id(home_raw)
+    away_id = canonical_team_id(away_raw)
+
+    # 模糊隊名對齊（方便用戶輸入英文簡稱或部分隊名）
+    def _fuzzy_find(tid: str) -> str:
+        if tid in model.teams:
+            return tid
+        for k in model.teams:
+            if tid and (tid in k or k in tid):
+                return k
+        return tid
+
+    home_id = _fuzzy_find(home_id)
+    away_id = _fuzzy_find(away_id)
+
+    if home_id not in model.teams and away_id not in model.teams:
+        return (
+            None,
+            f"喺 `{leagues_cfg[league]['name_zh']}` 數據庫未能同時配對 `{home_raw}` 與 `{away_raw}`（可能隊名拼寫差異或該隊屬其他聯賽），已暫停推算以免誤用空白先驗。請檢查隊名或通知 AI 即時搜集。",
+        )
+
     matched_fx = None
-    try:
-        fxs = fetch_upcoming_fixtures(league, days_ahead=7, enrich_details=True, force_refresh=force_refresh)
-        for fx in fxs:
-            if fx.home_team == home_id and fx.away_team == away_id:
-                matched_fx = fx
-                break
-    except Exception:
-        pass
+    if leagues_cfg[league].get("espn_slug"):
+        try:
+            fxs = fetch_upcoming_fixtures(league, days_ahead=7, enrich_details=True, force_refresh=force_refresh)
+            for fx in fxs:
+                if fx.home_team == home_id and fx.away_team == away_id:
+                    matched_fx = fx
+                    break
+        except Exception:
+            pass
 
     today_str = datetime.now(timezone.utc).date().isoformat()
     if matched_fx:
@@ -282,6 +271,168 @@ def handle_analysis_request(
         kickoff_utc=kickoff,
         news_headlines=headlines,
     )
+    return (pred, None)
+
+
+def handle_followup_comment(
+    issue_title: str,
+    issue_body: str,
+    comment_body: str,
+    issue_number: int | None = None,
+) -> str:
+    """處理用戶喺分析請求串下留言追問（24/7 自動即時回覆定量追問與情境重算）。"""
+    req = parse_request_payload(issue_title, issue_body)
+    params = load_model_params()
+    q = comment_body.strip()
+
+    if req["action"] != "match" or not req["home"] or not req["away"]:
+        return (
+            "收到你嘅追問留言！由於呢條請求唔係單場指定賽事，如果你想即時重算某場對賽，可以直接寫低"
+            "「`[聯賽] 主隊 vs 客隊`」或開一條新指定場次請求。"
+        )
+
+    force_ref = any(k in q for k in ("刷新", "正選", "最新", "重算", "更新"))
+    pred, err = _evaluate_any_supported_league_match(
+        req["league"], req["home"], req["away"], params, force_refresh=force_ref
+    )
+    if err or pred is None:
+        return f"### 追問回覆\n\n{err}"
+
+    blocks: list[str] = [f"### 即時追問回覆：{pred.home_name_zh} vs {pred.away_name_zh}", ""]
+    blocks.append(
+        f"- **最新獨立純足球推算**：預期入球 `{pred.lambda_home:.2f} : {pred.lambda_away:.2f}`｜"
+        f"主 `{pred.prob_home_win*100:.1f}%` / 和 `{pred.prob_draw*100:.1f}%` / 客 `{pred.prob_away_win*100:.1f}%`｜"
+        f"正選狀態：`{'官方 22 人已核實' if pred.official_xi_confirmed else '賽前預估'}`"
+    )
+
+    # 1. 若追問讓球／大小完整機率表
+    if any(k in q for k in ("讓球", "盤口", "大細", "大小", "全表", "波膽", "詳細")):
+        ah_rows = " ｜ ".join(
+            f"主`{ln}` `{v['effective_home_prob']*100:.1f}%` (公賠 `{v['fair_home_odds']}`)"
+            for ln, v in pred.ah_home_fair_table.items()
+            if ln in ("-1", "-0.75", "-0.5", "-0.25", "+0", "+0.25", "+0.5", "+0.75", "+1")
+        )
+        ou_rows = " ｜ ".join(
+            f"大`{ln}` `{v['effective_over_prob']*100:.1f}%` / 細 `{v['effective_under_prob']*100:.1f}%`"
+            for ln, v in pred.ou_fair_table.items()
+            if ln in ("2", "2.25", "2.5", "2.75", "3")
+        )
+        blocks.append(f"- **完整主隊讓球公平表**：{ah_rows}")
+        blocks.append(f"- **完整入球大細公平表**：{ou_rows}")
+
+    # 2. 若追問包含馬會賠率檢核（例如 "主 -0.5 1.85" 或 "大 2.5 1.90"）
+    m_ov = re.search(r"(主|客|大|細|over|under|home|away)\s*([+-]?\d+(?:\.\d+)?)\s*[@\s]\s*(\d+\.\d+)", q, re.IGNORECASE)
+    if m_ov:
+        side_raw, line_s, odds_s = m_ov.group(1).lower(), m_ov.group(2), m_ov.group(3)
+        mkt = "OU" if side_raw in ("大", "細", "over", "under") else "AH"
+        sd = "over" if side_raw in ("大", "over") else ("under" if side_raw in ("細", "under") else ("home" if side_raw in ("主", "home") else "away"))
+        try:
+            chk = check_hkjc_payout_against_prediction(pred, mkt, sd, float(line_s), float(odds_s))
+            blocks.append(
+                f"- **可選馬會派彩期望值對照**：{chk.selection_zh}（馬會 `{chk.hkjc_odds:.2f}` vs 獨立公賠 `{chk.model_fair_odds:.2f}`）"
+                f"→ 獨立贏面 **`{chk.model_win_prob*100:.1f}%`**、期望值 **`{chk.expected_value_pct:+.2f}%`**（{chk.verdict_zh}）"
+            )
+        except Exception as exc:
+            blocks.append(f"- 賠率對照格式提示：{exc}")
+
+    # 3. 補充戰術與陣容歸因
+    if pred.home_lineup_notes or pred.away_lineup_notes or pred.tactical_notes_zh:
+        blocks.append("- **陣容與戰術補充**：" + "；".join(pred.home_lineup_notes[:1] + pred.away_lineup_notes[:1] + pred.tactical_notes_zh[:2]))
+
+    blocks.append(
+        "\n> *（備註：此回覆由雲端純足球引擎 24/7 自動生成；如屬開放式場外新聞／換帥等質性深度問題，亦已同步保留於請求紀錄供 AI 對話覆核。）*"
+    )
+    return "\n".join(blocks)
+
+
+def handle_analysis_request(
+    title: str,
+    body: str,
+    issue_number: int | None = None,
+    force_refresh: bool = True,
+) -> str:
+    """執行分析請求、更新網站動態牆與 site_data.json，並回傳中文 Markdown 回覆。"""
+    req = parse_request_payload(title, body)
+    histories = load_all_top5_histories(force_refresh=force_refresh)
+    params = load_model_params()
+    sheet_url = load_sheets_state().get("url")
+
+    if req["action"] == "settle_evolve":
+        settled = settle_predictions_from_history(histories)
+        params, before_m, metrics, upgraded = evolve_model_parameters(
+            histories, params=params, tune_season="2526", eval_season="2627", apply_upgrade=True
+        )
+        models = build_current_ratings(histories, params)
+        preds = generate_upcoming_predictions(models, params, days_ahead=5, force_refresh=False, log_to_ledger=True)
+        reply_md = (
+            f"### 完場核銷與嚴格跨季盲測進化完成\n\n"
+            f"- **新核銷賽果場數**：`{len(settled)}` 場\n"
+            f"- **防污染驗證規則**：只用 `2025/26` 調參，鎖死後對未觸碰嘅 `2026/27`（`{metrics.matches_evaluated}` 場）作 100% 純盲測\n"
+            f"- **2026/27 跨季盲測 RPS**：進化前 `{before_m.rps_1x2:.5f}` → 進化後 **`{metrics.rps_1x2:.5f}`**（參數升級：`{'是' if upgraded else '維持現行最佳'}`）\n"
+            f"- **對比雙基準**：領先聯賽歷史先驗 `{metrics.rps_skill_vs_prior_pct:+.2f}%` ｜ 領先舊版簡易泊松 `{metrics.rps_skill_vs_v1_pct:+.2f}%`\n"
+            f"- **網站已同步更新**：最新 `{len(preds)}` 場未來賽事預測與 100 隊戰力榜已發佈。"
+        )
+        append_analysis_post(
+            title=f"嚴格跨季盲測與核銷報告（26/27 盲測 RPS {metrics.rps_1x2:.4f}）",
+            summary_zh=f"以 25/26 調參並於 26/27 共 {metrics.matches_evaluated} 場完全盲測驗證，同步核銷 {len(settled)} 場完場賽果。",
+            body_markdown=reply_md,
+            category="自我進化",
+            tags=["五大聯賽", "跨季盲測"],
+            source_issue_number=issue_number,
+        )
+        publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
+        return reply_md
+
+    metrics = run_walk_forward_backtest(histories, params, eval_season="2627")
+    models = build_current_ratings(histories, params)
+
+    if req["action"] == "refresh_all":
+        settled = settle_predictions_from_history(histories)
+        preds = generate_upcoming_predictions(models, params, days_ahead=5, force_refresh=force_refresh, log_to_ledger=True)
+        top_lines = "\n".join(
+            f"- **[{load_leagues_config()['leagues'][p.league]['name_zh']}] {p.home_name_zh} vs {p.away_name_zh}**（`{p.match_date}`）："
+            f"預期 `{p.lambda_home:.2f}:{p.lambda_away:.2f}`｜主 `{p.prob_home_win*100:.1f}%` / 和 `{p.prob_draw*100:.1f}%` / 客 `{p.prob_away_win*100:.1f}%`"
+            for p in preds[:8]
+        )
+        reply_md = (
+            f"### 五大聯賽純足球情報已全面刷新\n\n"
+            f"- 已補齊最新完場賽果（新核銷 `{len(settled)}` 場），並更新未來 5 日共 **`{len(preds)}`** 場五大聯賽預測。\n\n"
+            f"#### 焦點場次速覽\n{top_lines or '- 目前未來 5 日暫無未開波賽事。'}"
+        )
+        append_analysis_post(
+            title=f"五大聯賽全線情報刷新（{len(preds)} 場最新預測）",
+            summary_zh=f"已更新未來 5 日共 {len(preds)} 場歐洲五大聯賽純足球預測與 100 隊對手修正戰力榜。",
+            body_markdown=reply_md,
+            category="全面刷新",
+            tags=["五大聯賽", "情報更新"],
+            source_issue_number=issue_number,
+        )
+        publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
+        return reply_md
+
+    # === 單場指定對賽即時分析（支援全部 25 個全球驗證聯賽＋冷門防亂算保護）===
+    leagues_cfg = load_leagues_config()["leagues"]
+    league = req["league"]
+    if league not in leagues_cfg:
+        # 嘗試從核心五大聯賽隊名自動反查
+        h_cid = canonical_team_id(req["home"])
+        a_cid = canonical_team_id(req["away"])
+        for lg_code, mod in models.items():
+            if h_cid in mod.teams or a_cid in mod.teams:
+                league = lg_code
+                break
+
+    pred, err = _evaluate_any_supported_league_match(
+        league, req["home"], req["away"], params, force_refresh=force_refresh
+    )
+    if err or pred is None:
+        return (
+            f"### 待即時情報搜集（拒絕假數據亂算）\n\n"
+            f"- **請求賽事**：`{req['league_raw'] or league}` — {req['home']} vs {req['away']}\n"
+            f"- **系統說明**：{err}\n"
+            f"- **建議下一步**：請喺 AI 對話中直接講「處理網站請求 #{issue_number or ''}」，我會即時上網搜集該冷門聯賽真實數據、陣容同賽程並發佈返上網站。"
+        )
+
     upsert_prediction_ledger(pred)
 
     hkjc_block = ""
@@ -304,7 +455,7 @@ def handle_analysis_request(
             pass
 
     reply_md = _format_single_match_markdown(pred, extra_notes=str(req.get("notes", "")), hkjc_block=hkjc_block)
-    lg_zh = load_leagues_config()["leagues"][league]["name_zh"]
+    lg_zh = leagues_cfg[league]["name_zh"]
     append_analysis_post(
         title=f"[{lg_zh}] {pred.home_name_zh} vs {pred.away_name_zh}（應網站要求即時分析）",
         summary_zh=f"預期入球 {pred.lambda_home:.2f}:{pred.lambda_away:.2f}｜主 {pred.prob_home_win*100:.1f}% / 和 {pred.prob_draw*100:.1f}% / 客 {pred.prob_away_win*100:.1f}%｜{pred.confidence_band_zh}",
@@ -315,7 +466,6 @@ def handle_analysis_request(
     )
 
     preds = generate_upcoming_predictions(models, params, days_ahead=5, force_refresh=False, log_to_ledger=False)
-    # 確保剛分析嘅單場一定喺未來清單中並更新為最新狀態
     preds = [p for p in preds if p.prediction_id != pred.prediction_id]
     preds.insert(0, pred)
     publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
@@ -323,22 +473,33 @@ def handle_analysis_request(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="處理網站提交之純足球分析請求")
+    parser = argparse.ArgumentParser(description="處理網站提交之純足球分析請求與追問留言")
+    parser.add_argument("--mode", choices=("issue", "comment"), default="issue")
     parser.add_argument("--title", default="")
     parser.add_argument("--body", default="")
     parser.add_argument("--body-file", default="")
+    parser.add_argument("--comment-file", default="")
     parser.add_argument("--issue-number", type=int, default=None)
     parser.add_argument("--reply-out", default="")
     parser.add_argument("--no-refresh", action="store_true")
     args = parser.parse_args()
 
     body = Path(args.body_file).read_text(encoding="utf-8") if args.body_file else args.body
-    reply = handle_analysis_request(
-        title=args.title,
-        body=body,
-        issue_number=args.issue_number,
-        force_refresh=not args.no_refresh,
-    )
+    if args.mode == "comment":
+        comment = Path(args.comment_file).read_text(encoding="utf-8") if args.comment_file else ""
+        reply = handle_followup_comment(
+            issue_title=args.title,
+            issue_body=body,
+            comment_body=comment,
+            issue_number=args.issue_number,
+        )
+    else:
+        reply = handle_analysis_request(
+            title=args.title,
+            body=body,
+            issue_number=args.issue_number,
+            force_refresh=not args.no_refresh,
+        )
     if args.reply_out:
         Path(args.reply_out).write_text(reply, encoding="utf-8")
     print(reply)

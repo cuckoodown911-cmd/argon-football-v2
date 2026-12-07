@@ -1,9 +1,9 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.2.0",
   "leagues": {
     "EPL": {
       "name_zh": "英超",
-      "country_zh": "英格蘭",
+      "tier": "core_top5",
       "fd_code": "E0",
       "espn_slug": "eng.1",
       "default_avg_goals": 2.85,
@@ -11,7 +11,7 @@
     },
     "BUNDESLIGA": {
       "name_zh": "德甲",
-      "country_zh": "德國",
+      "tier": "core_top5",
       "fd_code": "D1",
       "espn_slug": "ger.1",
       "default_avg_goals": 3.10,
@@ -19,7 +19,7 @@
     },
     "LALIGA": {
       "name_zh": "西甲",
-      "country_zh": "西班牙",
+      "tier": "core_top5",
       "fd_code": "SP1",
       "espn_slug": "esp.1",
       "default_avg_goals": 2.60,
@@ -27,7 +27,7 @@
     },
     "SERIEA": {
       "name_zh": "意甲",
-      "country_zh": "意大利",
+      "tier": "core_top5",
       "fd_code": "I1",
       "espn_slug": "ita.1",
       "default_avg_goals": 2.65,
@@ -35,11 +35,171 @@
     },
     "LIGUE1": {
       "name_zh": "法甲",
-      "country_zh": "法國",
+      "tier": "core_top5",
       "fd_code": "F1",
       "espn_slug": "fra.1",
       "default_avg_goals": 2.75,
       "seasons_history": ["2425", "2526", "2627"]
+    },
+    "CHAMPIONSHIP": {
+      "name_zh": "英冠",
+      "tier": "europe_extended",
+      "fd_code": "E1",
+      "espn_slug": "eng.2",
+      "default_avg_goals": 2.60,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "BUNDESLIGA2": {
+      "name_zh": "德乙",
+      "tier": "europe_extended",
+      "fd_code": "D2",
+      "espn_slug": "ger.2",
+      "default_avg_goals": 3.05,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "SEGUNDA": {
+      "name_zh": "西乙",
+      "tier": "europe_extended",
+      "fd_code": "SP2",
+      "espn_slug": "esp.2",
+      "default_avg_goals": 2.35,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "SERIEB": {
+      "name_zh": "意乙",
+      "tier": "europe_extended",
+      "fd_code": "I2",
+      "espn_slug": "ita.2",
+      "default_avg_goals": 2.45,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "LIGUE2": {
+      "name_zh": "法乙",
+      "tier": "europe_extended",
+      "fd_code": "F2",
+      "espn_slug": "fra.2",
+      "default_avg_goals": 2.45,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "EREDIVISIE": {
+      "name_zh": "荷甲",
+      "tier": "europe_extended",
+      "fd_code": "N1",
+      "espn_slug": "ned.1",
+      "default_avg_goals": 3.10,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "LIGA_PORTUGAL": {
+      "name_zh": "葡超",
+      "tier": "europe_extended",
+      "fd_code": "P1",
+      "espn_slug": "por.1",
+      "default_avg_goals": 2.65,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "SCOTLAND": {
+      "name_zh": "蘇超",
+      "tier": "europe_extended",
+      "fd_code": "SC0",
+      "espn_slug": "sco.1",
+      "default_avg_goals": 2.80,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "BELGIUM": {
+      "name_zh": "比甲",
+      "tier": "europe_extended",
+      "fd_code": "B1",
+      "espn_slug": "bel.1",
+      "default_avg_goals": 2.85,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "TURKEY": {
+      "name_zh": "土超",
+      "tier": "europe_extended",
+      "fd_code": "T1",
+      "espn_slug": "tur.1",
+      "default_avg_goals": 2.80,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "GREECE": {
+      "name_zh": "希超",
+      "tier": "europe_extended",
+      "fd_code": "G1",
+      "espn_slug": null,
+      "default_avg_goals": 2.50,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "UCL": {
+      "name_zh": "歐聯",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "uefa.champions",
+      "default_avg_goals": 3.00,
+      "seasons_history": ["2627"]
+    },
+    "UEL": {
+      "name_zh": "歐霸",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "uefa.europa",
+      "default_avg_goals": 2.85,
+      "seasons_history": ["2627"]
+    },
+    "ACL": {
+      "name_zh": "亞冠",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "afc.champions",
+      "default_avg_goals": 2.85,
+      "seasons_history": ["2627"]
+    },
+    "MLS": {
+      "name_zh": "美職",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "usa.1",
+      "default_avg_goals": 2.95,
+      "seasons_history": ["2627"]
+    },
+    "JLEAGUE": {
+      "name_zh": "日職",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "jpn.1",
+      "default_avg_goals": 2.65,
+      "seasons_history": ["2627"]
+    },
+    "ALEAGUE": {
+      "name_zh": "澳職",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "aus.1",
+      "default_avg_goals": 3.05,
+      "seasons_history": ["2627"]
+    },
+    "LIGAMX": {
+      "name_zh": "墨超",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "mex.1",
+      "default_avg_goals": 2.75,
+      "seasons_history": ["2627"]
+    },
+    "BRASILEIRAO": {
+      "name_zh": "巴甲",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "bra.1",
+      "default_avg_goals": 2.45,
+      "seasons_history": ["2627"]
+    },
+    "SAUDI": {
+      "name_zh": "沙特聯",
+      "tier": "global_espn",
+      "fd_code": null,
+      "espn_slug": "ksa.1",
+      "default_avg_goals": 2.95,
+      "seasons_history": ["2627"]
     }
   }
 }
