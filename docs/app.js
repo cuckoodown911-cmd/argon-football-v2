@@ -153,9 +153,18 @@
     const leagueSel = document.getElementById("req-league");
     const homeSel = document.getElementById("req-home");
     const awaySel = document.getElementById("req-away");
+    const top5Box = document.getElementById("top5-team-selects");
+    const customBox = document.getElementById("custom-team-inputs");
+    const prevBox = document.getElementById("instant-preview-box");
 
     const updateTeams = () => {
       const lg = leagueSel.value;
+      const isCustom = lg === "GLOBAL_CUSTOM";
+      if (top5Box) top5Box.style.display = isCustom ? "none" : "grid";
+      if (customBox) customBox.style.display = isCustom ? "block" : "none";
+      if (prevBox) prevBox.style.display = isCustom ? "none" : "block";
+      if (isCustom) return;
+
       const teams = STATE.data.ratings
         .filter((t) => t.league === lg)
         .sort((a, b) => a.rank - b.rank);
@@ -584,25 +593,33 @@
       e.preventDefault();
       const action = actSel.value;
       const league = document.getElementById("req-league").value;
-      const homeId = document.getElementById("req-home").value;
-      const awayId = document.getElementById("req-away").value;
+      const isCustom = league === "GLOBAL_CUSTOM";
+      const homeId = isCustom
+        ? document.getElementById("req-custom-home").value.trim()
+        : document.getElementById("req-home").value;
+      const awayId = isCustom
+        ? document.getElementById("req-custom-away").value.trim()
+        : document.getElementById("req-away").value;
+      const customLg = isCustom
+        ? (document.getElementById("req-custom-league").value.trim() || "全球賽事")
+        : "";
       const notes = document.getElementById("req-notes").value.trim();
       const hkMkt = document.getElementById("req-hkjc-market").value;
       const hkSide = document.getElementById("req-hkjc-side").value;
       const hkLineRaw = document.getElementById("req-hkjc-line").value;
       const hkOddsRaw = document.getElementById("req-hkjc-odds").value;
 
-      const hp = STATE.data.ratings.find((t) => t.team_id === homeId);
-      const ap = STATE.data.ratings.find((t) => t.team_id === awayId);
-      const hZh = hp ? hp.team_zh : homeId;
-      const aZh = ap ? ap.team_zh : awayId;
-      const lgZh = STATE.data.league_baselines[league]?.name_zh || league;
+      const hp = isCustom ? null : STATE.data.ratings.find((t) => t.team_id === homeId);
+      const ap = isCustom ? null : STATE.data.ratings.find((t) => t.team_id === awayId);
+      const hZh = hp ? hp.team_zh : (homeId || "主隊");
+      const aZh = ap ? ap.team_zh : (awayId || "客隊");
+      const lgZh = isCustom ? customLg : (STATE.data.league_baselines[league]?.name_zh || league);
 
       let title = "";
       const payload = { action, notes };
       if (action === "match") {
         title = `[分析請求][${lgZh}] ${hZh} vs ${aZh}`;
-        payload.league = league;
+        payload.league = isCustom ? customLg : league;
         payload.home = homeId;
         payload.away = awayId;
       } else if (action === "refresh_all") {

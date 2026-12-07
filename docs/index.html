@@ -80,17 +80,18 @@
 
             <div id="match-selector-fields">
               <div class="form-group">
-                <label class="field-label" for="req-league">聯賽</label>
+                <label class="field-label" for="req-league">聯賽範圍</label>
                 <select id="req-league">
                   <option value="EPL">英超（EPL）</option>
                   <option value="BUNDESLIGA">德甲（Bundesliga）</option>
                   <option value="LALIGA">西甲（La Liga）</option>
                   <option value="SERIEA">意甲（Serie A）</option>
                   <option value="LIGUE1">法甲（Ligue 1）</option>
+                  <option value="GLOBAL_CUSTOM">全球其他聯賽／自訂對賽（泰超、日職、澳職、歐聯、亞冠等）</option>
                 </select>
               </div>
 
-              <div class="form-row form-group">
+              <div id="top5-team-selects" class="form-row form-group">
                 <div>
                   <label class="field-label" for="req-home">主隊</label>
                   <select id="req-home"></select>
@@ -98,6 +99,23 @@
                 <div>
                   <label class="field-label" for="req-away">客隊</label>
                   <select id="req-away"></select>
+                </div>
+              </div>
+
+              <div id="custom-team-inputs" style="display:none;">
+                <div class="form-group">
+                  <label class="field-label" for="req-custom-league">聯賽名稱</label>
+                  <input type="text" id="req-custom-league" placeholder="例如：泰超、日職、歐聯、亞冠、英冠、荷甲" />
+                </div>
+                <div class="form-row form-group">
+                  <div>
+                    <label class="field-label" for="req-custom-home">主隊名稱</label>
+                    <input type="text" id="req-custom-home" placeholder="例如：巴蜀" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="req-custom-away">客隊名稱</label>
+                    <input type="text" id="req-custom-away" placeholder="例如：巴吞聯" />
+                  </div>
                 </div>
               </div>
 
