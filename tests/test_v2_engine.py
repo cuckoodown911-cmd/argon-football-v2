@@ -183,6 +183,30 @@ class TestV2PureFootballEngine(unittest.TestCase):
             for w in FORBIDDEN_HYPE_WORDS:
                 self.assertNotIn(w, txt)
 
+    def test_web_request_parser_and_post_publisher(self) -> None:
+        import tempfile
+        from football_v2.request_handler import parse_request_payload
+        from football_v2.web_publish import append_analysis_post, load_posts
+
+        body = '```json\n{"action": "match", "league": "SERIEA", "home": "fiorentina", "away": "cagliari", "notes": "請更新官方正選"}\n```'
+        parsed = parse_request_payload("[分析請求][意甲] 費倫天拿 vs 卡利亞里", body)
+        self.assertEqual(parsed["action"], "match")
+        self.assertEqual(parsed["league"], "SERIEA")
+        self.assertEqual(parsed["home"], "fiorentina")
+        self.assertEqual(parsed["away"], "cagliari")
+
+        parsed_evo = parse_request_payload("核銷", "action: settle_evolve")
+        self.assertEqual(parsed_evo["action"], "settle_evolve")
+
+        with tempfile.TemporaryDirectory() as td:
+            pfile = Path(td) / "posts.json"
+            append_analysis_post("測試標題", "測試摘要", "### 測試內文", posts_path=pfile)
+            loaded = load_posts(pfile)
+            self.assertEqual(len(loaded), 1)
+            self.assertEqual(loaded[0]["title"], "測試標題")
+            with self.assertRaises(ValueError):
+                append_analysis_post("必中標題", "摘要", "內文", posts_path=pfile)
+
 
 if __name__ == "__main__":
     unittest.main()

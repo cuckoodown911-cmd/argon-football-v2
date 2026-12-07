@@ -1,0 +1,52 @@
+name: Handle Website Analysis Request
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  analyze_and_publish:
+    if: contains(github.event.issue.labels.*.name, 'analysis-request') && !contains(github.event.issue.labels.*.name, 'completed')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pure-football analysis engine
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > /tmp/issue_body.txt
+          python3 -m football_v2.request_handler \
+            --title "$ISSUE_TITLE" \
+            --body-file /tmp/issue_body.txt \
+            --issue-number "$ISSUE_NUMBER" \
+            --reply-out /tmp/reply.md
+
+      - name: Commit updated website data and posts
+        run: |
+          git config user.name "Argon Football Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data/ data/predictions_ledger.jsonl config/model_params.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(web): publish analysis for request #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Post analysis reply back to request thread
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --body-file /tmp/reply.md
+          gh issue edit "${{ github.event.issue.number }}" --add-label "completed"

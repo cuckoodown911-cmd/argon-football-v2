@@ -1,9 +1,8 @@
 # Argon 純足球情報與賽果預測引擎 v2 — 自我進化與五大聯賽報告
 
-- **更新時間**：2026-12-07 18:18 HKT
+- **更新時間**：2026-12-07 19:46 HKT
 - **賠率隔離審計**：100% 獨立於莊家賠率（數據採集、攻守戰力、球員陣容、體能賽程、波膽模擬與自我進化全程零莊家賠率輸入）
 - **已進化核心參數**：半衰期 `260.0 日` ｜ xG 混合權重 `0.65` ｜ L2 收縮 `1.5` ｜ 1X2 溫度 `1.0`
-- **Google Sheets 試算表**：[Argon_Football_V2_純足球情報預測庫](https://docs.google.com/spreadsheets/d/1-kE9MAyy-Uyn7kBHfnKkcU-MdrzyYOYQMskSiikSpAY/edit)
 
 ## 一、五大聯賽 2026/27 樣本外滾動驗證（Walk-Forward）
 

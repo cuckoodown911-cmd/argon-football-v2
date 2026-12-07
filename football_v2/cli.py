@@ -290,6 +290,11 @@ def main() -> None:
         if args.sync_sheets:
             sheet_info = sync_all_to_google_sheets(params, metrics, models, preds)
 
+        from football_v2.sheets_sync import load_sheets_state
+        from football_v2.web_publish import publish_site_data
+
+        sheet_url = (sheet_info or {}).get("url") or load_sheets_state().get("url")
+        site_json_path = publish_site_data(params, metrics, models, preds, sheet_url=sheet_url)
         report_path = write_evolution_report(params, metrics, models, preds, sheet_info=sheet_info)
         print(json.dumps({
             "upgraded_params": upgraded,
@@ -302,6 +307,7 @@ def main() -> None:
             "newly_settled": len(settled),
             "upcoming_predictions": len(preds),
             "report_path": str(report_path),
+            "site_data_path": str(site_json_path),
             "google_sheet": sheet_info,
         }, ensure_ascii=False, indent=2))
 

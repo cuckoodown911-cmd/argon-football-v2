@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Argon 純足球情報與賽果預測引擎 v2｜歐洲五大聯賽雙向分析站</title>
+  <meta name="description" content="100% 獨立於莊家賠率之歐洲五大聯賽純足球情報、對手修正戰力榜、波膽模擬、自我進化驗證及雙向即時分析請求平台。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-top">
+        <div class="brand-group">
+          <h1>Argon 純足球情報與預測站 v2</h1>
+          <p class="brand-sub">歐洲五大聯賽（英超・德甲・西甲・意甲・法甲）｜對手修正戰力 × 球員正選 × 自我進化</p>
+        </div>
+        <div class="masthead-meta">
+          <span class="audit-tag">100% 賠率盲測審計通過</span>
+          <span>最後更新：<strong id="meta-updated" class="mono">載入中…</strong></span>
+          <a id="link-gsheet" class="link-subtle" href="#" target="_blank" rel="noopener" style="display:none;">個人 Google Sheets</a>
+          <a id="link-repo" class="link-subtle" href="https://github.com/cuckoodown911-cmd/argon-football-v2/issues" target="_blank" rel="noopener">雲端請求紀錄</a>
+        </div>
+      </div>
+      <nav class="nav-bar" aria-label="主導覽">
+        <button class="nav-tab active" data-tab="hub" id="tab-btn-hub">互動溝通與最新分析</button>
+        <button class="nav-tab" data-tab="predictions" id="tab-btn-predictions">未來賽程純足球預測</button>
+        <button class="nav-tab" data-tab="ratings" id="tab-btn-ratings">五大聯賽真實戰力榜</button>
+        <button class="nav-tab" data-tab="evolution" id="tab-btn-evolution">自我進化與核銷紀錄</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-strip" aria-label="核心表現摘要">
+      <div class="kpi-box">
+        <div class="kpi-label">2026/27 樣本外滾動驗證 RPS（越低越好）</div>
+        <div class="kpi-value mono" id="kpi-rps">—</div>
+        <div class="kpi-note" id="kpi-rps-skill">對比基準計算中…</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">實戰預期入球誤差（xG MAE）</div>
+        <div class="kpi-value mono" id="kpi-xg-mae">—</div>
+        <div class="kpi-note" id="kpi-matches-oos">樣本外測試場數載入中…</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">未來 5 日已鎖定預測場次</div>
+        <div class="kpi-value mono" id="kpi-upcoming">—</div>
+        <div class="kpi-note">開波前 1 小時可一鍵刷新官方 22 人正選</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">已追蹤五大聯賽戰力隊伍</div>
+        <div class="kpi-value mono" id="kpi-teams">—</div>
+        <div class="kpi-note" id="kpi-params-short">半衰期／xG 權重載入中…</div>
+      </div>
+    </section>
+
+    <!-- 分頁 1：互動溝通與最新分析動態 -->
+    <section id="panel-hub" class="tab-panel active">
+      <div class="hub-grid">
+        <!-- 左側：雙向要求新分析表單 -->
+        <aside class="surface-card" aria-labelledby="req-form-title">
+          <h2 id="req-form-title" class="section-heading">向引擎要求新分析</h2>
+          <p class="section-desc">
+            揀選場次或輸入要求並提交，雲端純足球引擎（GitHub Actions）會喺約 1 分鐘內自動抓最新正選同數據、完成計算並將回覆發佈到右邊動態牆。
+          </p>
+
+          <form id="analysis-request-form">
+            <div class="form-group">
+              <label class="field-label" for="req-action">要求類型</label>
+              <select id="req-action">
+                <option value="match">指定一場五大聯賽深度分析／刷新官方 22 人正選</option>
+                <option value="refresh_all">全面刷新未來 5 日五大聯賽與最新賽果</option>
+                <option value="settle_evolve">完場核銷帳本＋重跑樣本外自我進化</option>
+              </select>
+            </div>
+
+            <div id="match-selector-fields">
+              <div class="form-group">
+                <label class="field-label" for="req-league">聯賽</label>
+                <select id="req-league">
+                  <option value="EPL">英超（EPL）</option>
+                  <option value="BUNDESLIGA">德甲（Bundesliga）</option>
+                  <option value="LALIGA">西甲（La Liga）</option>
+                  <option value="SERIEA">意甲（Serie A）</option>
+                  <option value="LIGUE1">法甲（Ligue 1）</option>
+                </select>
+              </div>
+
+              <div class="form-row form-group">
+                <div>
+                  <label class="field-label" for="req-home">主隊</label>
+                  <select id="req-home"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="req-away">客隊</label>
+                  <select id="req-away"></select>
+                </div>
+              </div>
+
+              <!-- 即時瀏覽器端純足球快算預覽 -->
+              <div class="instant-preview" id="instant-preview-box">
+                <div class="instant-preview-head">
+                  <span>即時本機對手修正戰力預覽（零莊家賠率）</span>
+                  <strong id="prev-lambda" class="mono">— : —</strong>
+                </div>
+                <div class="prob-bar">
+                  <div class="prob-seg-h" id="prev-bar-h" style="width:40%"></div>
+                  <div class="prob-seg-d" id="prev-bar-d" style="width:28%"></div>
+                  <div class="prob-seg-a" id="prev-bar-a" style="width:32%"></div>
+                </div>
+                <div class="prob-legend mono">
+                  <span id="prev-ph">主 —%</span>
+                  <span id="prev-pd">和 —%</span>
+                  <span id="prev-pa">客 —%</span>
+                </div>
+                <div class="score-row" id="prev-scores"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="req-notes">補充問題或想重點追蹤嘅情報（可選）</label>
+              <textarea id="req-notes" placeholder="例如：請刷新今場官方 22 人正選，檢查主力前鋒缺陣與體能影響…"></textarea>
+            </div>
+
+            <details class="optional-drawer" id="req-hkjc-drawer">
+              <summary>可選最後一步：附加馬會實盤賠率做期望值對照（預設唔用）</summary>
+              <div class="form-row" style="margin-top:10px;">
+                <div>
+                  <label class="field-label" for="req-hkjc-market">盤口類型</label>
+                  <select id="req-hkjc-market">
+                    <option value="">不附加賠率</option>
+                    <option value="AH">亞洲讓球（AH）</option>
+                    <option value="OU">全場入球大細（OU）</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="req-hkjc-side">方向</label>
+                  <select id="req-hkjc-side">
+                    <option value="home">主隊 / 大球</option>
+                    <option value="away">客隊 / 細球</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row" style="margin-top:8px;">
+                <div>
+                  <label class="field-label" for="req-hkjc-line">主隊讓球線 / 入球線</label>
+                  <input type="number" step="0.25" id="req-hkjc-line" placeholder="例如 -0.5 或 2.5" />
+                </div>
+                <div>
+                  <label class="field-label" for="req-hkjc-odds">馬會實盤賠率</label>
+                  <input type="number" step="0.01" id="req-hkjc-odds" placeholder="例如 1.85" />
+                </div>
+              </div>
+            </details>
+
+            <button type="submit" class="btn btn-primary" id="btn-submit-request">
+              送出分析請求（觸發雲端引擎自動回覆）
+            </button>
+            <p class="helper-note">
+              按送出後會打開預填好參數嘅專屬請求頁，按一下「Create」即自動啟動雲端純足球引擎；約 60 秒後點擊右方「刷新即時回覆」即可喺呢個網頁直接睇到完整中文報告。
+            </p>
+          </form>
+        </aside>
+
+        <!-- 右側：最新分析動態牆 ＋ 雙向請求回覆串 -->
+        <div>
+          <div class="feed-toolbar">
+            <div class="filter-pills" role="group" aria-label="動態篩選">
+              <button class="pill-btn active" data-feed-filter="all">全部動態與回覆</button>
+              <button class="pill-btn" data-feed-filter="posts">已發佈分析報告</button>
+              <button class="pill-btn" data-feed-filter="requests">雲端請求與即時回覆</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-live">刷新即時回覆</button>
+          </div>
+          <div id="feed-container" class="feed-list">
+            <div class="empty-state">正在載入最新分析動態…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 2：未來賽程純足球預測 -->
+    <section id="panel-predictions" class="tab-panel">
+      <div class="feed-toolbar">
+        <div class="filter-pills" id="pred-league-filters">
+          <button class="pill-btn active" data-league="ALL">全部五大聯賽</button>
+          <button class="pill-btn" data-league="EPL">英超</button>
+          <button class="pill-btn" data-league="BUNDESLIGA">德甲</button>
+          <button class="pill-btn" data-league="LALIGA">西甲</button>
+          <button class="pill-btn" data-league="SERIEA">意甲</button>
+          <button class="pill-btn" data-league="LIGUE1">法甲</button>
+        </div>
+        <input type="text" id="pred-search" class="search-input" placeholder="搜尋球隊名稱…" />
+      </div>
+      <div id="predictions-grid" class="match-grid"></div>
+    </section>
+
+    <!-- 分頁 3：五大聯賽真實戰力榜 -->
+    <section id="panel-ratings" class="tab-panel">
+      <div class="feed-toolbar">
+        <div class="filter-pills" id="ratings-league-filters">
+          <button class="pill-btn active" data-league="ALL">全部五大聯賽</button>
+          <button class="pill-btn" data-league="EPL">英超</button>
+          <button class="pill-btn" data-league="BUNDESLIGA">德甲</button>
+          <button class="pill-btn" data-league="LALIGA">西甲</button>
+          <button class="pill-btn" data-league="SERIEA">意甲</button>
+          <button class="pill-btn" data-league="LIGUE1">法甲</button>
+        </div>
+        <div>
+          <select id="ratings-sort" style="width:auto;">
+            <option value="power_index">按綜合戰力排序</option>
+            <option value="attack">按進攻倍數排序</option>
+            <option value="defense">按防守穩固（低至高）</option>
+            <option value="recent_xg_for">按近 10 場 xG 入球</option>
+            <option value="finishing_luck_delta">按把握力偏離（運氣雷達）</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>聯賽</th>
+              <th>排名</th>
+              <th>球隊</th>
+              <th class="num-col">綜合戰力</th>
+              <th class="num-col">進攻倍數</th>
+              <th class="num-col">防守失球倍數</th>
+              <th class="num-col">近10場xG入/失</th>
+              <th class="num-col">把握力偏離</th>
+              <th class="num-col">場均角球</th>
+              <th class="num-col">射正壓制</th>
+              <th>回歸雷達</th>
+            </tr>
+          </thead>
+          <tbody id="ratings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 分頁 4：自我進化與核銷紀錄 -->
+    <section id="panel-evolution" class="tab-panel">
+      <div class="evo-grid">
+        <div class="surface-card">
+          <h2 class="section-heading">各聯賽 2026/27 樣本外表現</h2>
+          <p class="section-desc">嚴格按比賽日順序逐日重訓，完全零未來數據洩漏、零莊家賠率輸入。</p>
+          <div class="table-wrap" style="box-shadow:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>聯賽</th>
+                  <th class="num-col">場數</th>
+                  <th class="num-col">v2 RPS</th>
+                  <th class="num-col">舊版 v1 RPS</th>
+                  <th class="num-col">相對進步</th>
+                  <th class="num-col">大2.5 Brier</th>
+                </tr>
+              </thead>
+              <tbody id="evo-league-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h2 class="section-heading">自動進化最佳化參數</h2>
+          <p class="section-desc">唯有樣本外 RPS 嚴格降低時，系統才會自動升級參數。</p>
+          <div id="evo-params-list"></div>
+        </div>
+      </div>
+
+      <h2 class="section-heading" style="margin-bottom:10px;">賽前鎖定預測與賽後核銷帳本</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>聯賽</th>
+              <th>對賽</th>
+              <th>正選核實</th>
+              <th class="num-col">預期入球</th>
+              <th class="num-col">主/和/客%</th>
+              <th>狀態</th>
+              <th class="num-col">實際比數</th>
+              <th class="num-col">1X2 RPS</th>
+              <th>賽後歸因診斷</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Argon 純足球情報與賽果預測引擎 v2 — 預測階段 100% 獨立於任何莊家賠率，只以真實球賽數據與表現作自我進化。</span>
+    <span>所有分析僅供足球數據研究參考。</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
