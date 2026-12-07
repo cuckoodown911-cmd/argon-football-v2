@@ -1,0 +1,188 @@
+"""歐洲五大聯賽（英超、德甲、西甲、意甲、法甲）跨源隊名標準化與香港粵語譯名對照。
+
+統一對接：
+- football-data.co.uk（如 Man United, Ath Bilbao, Ein Frankfurt, Paris SG）
+- ESPN Soccer API（如 Manchester United, Athletic Club, Eintracht Frankfurt, Paris Saint-Germain）
+- 香港馬會／粵語足球常用譯名
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+
+# canonical_key -> (zh_hk_name, [aliases...])
+TEAM_REGISTRY: dict[str, tuple[str, list[str]]] = {
+    # === 英超 (EPL) ===
+    "arsenal": ("阿仙奴", ["Arsenal", "Arsenal FC"]),
+    "aston_villa": ("阿士東維拉", ["Aston Villa", "Aston Villa FC"]),
+    "bournemouth": ("般尼茅夫", ["Bournemouth", "AFC Bournemouth"]),
+    "brentford": ("賓福特", ["Brentford", "Brentford FC"]),
+    "brighton": ("白禮頓", ["Brighton", "Brighton & Hove Albion", "Brighton and Hove Albion"]),
+    "burnley": ("般尼", ["Burnley", "Burnley FC"]),
+    "chelsea": ("車路士", ["Chelsea", "Chelsea FC"]),
+    "coventry": ("高雲地利", ["Coventry", "Coventry City"]),
+    "crystal_palace": ("水晶宮", ["Crystal Palace"]),
+    "everton": ("愛華頓", ["Everton", "Everton FC"]),
+    "fulham": ("富咸", ["Fulham", "Fulham FC"]),
+    "hull": ("侯城", ["Hull", "Hull City"]),
+    "ipswich": ("葉士域治", ["Ipswich", "Ipswich Town"]),
+    "leeds": ("列斯聯", ["Leeds", "Leeds United"]),
+    "leicester": ("李斯特城", ["Leicester", "Leicester City"]),
+    "liverpool": ("利物浦", ["Liverpool", "Liverpool FC"]),
+    "luton": ("盧頓", ["Luton", "Luton Town"]),
+    "man_city": ("曼城", ["Man City", "Manchester City"]),
+    "man_united": ("曼聯", ["Man United", "Manchester United", "Man Utd"]),
+    "newcastle": ("紐卡素", ["Newcastle", "Newcastle United"]),
+    "nottm_forest": ("諾定咸森林", ["Nott'm Forest", "Nottingham Forest", "Nottm Forest"]),
+    "sheffield_utd": ("錫菲聯", ["Sheffield United", "Sheffield Utd"]),
+    "southampton": ("修咸頓", ["Southampton"]),
+    "sunderland": ("新特蘭", ["Sunderland", "Sunderland AFC"]),
+    "tottenham": ("熱刺", ["Tottenham", "Tottenham Hotspur", "Spurs"]),
+    "west_ham": ("韋斯咸", ["West Ham", "West Ham United"]),
+    "wolves": ("狼隊", ["Wolves", "Wolverhampton Wanderers", "Wolverhampton"]),
+
+    # === 德甲 (BUNDESLIGA) ===
+    "augsburg": ("奧格斯堡", ["Augsburg", "FC Augsburg"]),
+    "bayern_munich": ("拜仁慕尼黑", ["Bayern Munich", "FC Bayern Munich", "Bayern"]),
+    "bochum": ("波琴", ["Bochum", "VfL Bochum"]),
+    "darmstadt": ("達斯泰特", ["Darmstadt", "SV Darmstadt 98"]),
+    "dortmund": ("多蒙特", ["Dortmund", "Borussia Dortmund"]),
+    "ein_frankfurt": ("法蘭克福", ["Ein Frankfurt", "Eintracht Frankfurt", "Frankfurt"]),
+    "elversberg": ("艾華斯堡", ["Elversberg", "SV Elversberg"]),
+    "fc_koln": ("科隆", ["FC Koln", "FC Cologne", "1. FC Köln", "Koln", "Cologne"]),
+    "freiburg": ("弗賴堡", ["Freiburg", "SC Freiburg"]),
+    "hamburg": ("漢堡", ["Hamburg", "Hamburg SV", "Hamburger SV"]),
+    "heidenheim": ("海登咸", ["Heidenheim", "1. FC Heidenheim"]),
+    "hoffenheim": ("賀芬咸", ["Hoffenheim", "TSG Hoffenheim"]),
+    "holstein_kiel": ("基爾", ["Holstein Kiel", "Kiel"]),
+    "leverkusen": ("利華古遜", ["Leverkusen", "Bayer Leverkusen"]),
+    "mainz": ("緬恩斯", ["Mainz", "Mainz 05", "1. FSV Mainz 05"]),
+    "mgladbach": ("慕遜加柏", ["M'gladbach", "Borussia Mönchengladbach", "Borussia Monchengladbach", "Gladbach"]),
+    "paderborn": ("柏達邦", ["Paderborn", "SC Paderborn 07"]),
+    "rb_leipzig": ("RB萊比錫", ["RB Leipzig", "Leipzig"]),
+    "schalke_04": ("史浩克04", ["Schalke 04", "FC Schalke 04", "Schalke"]),
+    "st_pauli": ("聖保利", ["St Pauli", "FC St. Pauli", "St. Pauli"]),
+    "stuttgart": ("史特加", ["Stuttgart", "VfB Stuttgart"]),
+    "union_berlin": ("柏林聯", ["Union Berlin", "1. FC Union Berlin"]),
+    "werder_bremen": ("雲達不萊梅", ["Werder Bremen", "Bremen"]),
+    "wolfsburg": ("禾夫斯堡", ["Wolfsburg", "VfL Wolfsburg"]),
+
+    # === 西甲 (LALIGA) ===
+    "alaves": ("艾拉維斯", ["Alaves", "Alavés", "Deportivo Alavés"]),
+    "almeria": ("艾美利亞", ["Almeria", "UD Almería"]),
+    "ath_bilbao": ("畢爾包", ["Ath Bilbao", "Athletic Club", "Athletic Bilbao"]),
+    "ath_madrid": ("馬德里體育會", ["Ath Madrid", "Atlético Madrid", "Atletico Madrid"]),
+    "barcelona": ("巴塞隆拿", ["Barcelona", "FC Barcelona"]),
+    "betis": ("貝迪斯", ["Betis", "Real Betis"]),
+    "cadiz": ("卡迪斯", ["Cadiz", "Cádiz"]),
+    "celta": ("切爾達", ["Celta", "Celta Vigo"]),
+    "elche": ("艾爾切", ["Elche", "Elche CF"]),
+    "espanol": ("愛斯賓奴", ["Espanol", "Espanyol", "RCD Espanyol"]),
+    "getafe": ("基達菲", ["Getafe", "Getafe CF"]),
+    "girona": ("基羅納", ["Girona", "Girona FC"]),
+    "granada": ("格蘭納達", ["Granada", "Granada CF"]),
+    "la_coruna": ("拉科魯尼亞", ["La Coruna", "Deportivo", "Deportivo La Coruña", "Deportivo La Coruna"]),
+    "las_palmas": ("拉斯彭馬斯", ["Las Palmas", "UD Las Palmas"]),
+    "leganes": ("雷加利斯", ["Leganes", "Leganés"]),
+    "levante": ("利雲特", ["Levante", "Levante UD"]),
+    "malaga": ("馬拉加", ["Malaga", "Málaga", "Málaga CF"]),
+    "mallorca": ("馬略卡", ["Mallorca", "RCD Mallorca"]),
+    "osasuna": ("奧沙辛拿", ["Osasuna", "CA Osasuna"]),
+    "real_madrid": ("皇家馬德里", ["Real Madrid"]),
+    "santander": ("桑坦德", ["Santander", "Racing Santander", "Racing de Santander"]),
+    "sevilla": ("西維爾", ["Sevilla", "Sevilla FC"]),
+    "sociedad": ("皇家蘇斯達", ["Sociedad", "Real Sociedad"]),
+    "valencia": ("華倫西亞", ["Valencia", "Valencia CF"]),
+    "valladolid": ("華拉度列", ["Valladolid", "Real Valladolid"]),
+    "vallecano": ("華歷簡奴", ["Vallecano", "Rayo Vallecano"]),
+    "villarreal": ("維拉利爾", ["Villarreal", "Villarreal CF"]),
+
+    # === 意甲 (SERIEA) ===
+    "atalanta": ("阿特蘭大", ["Atalanta"]),
+    "bologna": ("博洛尼亞", ["Bologna"]),
+    "cagliari": ("卡利亞里", ["Cagliari"]),
+    "como": ("科木", ["Como", "Como 1907"]),
+    "cremonese": ("克雷莫納", ["Cremonese"]),
+    "empoli": ("安玻里", ["Empoli"]),
+    "fiorentina": ("費倫天拿", ["Fiorentina"]),
+    "frosinone": ("費辛隆尼", ["Frosinone"]),
+    "genoa": ("熱拿亞", ["Genoa"]),
+    "inter": ("國際米蘭", ["Inter", "Internazionale", "Inter Milan"]),
+    "juventus": ("祖雲達斯", ["Juventus"]),
+    "lazio": ("拉素", ["Lazio"]),
+    "lecce": ("萊切", ["Lecce"]),
+    "milan": ("AC米蘭", ["Milan", "AC Milan"]),
+    "monza": ("蒙沙", ["Monza", "AC Monza"]),
+    "napoli": ("拿玻里", ["Napoli"]),
+    "parma": ("帕爾馬", ["Parma"]),
+    "pisa": ("比薩", ["Pisa"]),
+    "roma": ("羅馬", ["Roma", "AS Roma"]),
+    "salernitana": ("沙蘭力坦拿", ["Salernitana"]),
+    "sassuolo": ("薩斯索羅", ["Sassuolo"]),
+    "torino": ("拖連奴", ["Torino"]),
+    "udinese": ("烏甸尼斯", ["Udinese"]),
+    "venezia": ("威尼斯", ["Venezia"]),
+    "verona": ("維羅納", ["Verona", "Hellas Verona"]),
+
+    # === 法甲 (LIGUE1) ===
+    "angers": ("昂熱", ["Angers", "Angers SCO"]),
+    "auxerre": ("歐塞爾", ["Auxerre", "AJ Auxerre"]),
+    "brest": ("比斯特", ["Brest", "Stade Brestois"]),
+    "clermont": ("克萊蒙特", ["Clermont", "Clermont Foot"]),
+    "le_havre": ("勒哈弗爾", ["Le Havre", "Le Havre AC"]),
+    "le_mans": ("勒芒", ["Le Mans", "Le Mans FC"]),
+    "lens": ("朗斯", ["Lens", "RC Lens"]),
+    "lille": ("里爾", ["Lille", "LOSC Lille"]),
+    "lorient": ("羅連安特", ["Lorient", "FC Lorient"]),
+    "lyon": ("里昂", ["Lyon", "Olympique Lyonnais"]),
+    "marseille": ("馬賽", ["Marseille", "Olympique de Marseille"]),
+    "metz": ("梅斯", ["Metz", "FC Metz"]),
+    "monaco": ("摩納哥", ["Monaco", "AS Monaco"]),
+    "montpellier": ("蒙彼利埃", ["Montpellier"]),
+    "nantes": ("南特", ["Nantes", "FC Nantes"]),
+    "nice": ("尼斯", ["Nice", "OGC Nice"]),
+    "paris_fc": ("巴黎FC", ["Paris FC"]),
+    "paris_sg": ("巴黎聖日耳門", ["Paris SG", "Paris Saint-Germain", "PSG"]),
+    "reims": ("蘭斯", ["Reims", "Stade de Reims"]),
+    "rennes": ("雷恩", ["Rennes", "Stade Rennais"]),
+    "st_etienne": ("聖伊天", ["St Etienne", "Saint-Étienne", "AS Saint-Étienne"]),
+    "strasbourg": ("斯特拉斯堡", ["Strasbourg", "RC Strasbourg"]),
+    "toulouse": ("圖盧茲", ["Toulouse", "Toulouse FC"]),
+    "troyes": ("特魯瓦", ["Troyes", "ESTAC Troyes"]),
+}
+
+
+def _strip_accents_and_punct(text: str) -> str:
+    norm = unicodedata.normalize("NFKD", text)
+    no_acc = "".join(ch for ch in norm if not unicodedata.combining(ch))
+    cleaned = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", no_acc.lower()).strip()
+    return cleaned
+
+
+_ALIAS_MAP: dict[str, str] = {}
+_ZH_NAME_MAP: dict[str, str] = {}
+
+for _canon, (_zh, _aliases) in TEAM_REGISTRY.items():
+    _ZH_NAME_MAP[_canon] = _zh
+    _ALIAS_MAP[_strip_accents_and_punct(_canon)] = _canon
+    _ALIAS_MAP[_strip_accents_and_punct(_zh)] = _canon
+    for _al in _aliases:
+        _ALIAS_MAP[_strip_accents_and_punct(_al)] = _canon
+
+
+def canonical_team_id(name: str) -> str:
+    """將 football-data、ESPN 或中文隊名轉為統一標準 ID。"""
+    key = _strip_accents_and_punct(name)
+    if key in _ALIAS_MAP:
+        return _ALIAS_MAP[key]
+    # 回退：標準化為 snake_case，確保未知升班馬亦能穩定對齊
+    return re.sub(r"\s+", "_", key) or "unknown_team"
+
+
+def team_display_zh(team_id_or_name: str) -> str:
+    """回傳球隊之香港粵語標準顯示名稱。"""
+    cid = canonical_team_id(team_id_or_name)
+    if cid in _ZH_NAME_MAP:
+        return _ZH_NAME_MAP[cid]
+    return team_id_or_name

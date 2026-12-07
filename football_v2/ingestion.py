@@ -1,0 +1,611 @@
+"""純足球情報數據採集層（100% 賠率隔離）。
+
+數據來源（均為公開、無需付費金鑰、直接結構化資料）：
+1. football-data.co.uk（歐洲五大聯賽 24/25、25/26、26/27 賽季歷史與今屆技術統計，含 26/27 真實 HxG/AxG）
+   -> 強制白名單解析：只讀取真實比賽比數與技術統計欄位，徹底忽略並丟棄一切莊家賠率欄位！
+2. ESPN Soccer Public API（五大聯賽最新已完場補齊、未來賽程、官方 22 人正選名單、球員個人全季統計與傷停、球隊賽程休息日數）
+   -> 強制忽略 `odds` 及 `pickcenter` 節點！
+
+所有遠端資料均支援本地 JSON/CSV 快取，支援完全離線回測與單元測試。
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import urllib.request
+from dataclasses import asdict, dataclass, field
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from football_v2 import CACHE_DIR, load_leagues_config
+from football_v2.team_names import canonical_team_id
+
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) ArgonFootballV2/2.0"
+
+# 嚴格白名單：絕對不允許讀取任何莊家賠率欄位（B365/PS/BW/IW/WH/Avg/Max/AHh 等一律丟棄）
+ALLOWED_FD_COLUMNS = frozenset({
+    "Div", "Date", "Time", "HomeTeam", "AwayTeam",
+    "FTHG", "FTAG", "HTHG", "HTAG", "Referee",
+    "HxG", "AxG", "HS", "AS", "HST", "AST",
+    "HC", "AC", "HF", "AF", "HY", "AY", "HR", "AR",
+})
+
+FORBIDDEN_ODDS_KEY_FRAGMENTS = (
+    "b365", "ps", "pinnacle", "max", "avg", "bw", "iw", "wh", "vc",
+    "odds", "pickcenter", "ahh", "bbav", "bbmx", "1xb", "bfd",
+)
+
+
+@dataclass(frozen=True)
+class MatchRecord:
+    """單場已完場純足球紀錄（不含任何莊家賠率）。"""
+
+    match_id: str
+    league: str
+    season: str
+    match_date: str  # YYYY-MM-DD
+    home_team: str   # canonical_team_id
+    away_team: str   # canonical_team_id
+    home_goals: int
+    away_goals: int
+    home_xg: float | None = None
+    away_xg: float | None = None
+    home_shots: int | None = None
+    away_shots: int | None = None
+    home_sot: int | None = None
+    away_sot: int | None = None
+    home_corners: int | None = None
+    away_corners: int | None = None
+    home_fouls: int | None = None
+    away_fouls: int | None = None
+    home_yellow: int | None = None
+    away_yellow: int | None = None
+    home_red: int | None = None
+    away_red: int | None = None
+    home_possession: float | None = None
+    away_possession: float | None = None
+    source: str = "football-data"
+
+
+@dataclass(frozen=True)
+class PlayerSeasonStat:
+    """單名球員全季表現統計（由 ESPN 陣容接口採集）。"""
+
+    player_id: str
+    name: str
+    position: str  # G / D / M / F
+    appearances: int
+    sub_ins: int
+    goals: int
+    assists: int
+    shots: int
+    shots_on_target: int
+    saves: int
+    goals_conceded: int
+    yellow_cards: int
+    red_cards: int
+    injured: bool = False
+    injury_status: str = ""
+
+    @property
+    def starts(self) -> int:
+        return max(0, self.appearances - self.sub_ins)
+
+
+@dataclass
+class UpcomingFixture:
+    """未來或進行前賽事之純足球情報包（100% 不含賠率）。"""
+
+    event_id: str
+    league: str
+    kickoff_utc: str
+    match_date: str
+    home_team: str
+    away_team: str
+    home_espn_id: str
+    away_espn_id: str
+    status: str  # pre / in / post
+    venue: str = ""
+    home_starters: list[str] = field(default_factory=list)
+    away_starters: list[str] = field(default_factory=list)
+    official_xi_confirmed: bool = False
+    home_score: int | None = None
+    away_score: int | None = None
+    home_rest_days: float | None = None
+    away_rest_days: float | None = None
+    home_matches_14d: int | None = None
+    away_matches_14d: int | None = None
+    home_roster: list[PlayerSeasonStat] = field(default_factory=list)
+    away_roster: list[PlayerSeasonStat] = field(default_factory=list)
+    news_headlines: list[str] = field(default_factory=list)
+
+
+def _http_get_text(url: str, timeout: int = 12) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8-sig", errors="replace")
+
+
+def _parse_int(val: Any) -> int | None:
+    if val is None or str(val).strip() == "":
+        return None
+    try:
+        return int(float(str(val).strip()))
+    except ValueError:
+        return None
+
+
+def _parse_float(val: Any) -> float | None:
+    if val is None or str(val).strip() == "":
+        return None
+    try:
+        return float(str(val).strip())
+    except ValueError:
+        return None
+
+
+def _parse_fd_date(raw: str) -> str | None:
+    s = raw.strip()
+    for fmt in ("%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return None
+
+
+def sanitize_no_odds_dict(raw: dict[str, Any]) -> dict[str, Any]:
+    """安全過濾器：移除任何疑似賠率或莊家欄位，防止數據洩漏。"""
+    clean: dict[str, Any] = {}
+    for k, v in raw.items():
+        kl = k.lower()
+        if any(frag in kl for frag in FORBIDDEN_ODDS_KEY_FRAGMENTS):
+            continue
+        clean[k] = v
+    return clean
+
+
+def parse_football_data_csv(
+    csv_text: str,
+    league: str,
+    season: str,
+) -> list[MatchRecord]:
+    """僅讀取純足球比賽欄位，完全丟棄所有莊家賠率欄位。"""
+    records: list[MatchRecord] = []
+    reader = csv.DictReader(io.StringIO(csv_text))
+    for row in reader:
+        # 嚴格白名單過濾
+        safe = {k: row[k] for k in ALLOWED_FD_COLUMNS if k in row}
+        m_date = _parse_fd_date(safe.get("Date", ""))
+        h_raw = (safe.get("HomeTeam") or "").strip()
+        a_raw = (safe.get("AwayTeam") or "").strip()
+        hg = _parse_int(safe.get("FTHG"))
+        ag = _parse_int(safe.get("FTAG"))
+        if not m_date or not h_raw or not a_raw or hg is None or ag is None:
+            continue
+        h_id = canonical_team_id(h_raw)
+        a_id = canonical_team_id(a_raw)
+        rec = MatchRecord(
+            match_id=f"{league}|{m_date}|{h_id}|{a_id}",
+            league=league,
+            season=season,
+            match_date=m_date,
+            home_team=h_id,
+            away_team=a_id,
+            home_goals=hg,
+            away_goals=ag,
+            home_xg=_parse_float(safe.get("HxG")),
+            away_xg=_parse_float(safe.get("AxG")),
+            home_shots=_parse_int(safe.get("HS")),
+            away_shots=_parse_int(safe.get("AS")),
+            home_sot=_parse_int(safe.get("HST")),
+            away_sot=_parse_int(safe.get("AST")),
+            home_corners=_parse_int(safe.get("HC")),
+            away_corners=_parse_int(safe.get("AC")),
+            home_fouls=_parse_int(safe.get("HF")),
+            away_fouls=_parse_int(safe.get("AF")),
+            home_yellow=_parse_int(safe.get("HY")),
+            away_yellow=_parse_int(safe.get("AY")),
+            home_red=_parse_int(safe.get("HR")),
+            away_red=_parse_int(safe.get("AR")),
+            source="football-data",
+        )
+        records.append(rec)
+    return records
+
+
+def sync_football_data_league(
+    league: str,
+    cache_dir: Path = CACHE_DIR,
+    force_refresh: bool = False,
+) -> list[MatchRecord]:
+    """下載並快取單一聯賽多季純足球歷史資料（絕不儲存賠率欄）。"""
+    cfg = load_leagues_config()["leagues"][league]
+    fd_code = cfg["fd_code"]
+    seasons = cfg["seasons_history"]
+    out_dir = cache_dir / "fd" / league
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    all_records: list[MatchRecord] = []
+    for season in seasons:
+        cache_file = out_dir / f"{season}.json"
+        if cache_file.exists() and not force_refresh:
+            raw_list = json.loads(cache_file.read_text(encoding="utf-8"))
+            all_records.extend(MatchRecord(**item) for item in raw_list)
+            continue
+
+        url = f"https://www.football-data.co.uk/mmz4281/{season}/{fd_code}.csv"
+        try:
+            csv_text = _http_get_text(url)
+            recs = parse_football_data_csv(csv_text, league=league, season=season)
+            # 寫入已剝離賠率之純足球 JSON 快取
+            cache_file.write_text(
+                json.dumps([asdict(r) for r in recs], ensure_ascii=False),
+                encoding="utf-8",
+            )
+            all_records.extend(recs)
+        except Exception:
+            if cache_file.exists():
+                raw_list = json.loads(cache_file.read_text(encoding="utf-8"))
+                all_records.extend(MatchRecord(**item) for item in raw_list)
+    return all_records
+
+
+def fetch_espn_recent_completed_matches(
+    league: str,
+    days_back: int = 8,
+    cache_dir: Path = CACHE_DIR,
+    force_refresh: bool = False,
+    skip_keys: set[tuple[str, str, str]] | None = None,
+) -> list[MatchRecord]:
+    """由 ESPN 補齊最近數日剛完場、football-data 尚未更新嘅純足球賽果與技術統計。"""
+    cfg = load_leagues_config()["leagues"][league]
+    slug = cfg["espn_slug"]
+    cache_file = cache_dir / "espn" / f"{league}_recent_completed.json"
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+
+    if cache_file.exists() and not force_refresh:
+        raw_list = json.loads(cache_file.read_text(encoding="utf-8"))
+        return [MatchRecord(**item) for item in raw_list]
+
+    today = datetime.now(timezone.utc).date()
+    all_events: list[dict[str, Any]] = []
+    seen_ev_ids: set[str] = set()
+    for d_off in range(days_back, -1, -1):
+        day_s = (today - timedelta(days=d_off)).strftime("%Y%m%d")
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day_s}"
+        try:
+            day_data = json.loads(_http_get_text(url, timeout=6))
+            for ev in day_data.get("events", []):
+                eid = str(ev.get("id", ""))
+                if eid and eid not in seen_ev_ids:
+                    seen_ev_ids.add(eid)
+                    all_events.append(ev)
+        except Exception:
+            continue
+
+    records: list[MatchRecord] = []
+    for ev in all_events:
+        comp = (ev.get("competitions") or [{}])[0]
+        state = comp.get("status", {}).get("type", {}).get("state", "")
+        if state != "post":
+            continue
+        comps = comp.get("competitors", [])
+        home_c = next((c for c in comps if c.get("homeAway") == "home"), None)
+        away_c = next((c for c in comps if c.get("homeAway") == "away"), None)
+        if not home_c or not away_c:
+            continue
+        hg = _parse_int(home_c.get("score"))
+        ag = _parse_int(away_c.get("score"))
+        if hg is None or ag is None:
+            continue
+
+        m_date = str(ev.get("date", ""))[:10]
+        h_id = canonical_team_id(home_c["team"]["displayName"])
+        a_id = canonical_team_id(away_c["team"]["displayName"])
+
+        # 若 football-data 已經收錄該場（含真實 HxG/AxG），無需重複打 ESPN summary API
+        if skip_keys:
+            d_obj = date.fromisoformat(m_date)
+            if any(((d_obj + timedelta(days=dt)).isoformat(), h_id, a_id) in skip_keys for dt in (-1, 0, 1)):
+                continue
+
+        # 僅為新增完場賽事抽取純技術統計（完全無視 odds/pickcenter）
+        h_stats: dict[str, Any] = {}
+        a_stats: dict[str, Any] = {}
+        try:
+            sm = json.loads(
+                _http_get_text(
+                    f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary?event={ev['id']}",
+                    timeout=6,
+                )
+            )
+            for bt in sm.get("boxscore", {}).get("teams", []):
+                tid_match = canonical_team_id(bt.get("team", {}).get("displayName", ""))
+                smap = {s["name"]: s.get("displayValue") for s in bt.get("statistics", [])}
+                if tid_match == h_id:
+                    h_stats = smap
+                elif tid_match == a_id:
+                    a_stats = smap
+        except Exception:
+            pass
+
+        records.append(
+            MatchRecord(
+                match_id=f"{league}|{m_date}|{h_id}|{a_id}",
+                league=league,
+                season="2627",
+                match_date=m_date,
+                home_team=h_id,
+                away_team=a_id,
+                home_goals=hg,
+                away_goals=ag,
+                home_xg=None,
+                away_xg=None,
+                home_shots=_parse_int(h_stats.get("totalShots")),
+                away_shots=_parse_int(a_stats.get("totalShots")),
+                home_sot=_parse_int(h_stats.get("shotsOnTarget")),
+                away_sot=_parse_int(a_stats.get("shotsOnTarget")),
+                home_corners=_parse_int(h_stats.get("wonCorners")),
+                away_corners=_parse_int(a_stats.get("wonCorners")),
+                home_fouls=_parse_int(h_stats.get("foulsCommitted")),
+                away_fouls=_parse_int(a_stats.get("foulsCommitted")),
+                home_yellow=_parse_int(h_stats.get("yellowCards")),
+                away_yellow=_parse_int(a_stats.get("yellowCards")),
+                home_red=_parse_int(h_stats.get("redCards")),
+                away_red=_parse_int(a_stats.get("redCards")),
+                home_possession=_parse_float(h_stats.get("possessionPct")),
+                away_possession=_parse_float(a_stats.get("possessionPct")),
+                source="espn",
+            )
+        )
+
+    cache_file.write_text(
+        json.dumps([asdict(r) for r in records], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return records
+
+
+def load_merged_league_history(
+    league: str,
+    cache_dir: Path = CACHE_DIR,
+    include_espn_recent: bool = True,
+    force_refresh: bool = False,
+) -> list[MatchRecord]:
+    """合併 football-data 歷史（含 26/27 真實 xG）及 ESPN 最新剛完場賽果，按日期排序並去重。"""
+    fd_recs = sync_football_data_league(league, cache_dir=cache_dir, force_refresh=force_refresh)
+    by_key: dict[tuple[str, str, str], MatchRecord] = {}
+    for r in fd_recs:
+        by_key[(r.match_date, r.home_team, r.away_team)] = r
+
+    if include_espn_recent:
+        try:
+            espn_recs = fetch_espn_recent_completed_matches(
+                league,
+                cache_dir=cache_dir,
+                force_refresh=force_refresh,
+                skip_keys=set(by_key.keys()),
+            )
+            for er in espn_recs:
+                d_obj = date.fromisoformat(er.match_date)
+                dup = False
+                for delta in (-1, 0, 1):
+                    chk = (d_obj + timedelta(days=delta)).isoformat()
+                    if (chk, er.home_team, er.away_team) in by_key:
+                        dup = True
+                        break
+                if not dup:
+                    by_key[(er.match_date, er.home_team, er.away_team)] = er
+        except Exception:
+            pass
+
+    merged = sorted(by_key.values(), key=lambda x: (x.match_date, x.home_team, x.away_team))
+    return merged
+
+
+def fetch_espn_team_roster(
+    league: str,
+    espn_team_id: str,
+    cache_dir: Path = CACHE_DIR,
+    force_refresh: bool = False,
+) -> list[PlayerSeasonStat]:
+    """採集球隊全部球員本季實戰數據（正選次數、入球、助攻、射正、撲救、傷停）。"""
+    slug = load_leagues_config()["leagues"][league]["espn_slug"]
+    cache_file = cache_dir / "espn" / "rosters" / f"{league}_{espn_team_id}.json"
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+
+    if cache_file.exists() and not force_refresh:
+        raw = json.loads(cache_file.read_text(encoding="utf-8"))
+        return [PlayerSeasonStat(**p) for p in raw]
+
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams/{espn_team_id}/roster"
+    data = json.loads(_http_get_text(url))
+    players: list[PlayerSeasonStat] = []
+    for ath in data.get("athletes", []):
+        smap: dict[str, float] = {}
+        for cat in ath.get("statistics", {}).get("splits", {}).get("categories", []):
+            for st in cat.get("stats", []):
+                if st.get("value") is not None:
+                    smap[st["name"]] = float(st["value"])
+        injs = ath.get("injuries", []) or []
+        inj_status = str(injs[0].get("status", "")) if injs else ""
+        players.append(
+            PlayerSeasonStat(
+                player_id=str(ath.get("id", "")),
+                name=str(ath.get("displayName", "")),
+                position=str(ath.get("position", {}).get("abbreviation", "M")),
+                appearances=int(smap.get("appearances", 0)),
+                sub_ins=int(smap.get("subIns", 0)),
+                goals=int(smap.get("totalGoals", 0)),
+                assists=int(smap.get("goalAssists", 0)),
+                shots=int(smap.get("totalShots", 0)),
+                shots_on_target=int(smap.get("shotsOnTarget", 0)),
+                saves=int(smap.get("saves", 0)),
+                goals_conceded=int(smap.get("goalsConceded", 0)),
+                yellow_cards=int(smap.get("yellowCards", 0)),
+                red_cards=int(smap.get("redCards", 0)),
+                injured=len(injs) > 0,
+                injury_status=inj_status,
+            )
+        )
+
+    cache_file.write_text(
+        json.dumps([asdict(p) for p in players], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return players
+
+
+def fetch_espn_team_rest_profile(
+    league: str,
+    espn_team_id: str,
+    reference_date_str: str,
+    cache_dir: Path = CACHE_DIR,
+    force_refresh: bool = False,
+) -> tuple[float | None, int]:
+    """由球隊賽程表計算距離上一場之精準休息日數，以及近 14 日作賽密度。"""
+    slug = load_leagues_config()["leagues"][league]["espn_slug"]
+    cache_file = cache_dir / "espn" / "schedules" / f"{league}_{espn_team_id}.json"
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+
+    if cache_file.exists() and not force_refresh:
+        data = json.loads(cache_file.read_text(encoding="utf-8"))
+    else:
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams/{espn_team_id}/schedule"
+        data = json.loads(_http_get_text(url))
+        cache_file.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+    ref_date = date.fromisoformat(reference_date_str[:10])
+    prior_dates: list[date] = []
+    for ev in data.get("events", []):
+        ev_date_str = str(ev.get("date", ""))[:10]
+        if not ev_date_str:
+            continue
+        ev_d = date.fromisoformat(ev_date_str)
+        if ev_d < ref_date:
+            prior_dates.append(ev_d)
+
+    if not prior_dates:
+        return (None, 0)
+    last_match = max(prior_dates)
+    rest_days = float((ref_date - last_match).days)
+    recent_14d = sum(1 for d in prior_dates if (ref_date - d).days <= 14)
+    return (rest_days, recent_14d)
+
+
+def fetch_upcoming_fixtures(
+    league: str,
+    days_ahead: int = 3,
+    enrich_details: bool = True,
+    cache_dir: Path = CACHE_DIR,
+    force_refresh: bool = False,
+) -> list[UpcomingFixture]:
+    """獲取未來數日歐洲五大聯賽賽程及官方正選／球員統計／休息日數情報包（完全不碰賠率）。"""
+    slug = load_leagues_config()["leagues"][league]["espn_slug"]
+    today = datetime.now(timezone.utc).date()
+    all_events: list[dict[str, Any]] = []
+    seen_ev_ids: set[str] = set()
+    for d_off in range(0, days_ahead + 1):
+        day_s = (today + timedelta(days=d_off)).strftime("%Y%m%d")
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day_s}"
+        try:
+            day_data = json.loads(_http_get_text(url, timeout=6))
+            for ev in day_data.get("events", []):
+                eid = str(ev.get("id", ""))
+                if eid and eid not in seen_ev_ids:
+                    seen_ev_ids.add(eid)
+                    all_events.append(ev)
+        except Exception:
+            continue
+
+    fixtures: list[UpcomingFixture] = []
+    for ev in all_events:
+        comp = (ev.get("competitions") or [{}])[0]
+        state = comp.get("status", {}).get("type", {}).get("state", "pre")
+        comps = comp.get("competitors", [])
+        home_c = next((c for c in comps if c.get("homeAway") == "home"), None)
+        away_c = next((c for c in comps if c.get("homeAway") == "away"), None)
+        if not home_c or not away_c:
+            continue
+
+        kickoff = str(ev.get("date", ""))
+        m_date = kickoff[:10]
+        h_name = home_c["team"]["displayName"]
+        a_name = away_c["team"]["displayName"]
+        h_id = canonical_team_id(h_name)
+        a_id = canonical_team_id(a_name)
+        h_espn_id = str(home_c["team"]["id"])
+        a_espn_id = str(away_c["team"]["id"])
+        venue = str(comp.get("venue", {}).get("fullName", ""))
+
+        fx = UpcomingFixture(
+            event_id=str(ev["id"]),
+            league=league,
+            kickoff_utc=kickoff,
+            match_date=m_date,
+            home_team=h_id,
+            away_team=a_id,
+            home_espn_id=h_espn_id,
+            away_espn_id=a_espn_id,
+            status=state,
+            venue=venue,
+            home_score=_parse_int(home_c.get("score")) if state != "pre" else None,
+            away_score=_parse_int(away_c.get("score")) if state != "pre" else None,
+        )
+
+        if enrich_details:
+            # 1. 官方正選名單與賽前新聞（強制丟棄 odds / pickcenter）
+            try:
+                sm_raw = json.loads(
+                    _http_get_text(
+                        f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary?event={ev['id']}"
+                    )
+                )
+                sm = sanitize_no_odds_dict(sm_raw)
+                for r_block in sm.get("rosters", []):
+                    t_cid = canonical_team_id(r_block.get("team", {}).get("displayName", ""))
+                    starters = [
+                        a["athlete"]["displayName"]
+                        for a in r_block.get("roster", [])
+                        if a.get("starter") and a.get("athlete", {}).get("displayName")
+                    ]
+                    if t_cid == h_id:
+                        fx.home_starters = starters
+                    elif t_cid == a_id:
+                        fx.away_starters = starters
+                fx.official_xi_confirmed = (len(fx.home_starters) == 11 and len(fx.away_starters) == 11)
+                for art in (sm.get("news", {}) or {}).get("articles", [])[:3]:
+                    hl = str(art.get("headline", "")).strip()
+                    if hl:
+                        fx.news_headlines.append(hl)
+            except Exception:
+                pass
+
+            # 2. 球員全季統計＋傷停名單
+            try:
+                fx.home_roster = fetch_espn_team_roster(
+                    league, h_espn_id, cache_dir=cache_dir, force_refresh=force_refresh
+                )
+                fx.away_roster = fetch_espn_team_roster(
+                    league, a_espn_id, cache_dir=cache_dir, force_refresh=force_refresh
+                )
+            except Exception:
+                pass
+
+            # 3. 精準休息日數與 14 日作賽密度
+            try:
+                fx.home_rest_days, fx.home_matches_14d = fetch_espn_team_rest_profile(
+                    league, h_espn_id, m_date, cache_dir=cache_dir, force_refresh=force_refresh
+                )
+                fx.away_rest_days, fx.away_matches_14d = fetch_espn_team_rest_profile(
+                    league, a_espn_id, m_date, cache_dir=cache_dir, force_refresh=force_refresh
+                )
+            except Exception:
+                pass
+
+        fixtures.append(fx)
+    return fixtures

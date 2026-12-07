@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0.0",
+  "leagues": {
+    "EPL": {
+      "name_zh": "英超",
+      "country_zh": "英格蘭",
+      "fd_code": "E0",
+      "espn_slug": "eng.1",
+      "default_avg_goals": 2.85,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "BUNDESLIGA": {
+      "name_zh": "德甲",
+      "country_zh": "德國",
+      "fd_code": "D1",
+      "espn_slug": "ger.1",
+      "default_avg_goals": 3.10,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "LALIGA": {
+      "name_zh": "西甲",
+      "country_zh": "西班牙",
+      "fd_code": "SP1",
+      "espn_slug": "esp.1",
+      "default_avg_goals": 2.60,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "SERIEA": {
+      "name_zh": "意甲",
+      "country_zh": "意大利",
+      "fd_code": "I1",
+      "espn_slug": "ita.1",
+      "default_avg_goals": 2.65,
+      "seasons_history": ["2425", "2526", "2627"]
+    },
+    "LIGUE1": {
+      "name_zh": "法甲",
+      "country_zh": "法國",
+      "fd_code": "F1",
+      "espn_slug": "fra.1",
+      "default_avg_goals": 2.75,
+      "seasons_history": ["2425", "2526", "2627"]
+    }
+  }
+}

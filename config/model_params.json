@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0.0",
+  "engine_name": "Argon 純足球情報與賽果預測引擎 v2（歐洲五大聯賽・100% 獨立於莊家賠率）",
+  "strict_odds_blind": true,
+  "ratings": {
+    "half_life_days": 260.0,
+    "season_decay_multiplier": 0.55,
+    "xg_blend_weight": 0.65,
+    "l2_regularization": 1.5,
+    "venue_shrinkage": 0.35,
+    "max_iterations": 45,
+    "synthetic_xg_weights": {
+      "intercept": 0.14,
+      "sot_coef": 0.215,
+      "off_target_coef": 0.042,
+      "corner_coef": 0.032
+    }
+  },
+  "intelligence": {
+    "lineup_att_sensitivity": 0.35,
+    "lineup_def_sensitivity": 0.3,
+    "gk_save_sensitivity": 0.18,
+    "max_lineup_shift": 0.22,
+    "short_rest_days_threshold": 3.5,
+    "short_rest_att_penalty": -0.055,
+    "short_rest_def_leak": 0.055,
+    "congestion_14d_threshold": 4,
+    "congestion_penalty_per_extra_match": 0.03,
+    "set_piece_weight": 0.035,
+    "finishing_regression_weight": 0.04,
+    "max_total_context_shift": 0.28
+  },
+  "simulator": {
+    "rho": -0.1,
+    "max_goals": 10,
+    "temperature_1x2": 1.0,
+    "temperature_goals": 1.0,
+    "min_lambda": 0.25,
+    "max_lambda": 4.2
+  },
+  "evolution_meta": {
+    "last_evolved_at_utc": "2026-12-07T10:13:08+00:00",
+    "oos_matches_evaluated": 608,
+    "oos_rps_before": 0.20164,
+    "oos_rps_after": 0.20062,
+    "oos_brier_1x2": 0.1921,
+    "oos_logloss_1x2": 0.97152,
+    "oos_ou25_brier": 0.23351,
+    "baseline_prior_rps": 0.23399,
+    "baseline_v1_poisson_rps": 0.21124
+  }
+}
