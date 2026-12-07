@@ -255,6 +255,78 @@ def sync_football_data_league(
     return all_records
 
 
+ALLOWED_FD_EXTRA_COLUMNS = frozenset({"Country", "League", "Season", "Date", "Time", "Home", "Away", "HG", "AG"})
+
+
+def parse_football_data_extra_csv(
+    csv_text: str,
+    league: str,
+    cutoff_year: int = 2024,
+) -> list[MatchRecord]:
+    """解析 football-data.co.uk/new/*.csv（全球額外聯賽），嚴格白名單丟棄一切 PSCH/MaxCH 等賠率欄。"""
+    records: list[MatchRecord] = []
+    reader = csv.DictReader(io.StringIO(csv_text))
+    for row in reader:
+        safe = {k: row[k] for k in ALLOWED_FD_EXTRA_COLUMNS if k in row}
+        m_date = _parse_fd_date(safe.get("Date", ""))
+        if not m_date or int(m_date[:4]) < cutoff_year:
+            continue
+        h_raw = (safe.get("Home") or "").strip()
+        a_raw = (safe.get("Away") or "").strip()
+        hg = _parse_int(safe.get("HG"))
+        ag = _parse_int(safe.get("AG"))
+        if not h_raw or not a_raw or hg is None or ag is None:
+            continue
+        h_id = canonical_team_id(h_raw)
+        a_id = canonical_team_id(a_raw)
+        raw_season = str(safe.get("Season", "")).strip()
+        season = "2627" if ("2026" in raw_season or m_date >= "2026-07-01") else "2526"
+        records.append(
+            MatchRecord(
+                match_id=f"{league}|{m_date}|{h_id}|{a_id}",
+                league=league,
+                season=season,
+                match_date=m_date,
+                home_team=h_id,
+                away_team=a_id,
+                home_goals=hg,
+                away_goals=ag,
+                source="football-data-extra",
+            )
+        )
+    return records
+
+
+def sync_football_data_extra_league(
+    league: str,
+    cache_dir: Path = CACHE_DIR,
+    force_refresh: bool = False,
+) -> list[MatchRecord]:
+    """下載並快取 football-data.co.uk/new/*.csv 全球聯賽純足球賽果（僅保留 2024 年至今，零賠率欄）。"""
+    cfg = load_leagues_config()["leagues"][league]
+    extra_code = cfg.get("fd_extra_code")
+    if not extra_code:
+        return []
+    out_dir = cache_dir / "fd_extra"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cache_file = out_dir / f"{league}.json"
+    if cache_file.exists() and not force_refresh:
+        raw_list = json.loads(cache_file.read_text(encoding="utf-8"))
+        return [MatchRecord(**item) for item in raw_list]
+
+    url = f"https://www.football-data.co.uk/new/{extra_code}.csv"
+    try:
+        csv_text = _http_get_text(url, timeout=10)
+        recs = parse_football_data_extra_csv(csv_text, league=league, cutoff_year=2024)
+        cache_file.write_text(json.dumps([asdict(r) for r in recs], ensure_ascii=False), encoding="utf-8")
+        return recs
+    except Exception:
+        if cache_file.exists():
+            raw_list = json.loads(cache_file.read_text(encoding="utf-8"))
+            return [MatchRecord(**item) for item in raw_list]
+        return []
+
+
 def fetch_espn_season_history(
     league: str,
     cache_dir: Path = CACHE_DIR,
@@ -453,10 +525,12 @@ def load_merged_league_history(
     include_espn_recent: bool = True,
     force_refresh: bool = False,
 ) -> list[MatchRecord]:
-    """合併 football-data 歷史（含 26/27 真實 xG）及 ESPN 賽季／最新剛完場賽果，按日期排序並去重。"""
+    """合併 football-data 主庫／全球額外庫及 ESPN 賽季／最新剛完場賽果，按日期排序並去重。"""
     cfg = load_leagues_config()["leagues"][league]
     if cfg.get("fd_code"):
         base_recs = sync_football_data_league(league, cache_dir=cache_dir, force_refresh=force_refresh)
+    elif cfg.get("fd_extra_code"):
+        base_recs = sync_football_data_extra_league(league, cache_dir=cache_dir, force_refresh=force_refresh)
     else:
         base_recs = fetch_espn_season_history(league, cache_dir=cache_dir, force_refresh=force_refresh)
 
@@ -487,6 +561,49 @@ def load_merged_league_history(
 
     merged = sorted(by_key.values(), key=lambda x: (x.match_date, x.home_team, x.away_team))
     return merged
+
+
+def scan_daily_global_fixtures(
+    days_ahead: int = 2,
+    tiers: tuple[str, ...] = ("core_top5", "europe_extended", "global_fd_extra", "global_espn"),
+    enrich_details: bool = True,
+    cache_dir: Path = CACHE_DIR,
+    force_refresh: bool = False,
+) -> dict[str, list[UpcomingFixture]]:
+    """並發掃描全部 36 個全球主流聯賽未來 `days_ahead` 日內未開波賽事（覆蓋馬會絕大部分每日賽程）。"""
+    from concurrent.futures import ThreadPoolExecutor
+
+    leagues_cfg = load_leagues_config()["leagues"]
+    target_leagues = [
+        lg for lg, meta in leagues_cfg.items()
+        if meta.get("tier") in tiers and meta.get("espn_slug")
+    ]
+
+    def _scan_one(lg: str) -> tuple[str, list[UpcomingFixture]]:
+        try:
+            # 先快速拉賽程清單（未開波場次）
+            raw = fetch_upcoming_fixtures(
+                lg, days_ahead=days_ahead, enrich_details=False, cache_dir=cache_dir, force_refresh=force_refresh
+            )
+            upcoming = [fx for fx in raw if fx.status != "post"]
+            if not upcoming:
+                return (lg, [])
+            if enrich_details:
+                # 僅對確有賽程嘅聯賽抓正選／球員統計／休息日數
+                full = fetch_upcoming_fixtures(
+                    lg, days_ahead=days_ahead, enrich_details=True, cache_dir=cache_dir, force_refresh=force_refresh
+                )
+                return (lg, [fx for fx in full if fx.status != "post"])
+            return (lg, upcoming)
+        except Exception:
+            return (lg, [])
+
+    results: dict[str, list[UpcomingFixture]] = {}
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for lg, fxs in pool.map(_scan_one, target_leagues):
+            if fxs:
+                results[lg] = fxs
+    return results
 
 
 def fetch_espn_team_roster(

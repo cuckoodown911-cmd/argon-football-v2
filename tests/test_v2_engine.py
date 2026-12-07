@@ -252,6 +252,19 @@ class TestV2PureFootballEngine(unittest.TestCase):
         for w in FORBIDDEN_HYPE_WORDS:
             self.assertNotIn(w, cleaned)
 
+    def test_extra_global_csv_strips_all_odds(self) -> None:
+        from football_v2.ingestion import parse_football_data_extra_csv
+
+        sample = (
+            "Country,League,Season,Date,Time,Home,Away,HG,AG,Res,PSCH,PSCD,PSCA,MaxCH\n"
+            "Japan,J1 League,2026/2027,29/11/2026,07:00,Machida,Verdy,4,1,H,1.80,3.50,4.20,1.90\n"
+        )
+        recs = parse_football_data_extra_csv(sample, league="JLEAGUE")
+        self.assertEqual(len(recs), 1)
+        self.assertEqual(recs[0].home_goals, 4)
+        self.assertEqual(recs[0].away_goals, 1)
+        self.assertEqual(recs[0].season, "2627")
+
 
 if __name__ == "__main__":
     unittest.main()

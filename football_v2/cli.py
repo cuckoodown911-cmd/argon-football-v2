@@ -77,10 +77,18 @@ def generate_upcoming_predictions(
     rating_models: dict[str, LeagueRatingModel],
     params: dict[str, Any],
     days_ahead: int = 4,
+    global_days_ahead: int = 2,
+    include_global_daily: bool = True,
     force_refresh: bool = False,
     log_to_ledger: bool = True,
 ) -> list[MatchPrediction]:
-    preds: list[MatchPrediction] = []
+    """自動產生歐洲五大聯賽（未來 5 日）＋ 全球 36 個馬會主流聯賽（未來 48 小時）全部純足球預測。"""
+    from football_v2.ingestion import scan_daily_global_fixtures
+
+    preds_by_id: dict[str, MatchPrediction] = {}
+    tomorrow = (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat()
+
+    # 1. 歐洲五大聯賽（未來 days_ahead 日）
     for lg, model in rating_models.items():
         try:
             fixtures = fetch_upcoming_fixtures(
@@ -115,11 +123,62 @@ def generate_upcoming_predictions(
                 kickoff_utc=fx.kickoff_utc,
                 news_headlines=fx.news_headlines,
             )
-            preds.append(pred)
+            preds_by_id[pred.prediction_id] = pred
             if log_to_ledger:
                 upsert_prediction_ledger(pred)
 
-    preds.sort(key=lambda p: (p.kickoff_utc, p.league, p.home_team))
+    # 2. 全球 31 個延伸馬會主流聯賽（未來 48 小時有開波嘅全部自動拉入並建立對手修正模型）
+    if include_global_daily and global_days_ahead >= 0:
+        global_fxs = scan_daily_global_fixtures(
+            days_ahead=global_days_ahead,
+            tiers=("europe_extended", "global_fd_extra", "global_espn"),
+            enrich_details=True,
+            force_refresh=force_refresh,
+        )
+        for lg, fxs in global_fxs.items():
+            try:
+                recs = load_merged_league_history(lg, include_espn_recent=False, force_refresh=force_refresh)
+                if len(recs) < 12:
+                    continue
+                model = fit_league_ratings(
+                    recs, league=lg, as_of_date=tomorrow, ratings_cfg=params["ratings"], current_season="2627"
+                )
+            except Exception:
+                continue
+            for fx in fxs:
+                if fx.status == "post":
+                    continue
+                if fx.home_team not in model.teams and fx.away_team not in model.teams:
+                    continue
+                intel = build_match_intelligence(
+                    home_profile=model.get_team(fx.home_team),
+                    away_profile=model.get_team(fx.away_team),
+                    league_avg_corners=model.league_avg_corners,
+                    intel_cfg=params["intelligence"],
+                    home_roster=fx.home_roster,
+                    away_roster=fx.away_roster,
+                    home_starters=fx.home_starters,
+                    away_starters=fx.away_starters,
+                    home_rest_days=fx.home_rest_days,
+                    away_rest_days=fx.away_rest_days,
+                    home_matches_14d=fx.home_matches_14d,
+                    away_matches_14d=fx.away_matches_14d,
+                )
+                pred = predict_match_pure_football(
+                    rating_model=model,
+                    home_team=fx.home_team,
+                    away_team=fx.away_team,
+                    match_date=fx.match_date,
+                    sim_cfg=params["simulator"],
+                    intel=intel,
+                    kickoff_utc=fx.kickoff_utc,
+                    news_headlines=fx.news_headlines,
+                )
+                preds_by_id[pred.prediction_id] = pred
+                if log_to_ledger:
+                    upsert_prediction_ledger(pred)
+
+    preds = sorted(preds_by_id.values(), key=lambda p: (p.kickoff_utc, p.league, p.home_team))
     return preds
 
 

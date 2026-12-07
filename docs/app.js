@@ -113,6 +113,7 @@
 
     renderMastheadAndKpis();
     populateTeamSelectors();
+    renderPredictionLeaguePills();
     renderPredictions();
     renderRatings();
     renderEvolution();
@@ -143,7 +144,7 @@
       `嚴格樣本外測試 ${evolution.matches_evaluated} 場（命中率 ${evolution.accuracy_1x2_pct}%）`;
 
     document.getElementById("kpi-upcoming").textContent = `${predictions.length} 場`;
-    document.getElementById("kpi-teams").textContent = `25 聯賽／${ratings.length} 隊`;
+    document.getElementById("kpi-teams").textContent = `36 聯賽／${ratings.length} 強`;
     const ep = meta.evolved_params;
     document.getElementById("kpi-params-short").textContent =
       `半衰期 ${ep.half_life_days} 日 ｜ xG 權重 ${ep.xg_blend_weight} ｜ L2 ${ep.l2_regularization}`;
@@ -421,6 +422,34 @@
         }
       })
       .join("");
+  }
+
+  function renderPredictionLeaguePills() {
+    const wrap = document.getElementById("pred-league-filters");
+    if (!wrap || !STATE.data) return;
+    const counts = {};
+    const names = {};
+    for (const p of STATE.data.predictions || []) {
+      counts[p.league] = (counts[p.league] || 0) + 1;
+      names[p.league] = p.league_zh || p.league;
+    }
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const total = (STATE.data.predictions || []).length;
+    const pills = [
+      `<button class="pill-btn ${STATE.predLeague === "ALL" ? "active" : ""}" data-league="ALL">全部全球賽程 (${total})</button>`,
+      ...sorted.map(
+        ([lg, cnt]) =>
+          `<button class="pill-btn ${STATE.predLeague === lg ? "active" : ""}" data-league="${escHtml(lg)}">${escHtml(names[lg])} (${cnt})</button>`
+      ),
+    ];
+    wrap.innerHTML = pills.join("");
+    wrap.querySelectorAll(".pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.predLeague = btn.dataset.league;
+        renderPredictionLeaguePills();
+        renderPredictions();
+      });
+    });
   }
 
   function renderPredictions() {
