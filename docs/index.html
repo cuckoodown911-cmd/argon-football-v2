@@ -8,14 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2.4" />
+  <link rel="stylesheet" href="./styles.css?v=2.5" />
 </head>
 <body>
   <header class="masthead">
     <div class="container">
       <div class="masthead-top">
         <div class="brand-group">
-          <h1>Argon 純足球情報與預測站 v2.4</h1>
+          <h1>Argon 純足球情報與預測站 v2.5</h1>
           <p class="brand-sub">每日自動匯入全球 36 大馬會主流聯賽賽程｜100% 賠率盲測 × 跨季防污染 × 24/7 自由問答</p>
         </div>
         <div class="masthead-meta">
@@ -47,13 +47,13 @@
         <div class="kpi-note" id="kpi-matches-oos">樣本外測試場數載入中…</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">未來 5 日已鎖定預測場次</div>
+        <div class="kpi-label">未來已鎖定全球預測場次</div>
         <div class="kpi-value mono" id="kpi-upcoming">—</div>
         <div class="kpi-note">所有預測均帶開波前 UTC 時間戳鎖定</div>
       </div>
       <div class="kpi-box">
         <div class="kpi-label">已接入自動化聯賽／核心隊伍</div>
-        <div class="kpi-value mono" id="kpi-teams">25 聯賽</div>
+        <div class="kpi-value mono" id="kpi-teams">36 聯賽</div>
         <div class="kpi-note" id="kpi-params-short">半衰期／xG 權重載入中…</div>
       </div>
     </section>
@@ -65,7 +65,7 @@
         <aside class="surface-card" aria-labelledby="req-form-title">
           <h2 id="req-form-title" class="section-heading">分析請求與自由問答</h2>
           <p class="section-desc">
-            可揀 25 大聯賽即算、輸入全球任何賽事，或者直接切換「自由問問題」用粵語問任何球賽、陣容、戰術或盤口疑問。
+            可揀 36 大聯賽即算、輸入全球任何賽事，或者直接切換「自由問問題」用粵語問任何球賽、陣容、戰術或盤口疑問。
           </p>
 
           <!-- 私人直連設定（只存於你與朋友本機瀏覽器 localStorage，絕唔上傳公開） -->
@@ -78,7 +78,7 @@
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-save-token" style="white-space:nowrap;">儲存</button>
               </div>
               <p class="helper-note" style="margin-top:6px;">
-                儲存後，你同你朋友送出請求或追問留言都**唔使跳轉去 GitHub**，直接喺呢頁送出兼自動倒數刷新睇回覆。
+                儲存後，你同你朋友送出請求或追問留言都唔使跳轉去 GitHub，直接喺呢頁送出兼自動倒數刷新睇回覆。
               </p>
             </div>
           </details>
@@ -88,7 +88,7 @@
               <label class="field-label">互動模式</label>
               <div class="filter-pills" id="scope-mode-switch">
                 <button type="button" class="pill-btn active" data-scope="top5">歐洲五大聯賽</button>
-                <button type="button" class="pill-btn" data-scope="global">全球 20+ 聯賽</button>
+                <button type="button" class="pill-btn" data-scope="global">全球 36 聯賽</button>
                 <button type="button" class="pill-btn" data-scope="free_qa">自由問問題</button>
               </div>
             </div>
@@ -146,16 +146,27 @@
                       <option value="SERIEB">意乙（Serie B）</option>
                       <option value="LIGUE2">法乙（Ligue 2）</option>
                     </optgroup>
-                    <optgroup label="洲際盃賽與全球聯賽（ESPN 實時賽績＋陣容）">
+                    <optgroup label="洲際盃賽與全球主流聯賽">
                       <option value="UCL">歐聯（UEFA Champions League）</option>
                       <option value="UEL">歐霸（UEFA Europa League）</option>
+                      <option value="UECL">歐協聯（UEFA Conference League）</option>
                       <option value="ACL">亞冠（AFC Champions League）</option>
                       <option value="JLEAGUE">日職（J1 League）</option>
                       <option value="ALEAGUE">澳職（A-League）</option>
+                      <option value="SAUDI">沙特聯（Saudi Pro League）</option>
+                      <option value="CHINA">中超（Chinese Super League）</option>
                       <option value="MLS">美職（MLS）</option>
                       <option value="LIGAMX">墨超（Liga MX）</option>
                       <option value="BRASILEIRAO">巴甲（Brasileirão）</option>
-                      <option value="SAUDI">沙特聯（Saudi Pro League）</option>
+                      <option value="ARGENTINA">阿甲（Argentine Primera）</option>
+                      <option value="AUSTRIA">奧超（Austrian Bundesliga）</option>
+                      <option value="DENMARK">丹超（Danish Superliga）</option>
+                      <option value="NORWAY">挪超（Eliteserien）</option>
+                      <option value="SWEDEN">瑞超（Allsvenskan）</option>
+                      <option value="SWITZERLAND">瑞士超（Swiss Super League）</option>
+                      <option value="FINLAND">芬超（Veikkausliiga）</option>
+                      <option value="LEAGUE1">英甲（League One）</option>
+                      <option value="LEAGUE2">英乙（League Two）</option>
                     </optgroup>
                     <optgroup label="其他任意聯賽（如泰超、港超、韓職）">
                       <option value="CUSTOM_OTHER">其他聯賽（自由輸入聯賽名）</option>
@@ -378,6 +389,6 @@
     <span>所有分析僅供足球數據研究參考。</span>
   </footer>
 
-  <script src="./app.js?v=2.4"></script>
+  <script src="./app.js?v=2.5"></script>
 </body>
 </html>

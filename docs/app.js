@@ -557,7 +557,9 @@
             <div class="match-actions">
               <span style="font-size:0.78rem;color:var(--ink-muted);">戰力差 ${(p.home_power_index - p.away_power_index >= 0 ? "+" : "")}${(p.home_power_index - p.away_power_index).toFixed(3)}</span>
               <button type="button" class="btn btn-secondary btn-sm btn-prefill-req"
-                data-lg="${escHtml(p.league)}" data-h="${escHtml(p.home_team)}" data-a="${escHtml(p.away_team)}">
+                data-lg="${escHtml(p.league)}" data-lg-zh="${escHtml(p.league_zh)}"
+                data-h="${escHtml(p.home_team)}" data-h-zh="${escHtml(p.home_name_zh)}"
+                data-a="${escHtml(p.away_team)}" data-a-zh="${escHtml(p.away_name_zh)}">
                 要求刷新此場正選分析 →
               </button>
             </div>
@@ -903,21 +905,74 @@
       renderPredictions();
     });
 
-    /* 賽程卡片按鈕事件代理（一鍵預填請求 + 可選馬會派彩試算） */
+    /* 賽程卡片按鈕事件代理（支援全部 36 聯賽：直連模式一撳即自動送出，未啟用則預填並提示撳送出） */
     document.getElementById("predictions-grid").addEventListener("click", (e) => {
       const preBtn = e.target.closest(".btn-prefill-req");
       if (preBtn) {
+        const lg = preBtn.dataset.lg || "";
+        const lgZh = preBtn.dataset.lgZh || lg;
+        const hId = preBtn.dataset.h || "";
+        const aId = preBtn.dataset.a || "";
+        const hZh = preBtn.dataset.hZh || hId;
+        const aZh = preBtn.dataset.aZh || aId;
+        const top5Set = new Set(["EPL", "BUNDESLIGA", "LALIGA", "SERIEA", "LIGUE1"]);
+
         document.getElementById("tab-btn-hub").click();
         actSel.value = "match";
         matchBox.style.display = "block";
-        const lgSel = document.getElementById("req-league");
-        lgSel.value = preBtn.dataset.lg;
-        lgSel.dispatchEvent(new Event("change"));
-        document.getElementById("req-home").value = preBtn.dataset.h;
-        document.getElementById("req-away").value = preBtn.dataset.a;
-        updateInstantPreview();
+
+        if (top5Set.has(lg)) {
+          const top5Pill = document.querySelector('#scope-mode-switch [data-scope="top5"]');
+          if (top5Pill) top5Pill.click();
+          const lgSel = document.getElementById("req-league");
+          lgSel.value = lg;
+          lgSel.dispatchEvent(new Event("change"));
+          document.getElementById("req-home").value = hId;
+          document.getElementById("req-away").value = aId;
+          updateInstantPreview();
+        } else {
+          const globalPill = document.querySelector('#scope-mode-switch [data-scope="global"]');
+          if (globalPill) globalPill.click();
+          const globalSel = document.getElementById("req-global-league");
+          const hasOpt = Array.from(globalSel.options).some((o) => o.value === lg);
+          if (hasOpt) {
+            globalSel.value = lg;
+          } else {
+            globalSel.value = "CUSTOM_OTHER";
+            const otherInp = document.getElementById("req-custom-league");
+            if (otherInp) otherInp.value = lgZh;
+          }
+          globalSel.dispatchEvent(new Event("change"));
+          document.getElementById("req-custom-home").value = hZh;
+          document.getElementById("req-custom-away").value = aZh;
+        }
+
         document.getElementById("req-notes").value = "請刷新官方 22 人正選名單與最新傷停體能分析。";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        const submitBtn = document.getElementById("btn-submit-request");
+        const banner = document.getElementById("submit-feedback-banner");
+        const form = document.getElementById("analysis-request-form");
+
+        if (getDirectToken()) {
+          if (banner) {
+            banner.style.display = "block";
+            banner.textContent = `正自動為你送出【${lgZh}】${hZh} vs ${aZh} 嘅正選刷新請求…`;
+          }
+          if (form) {
+            form.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (typeof form.requestSubmit === "function") form.requestSubmit();
+            else submitBtn.click();
+          }
+        } else {
+          if (banner) {
+            banner.style.display = "block";
+            banner.textContent = `已幫你自動填好【${lgZh}】${hZh} vs ${aZh}！請點擊上方綠色「送出分析請求／提問」按鈕確認送出（若先喺最上方啟用「私人直連模式」，以後一撳即自動背景刷新）。`;
+          }
+          if (submitBtn) {
+            submitBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+            submitBtn.focus();
+          }
+        }
         return;
       }
 
