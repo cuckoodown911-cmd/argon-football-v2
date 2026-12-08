@@ -355,3 +355,124 @@ def fit_league_ratings(
         teams=profiles,
         matches_used=len(usable),
     )
+
+
+# 純足球結構性聯賽強度系數（僅作洲際盃跨聯賽攻守尺度對齊，100% 唔含任何莊家賠率）
+# 數值代表該聯賽平均隊伍相對於歐洲五大聯賽平均水準之攻守綜合尺度
+LEAGUE_STRENGTH_SCALE: dict[str, float] = {
+    "EPL": 1.06,
+    "LALIGA": 1.01,
+    "BUNDESLIGA": 1.00,
+    "SERIEA": 1.00,
+    "LIGUE1": 0.96,
+    "LIGA_PORTUGAL": 0.87,
+    "EREDIVISIE": 0.86,
+    "BELGIUM": 0.84,
+    "TURKEY": 0.83,
+    "CHAMPIONSHIP": 0.82,
+    "SCOTLAND": 0.80,
+    "GREECE": 0.80,
+    "AUSTRIA": 0.79,
+    "SWITZERLAND": 0.79,
+    "DENMARK": 0.78,
+    "NORWAY": 0.77,
+    "SWEDEN": 0.76,
+    "SAUDI": 0.90,
+    "JLEAGUE": 0.84,
+    "CHINA": 0.76,
+    "ALEAGUE": 0.74,
+}
+
+
+def blend_continental_with_domestic_ratings(
+    cup_model: LeagueRatingModel,
+    domestic_models: dict[str, LeagueRatingModel],
+    prior_matches: float = 12.0,
+) -> LeagueRatingModel:
+    """將洲際盃（歐聯／歐霸／歐協聯／亞冠）小樣本評分與各隊本國聯賽大樣本（含真實 xG）評分融合。
+
+    權重公式：`w_cup = eff_cup / (eff_cup + prior_matches)`
+    - 例：歐聯只踢 5 場時，`w_cup ≈ 5 / 17 ≈ 29%`，本國聯賽 50–90 場大樣本佔 ~71%，徹底避免小樣本極端波動。
+    - 同時繼承本國聯賽之真實 `finishing_luck_delta` 與角球威脅，取代洲際盃空白統計。
+    """
+    is_afc = cup_model.league == "ACL"
+    ref_scale = 0.84 if is_afc else 0.98
+
+    # 建立 team_id -> (league_code, TeamRatingProfile) 快速索引
+    dom_index: dict[str, tuple[str, TeamRatingProfile]] = {}
+    for lg_code, dmod in domestic_models.items():
+        if lg_code in ("UCL", "UEL", "UECL", "ACL"):
+            continue
+        for tid, prof in dmod.teams.items():
+            # 若同隊跨聯賽出現，取有效場數較多者
+            prev = dom_index.get(tid)
+            if prev is None or prof.effective_matches > prev[1].effective_matches:
+                dom_index[tid] = (lg_code, prof)
+
+    blended_teams: dict[str, TeamRatingProfile] = {}
+    all_tids = set(cup_model.teams.keys())
+    for tid in all_tids:
+        cprof = cup_model.teams[tid]
+        dom_hit = dom_index.get(tid)
+        if dom_hit is None or dom_hit[1].effective_matches < 5.0:
+            blended_teams[tid] = cprof
+            continue
+
+        dom_lg, dprof = dom_hit
+        lg_scale = LEAGUE_STRENGTH_SCALE.get(dom_lg, ref_scale)
+        # 轉為相對於該洲際盃基準之攻守縮放（強聯賽進攻上調、失球下調）
+        rel = max(0.75, min(1.25, lg_scale / ref_scale))
+        d_att = dprof.attack * rel
+        d_def = dprof.defense / rel
+        d_hatt = dprof.home_attack * rel
+        d_aatt = dprof.away_attack * rel
+        d_hdef = dprof.home_defense / rel
+        d_adef = dprof.away_defense / rel
+
+        w_cup = cprof.effective_matches / max(1e-9, cprof.effective_matches + prior_matches)
+        w_dom = 1.0 - w_cup
+
+        def _geo(a: float, b: float) -> float:
+            return math.exp(w_cup * math.log(max(0.2, a)) + w_dom * math.log(max(0.2, b)))
+
+        b_att = _geo(cprof.attack, d_att)
+        b_def = _geo(cprof.defense, d_def)
+        b_hatt = _geo(cprof.home_attack, d_hatt)
+        b_aatt = _geo(cprof.away_attack, d_aatt)
+        b_hdef = _geo(cprof.home_defense, d_hdef)
+        b_adef = _geo(cprof.away_defense, d_adef)
+
+        # 若盃賽無把握力／角球數據，直接沿用本國聯賽真實 xG 檔案
+        luck = dprof.finishing_luck_delta if abs(cprof.finishing_luck_delta) < 1e-6 else (
+            w_cup * cprof.finishing_luck_delta + w_dom * dprof.finishing_luck_delta
+        )
+        blended_teams[tid] = TeamRatingProfile(
+            team_id=tid,
+            attack=round(b_att, 4),
+            defense=round(b_def, 4),
+            home_attack=round(b_hatt, 4),
+            away_attack=round(b_aatt, 4),
+            home_defense=round(b_hdef, 4),
+            away_defense=round(b_adef, 4),
+            power_index=round(math.log(b_att / max(1e-9, b_def)), 4),
+            effective_matches=round(cprof.effective_matches + 0.5 * dprof.effective_matches, 2),
+            recent_xg_for=round(w_cup * cprof.recent_xg_for + w_dom * dprof.recent_xg_for, 3),
+            recent_xg_against=round(w_cup * cprof.recent_xg_against + w_dom * dprof.recent_xg_against, 3),
+            recent_goals_for=round(w_cup * cprof.recent_goals_for + w_dom * dprof.recent_goals_for, 3),
+            recent_goals_against=round(w_cup * cprof.recent_goals_against + w_dom * dprof.recent_goals_against, 3),
+            finishing_luck_delta=round(luck, 3),
+            corners_for_avg=round(dprof.corners_for_avg, 2),
+            corners_against_avg=round(dprof.corners_against_avg, 2),
+            sot_ratio=round(w_cup * cprof.sot_ratio + w_dom * dprof.sot_ratio, 3),
+        )
+
+    return LeagueRatingModel(
+        league=cup_model.league,
+        as_of_date=cup_model.as_of_date,
+        base_away_rate=cup_model.base_away_rate,
+        home_advantage=cup_model.home_advantage,
+        league_avg_corners=cup_model.league_avg_corners,
+        teams=blended_teams,
+        matches_used=cup_model.matches_used,
+    )
+

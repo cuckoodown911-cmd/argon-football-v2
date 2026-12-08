@@ -36,7 +36,11 @@ from football_v2.ingestion import (
 )
 from football_v2.intelligence import build_match_intelligence
 from football_v2.predictor import MatchPrediction, predict_match_pure_football
-from football_v2.ratings import LeagueRatingModel, fit_league_ratings
+from football_v2.ratings import (
+    LeagueRatingModel,
+    blend_continental_with_domestic_ratings,
+    fit_league_ratings,
+)
 from football_v2.sheets_sync import sync_all_to_google_sheets
 from football_v2.team_names import team_display_zh
 
@@ -143,6 +147,8 @@ def generate_upcoming_predictions(
                 model = fit_league_ratings(
                     recs, league=lg, as_of_date=tomorrow, ratings_cfg=params["ratings"], current_season="2627"
                 )
+                if lg in ("UCL", "UEL", "UECL", "ACL"):
+                    model = blend_continental_with_domestic_ratings(model, rating_models, prior_matches=12.0)
             except Exception:
                 continue
             for fx in fxs:
