@@ -1,8 +1,8 @@
 {
   "meta": {
     "engine_name": "Argon 純足球情報與賽果預測引擎 v2（歐洲五大聯賽・100% 獨立於莊家賠率）",
-    "updated_at_hkt": "2026-12-09 10:20 HKT",
-    "updated_at_utc": "2026-12-09T02:20:34+00:00",
+    "updated_at_hkt": "2026-12-09 21:21 HKT",
+    "updated_at_utc": "2026-12-09T13:21:01+00:00",
     "strict_odds_blind": true,
     "repo": "cuckoodown911-cmd/argon-football-v2",
     "repo_url": "https://github.com/cuckoodown911-cmd/argon-football-v2",
@@ -121,6 +121,20 @@
     }
   },
   "posts": [
+    {
+      "id": "post-20261209132101",
+      "published_at_hkt": "2026-12-09 21:21 HKT",
+      "published_at_utc": "2026-12-09T13:21:01+00:00",
+      "category": "全面刷新",
+      "title": "五大聯賽全線情報刷新（125 場最新預測）",
+      "summary_zh": "已更新未來 5 日共 125 場歐洲五大聯賽純足球預測與 100 隊對手修正戰力榜。",
+      "body_markdown": "### 五大聯賽純足球情報已全面刷新\n\n- 已補齊最新完場賽果（新核銷 `0` 場），並更新未來 5 日共 **`125`** 場五大聯賽預測。\n\n#### 焦點場次速覽\n- **[歐聯] 貝迪斯 vs 科木**（`2026-12-09`）：預期 `1.75:1.97`｜主 `34.0%` / 和 `23.1%` / 客 `42.9%`\n- **[歐聯] slovan_bratislava vs shakhtar_donetsk**（`2026-12-09`）：預期 `0.51:1.45`｜主 `11.8%` / 和 `28.6%` / 客 `59.5%`\n- **[意乙] 維羅納 vs us_avellino**（`2026-12-09`）：預期 `1.94:0.98`｜主 `58.8%` / 和 `23.7%` / 客 `17.5%`\n- **[西甲] 華歷簡奴 vs 畢爾包**（`2026-12-09`）：預期 `1.50:1.32`｜主 `40.5%` / 和 `27.4%` / 客 `32.2%`\n- **[意乙] arezzo vs cesena**（`2026-12-09`）：預期 `0.99:1.39`｜主 `25.5%` / 和 `29.6%` / 客 `44.9%`\n- **[意乙] catanzaro vs virtus_entella**（`2026-12-09`）：預期 `1.41:1.18`｜主 `41.1%` / 和 `28.8%` / 客 `30.1%`\n- **[意乙] 安玻里 vs sudtirol**（`2026-12-09`）：預期 `1.36:1.28`｜主 `37.4%` / 和 `28.6%` / 客 `34.0%`\n- **[意乙] palermo vs 克雷莫納**（`2026-12-09`）：預期 `1.78:1.18`｜主 `50.3%` / 和 `25.5%` / 客 `24.2%`",
+      "tags": [
+        "五大聯賽",
+        "情報更新"
+      ],
+      "source_issue_number": null
+    },
     {
       "id": "post-20261209022034",
       "published_at_hkt": "2026-12-09 10:20 HKT",
@@ -543,9 +557,9 @@
         "死球相剋：客隊場均角球 6.0 次具死球威脅（主場均失 5.5 角）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 01:45 HKT"
@@ -865,9 +879,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 01:45 HKT"
@@ -1518,9 +1532,9 @@
         "死球相剋：客隊場均角球 6.0 次具死球威脅（主場均失 6.1 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-10 03:00 HKT"
@@ -5095,9 +5109,9 @@
         "死球相剋：客隊場均角球 6.5 次具死球威脅（主場均失 4.6 角）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 04:00 HKT"
@@ -5417,9 +5431,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 04:00 HKT"
@@ -5739,9 +5753,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 04:00 HKT"
@@ -6063,9 +6077,9 @@
         "死球相剋：主隊場均角球 6.0 次壓制客隊防守（客場均失 4.8 角）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 04:00 HKT"
@@ -6388,9 +6402,9 @@
         "死球相剋：主隊場均角球 7.2 次壓制客隊防守（客場均失 4.8 角）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 04:00 HKT"
@@ -6710,9 +6724,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 04:00 HKT"
@@ -7036,9 +7050,9 @@
         "死球相剋：客隊場均角球 5.0 次具死球威脅（主場均失 5.8 角）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Rodri reminds Man City what they lost in Barcelona's Champions League win",
-        "Who has the most Champions League goals, assists all time?"
+        "Klinsmann: Every game is a step closer for Pochettino at Manchester United",
+        "Mourinho addresses Man City title controversy with playful comment",
+        "For Manchester United, Premier League survival trumps European nights"
       ],
       "league_zh": "歐聯",
       "kickoff_hkt": "12-10 04:00 HKT"
@@ -20587,9 +20601,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'",
         "A-League Men Stocks: Melbourne bracing for Man City cheating repercussions",
-        "A-League, Melbourne City executive Simon Pearce at the centre of Premier League rort",
-        "Australian Championship Stocks: Who shone in the group stage?"
+        "A-League, Melbourne City executive Simon Pearce at the centre of Premier League rort"
       ],
       "league_zh": "澳職",
       "kickoff_hkt": "12-11 16:40 HKT"
@@ -20909,9 +20923,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'",
         "A-League Men Stocks: Melbourne bracing for Man City cheating repercussions",
-        "A-League, Melbourne City executive Simon Pearce at the centre of Premier League rort",
-        "Australian Championship Stocks: Who shone in the group stage?"
+        "A-League, Melbourne City executive Simon Pearce at the centre of Premier League rort"
       ],
       "league_zh": "澳職",
       "kickoff_hkt": "12-11 18:45 HKT"
@@ -24138,9 +24152,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.65/場）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-12 03:30 HKT"
@@ -24785,9 +24799,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-12 03:45 HKT"
@@ -25111,9 +25125,9 @@
         "死球相剋：客隊場均角球 7.9 次具死球威脅（主場均失 4.5 角）"
       ],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-12 03:45 HKT"
@@ -25760,9 +25774,9 @@
         "客隊把握力雷達：近期入球遠高於 xG（存在回落風險）（差值 +0.61/場）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-12 04:00 HKT"
@@ -26404,9 +26418,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'",
         "A-League Men Stocks: Melbourne bracing for Man City cheating repercussions",
-        "A-League, Melbourne City executive Simon Pearce at the centre of Premier League rort",
-        "Australian Championship Stocks: Who shone in the group stage?"
+        "A-League, Melbourne City executive Simon Pearce at the centre of Premier League rort"
       ],
       "league_zh": "澳職",
       "kickoff_hkt": "12-12 12:00 HKT"
@@ -26726,9 +26740,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-12 21:00 HKT"
@@ -27052,9 +27066,9 @@
         "死球相剋：客隊場均角球 4.4 次具死球威脅（主場均失 7.3 角）"
       ],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-12 22:00 HKT"
@@ -27374,9 +27388,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-12 22:30 HKT"
@@ -27699,9 +27713,9 @@
         "客隊把握力雷達：近期入球遠高於 xG（存在回落風險）（差值 +0.50/場）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-12 22:30 HKT"
@@ -28021,9 +28035,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-12 22:30 HKT"
@@ -28347,9 +28361,9 @@
         "死球相剋：主隊場均角球 5.8 次壓制客隊防守（客場均失 5.6 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-12 22:30 HKT"
@@ -28669,9 +28683,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-12 23:00 HKT"
@@ -28991,9 +29005,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-12 23:00 HKT"
@@ -29315,9 +29329,9 @@
         "主隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.34/場）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-12 23:00 HKT"
@@ -29640,9 +29654,9 @@
         "死球相剋：主隊場均角球 6.3 次壓制客隊防守（客場均失 6.1 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-12 23:15 HKT"
@@ -29962,9 +29976,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-13 00:15 HKT"
@@ -30287,9 +30301,9 @@
         "死球相剋：主隊場均角球 5.2 次壓制客隊防守（客場均失 6.0 角）"
       ],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-13 01:00 HKT"
@@ -30611,9 +30625,9 @@
         "死球相剋：客隊場均角球 6.4 次具死球威脅（主場均失 6.8 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-13 01:30 HKT"
@@ -30935,9 +30949,9 @@
         "客隊把握力雷達：近期入球遠高於 xG（存在回落風險）（差值 +0.30/場）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-13 01:30 HKT"
@@ -31259,9 +31273,9 @@
         "客隊把握力雷達：近期入球遠高於 xG（存在回落風險）（差值 +0.72/場）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-13 01:30 HKT"
@@ -31581,9 +31595,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-13 03:45 HKT"
@@ -31906,9 +31920,9 @@
         "死球相剋：客隊場均角球 5.6 次具死球威脅（主場均失 6.0 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-13 03:45 HKT"
@@ -32230,9 +32244,9 @@
         "主隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.42/場）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-13 03:45 HKT"
@@ -32555,9 +32569,9 @@
         "死球相剋：客隊場均角球 6.0 次具死球威脅（主場均失 4.6 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-13 03:45 HKT"
@@ -32877,9 +32891,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-13 03:45 HKT"
@@ -33202,9 +33216,9 @@
         "死球相剋：主隊場均角球 5.5 次壓制客隊防守（客場均失 8.1 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-13 04:00 HKT"
@@ -33527,9 +33541,9 @@
         "客隊把握力雷達：近期入球遠高於 xG（存在回落風險）（差值 +0.37/場）"
       ],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-13 19:30 HKT"
@@ -33851,9 +33865,9 @@
         "死球相剋：主隊場均角球 5.8 次壓制客隊防守（客場均失 6.0 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-13 21:00 HKT"
@@ -34176,9 +34190,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.57/場）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-13 22:00 HKT"
@@ -34501,9 +34515,9 @@
         "死球相剋：主隊場均角球 4.7 次壓制客隊防守（客場均失 6.5 角）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-13 22:00 HKT"
@@ -34826,9 +34840,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.67/場）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-13 22:00 HKT"
@@ -35150,9 +35164,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.48/場）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-13 22:00 HKT"
@@ -35474,9 +35488,9 @@
         "死球相剋：主隊場均角球 5.5 次壓制客隊防守（客場均失 5.3 角）"
       ],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-13 22:00 HKT"
@@ -35796,9 +35810,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-13 22:30 HKT"
@@ -36121,9 +36135,9 @@
         "死球相剋：客隊場均角球 6.0 次具死球威脅（主場均失 5.8 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-13 23:15 HKT"
@@ -36443,9 +36457,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-14 00:15 HKT"
@@ -36769,9 +36783,9 @@
         "死球相剋：客隊場均角球 7.3 次具死球威脅（主場均失 5.3 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-14 00:30 HKT"
@@ -37093,9 +37107,9 @@
         "主隊把握力雷達：近期入球遠高於 xG（存在回落風險）（差值 +0.47/場）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-14 00:30 HKT"
@@ -37417,9 +37431,9 @@
         "死球相剋：客隊場均角球 5.5 次具死球威脅（主場均失 7.6 角）"
       ],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-14 01:00 HKT"
@@ -37741,9 +37755,9 @@
         "死球相剋：主隊場均角球 6.0 次壓制客隊防守（客場均失 5.5 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-14 01:30 HKT"
@@ -38066,9 +38080,9 @@
         "死球相剋：客隊場均角球 7.8 次具死球威脅（主場均失 6.1 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
-        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
-        "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest"
+        "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby"
       ],
       "league_zh": "德甲",
       "kickoff_hkt": "12-14 02:30 HKT"
@@ -38391,9 +38405,9 @@
         "死球相剋：客隊場均角球 5.7 次具死球威脅（主場均失 8.3 角）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-14 03:00 HKT"
@@ -38713,9 +38727,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Paris Saint-Germain beat Toulouse for 10th straight Ligue 1 win",
-        "Luis Enrique reveals he has 'already finished' GTA VI",
-        "January transfer window preview: What do Europe's big clubs need?"
+        "Luis Enrique reveals he has 'already finished' GTA VI"
       ],
       "league_zh": "法甲",
       "kickoff_hkt": "12-14 03:45 HKT"
@@ -39039,9 +39053,9 @@
         "死球相剋：主隊場均角球 6.7 次壓制客隊防守（客場均失 4.1 角）"
       ],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-14 03:45 HKT"
@@ -39363,9 +39377,9 @@
         "死球相剋：主隊場均角球 6.5 次壓制客隊防守（客場均失 6.1 角）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-14 04:00 HKT"
@@ -39685,9 +39699,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-15 01:30 HKT"
@@ -40010,9 +40024,9 @@
         "死球相剋：主隊場均角球 7.3 次壓制客隊防守（客場均失 4.6 角）"
       ],
       "news_headlines": [
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina",
-        "Jashari's overhead strike seals 5th straight Serie A win for AC Milan",
-        "Scott McTominay misses penalty as Napoli beaten at home by Lecce"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
       ],
       "league_zh": "意甲",
       "kickoff_hkt": "12-15 03:45 HKT"
@@ -40334,9 +40348,9 @@
         "死球相剋：客隊場均角球 6.9 次具死球威脅（主場均失 6.0 角）"
       ],
       "news_headlines": [
-        "For Manchester United, Premier League survival trumps European nights",
-        "Man City's Enzo Fernández: If I score against Chelsea, I won't celebrate",
-        "Transfer rumors, news: Man United, Chelsea keen on Como's Martin Baturina"
+        "Transfer rumors, news: Man United, Liverpool eye Spurs left back Destiny Udogie",
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
+        "Melbourne City refuse to be distracted by Manchester City saga: 'Business as usual'"
       ],
       "league_zh": "英超",
       "kickoff_hkt": "12-15 04:00 HKT"
@@ -40658,9 +40672,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.34/場）"
       ],
       "news_headlines": [
+        "Ranking 10 of Europe's top teams by depth: Who is No. 1 for each position?",
         "Real Madrid president Florentino Pérez ruptures Achilles, undergoes surgery",
-        "Sevilla vs. Málaga - Game Highlights",
-        "Real Betis wins 6-5 thriller over Atlético Madrid"
+        "Sevilla vs. Málaga - Game Highlights"
       ],
       "league_zh": "西甲",
       "kickoff_hkt": "12-15 04:00 HKT"
@@ -42971,7 +42985,7 @@
   "ledger": [
     {
       "prediction_id": "SERIEA|2026-12-14|juventus|monza",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -43035,7 +43049,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-14|atalanta|genoa",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -43096,7 +43110,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-14|espanol|celta",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -43159,7 +43173,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-14|hull|tottenham",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -43222,7 +43236,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-13|parma|fiorentina",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -43285,7 +43299,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-13|napoli|milan",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -43350,7 +43364,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-13|lazio|roma",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -43414,7 +43428,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-13|inter|torino",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -43477,7 +43491,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-13|rennes|monaco",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -43538,7 +43552,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-13|lyon|marseille",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -43599,7 +43613,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-13|lorient|lille",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -43662,7 +43676,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-13|sociedad|getafe",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -43725,7 +43739,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-13|real_madrid|osasuna",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -43788,7 +43802,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-13|la_coruna|ath_bilbao",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -43852,7 +43866,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-13|ath_madrid|valencia",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -43915,7 +43929,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-13|sunderland|nottm_forest",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -43979,7 +43993,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-13|crystal_palace|man_united",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -44043,7 +44057,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-13|coventry|aston_villa",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -44106,7 +44120,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-13|brighton|everton",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -44170,7 +44184,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-13|arsenal|bournemouth",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -44234,7 +44248,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-13|werder_bremen|leverkusen",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -44298,7 +44312,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-13|mainz|freiburg",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -44359,7 +44373,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-13|hoffenheim|bayern_munich",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -44424,7 +44438,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-12|lecce|sassuolo",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -44488,7 +44502,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-12|como|bologna",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -44549,7 +44563,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-12|cagliari|venezia",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -44614,7 +44628,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-12|paris_sg|paris_fc",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -44675,7 +44689,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-12|nice|lens",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -44739,7 +44753,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-12|le_havre|le_mans",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -44802,7 +44816,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-12|brest|troyes",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -44866,7 +44880,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-12|angers|strasbourg",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -44927,7 +44941,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-12|villarreal|vallecano",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -44991,7 +45005,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-12|malaga|barcelona",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -45054,7 +45068,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-12|levante|alaves",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -45115,7 +45129,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-12|betis|santander",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -45179,7 +45193,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-12|man_city|chelsea",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -45242,7 +45256,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-12|liverpool|leeds",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -45305,7 +45319,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-12|ipswich|newcastle",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -45366,7 +45380,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-12|fulham|brentford",
-      "logged_at_utc": "2026-12-09T02:18:17+00:00",
+      "logged_at_utc": "2026-12-09T13:19:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -45427,7 +45441,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-12|stuttgart|union_berlin",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -45492,7 +45506,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-12|paderborn|elversberg",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -45553,7 +45567,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-12|mgladbach|ein_frankfurt",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -45616,7 +45630,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-12|fc_koln|rb_leipzig",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -45680,7 +45694,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-12|dortmund|augsburg",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -45741,7 +45755,7 @@
     },
     {
       "prediction_id": "ALEAGUE|2026-12-12|auckland_fc|sydney_fc",
-      "logged_at_utc": "2026-12-09T02:20:24+00:00",
+      "logged_at_utc": "2026-12-09T13:20:53+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "ALEAGUE",
@@ -45802,7 +45816,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-11|udinese|frosinone",
-      "logged_at_utc": "2026-12-09T02:18:48+00:00",
+      "logged_at_utc": "2026-12-09T13:19:40+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -45867,7 +45881,7 @@
     },
     {
       "prediction_id": "SEGUNDA|2026-12-11|almeria|albacete",
-      "logged_at_utc": "2026-12-09T02:19:35+00:00",
+      "logged_at_utc": "2026-12-09T13:20:17+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SEGUNDA",
@@ -45931,7 +45945,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-11|al_qadsiah|al_fateh",
-      "logged_at_utc": "2026-12-09T02:20:28+00:00",
+      "logged_at_utc": "2026-12-09T13:20:56+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -45992,7 +46006,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-11|al_kholood|al_hilal",
-      "logged_at_utc": "2026-12-09T02:20:28+00:00",
+      "logged_at_utc": "2026-12-09T13:20:56+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -46053,7 +46067,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-11|al_ittihad|al_ahli",
-      "logged_at_utc": "2026-12-09T02:20:28+00:00",
+      "logged_at_utc": "2026-12-09T13:20:56+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -46114,7 +46128,7 @@
     },
     {
       "prediction_id": "LIGUE2|2026-12-11|stade_laval|dunkerque",
-      "logged_at_utc": "2026-12-09T02:19:43+00:00",
+      "logged_at_utc": "2026-12-09T13:20:23+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE2",
@@ -46177,7 +46191,7 @@
     },
     {
       "prediction_id": "LIGUE2|2026-12-11|nantes|annecy",
-      "logged_at_utc": "2026-12-09T02:19:43+00:00",
+      "logged_at_utc": "2026-12-09T13:20:23+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE2",
@@ -46241,7 +46255,7 @@
     },
     {
       "prediction_id": "LIGUE2|2026-12-11|guingamp|dijon_fco",
-      "logged_at_utc": "2026-12-09T02:19:43+00:00",
+      "logged_at_utc": "2026-12-09T13:20:23+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE2",
@@ -46302,7 +46316,7 @@
     },
     {
       "prediction_id": "LIGUE2|2026-12-11|boulogne|rodez_aveyron",
-      "logged_at_utc": "2026-12-09T02:19:43+00:00",
+      "logged_at_utc": "2026-12-09T13:20:23+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE2",
@@ -46363,7 +46377,7 @@
     },
     {
       "prediction_id": "LIGUE2|2026-12-11|as_nancy_lorraine|clermont",
-      "logged_at_utc": "2026-12-09T02:19:43+00:00",
+      "logged_at_utc": "2026-12-09T13:20:23+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE2",
@@ -46424,7 +46438,7 @@
     },
     {
       "prediction_id": "LIGUE1|2026-12-11|auxerre|toulouse",
-      "logged_at_utc": "2026-12-09T02:18:58+00:00",
+      "logged_at_utc": "2026-12-09T13:19:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGUE1",
@@ -46485,7 +46499,7 @@
     },
     {
       "prediction_id": "LIGA_PORTUGAL|2026-12-11|academico_de_viseu|arouca",
-      "logged_at_utc": "2026-12-09T02:19:47+00:00",
+      "logged_at_utc": "2026-12-09T13:20:27+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGA_PORTUGAL",
@@ -46546,7 +46560,7 @@
     },
     {
       "prediction_id": "LIGAMX|2026-12-11|cruz_azul|guadalajara",
-      "logged_at_utc": "2026-12-09T02:19:57+00:00",
+      "logged_at_utc": "2026-12-09T13:20:34+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGAMX",
@@ -46610,7 +46624,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-11|elche|sevilla",
-      "logged_at_utc": "2026-12-09T02:18:38+00:00",
+      "logged_at_utc": "2026-12-09T13:19:31+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -46673,7 +46687,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-11|bolton|wrexham",
-      "logged_at_utc": "2026-12-09T02:19:26+00:00",
+      "logged_at_utc": "2026-12-09T13:20:10+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -46737,7 +46751,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-11|hamburg|schalke_04",
-      "logged_at_utc": "2026-12-09T02:18:27+00:00",
+      "logged_at_utc": "2026-12-09T13:19:22+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -46800,7 +46814,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA2|2026-12-11|arminia_bielefeld|kaiserslautern",
-      "logged_at_utc": "2026-12-09T02:19:30+00:00",
+      "logged_at_utc": "2026-12-09T13:20:14+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA2",
@@ -46863,7 +46877,7 @@
     },
     {
       "prediction_id": "ALEAGUE|2026-12-11|perth_glory_fc|melbourne_city_fc",
-      "logged_at_utc": "2026-12-09T02:20:24+00:00",
+      "logged_at_utc": "2026-12-09T13:20:53+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "ALEAGUE",
@@ -46924,7 +46938,7 @@
     },
     {
       "prediction_id": "ALEAGUE|2026-12-11|adelaide_united_fc|macarthur_fc",
-      "logged_at_utc": "2026-12-09T02:20:24+00:00",
+      "logged_at_utc": "2026-12-09T13:20:53+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "ALEAGUE",
@@ -46985,7 +46999,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|sociedad|torreense",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47048,7 +47062,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|rennes|dinamo_zagreb",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47111,7 +47125,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|rb_salzburg|sparta_prague",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47172,7 +47186,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|omonia_nicosia|celtic",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47233,7 +47247,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|nk_celje|olympiacos",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47294,7 +47308,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|milan|sunderland",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47358,7 +47372,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|marseille|celta",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47421,7 +47435,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|lyon|union_st_gilloise",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47482,7 +47496,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|levski_sofia|lillestrom",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47543,7 +47557,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|leverkusen|besiktas",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47606,7 +47620,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|lech_poznan|ferencvaros",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47667,7 +47681,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|jagiellonia_bialystok|crystal_palace",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47730,7 +47744,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|hapoel_be_er|juventus",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47794,7 +47808,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|bournemouth|viktoria_plzen",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47857,7 +47871,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|benfica|ofi_crete",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47918,7 +47932,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|az_alkmaar|sk_sturm_graz",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -47979,7 +47993,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|ararat_armenia|nec_nijmegen",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -48040,7 +48054,7 @@
     },
     {
       "prediction_id": "UEL|2026-12-10|anderlecht|hoffenheim",
-      "logged_at_utc": "2026-12-09T02:20:14+00:00",
+      "logged_at_utc": "2026-12-09T13:20:46+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UEL",
@@ -48103,7 +48117,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|trabzonspor|jablonec",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48164,7 +48178,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|sk_brann|braga",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48225,7 +48239,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|sint_truidense|ajax_amsterdam",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48286,7 +48300,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|riga_fc|atalanta",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48349,7 +48363,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|mjallby_aif|pafos",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48410,7 +48424,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|lincoln_red_imps|fc_midtjylland",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48471,7 +48485,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|kups_kuopio|cska_sofia",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48532,7 +48546,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|kairat_almaty|universitatea_craiova",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48593,7 +48607,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|iberia_1999|red_star_belgrade",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48654,7 +48668,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|heart_of_midlothian|borac_banja_luka",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48715,7 +48729,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|hajduk_split|fc_nordsj_lland",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48776,7 +48790,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|getafe|inter_d_escaldes",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48837,7 +48851,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|freiburg|panathinaikos",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48898,7 +48912,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|fc_thun|kaa_gent",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -48959,7 +48973,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|f_c_k_benhavn|fc_lugano",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -49020,7 +49034,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|egnatia|kauno_zalgiris",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -49081,7 +49095,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|brighton|monaco",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -49142,7 +49156,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-10|agf|fc_twente",
-      "logged_at_utc": "2026-12-09T02:20:21+00:00",
+      "logged_at_utc": "2026-12-09T13:20:51+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -49203,7 +49217,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-10|al_faisaly|al_khaleej",
-      "logged_at_utc": "2026-12-09T02:20:28+00:00",
+      "logged_at_utc": "2026-12-09T13:20:56+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -49264,7 +49278,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-10|al_diriyah|al_fayha",
-      "logged_at_utc": "2026-12-09T02:20:28+00:00",
+      "logged_at_utc": "2026-12-09T13:20:56+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -49325,7 +49339,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-10|abha|al_riyadh",
-      "logged_at_utc": "2026-12-09T02:20:28+00:00",
+      "logged_at_utc": "2026-12-09T13:20:56+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -49388,7 +49402,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-10|leicester|sheffield_wednesday",
-      "logged_at_utc": "2026-12-09T02:20:34+00:00",
+      "logged_at_utc": "2026-12-09T13:21:01+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -49449,7 +49463,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|stuttgart|lille",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -49514,7 +49528,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|slovan_bratislava|shakhtar_donetsk",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -49575,7 +49589,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|psv_eindhoven|ath_madrid",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -49636,7 +49650,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|liverpool|fc_porto",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -49700,7 +49714,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|lens|bodo_glimt",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -49763,7 +49777,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|lask_linz|fenerbahce",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -49824,7 +49838,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|dortmund|inter",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -49885,7 +49899,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|betis|como",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -49949,7 +49963,7 @@
     },
     {
       "prediction_id": "UCL|2026-12-09|arsenal|real_madrid",
-      "logged_at_utc": "2026-12-09T02:20:06+00:00",
+      "logged_at_utc": "2026-12-09T13:20:41+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UCL",
@@ -50013,7 +50027,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-09|verona|us_avellino",
-      "logged_at_utc": "2026-12-09T02:19:39+00:00",
+      "logged_at_utc": "2026-12-09T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -50078,7 +50092,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-09|palermo|cremonese",
-      "logged_at_utc": "2026-12-09T02:19:39+00:00",
+      "logged_at_utc": "2026-12-09T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -50143,7 +50157,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-09|empoli|sudtirol",
-      "logged_at_utc": "2026-12-09T02:19:39+00:00",
+      "logged_at_utc": "2026-12-09T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -50208,7 +50222,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-09|catanzaro|virtus_entella",
-      "logged_at_utc": "2026-12-09T02:19:39+00:00",
+      "logged_at_utc": "2026-12-09T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -50274,7 +50288,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-09|arezzo|cesena",
-      "logged_at_utc": "2026-12-09T02:19:39+00:00",
+      "logged_at_utc": "2026-12-09T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -50338,7 +50352,7 @@
     },
     {
       "prediction_id": "SEGUNDA|2026-12-09|granada|tenerife",
-      "logged_at_utc": "2026-12-09T02:19:35+00:00",
+      "logged_at_utc": "2026-12-09T13:20:17+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SEGUNDA",
@@ -50401,7 +50415,7 @@
     },
     {
       "prediction_id": "SEGUNDA|2026-12-09|fc_andorra|mallorca",
-      "logged_at_utc": "2026-12-09T02:19:35+00:00",
+      "logged_at_utc": "2026-12-09T13:20:17+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SEGUNDA",
