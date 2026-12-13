@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.7.0",
+  "schema_version": "2.8.0",
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
@@ -37,5 +37,6 @@
       "fav_zh": "皇家馬德里 @ 1.06",
       "reason": "抽水過重(EV -20.7%)＋周中歐聯 12-09疲勞"
     }
-  ]
+  ],
+  "last_run_utc": "2026-12-13T16:02:27.641248+00:00"
 }
