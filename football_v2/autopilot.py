@@ -944,12 +944,13 @@ def main() -> None:
         if now_hkt.hour in (8, 17, 21):
             slot_key = f"{now_hkt.strftime('%Y-%m-%d')}-{now_hkt.hour:02d}"
         need_scan = (
-            last_scan is None
+            args.force_notify
+            or last_scan is None
             or (now_utc - last_scan) >= timedelta(hours=4)
             or (slot_key is not None and state.get("last_scan_slot") != slot_key)
         )
         if need_scan:
-            res = run_daily_scan(state, dry_run=args.dry_run, force_notify=bool(slot_key))
+            res = run_daily_scan(state, dry_run=args.dry_run, force_notify=bool(slot_key or args.force_notify))
             if slot_key:
                 state["last_scan_slot"] = slot_key
             print(f"[AUTO-SCAN] upcoming={res['upcoming_count']} shortlisted={res['shortlisted']} traps={res['traps']} notify={res['notify']}")
