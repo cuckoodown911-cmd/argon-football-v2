@@ -12,7 +12,7 @@
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 熱拿亞",
       "fav_zh": "阿特蘭大 @ 1.68",
-      "reason": "抽水過重(EV -15.4%)＋周中歐協聯 12-10疲勞"
+      "reason": "抽水過重(EV -15.5%)＋周中歐協聯 12-10疲勞"
     },
     {
       "fid": "FB0512",
@@ -21,7 +21,7 @@
       "league_zh": "意甲",
       "match_zh": "祖雲達斯 v 蒙沙",
       "fav_zh": "祖雲達斯 @ 1.27",
-      "reason": "抽水過重(EV -18.5%)＋周中歐霸 12-10疲勞"
+      "reason": "抽水過重(EV -18.6%)＋周中歐霸 12-10疲勞"
     },
     {
       "fid": "FB0467",
@@ -30,10 +30,10 @@
       "league_zh": "英超",
       "match_zh": "侯城 v 熱刺",
       "fav_zh": "熱刺 @ 1.68",
-      "reason": "抽水過重(EV -44.3%)"
+      "reason": "抽水過重(EV -44.1%)"
     }
   ],
-  "last_run_utc": "2026-12-13T23:07:33.324292+00:00",
+  "last_run_utc": "2026-12-13T23:12:46.118112+00:00",
   "last_heartbeat_date": null,
   "radar_sig": "FB0467,FB0510,FB0512,FB0528,FB0539,FB0543,FB0544,FB0572",
   "upcoming_radar": [
@@ -122,7 +122,7 @@
       "match_zh": "賓菲加 v 布拉加",
       "had": "1.31 / 4.55 / 6.6",
       "stage_note": "將於 12-14 22:15 HKT 啟動 T-6h",
-      "has_preview": false,
+      "has_preview": true,
       "has_trap": false
     }
   ],
@@ -141,11 +141,32 @@
         "line": 2.75,
         "label": "入球細 2.5/3.0 球",
         "odds": 1.71,
-        "eff_p": 0.659,
-        "ev_pct": 14.1,
-        "score": 31.947899999999997,
+        "eff_p": 0.6622,
+        "ev_pct": 14.7,
+        "score": 32.5782,
         "backed_side": "BOTH",
-        "rationale": "模型總xG 2.25｜主近5場均2.4球、客近5場均1.8球"
+        "rationale": "模型總xG 2.24｜主近5場均2.4球、客近5場均1.8球"
+      }
+    },
+    {
+      "fid": "FB0544",
+      "kickOffTime": "2026-12-15T04:15:00.000+08:00",
+      "ko_hkt": "12-15 04:15",
+      "t6_hkt": "12-14 22:15",
+      "league_zh": "葡超",
+      "match_zh": "賓菲加 v 布拉加",
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.5",
+        "line": 3.5,
+        "label": "入球細 3.5 球",
+        "odds": 1.54,
+        "eff_p": 0.674,
+        "ev_pct": 3.8,
+        "score": 19.97200000000001,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.88｜主近5場均3.6球、客近5場均2.4球｜歐戰疲勞:主(歐霸 12-10)/客(歐協聯 12-10)"
       }
     }
   ]
