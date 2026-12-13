@@ -1,10 +1,15 @@
 import unittest
 
-from football_v2.autopilot import _settle_unit_pnl, _verify_process_honestly
+from football_v2.autopilot import (
+    _settle_unit_pnl,
+    _verify_process_honestly,
+    classify_stage_window,
+    format_odds_trajectory,
+)
 from football_v2.hkjc_live import parse_hkjc_line
 
 
-class TestAutopilotV27(unittest.TestCase):
+class TestAutopilotV28(unittest.TestCase):
     def test_parse_hkjc_line(self) -> None:
         self.assertEqual(parse_hkjc_line("2.5"), 2.5)
         self.assertEqual(parse_hkjc_line("2.5/3.0"), 2.75)
@@ -12,18 +17,30 @@ class TestAutopilotV27(unittest.TestCase):
         self.assertEqual(parse_hkjc_line("+0.5/+1.0"), 0.75)
         self.assertIsNone(parse_hkjc_line(""))
 
+    def test_stage_window_classification(self) -> None:
+        self.assertEqual(classify_stage_window(360.0), "T6H")
+        self.assertEqual(classify_stage_window(120.0), "T2H")
+        self.assertEqual(classify_stage_window(45.0), "T45M")
+        self.assertIsNone(classify_stage_window(200.0))
+        self.assertIsNone(classify_stage_window(10.0))
+
+    def test_odds_trajectory_formatting(self) -> None:
+        hist = [
+            {"stage": "T-6h", "odds": 1.51},
+            {"stage": "T-2h", "odds": 1.53},
+            {"stage": "T-45m", "odds": 1.51},
+        ]
+        self.assertEqual(format_odds_trajectory(hist), "T-6h 1.51 → T-2h 1.53 → T-45m 1.51")
+
     def test_quarter_line_settlement_math(self) -> None:
-        # Under 2.5/3.0 @ 1.89
         pk_u = {"market": "HIL", "side": "Under", "line": 2.75}
         self.assertEqual(_settle_unit_pnl(pk_u, 1.89, 1, 0), ("✅ 全贏", 0.89))
         self.assertEqual(_settle_unit_pnl(pk_u, 1.89, 2, 1), ("⚠️ 輸半", -0.5))
         self.assertEqual(_settle_unit_pnl(pk_u, 1.89, 2, 2), ("❌ 全輸", -1.0))
 
-        # Under 3.0/3.5 @ 1.78
         pk_u325 = {"market": "HIL", "side": "Under", "line": 3.25}
         self.assertEqual(_settle_unit_pnl(pk_u325, 1.78, 2, 1), ("✅ 贏半", 0.39))
 
-        # Home -0.25 @ 1.88
         pk_h = {"market": "HDC", "side": "H", "line": -0.25}
         self.assertEqual(_settle_unit_pnl(pk_h, 1.88, 2, 1), ("✅ 全贏", 0.88))
         self.assertEqual(_settle_unit_pnl(pk_h, 1.88, 1, 1), ("⚠️ 輸半", -0.5))
