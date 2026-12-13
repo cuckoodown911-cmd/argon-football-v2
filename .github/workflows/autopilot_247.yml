@@ -1,0 +1,64 @@
+name: Argon 24/7 Football Autopilot (Scan + Pre-Match Lineup Guard + Telegram)
+
+on:
+  schedule:
+    # 24/7 每 30 分鐘自動巡邏一次（覆蓋全日日職/澳職晏晝 ＋ 歐洲晚場至凌晨 05:00 HKT）
+    # - 每日 08:00 / 17:00 / 21:00 HKT（或每 4 小時）自動全盤掃描馬會 18+ 聯賽並推送精兵候選
+    # - 每 30 分鐘自動檢查未來 80 分鐘內開波之精選：核對 ESPN 官方 11 人正選＋正選門將＋馬會走水，即時推送 GO / CANCEL
+    # - 完場自動抓取 ESPN 官方比分與射門／中目標／控球統計，推送誠實過程驗屍覆盤
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "執行模式 (auto / scan / precheck / settle)"
+        required: false
+        default: "auto"
+      force_notify:
+        description: "強制發送 Telegram 掃描報告（true/false）"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: argon-autopilot-247
+  cancel-in-progress: false
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Argon 24/7 Autopilot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.force_notify }}" = "true" ]; then
+            FORCE_FLAG="--force-notify"
+          fi
+          python3 -m football_v2.autopilot --mode "$MODE" $FORCE_FLAG
+
+      - name: Commit updated autopilot state & ledger
+        run: |
+          git config user.name "Argon Football Autopilot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/autopilot_state.json data/autopilot_ledger.jsonl docs/autopilot_latest.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(autopilot): update 24/7 scan, lineup guard state & ledger"
+            git pull --rebase origin main || true
+            git push
+          fi
