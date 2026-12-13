@@ -56,7 +56,9 @@ jobs:
         run: |
           git config user.name "Argon Football Autopilot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/autopilot_state.json data/autopilot_ledger.jsonl docs/autopilot_latest.md
+          for f in data/autopilot_state.json data/autopilot_ledger.jsonl docs/autopilot_latest.md; do
+            [ -f "$f" ] && git add "$f"
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore(autopilot): update 24/7 scan, lineup guard state & ledger"
             git pull --rebase origin main || true
