@@ -1,12 +1,16 @@
 import unittest
 
+from datetime import datetime, timezone
+
 from football_v2.autopilot import (
+    _prune_expired_traps,
     _settle_unit_pnl,
     _verify_process_honestly,
     classify_stage_window,
     format_odds_trajectory,
 )
 from football_v2.hkjc_live import parse_hkjc_line
+from football_v2.team_names import canonical_team_id
 
 
 class TestAutopilotV28(unittest.TestCase):
@@ -19,10 +23,28 @@ class TestAutopilotV28(unittest.TestCase):
 
     def test_stage_window_classification(self) -> None:
         self.assertEqual(classify_stage_window(360.0), "T6H")
+        self.assertEqual(classify_stage_window(250.0), "T6H")
+        self.assertEqual(classify_stage_window(180.0), "T2H")
         self.assertEqual(classify_stage_window(120.0), "T2H")
         self.assertEqual(classify_stage_window(45.0), "T45M")
-        self.assertIsNone(classify_stage_window(200.0))
-        self.assertIsNone(classify_stage_window(10.0))
+        self.assertEqual(classify_stage_window(12.0), "T45M")
+        self.assertIsNone(classify_stage_window(225.0))
+        self.assertIsNone(classify_stage_window(5.0))
+
+    def test_prune_expired_traps(self) -> None:
+        now = datetime(2026, 12, 13, 22, 50, tzinfo=timezone.utc)
+        traps = [
+            {"fid": "OLD1", "kickOffTime": "2026-12-13T17:00:00Z"},
+            {"fid": "LEGACY_NO_KO"},
+            {"fid": "NEW1", "kickOffTime": "2026-12-14T17:30:00Z"},
+        ]
+        kept = _prune_expired_traps(traps, now)
+        self.assertEqual([t["fid"] for t in kept], ["NEW1"])
+
+    def test_new_team_aliases(self) -> None:
+        self.assertEqual(canonical_team_id("Manchester Utd"), "man_united")
+        self.assertEqual(canonical_team_id("Guadalajara Chivas"), "guadalajara")
+        self.assertEqual(canonical_team_id("Guadalajara"), "guadalajara")
 
     def test_odds_trajectory_formatting(self) -> None:
         hist = [

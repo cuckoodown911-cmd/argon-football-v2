@@ -80,18 +80,28 @@ def _fmt_hkt(ts: str) -> str:
 
 
 def classify_stage_window(mins_to_ko: float) -> str | None:
-    """按距離開波分鐘數判定該場賽事所處的自動覆核階段。"""
-    if 15.0 <= mins_to_ko <= 75.0:
+    """按距離開波分鐘數判定該場賽事所處的自動覆核階段（已兼容 GitHub 免費 cron 偶發延遲）。"""
+    if 10.0 <= mins_to_ko <= 80.0:
         return "T45M"
-    if 90.0 <= mins_to_ko <= 150.0:
+    if 85.0 <= mins_to_ko <= 210.0:
         return "T2H"
-    if 300.0 <= mins_to_ko <= 420.0:
+    if 240.0 <= mins_to_ko <= 480.0:
         return "T6H"
     return None
 
 
+def _prune_expired_traps(traps: list[dict[str, Any]], now_utc: datetime) -> list[dict[str, Any]]:
+    """移除已開波或缺少 kickOffTime 的過期排雷紀錄，確保看板永不殘留舊比賽。"""
+    kept: list[dict[str, Any]] = []
+    for t in traps:
+        ko = _parse_iso(t.get("kickOffTime", ""))
+        if ko and ko > now_utc:
+            kept.append(t)
+    return kept
+
+
 def format_odds_trajectory(history: list[dict[str, Any]]) -> str:
-    """格式化多階段賠率走勢字串，例如 'T-6h 1.51 → T-2h 1.51 → T-45m 1.51'。"""
+    """格式化多階段賠率走勢字串，例如 'T-6h 1.51 → T-2h 1.53 → T-45m 1.51'。"""
     if not history:
         return "-"
     parts = [f"{h.get('stage', '?')} {float(h['odds']):.2f}" for h in history if h.get("odds") is not None]
@@ -104,21 +114,27 @@ def _load_state() -> dict[str, Any]:
             data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
             data.setdefault("active_picks", {})
             data.setdefault("recent_traps", [])
-            data.setdefault("schema_version", "2.8.0")
+            data.setdefault("upcoming_radar", [])
+            data.setdefault("upcoming_preview", [])
+            data.setdefault("radar_sig", "")
+            data.setdefault("schema_version", "2.8.1")
             return data
         except Exception:
             pass
     return {
-        "schema_version": "2.8.0",
+        "schema_version": "2.8.1",
         "last_run_utc": None,
         "last_heartbeat_date": None,
         "active_picks": {},
         "recent_traps": [],
+        "upcoming_radar": [],
+        "upcoming_preview": [],
+        "radar_sig": "",
     }
 
 
 def _save_state(state: dict[str, Any]) -> None:
-    state["schema_version"] = "2.8.0"
+    state["schema_version"] = "2.8.1"
     state["last_run_utc"] = _now_utc().isoformat()
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -239,6 +255,7 @@ def _evaluate_pick_options(
                 if reasons:
                     trap_note = {
                         "fid": m["fid"],
+                        "kickOffTime": m["kickOffTime"],
                         "ko_hkt": _fmt_hkt(m["kickOffTime"]),
                         "league_zh": m["league_zh"],
                         "match_zh": f"{m['home_ch']} v {m['away_ch']}",
@@ -659,14 +676,21 @@ def run_multistage_pipeline(
         if stage:
             in_window.append((stage, mins, m))
 
-    # 檢查是否要發每日 08:30 HKT 早安狀態＋今日排雷快報（或手動 force_heartbeat）
-    today_str = now_hkt.strftime("%Y-%m-%d")
-    do_heartbeat = force_heartbeat or (
-        now_hkt.hour == 8 and 20 <= now_hkt.minute <= 50 and state.get("last_heartbeat_date") != today_str
-    )
+    # 0. 先清除已開波的過期排雷紀錄，保證看板永遠只顯示未開波新比賽
+    state["recent_traps"] = _prune_expired_traps(state.get("recent_traps") or [], now_utc)
 
-    # 只為當前窗口（或早安快報所需 24h）內真正有比賽的聯賽跑純足球評分 -> 極速省資源！
-    target_matches_for_model = upcoming_24h if do_heartbeat else [m for _, _, m in in_window]
+    # 檢查是否要發每日朝早（08:00–10:30 HKT，兼容 GitHub cron 延遲）早安狀態＋今日排雷快報
+    today_str = now_hkt.strftime("%Y-%m-%d")
+    in_morning_window = (now_hkt.hour in (8, 9)) or (now_hkt.hour == 10 and now_hkt.minute <= 30)
+    do_scheduled_heartbeat = in_morning_window and (state.get("last_heartbeat_date") != today_str)
+    do_heartbeat = force_heartbeat or do_scheduled_heartbeat
+
+    # 當未來 24 小時賽程名單有變（舊波完場／新波上架）或早報觸發時，自動全掃更新 24h 看板與未來排雷
+    radar_sig = ",".join(sorted(m["fid"] for m in upcoming_24h))
+    refresh_radar = do_heartbeat or (radar_sig != state.get("radar_sig")) or (bool(upcoming_24h) and not state.get("upcoming_radar"))
+
+    # 只為當前窗口（或需要更新 24h 雷達）內真正有比賽的聯賽跑純足球評分 -> 極速省資源！
+    target_matches_for_model = upcoming_24h if refresh_radar else [m for _, _, m in in_window]
     needed_leagues = sorted({m["league"] for m in target_matches_for_model})
     models, histories = _fit_needed_leagues(needed_leagues, as_of_str, params)
     fatigue_map = detect_midweek_continental_fatigue(now_utc) if needed_leagues else {}
@@ -705,7 +729,7 @@ def run_multistage_pipeline(
         fid = m["fid"]
         existing = active.get(fid)
 
-        # === STAGE T-6h（開波前 5–7 小時初篩）===
+        # === STAGE T-6h（開波前 4–8 小時初篩）===
         if stage == "T6H":
             if existing:
                 continue  # 已經追蹤中
@@ -717,7 +741,7 @@ def run_multistage_pipeline(
                 active[fid] = rec
                 t6h_new.append(rec)
 
-        # === STAGE T-2h（開波前 1.5–2.5 小時二次重算＋新機會發掘）===
+        # === STAGE T-2h（開波前 1.4–3.5 小時二次重算＋新機會發掘）===
         elif stage == "T2H":
             if existing and existing.get("status") in ("GO", "CANCEL", "SETTLED"):
                 continue
@@ -755,13 +779,13 @@ def run_multistage_pipeline(
                 active[fid] = rec
                 t2h_confirmed.append(rec)
 
-        # === STAGE T-45m（開波前 15–75 分鐘官方 11 人正選最終拍板）===
+        # === STAGE T-45m（開波前 10–80 分鐘官方 11 人正選最終拍板）===
         elif stage == "T45M":
             if existing and existing.get("status") == "PENDING":
                 dec = _run_t45m_guard_for_item(existing, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=False)
                 if dec:
                     t45m_decisions.append(dec)
-            elif not existing and 20.0 <= mins <= 65.0:
+            elif not existing and 12.0 <= mins <= 75.0:
                 # 臨場突發超值發掘：只在 EV >= +5.0% 且官方 11 人正選全主力（缺陣 <= 1、正選門將在陣）先推！
                 hid, aid, pred, best_opt, trap_note, h_fat, a_fat = _model_eval(m)
                 if trap_note:
@@ -784,7 +808,7 @@ def run_multistage_pipeline(
         if mins < 3.0:
             item["status"] = "CANCEL"
             item["final_reason"] = "開波前未能確認官方陣容，自動跳過"
-        elif 3.0 <= mins < 15.0:
+        elif 3.0 <= mins < 10.0:
             dec = _run_t45m_guard_for_item(item, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=False)
             if dec:
                 t45m_decisions.append(dec)
@@ -835,44 +859,93 @@ def run_multistage_pipeline(
         subj = f"[Argon][T-2h覆核] {len(t2h_confirmed)} 留 / {len(t2h_cancelled)} 撤（{now_hkt.strftime('%m/%d %H:%M')} HKT）"
         notifications.append({"stage": "T2H", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
 
-    # 5. 每日 08:30 HKT 早安狀態＋今日 24h 焦點排雷雷達（或手動 force_heartbeat 測試）
-    if do_heartbeat:
+    # 5. 自動刷新未來 24h 賽程雷達與未來排雷（當賽程變動或每日早報觸發時）
+    if refresh_radar:
         hb_traps: list[dict[str, Any]] = []
         hb_preview: list[dict[str, Any]] = []
+        radar_rows: list[dict[str, Any]] = []
         for m in sorted(upcoming_24h, key=lambda x: x["kickOffTime"]):
+            ko_dt = _parse_iso(m["kickOffTime"])
+            mins = (ko_dt - now_utc).total_seconds() / 60.0 if ko_dt else 999.0
+            st_win = classify_stage_window(mins)
             hid, aid, pred, best_opt, trap_note, h_fat, a_fat = _model_eval(m)
+            had_c = ((m.get("pools") or {}).get("HAD") or [{}])[0].get("combs") or {}
+            had_txt = f"{had_c.get('H','-')} / {had_c.get('D','-')} / {had_c.get('A','-')}"
+            if ko_dt:
+                t6_hkt = (ko_dt - timedelta(hours=6)).astimezone(HKT).strftime("%m-%d %H:%M")
+            else:
+                t6_hkt = "-"
+            if st_win:
+                stage_txt = f"正在 {st_win} 覆核窗口"
+            elif mins > 480.0:
+                stage_txt = f"將於 {t6_hkt} HKT 啟動 T-6h"
+            elif mins > 210.0:
+                t2_hkt = (ko_dt - timedelta(hours=2)).astimezone(HKT).strftime("%H:%M") if ko_dt else "-"
+                stage_txt = f"待 {t2_hkt} HKT 進入 T-2h"
+            else:
+                stage_txt = "待開波前 T-45m 正選安檢"
+
+            radar_rows.append(
+                {
+                    "fid": m["fid"],
+                    "kickOffTime": m["kickOffTime"],
+                    "ko_hkt": _fmt_hkt(m["kickOffTime"]),
+                    "league_zh": m["league_zh"],
+                    "match_zh": f"{m['home_ch']} v {m['away_ch']}",
+                    "had": had_txt,
+                    "stage_note": stage_txt,
+                    "has_preview": bool(best_opt),
+                    "has_trap": bool(trap_note),
+                }
+            )
             if trap_note:
                 hb_traps.append(trap_note)
             if best_opt:
-                hb_preview.append({"ko_hkt": _fmt_hkt(m["kickOffTime"]), "league_zh": m["league_zh"], "match_zh": f"{m['home_ch']} v {m['away_ch']}", "pick": best_opt})
+                hb_preview.append(
+                    {
+                        "fid": m["fid"],
+                        "kickOffTime": m["kickOffTime"],
+                        "ko_hkt": _fmt_hkt(m["kickOffTime"]),
+                        "t6_hkt": t6_hkt,
+                        "league_zh": m["league_zh"],
+                        "match_zh": f"{m['home_ch']} v {m['away_ch']}",
+                        "pick": best_opt,
+                    }
+                )
         hb_preview.sort(key=lambda x: x["pick"]["score"], reverse=True)
         state["recent_traps"] = hb_traps[:6]
-        state["last_heartbeat_date"] = today_str
+        state["upcoming_preview"] = hb_preview[:4]
+        state["upcoming_radar"] = radar_rows[:20]
+        state["radar_sig"] = radar_sig
 
-        lines = [
-            f"🌅 <b>Argon 24/7 多階段自動巡邏快報（{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>",
-            f"未來 24 小時共有 <b>{len(upcoming_24h)}</b> 場支援聯賽賽事；每場會自動按 <b>T-6h → T-2h → T-45m 官方正選</b> 逐場覆核！",
-            "",
-        ]
-        if hb_preview[:4]:
-            lines.append("👀 <b>今日值得重點留意候選（將於各自開波前自動多輪重算）：</b>")
-            for item in sorted(hb_preview[:4], key=lambda x: x["ko_hkt"]):
-                pk = item["pick"]
-                lines.append(f"• <code>{item['ko_hkt']}</code> 【{item['league_zh']}】<b>{item['match_zh']}</b> — {pk['label']} @ {pk['odds']:.2f}（EV {pk['ev_pct']:+.1f}%）")
-        else:
-            lines.append("🛑 <b>暫時未來 24 小時未見明顯低風險候選，系統會繼續每 15 分鐘自動捕捉臨場新機會！</b>")
+        if do_heartbeat:
+            if do_scheduled_heartbeat:
+                state["last_heartbeat_date"] = today_str
 
-        if hb_traps[:5]:
-            lines.append("")
-            lines.append("🛡️ <b>未來 24 小時焦點熱門排雷警示（勿盲追！）：</b>")
-            for t in hb_traps[:5]:
-                lines.append(f"• <code>{t['ko_hkt']}</code> 【{t['league_zh']}】{t['match_zh']} — 勿追 {t['fav_zh']}（{t['reason']}）")
+            lines = [
+                f"🌅 <b>Argon 24/7 多階段自動巡邏快報（{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>",
+                f"未來 24 小時共有 <b>{len(upcoming_24h)}</b> 場支援聯賽賽事；每場會自動按 <b>T-6h → T-2h → T-45m 官方正選</b> 逐場覆核！",
+                "",
+            ]
+            if hb_preview[:4]:
+                lines.append("👀 <b>今日值得重點留意候選（將於各自開波前自動多輪重算）：</b>")
+                for item in sorted(hb_preview[:4], key=lambda x: x["ko_hkt"]):
+                    pk = item["pick"]
+                    lines.append(f"• <code>{item['ko_hkt']}</code> 【{item['league_zh']}】<b>{item['match_zh']}</b> — {pk['label']} @ {pk['odds']:.2f}（EV {pk['ev_pct']:+.1f}%）")
+            else:
+                lines.append("🛑 <b>暫時未來 24 小時未見明顯低風險候選，系統會繼續自動巡邏捕捉臨場新機會！</b>")
 
-        msg = "\n".join(lines)
-        subj = f"[Argon][每日巡邏快報] {now_hkt.strftime('%m/%d %H:%M')} HKT（{len(hb_preview[:4])} 候選 / {len(hb_traps[:5])} 排雷）"
-        notifications.append({"stage": "HEARTBEAT", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
+            if hb_traps[:5]:
+                lines.append("")
+                lines.append("🛡️ <b>未來 24 小時焦點熱門排雷警示（勿盲追！）：</b>")
+                for t in hb_traps[:5]:
+                    lines.append(f"• <code>{t['ko_hkt']}</code> 【{t['league_zh']}】{t['match_zh']} — 勿追 {t['fav_zh']}（{t['reason']}）")
+
+            msg = "\n".join(lines)
+            subj = f"[Argon][每日巡邏快報] {now_hkt.strftime('%m/%d %H:%M')} HKT（{len(hb_preview[:4])} 候選 / {len(hb_traps[:5])} 排雷）"
+            notifications.append({"stage": "HEARTBEAT", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
     elif traps_found:
-        existing_traps = state.get("recent_traps") or []
+        existing_traps = _prune_expired_traps(state.get("recent_traps") or [], now_utc)
         seen_fids = {t["fid"] for t in existing_traps}
         for t in traps_found:
             if t["fid"] not in seen_fids:
@@ -1036,16 +1109,22 @@ def run_settle(state: dict[str, Any], dry_run: bool = False) -> list[dict[str, A
 
 
 def _write_latest_markdown(state: dict[str, Any]) -> None:
-    now_hkt = _now_hkt().strftime("%Y-%m-%d %H:%M HKT")
+    now_utc = _now_utc()
+    now_hkt = now_utc.astimezone(HKT).strftime("%Y-%m-%d %H:%M HKT")
     active = state.get("active_picks") or {}
+    previews = _prune_expired_traps(state.get("upcoming_preview") or [], now_utc)
+    traps = _prune_expired_traps(state.get("recent_traps") or [], now_utc)
+    radar = _prune_expired_traps(state.get("upcoming_radar") or [], now_utc)
+
     lines = [
-        "# Argon v2.8 多階段全自動預測與臨場安檢看板",
-        f"- 最後巡邏：`{now_hkt}`（每 15 分鐘自動按各場開波倒數執行 `T-6h → T-2h → T-45m → FT`）",
+        "# Argon v2.8.1 多階段全自動預測與臨場安檢看板",
+        f"- 最後巡邏：`{now_hkt}`（自動按每場開波倒數執行 `T-6h → T-2h → T-45m 官方正選 → FT`）",
+        f"- 未來 24 小時已納入巡邏賽程：**{len(radar)} 場**（支援聯賽）",
         "",
-        "## 當前追蹤場次（PENDING / GO / CANCEL / SETTLED）",
+        "## 🎯 當前追蹤場次（已進入 T-6h / T-2h / T-45m / FT）",
     ]
     if not active:
-        lines.append("- 目前暫無符合零無謂風險標準之活躍精選。")
+        lines.append("- 目前暫無已進入覆核窗口並通過零無謂風險閘口之活躍場次。")
     else:
         for item in sorted(active.values(), key=lambda x: x.get("kickOffTime", "")):
             pk = item["pick"]
@@ -1056,11 +1135,38 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
                 f"**{pk['label']}**（`{traj}`｜EV {pk['ev_pct']:+.1f}%）"
                 + (f" ｜ {item.get('final_reason','')}" if item.get("final_reason") else "")
             )
-    traps = state.get("recent_traps") or []
+
+    if previews:
+        lines.extend(["", "## 👀 未來 24 小時早盤重點候選（自動倒數中）"])
+        for p in sorted(previews, key=lambda x: x.get("kickOffTime", "")):
+            pk = p["pick"]
+            lines.append(
+                f"- 🔎 `{p['ko_hkt']}` 【{p['league_zh']}】**{p['match_zh']}** — "
+                f"**{pk['label']} @ {pk['odds']:.2f}**（勝率 {pk['eff_p']*100:.0f}%｜EV {pk['ev_pct']:+.1f}%｜"
+                f"預計 `{p.get('t6_hkt', '-')}` 進入 T-6h 自動覆核）"
+            )
+
+    lines.extend(["", "## 🛡️ 未來 24 小時焦點熱門自動排雷區（只顯示未開波賽事）"])
     if traps:
-        lines.extend(["", "## 焦點熱門自動排雷區"])
-        for t in traps:
+        for t in sorted(traps, key=lambda x: x.get("kickOffTime", "")):
             lines.append(f"- 🚨 `{t['ko_hkt']}` 【{t['league_zh']}】{t['match_zh']}：勿追 {t['fav_zh']}（{t['reason']}）")
+    else:
+        lines.append("- 未來 24 小時暫無高危抽水／歐戰疲勞熱門警報。")
+
+    if radar:
+        lines.extend(
+            [
+                "",
+                "## 📅 未來 24 小時已掃描賽程表",
+                "| 開波 (HKT) | 聯賽 | 對賽 | 馬會主客和 | 自動重算進度 |",
+                "| --- | --- | --- | --- | --- |",
+            ]
+        )
+        for r in radar:
+            badge = "👀 " if r.get("has_preview") else ("🚨 " if r.get("has_trap") else "")
+            lines.append(
+                f"| `{r['ko_hkt']}` | {r['league_zh']} | {badge}{r['match_zh']} | `{r['had']}` | {r['stage_note']} |"
+            )
 
     md = "\n".join(lines) + "\n"
     LATEST_MD_PATH.parent.mkdir(parents=True, exist_ok=True)

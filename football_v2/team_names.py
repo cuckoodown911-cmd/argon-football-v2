@@ -32,7 +32,7 @@ TEAM_REGISTRY: dict[str, tuple[str, list[str]]] = {
     "liverpool": ("利物浦", ["Liverpool", "Liverpool FC"]),
     "luton": ("盧頓", ["Luton", "Luton Town"]),
     "man_city": ("曼城", ["Man City", "Manchester City"]),
-    "man_united": ("曼聯", ["Man United", "Manchester United", "Man Utd"]),
+    "man_united": ("曼聯", ["Man United", "Manchester United", "Man Utd", "Manchester Utd"]),
     "newcastle": ("紐卡素", ["Newcastle", "Newcastle United"]),
     "nottm_forest": ("諾定咸森林", ["Nott'm Forest", "Nottingham Forest", "Nottm Forest"]),
     "sheffield_utd": ("錫菲聯", ["Sheffield United", "Sheffield Utd"]),
@@ -275,6 +275,7 @@ TEAM_REGISTRY: dict[str, tuple[str, list[str]]] = {
     "gamba_osaka": ("大阪飛腳", ["Gamba Osaka"]),
     "cerezo_osaka": ("大阪櫻花", ["Cerezo Osaka"]),
     "tokyo_verdy": ("東京綠茵", ["Tokyo Verdy"]),
+    "guadalajara": ("瓜達拉哈拉", ["Guadalajara", "CD Guadalajara", "Chivas", "Guadalajara Chivas", "Chivas Guadalajara"]),
 }
 
 
