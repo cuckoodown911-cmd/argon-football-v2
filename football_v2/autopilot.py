@@ -34,8 +34,16 @@ from football_v2.lineup_guard import (
 )
 from football_v2.predictor import predict_match_pure_football
 from football_v2.ratings import fit_league_ratings
+from football_v2.email_notify import send_muse_email
 from football_v2.team_names import canonical_team_id
 from football_v2.telegram_notify import send_telegram_message
+
+
+def _notify_all(subject: str, html_msg: str, dry_run: bool = False) -> dict[str, Any]:
+    """雙通道同步推送：Telegram 秒叮 ＋ Muse AI 專屬電郵（任一未設 Secrets 自動跳過）。"""
+    tg_res = send_telegram_message(html_msg, dry_run=dry_run)
+    em_res = send_muse_email(subject=subject, html_body=html_msg, dry_run=dry_run)
+    return {"sent": bool(tg_res.get("sent") or em_res.get("sent")), "telegram": tg_res, "email": em_res}
 
 HKT = timezone(timedelta(hours=8))
 STATE_PATH = DATA_DIR / "autopilot_state.json"
@@ -610,7 +618,8 @@ def _run_t45m_guard_for_item(
             f"🛑 嚴守零無謂風險標準，果斷跳過！"
         )
 
-    notify_res = send_telegram_message(msg, dry_run=dry_run)
+    subj = f"[Argon][{verdict}] {item['home_ch']} v {item['away_ch']} ({pk['label']} @ {item['final_odds']:.2f})"
+    notify_res = _notify_all(subj, msg, dry_run=dry_run)
     return {"fid": item["fid"], "verdict": verdict, "notify": notify_res, "message": msg}
 
 
@@ -801,7 +810,8 @@ def run_multistage_pipeline(
             )
         lines.append("⏱ 系統會於開波前 <b>2 小時</b>重算賠率，並於開波前 <b>45 分鐘</b>核對官方正選再叮你 GO/CANCEL！")
         msg = "\n".join(lines)
-        notifications.append({"stage": "T6H", "res": send_telegram_message(msg, dry_run=dry_run), "message": msg})
+        subj = f"[Argon][T-6h初選] {len(t6h_new)} 場精選候選（{now_hkt.strftime('%m/%d %H:%M')} HKT）"
+        notifications.append({"stage": "T6H", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
 
     if t2h_confirmed or t2h_cancelled:
         lines = [f"🔔 <b>T-2h 賽前二次覆核（{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>"]
@@ -822,7 +832,8 @@ def run_multistage_pipeline(
         if t2h_confirmed:
             lines.append("⏱ 下一步：約 1 小時後出官方 11 人正選即自動叮你最終 <b>GO / CANCEL</b>！")
         msg = "\n".join(lines)
-        notifications.append({"stage": "T2H", "res": send_telegram_message(msg, dry_run=dry_run), "message": msg})
+        subj = f"[Argon][T-2h覆核] {len(t2h_confirmed)} 留 / {len(t2h_cancelled)} 撤（{now_hkt.strftime('%m/%d %H:%M')} HKT）"
+        notifications.append({"stage": "T2H", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
 
     # 5. 每日 08:30 HKT 早安狀態＋今日 24h 焦點排雷雷達（或手動 force_heartbeat 測試）
     if do_heartbeat:
@@ -858,7 +869,8 @@ def run_multistage_pipeline(
                 lines.append(f"• <code>{t['ko_hkt']}</code> 【{t['league_zh']}】{t['match_zh']} — 勿追 {t['fav_zh']}（{t['reason']}）")
 
         msg = "\n".join(lines)
-        notifications.append({"stage": "HEARTBEAT", "res": send_telegram_message(msg, dry_run=dry_run), "message": msg})
+        subj = f"[Argon][每日巡邏快報] {now_hkt.strftime('%m/%d %H:%M')} HKT（{len(hb_preview[:4])} 候選 / {len(hb_traps[:5])} 排雷）"
+        notifications.append({"stage": "HEARTBEAT", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
     elif traps_found:
         existing_traps = state.get("recent_traps") or []
         seen_fids = {t["fid"] for t in existing_traps}
@@ -1017,7 +1029,8 @@ def run_settle(state: dict[str, Any], dry_run: bool = False) -> list[dict[str, A
                 f"  推介：{r['pick']['label']} @ {r['final_odds']:.2f} → <b>{st['result']} ({st['pnl_u']:+.2f}u)</b>\n"
                 f"  🔍 {st['process_audit']}"
             )
-        send_telegram_message("\n".join(lines), dry_run=dry_run)
+        subj = f"[Argon][完場覆盤] {len(settled_rows)} 場核銷（淨盈虧 {tot_pnl:+.2f}u）"
+        _notify_all(subj, "\n".join(lines), dry_run=dry_run)
 
     return settled_rows
 
