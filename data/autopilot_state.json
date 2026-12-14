@@ -3,7 +3,138 @@
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
-  "active_picks": {},
+  "active_picks": {
+    "FB0467": {
+      "fid": "FB0467",
+      "kickOffTime": "2026-12-15T04:00:00.000+08:00",
+      "ko_hkt": "12-15 04:00",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Hull City",
+      "away_en": "Tottenham",
+      "home_ch": "侯城",
+      "away_ch": "熱刺",
+      "hid": "hull",
+      "aid": "tottenham",
+      "xg_h": 1.14,
+      "xg_a": 1.1,
+      "xg_tot": 2.24,
+      "p_h": 0.351,
+      "p_d": 0.3178,
+      "p_a": 0.3312,
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "2.5/3.0",
+        "line": 2.75,
+        "label": "入球細 2.5/3.0 球",
+        "odds": 1.71,
+        "eff_p": 0.6636,
+        "ev_pct": 14.9,
+        "score": 32.8359,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.24｜主近5場均2.4球、客近5場均1.8球"
+      },
+      "initial_odds": 1.71,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 1.71,
+          "ev": 14.9,
+          "hkt": "20:52"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 47.9,
+        "ht_00_pct": 37.6,
+        "late_76_90_xg": 0.48,
+        "red_risk_pct": 10.6,
+        "if_ht_00_u25_pct": 86.5,
+        "phase_xg": {
+          "0-15'": 0.277,
+          "16-30'": 0.326,
+          "31-45'": 0.37,
+          "46-60'": 0.368,
+          "61-75'": 0.417,
+          "76-90+'": 0.483
+        },
+        "top3_scores": "1:1(15%) / 0:0(12%) / 1:0(11%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-14T12:52:37.541630+00:00"
+    },
+    "FB0544": {
+      "fid": "FB0544",
+      "kickOffTime": "2026-12-15T04:15:00.000+08:00",
+      "ko_hkt": "12-15 04:15",
+      "league": "LIGA_PORTUGAL",
+      "league_zh": "葡超",
+      "espn_slug": "por.1",
+      "home_en": "Benfica",
+      "away_en": "Braga",
+      "home_ch": "賓菲加",
+      "away_ch": "布拉加",
+      "hid": "benfica",
+      "aid": "braga",
+      "xg_h": 1.84,
+      "xg_a": 1.0,
+      "xg_tot": 2.85,
+      "p_h": 0.5638,
+      "p_d": 0.2496,
+      "p_a": 0.1866,
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.0/3.5",
+        "line": 3.25,
+        "label": "入球細 3.0/3.5 球",
+        "odds": 1.77,
+        "eff_p": 0.6252,
+        "ev_pct": 11.9,
+        "score": 28.93325,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.85｜主近5場均3.4球、客近5場均2.4球｜歐戰疲勞:主(歐霸 12-10)/客(歐協聯 12-10)"
+      },
+      "initial_odds": 1.77,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 1.77,
+          "ev": 11.9,
+          "hkt": "20:52"
+        }
+      ],
+      "h_fatigue": "歐霸 12-10",
+      "a_fatigue": "歐協聯 12-10",
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 40.8,
+        "ht_00_pct": 28.9,
+        "late_76_90_xg": 0.61,
+        "red_risk_pct": 17.5,
+        "if_ht_00_u25_pct": 78.1,
+        "phase_xg": {
+          "0-15'": 0.352,
+          "16-30'": 0.412,
+          "31-45'": 0.466,
+          "46-60'": 0.465,
+          "61-75'": 0.526,
+          "76-90+'": 0.61
+        },
+        "top3_scores": "1:1(12%) / 2:0(10%) / 2:1(10%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-14T12:52:37.541630+00:00"
+    }
+  },
   "recent_traps": [
     {
       "fid": "FB0543",
@@ -33,7 +164,7 @@
       "reason": "抽水過重(EV -44.6%)"
     }
   ],
-  "last_run_utc": "2026-12-14T11:11:10.522618+00:00",
+  "last_run_utc": "2026-12-14T12:52:47.987511+00:00",
   "last_heartbeat_date": "2026-12-14",
   "radar_sig": "FB0467,FB0510,FB0512,FB0528,FB0539,FB0543,FB0544",
   "upcoming_radar": [
