@@ -34,6 +34,7 @@ from football_v2.lineup_guard import (
 )
 from football_v2.predictor import predict_match_pure_football
 from football_v2.ratings import fit_league_ratings
+from football_v2.raw_packet import build_and_write_raw_packet
 from football_v2.email_notify import send_muse_email
 from football_v2.team_names import canonical_team_id
 from football_v2.telegram_notify import send_telegram_message
@@ -1005,6 +1006,22 @@ def run_multistage_pipeline(
                 seen_fids.add(t["fid"])
         state["recent_traps"] = existing_traps[-6:]
 
+    # 6. 自動產出 100% 純客觀、無模型結論之全賽程原始資料包（供 Gemini 獨立盲測後再對牌！）
+    if not fatigue_map and all_hkjc:
+        fatigue_map = detect_midweek_continental_fatigue(now_utc)
+    raw_info = build_and_write_raw_packet(
+        all_hkjc=all_hkjc,
+        leagues_cfg=leagues_cfg,
+        existing_histories=histories,
+        fatigue_map=fatigue_map,
+        state=state,
+        now_utc=now_utc,
+        fuzzy_match_fn=_fuzzy_match_team,
+        season_splits_fn=_season_splits,
+        red_rate_fn=_team_red_card_rate,
+        horizon_hours=30.0,
+    )
+
     return {
         "upcoming_24h": len(upcoming_24h),
         "in_window": len(in_window),
@@ -1012,6 +1029,7 @@ def run_multistage_pipeline(
         "t2h_confirmed": len(t2h_confirmed),
         "t2h_cancelled": len(t2h_cancelled),
         "t45m_decisions": len(t45m_decisions),
+        "raw_packet": raw_info,
         "notifications": notifications,
     }
 

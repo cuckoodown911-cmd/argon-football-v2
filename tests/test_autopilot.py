@@ -75,6 +75,72 @@ class TestAutopilotV28(unittest.TestCase):
         self.assertIn("過程高度吻合", _verify_process_honestly(pk_u, 0.87, clean_box))
         self.assertIn("帶門將運氣", _verify_process_honestly(pk_u, 0.74, lucky_box))
 
+    def test_raw_packet_is_strictly_blind(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from football_v2.autopilot import _fuzzy_match_team, _season_splits, _team_red_card_rate
+        from football_v2.ingestion import MatchRecord
+        from football_v2.raw_packet import build_and_write_raw_packet
+
+        now = datetime(2026, 12, 14, 17, 0, tzinfo=timezone.utc)
+        sample_hkjc = [
+            {
+                "fid": "FB0467",
+                "kickOffTime": "2026-12-14T20:00:00Z",
+                "league": "EPL",
+                "tourn_ch": "英超",
+                "home_en": "Hull City",
+                "home_ch": "侯城",
+                "away_en": "Tottenham",
+                "away_ch": "熱刺",
+                "pools": {
+                    "HAD": [{"combs": {"H": 3.75, "D": 3.30, "A": 1.78}}],
+                    "HDC": [{"cond": "+0.5/+1.0", "combs": {"H": 1.69, "A": 2.15}}],
+                    "HIL": [{"cond": "2.5/3.0", "combs": {"H": 2.01, "L": 1.71}}],
+                },
+            },
+            {
+                "fid": "FB0606",
+                "kickOffTime": "2026-12-15T20:00:00Z",
+                "league": None,
+                "tourn_ch": "英聯盃",
+                "home_en": "Man City",
+                "home_ch": "曼城",
+                "away_en": "Bradford",
+                "away_ch": "巴拉福特",
+                "pools": {"HAD": [{"combs": {"H": 1.05, "D": 9.0, "A": 19.0}}]},
+            },
+        ]
+        hist = [
+            MatchRecord("m1", "EPL", "2627", "2026-12-01", "hull", "brighton", 2, 0, home_red=0, away_red=0),
+            MatchRecord("m2", "EPL", "2627", "2026-12-06", "tottenham", "arsenal", 1, 1, home_red=0, away_red=0),
+        ]
+        state: dict = {"raw_odds_open": {"FB0467": {"kickOffTime": "2026-12-14T20:00:00Z", "had": {"H": 4.05, "D": 3.50, "A": 1.68}, "hil_u": {"2.5/3.0": 1.71}}}}
+        with tempfile.TemporaryDirectory() as td:
+            out_p = Path(td) / "daily_raw_packet.md"
+            info = build_and_write_raw_packet(
+                all_hkjc=sample_hkjc,
+                leagues_cfg={"EPL": {"name_zh": "英超", "espn_slug": "eng.1"}},
+                existing_histories={"EPL": hist},
+                fatigue_map={},
+                state=state,
+                now_utc=now,
+                fuzzy_match_fn=_fuzzy_match_team,
+                season_splits_fn=_season_splits,
+                red_rate_fn=_team_red_card_rate,
+                output_path=out_p,
+            )
+            txt = out_p.read_text(encoding="utf-8")
+            self.assertEqual(info["supported_count"], 1)
+            self.assertEqual(info["other_count"], 1)
+            self.assertIn("侯城 (Hull City) v 熱刺 (Tottenham)", txt)
+            self.assertIn("主3.75(開4.05)", txt)
+            self.assertIn("巴拉福特", txt)
+            # 確保正文中零模型結論劇透（真正盲測！）
+            body = txt.split("## 一、", 1)[1]
+            for forbidden in ("EV +", "模型勝率", "勿追", "GO 照買", "CANCEL", "xG"):
+                self.assertNotIn(forbidden, body)
+
 
 if __name__ == "__main__":
     unittest.main()
