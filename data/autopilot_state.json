@@ -33,21 +33,10 @@
       "reason": "抽水過重(EV -44.1%)"
     }
   ],
-  "last_run_utc": "2026-12-14T00:15:54.485869+00:00",
+  "last_run_utc": "2026-12-14T02:24:02.359286+00:00",
   "last_heartbeat_date": "2026-12-14",
-  "radar_sig": "FB0467,FB0510,FB0512,FB0528,FB0539,FB0543,FB0544,FB0572",
+  "radar_sig": "FB0467,FB0510,FB0512,FB0528,FB0539,FB0543,FB0544",
   "upcoming_radar": [
-    {
-      "fid": "FB0572",
-      "kickOffTime": "2026-12-14T10:07:00.000+08:00",
-      "ko_hkt": "12-14 10:07",
-      "league_zh": "墨超",
-      "match_zh": "瓜達拉哈拉 v 藍十字",
-      "had": "2.01 / 3.2 / 3.1",
-      "stage_note": "正在 T2H 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0543",
       "kickOffTime": "2026-12-15T01:30:00.000+08:00",
