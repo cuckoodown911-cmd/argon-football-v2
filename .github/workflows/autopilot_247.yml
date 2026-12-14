@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Argon v2.8 Multi-Stage Autopilot
+      - name: Run Argon v2.9 Multi-Stage Autopilot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -57,15 +57,15 @@ jobs:
           fi
           python3 -m football_v2.autopilot --mode "$MODE" $FORCE_FLAG
 
-      - name: Commit updated autopilot state & ledger
+      - name: Commit updated autopilot state, ledger & results charts
         run: |
           git config user.name "Argon Football Autopilot"
           git config user.email "actions@users.noreply.github.com"
-          for f in data/autopilot_state.json data/autopilot_ledger.jsonl docs/autopilot_latest.md docs/daily_raw_packet.md; do
+          for f in data/autopilot_state.json data/autopilot_ledger.jsonl docs/autopilot_latest.md docs/daily_raw_packet.md docs/results.md docs/results_chart.svg; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(autopilot): update v2.9 state, ledger & double-blind raw packet"
+            git commit -m "chore(autopilot): update v2.9 state, ledger, results chart & raw packet"
             git pull --rebase origin main || true
             git push
           fi

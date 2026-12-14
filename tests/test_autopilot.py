@@ -141,6 +141,77 @@ class TestAutopilotV28(unittest.TestCase):
             for forbidden in ("EV +", "模型勝率", "勿追", "GO 照買", "CANCEL", "xG"):
                 self.assertNotIn(forbidden, body)
 
+    def test_results_chart_and_ledger_stats(self) -> None:
+        import json
+        import tempfile
+        from pathlib import Path
+        from football_v2.results_chart import LEDGER_PATH, generate_results_artifacts
+
+        with tempfile.TemporaryDirectory() as td:
+            svg_p = Path(td) / "results_chart.svg"
+            md_p = Path(td) / "results.md"
+
+            # 1) 驗證實盤帳本整體結構（隨未來完場核銷增加永遠通過）
+            live_info = generate_results_artifacts(ledger_path=LEDGER_PATH, svg_path=svg_p, md_path=md_p)
+            self.assertGreaterEqual(live_info["total"], 22)
+            a_st = live_info["all_stats"]
+            self.assertEqual(a_st["wins"] + a_st["pushes"] + a_st["losses"], a_st["total"])
+
+            # 2) 驗證 12/10–12/13 基準 22 場精確盈虧與勝率
+            base_lines = [ln for ln in LEDGER_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()][:22]
+            base_ledger = Path(td) / "base22.jsonl"
+            base_ledger.write_text("\n".join(base_lines) + "\n", encoding="utf-8")
+            info = generate_results_artifacts(ledger_path=base_ledger, svg_path=svg_p, md_path=md_p)
+
+            self.assertEqual(info["total"], 22)
+            self.assertEqual(info["all_stats"]["net_u"], 1.46)
+            self.assertEqual(info["all_stats"]["win_rate"], 61.9)
+            self.assertEqual(info["strict_stats"]["total"], 12)
+            self.assertEqual(info["strict_stats"]["net_u"], 3.83)
+            self.assertEqual(info["strict_stats"]["win_rate"], 75.0)
+            self.assertEqual(info["post12_stats"]["total"], 8)
+            self.assertEqual(info["post12_stats"]["net_u"], 4.10)
+            self.assertEqual(info["post12_stats"]["win_rate"], 87.5)
+
+            svg_txt = svg_p.read_text(encoding="utf-8")
+            md_txt = md_p.read_text(encoding="utf-8")
+            self.assertTrue(svg_txt.startswith("<svg "))
+            self.assertIn("</svg>", svg_txt)
+            self.assertIn("+1.46u", svg_txt)
+            self.assertIn("+3.83u", svg_txt)
+            self.assertIn("![Argon 實戰盈虧與勝率走勢圖](./results_chart.svg)", md_txt)
+            self.assertIn("京都不死鳥 v 千葉市原", md_txt)
+
+            # 3) 跨年測試：確保 2027-01-02 紀錄正確歸入 2026-12-12 後階段
+            cross_ledger = Path(td) / "cross.jsonl"
+            cross_ledger.write_text(
+                "\n".join(base_lines)
+                + "\n"
+                + json.dumps(
+                    {
+                        "fid": "FB9999",
+                        "ko_hkt": "01-02 23:00",
+                        "date": "2027-01-02",
+                        "league": "EPL",
+                        "league_zh": "英超",
+                        "match": "測試主 v 測試客",
+                        "pick": "入球細 2.5 球",
+                        "final_odds": 1.80,
+                        "score": "1-0",
+                        "result": "✅ 全贏",
+                        "pnl_u": 0.80,
+                        "era": "strict_v29",
+                        "process_audit": "✅ 測試跨年",
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            cross_info = generate_results_artifacts(ledger_path=cross_ledger, svg_path=svg_p, md_path=md_p)
+            self.assertEqual(cross_info["post12_stats"]["total"], 9)
+            self.assertEqual(cross_info["post12_stats"]["net_u"], 4.90)
+
 
 if __name__ == "__main__":
     unittest.main()

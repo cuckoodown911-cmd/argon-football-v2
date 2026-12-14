@@ -35,6 +35,7 @@ from football_v2.lineup_guard import (
 from football_v2.predictor import predict_match_pure_football
 from football_v2.ratings import fit_league_ratings
 from football_v2.raw_packet import build_and_write_raw_packet
+from football_v2.results_chart import generate_results_artifacts
 from football_v2.email_notify import send_muse_email
 from football_v2.team_names import canonical_team_id
 from football_v2.telegram_notify import send_telegram_message
@@ -1135,13 +1136,16 @@ def run_settle(state: dict[str, Any], dry_run: bool = False) -> list[dict[str, A
         }
 
         LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
+        ko_date_hkt = ko.astimezone(HKT).strftime("%Y-%m-%d") if ko else _now_hkt().strftime("%Y-%m-%d")
         with LEDGER_PATH.open("a", encoding="utf-8") as f:
             f.write(
                 json.dumps(
                     {
                         "fid": fid,
                         "ko_hkt": item["ko_hkt"],
+                        "date": ko_date_hkt,
                         "league": item["league"],
+                        "league_zh": item.get("league_zh") or item["league"],
                         "match": f"{item['home_ch']} v {item['away_ch']}",
                         "pick": item["pick"]["label"],
                         "odds_history": item.get("odds_history"),
@@ -1149,6 +1153,7 @@ def run_settle(state: dict[str, Any], dry_run: bool = False) -> list[dict[str, A
                         "score": f"{box['home_goals']}-{box['away_goals']}",
                         "result": res_tag,
                         "pnl_u": pnl,
+                        "era": "strict_v29",
                         "process_audit": proc_txt,
                         "settled_utc": now_utc.isoformat(),
                     },
@@ -1189,6 +1194,7 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
     lines = [
         "# Argon v2.9 分鐘級動態模擬＋多階段全自動安檢看板",
         f"- 最後巡邏：`{now_hkt}`（50/50 靜態＋分鐘級馬爾可夫融合引擎｜`T-6h → T-2h → T-45m 官方正選 → FT`）",
+        "- 📊 實戰勝率圖表與盈虧全紀錄：[results.md](./results.md) ｜ 全場盲測原始數據：[daily_raw_packet.md](./daily_raw_packet.md)",
         f"- 未來 24 小時已納入巡邏賽程：**{len(radar)} 場**（支援聯賽）",
         "",
         "## 🎯 當前追蹤場次（已進入 T-6h / T-2h / T-45m / FT）",
@@ -1258,7 +1264,7 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Argon Football v2.8 Match-Relative Multi-Stage 24/7 Autopilot")
+    parser = argparse.ArgumentParser(description="Argon Football v2.9 Match-Relative Multi-Stage 24/7 Autopilot")
     parser.add_argument("--mode", choices=["auto", "scan", "precheck", "settle"], default="auto")
     parser.add_argument("--dry-run", action="store_true", help="Do not send Telegram messages, print summary only")
     parser.add_argument("--force-notify", action="store_true", help="Force sending a 24h overview heartbeat immediately")
@@ -1285,6 +1291,11 @@ def main() -> None:
 
     _save_state(state)
     _write_latest_markdown(state)
+    chart_info = generate_results_artifacts()
+    print(
+        f"[RESULTS] total={chart_info['total']} all_net={chart_info['all_stats']['net_u']:+.2f}u "
+        f"strict_net={chart_info['strict_stats']['net_u']:+.2f}u"
+    )
 
 
 if __name__ == "__main__":
