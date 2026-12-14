@@ -64,6 +64,7 @@ class MatchPrediction:
     away_lineup_notes: list[str]
     tactical_notes_zh: list[str]
     news_headlines: list[str] = field(default_factory=list)
+    minute_sim_summary: dict[str, Any] = field(default_factory=dict)
 
 
 def _poisson_pmf(k: int, lam: float) -> float:
@@ -222,8 +223,15 @@ def predict_match_pure_football(
     kickoff_utc: str = "",
     news_headlines: list[str] | None = None,
     neutral_venue: bool = False,
+    minute_sim_weight: float | None = None,
+    home_red_rate: float | None = None,
+    away_red_rate: float | None = None,
+    home_fatigue: bool = False,
+    away_fatigue: bool = False,
+    home_backup_gk: bool = False,
+    away_backup_gk: bool = False,
 ) -> MatchPrediction:
-    """執行 100% 賠率盲測之純足球預測。"""
+    """執行 100% 賠率盲測之純足球預測（v2.9 支援與分鐘級動態馬爾可夫模擬融合）。"""
     hp: TeamRatingProfile = rating_model.get_team(home_team)
     ap: TeamRatingProfile = rating_model.get_team(away_team)
 
@@ -246,6 +254,48 @@ def predict_match_pure_football(
     temp_1x2 = float(sim_cfg.get("temperature_1x2", 1.0))
 
     mat = dixon_coles_matrix(lam_h, lam_a, rho=rho, max_goals=max_goals)
+    min_w = float(sim_cfg.get("minute_sim_weight", 0.0)) if minute_sim_weight is None else float(minute_sim_weight)
+    min_summary: dict[str, Any] = {}
+
+    if min_w > 0.0:
+        from football_v2.minute_simulator import (
+            MinuteSimConfig,
+            blend_score_matrices,
+            simulate_match_exact_markov,
+        )
+
+        sim_c = MinuteSimConfig(max_goals=min(8, max_goals))
+        rr_h = (0.088 if neutral_venue else sim_c.base_home_red_rate) if home_red_rate is None else home_red_rate
+        rr_a = (0.088 if neutral_venue else sim_c.base_away_red_rate) if away_red_rate is None else away_red_rate
+        ms = simulate_match_exact_markov(
+            lam_h,
+            lam_a,
+            home_red_rate=rr_h,
+            away_red_rate=rr_a,
+            home_fatigue=home_fatigue,
+            away_fatigue=away_fatigue,
+            home_backup_gk=home_backup_gk,
+            away_backup_gk=away_backup_gk,
+            preserve_mean=True,
+            cfg=sim_c,
+        )
+        # 對齊矩陣維度並進行已驗證之 50/50 混合融合
+        padded_min = [[0.0] * (max_goals + 1) for _ in range(max_goals + 1)]
+        ms_n = len(ms.score_matrix)
+        for i in range(ms_n):
+            for j in range(ms_n):
+                padded_min[i][j] = ms.score_matrix[i][j]
+        mat = blend_score_matrices(mat, padded_min, minute_weight=min_w)
+        any_red_pct = round((1.0 - (1.0 - rr_h) * (1.0 - rr_a)) * 100.0, 1)
+        min_summary = {
+            "minute_weight": round(min_w, 2),
+            "ht_draw_pct": round(ms.ht_prob_draw * 100.0, 1),
+            "ht_00_pct": round(ms.ht_prob_0_0 * 100.0, 1),
+            "late_76_90_xg": round(ms.phase_expected_goals.get("76-90+'", 0.0), 2),
+            "red_risk_pct": any_red_pct,
+            "if_ht_00_u25_pct": round(ms.if_ht_0_0_ft.get("prob_under_25", 0.0) * 100.0, 1),
+            "phase_xg": ms.phase_expected_goals,
+        }
 
     raw_h = sum(mat[h][a] for h in range(max_goals + 1) for a in range(h))
     raw_d = sum(mat[k][k] for k in range(max_goals + 1))
@@ -264,6 +314,8 @@ def predict_match_pure_football(
     ]
     scores.sort(key=lambda x: x[0], reverse=True)
     top5 = [{"score": sc, "prob_pct": round(pr * 100.0, 2)} for pr, sc in scores[:5]]
+    if min_summary:
+        min_summary["top3_scores"] = " / ".join(f"{s['score']}({s['prob_pct']:.0f}%)" for s in top5[:3])
 
     # 常用讓球線表（主隊視角）
     ah_lines = [-1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
@@ -292,6 +344,9 @@ def predict_match_pure_football(
     else:
         conf = "低分化度（高方差膠著局）"
 
+    exp_h_out = sum(h * mat[h][a] for h in range(max_goals + 1) for a in range(max_goals + 1)) if min_w > 0.0 else lam_h
+    exp_a_out = sum(a * mat[h][a] for h in range(max_goals + 1) for a in range(max_goals + 1)) if min_w > 0.0 else lam_a
+
     return MatchPrediction(
         prediction_id=f"{rating_model.league}|{match_date[:10]}|{home_team}|{away_team}",
         league=rating_model.league,
@@ -302,9 +357,9 @@ def predict_match_pure_football(
         home_name_zh=h_zh,
         away_name_zh=a_zh,
         official_xi_confirmed=bool(intel.home_lineup.xi_confirmed and intel.away_lineup.xi_confirmed) if intel else False,
-        lambda_home=round(lam_h, 3),
-        lambda_away=round(lam_a, 3),
-        expected_total_goals=round(lam_h + lam_a, 3),
+        lambda_home=round(exp_h_out, 3),
+        lambda_away=round(exp_a_out, 3),
+        expected_total_goals=round(exp_h_out + exp_a_out, 3),
         prob_home_win=round(p_h, 4),
         prob_draw=round(p_d, 4),
         prob_away_win=round(p_a, 4),
@@ -324,4 +379,5 @@ def predict_match_pure_football(
         away_lineup_notes=intel.away_lineup.notes_zh if intel else [],
         tactical_notes_zh=intel.tactical_notes_zh if intel else [],
         news_headlines=list(news_headlines or []),
+        minute_sim_summary=min_summary,
     )

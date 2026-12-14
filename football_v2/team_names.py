@@ -209,6 +209,7 @@ TEAM_REGISTRY: dict[str, tuple[str, list[str]]] = {
     "cesena": ("切塞納", ["Cesena"]),
     "sudtirol": ("南蒂羅爾", ["Sudtirol", "Südtirol"]),
     "castellon": ("卡斯迪隆", ["Castellon", "Castellón", "CD Castellón"]),
+    "andorra": ("FC安道爾", ["Andorra", "FC Andorra"]),
     "eibar": ("伊巴", ["Eibar", "SD Eibar"]),
     "tenerife": ("特內里費", ["Tenerife", "CD Tenerife"]),
     # === 日本聯賽／天皇盃跨源對齊 ===
