@@ -43,6 +43,12 @@
           "odds": 1.71,
           "ev": 14.9,
           "hkt": "20:52"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.71,
+          "ev": 14.9,
+          "hkt": "00:39"
         }
       ],
       "h_fatigue": null,
@@ -66,7 +72,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-14T12:52:37.541630+00:00"
     },
     "FB0544": {
@@ -155,7 +161,7 @@
       "reason": "抽水過重(EV -22.3%)＋周中歐霸 12-10疲勞"
     }
   ],
-  "last_run_utc": "2026-12-14T14:58:16.884944+00:00",
+  "last_run_utc": "2026-12-14T16:39:47.156740+00:00",
   "last_heartbeat_date": "2026-12-14",
   "radar_sig": "FB0467,FB0510,FB0512,FB0528,FB0539,FB0543,FB0544,FB0612",
   "upcoming_radar": [
