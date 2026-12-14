@@ -49,6 +49,12 @@
           "odds": 1.71,
           "ev": 14.9,
           "hkt": "00:39"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.64,
+          "ev": 10.3,
+          "hkt": "03:41"
         }
       ],
       "h_fatigue": null,
@@ -70,10 +76,50 @@
         },
         "top3_scores": "1:1(15%) / 0:0(12%) / 1:0(11%)"
       },
-      "status": "PENDING",
+      "status": "CANCEL",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-14T12:52:37.541630+00:00"
+      "created_utc": "2026-12-14T12:52:37.541630+00:00",
+      "final_odds": 1.64,
+      "final_ev": 10.3,
+      "checked_utc": "2026-12-14T19:41:25.901259+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401879205",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Konstantinos Tzolakis",
+          "regular_gk": "Konstantinos Tzolakis",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Elliot Stroud",
+            "Mohamed-Ali Cho",
+            "Mohamed Belloumi"
+          ],
+          "missing_count": 3,
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Antonín Kinsky",
+          "regular_gk": "Antonín Kinsky",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Jan Paul van Hecke",
+            "Sandro Tonali",
+            "Mateus Fernandes",
+            "Omar Marmoush"
+          ],
+          "missing_count": 4,
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "主隊缺 3 名常規主力（Elliot Stroud, Mohamed-Ali Cho, Mohamed Belloumi）；客隊缺 4 名常規主力（Jan Paul van Hecke, Sandro Tonali, Mateus Fernandes, Omar Marmoush）"
     },
     "FB0544": {
       "fid": "FB0544",
@@ -155,33 +201,31 @@
       "ko_hkt": "12-15 03:45",
       "league_zh": "意甲",
       "match_zh": "祖雲達斯 v 蒙沙",
-      "fav_zh": "祖雲達斯 @ 1.25",
-      "reason": "抽水過重(EV -22.3%)＋周中歐霸 12-10疲勞"
+      "fav_zh": "祖雲達斯 @ 1.28",
+      "reason": "抽水過重(EV -20.4%)＋周中歐霸 12-10疲勞"
+    },
+    {
+      "fid": "FB0467",
+      "kickOffTime": "2026-12-15T04:00:00.000+08:00",
+      "ko_hkt": "12-15 04:00",
+      "league_zh": "英超",
+      "match_zh": "侯城 v 熱刺",
+      "fav_zh": "熱刺 @ 1.70",
+      "reason": "抽水過重(EV -43.7%)"
     }
   ],
-  "last_run_utc": "2026-12-14T18:05:13.041995+00:00",
+  "last_run_utc": "2026-12-14T19:41:44.302011+00:00",
   "last_heartbeat_date": "2026-12-14",
-  "radar_sig": "FB0467,FB0510,FB0512,FB0528,FB0539,FB0544,FB0612,FB0613",
+  "radar_sig": "FB0467,FB0510,FB0512,FB0539,FB0544,FB0612,FB0613",
   "upcoming_radar": [
-    {
-      "fid": "FB0528",
-      "kickOffTime": "2026-12-15T03:30:00.000+08:00",
-      "ko_hkt": "12-15 03:30",
-      "league_zh": "西乙",
-      "match_zh": "CD艾丹斯 v FC安道爾",
-      "had": "2.27 / 3.0 / 2.78",
-      "stage_note": "正在 T2H 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0512",
       "kickOffTime": "2026-12-15T03:45:00.000+08:00",
       "ko_hkt": "12-15 03:45",
       "league_zh": "意甲",
       "match_zh": "祖雲達斯 v 蒙沙",
-      "had": "1.25 / 4.9 / 7.75",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.28 / 4.7 / 7.0",
+      "stage_note": "待開波前 T-45m 正選安檢",
       "has_preview": false,
       "has_trap": true
     },
@@ -192,7 +236,7 @@
       "league_zh": "法乙",
       "match_zh": "索察 v 蒙彼利埃",
       "had": "3.45 / 3.2 / 1.88",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "待開波前 T-45m 正選安檢",
       "has_preview": false,
       "has_trap": false
     },
@@ -202,10 +246,10 @@
       "ko_hkt": "12-15 04:00",
       "league_zh": "英超",
       "match_zh": "侯城 v 熱刺",
-      "had": "3.75 / 3.3 / 1.78",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "4.1 / 3.35 / 1.7",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": true,
-      "has_trap": false
+      "has_trap": true
     },
     {
       "fid": "FB0510",
@@ -213,8 +257,8 @@
       "ko_hkt": "12-15 04:00",
       "league_zh": "西甲",
       "match_zh": "愛斯賓奴 v 切爾達",
-      "had": "2.45 / 2.83 / 2.68",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "2.7 / 2.78 / 2.46",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -224,8 +268,8 @@
       "ko_hkt": "12-15 04:15",
       "league_zh": "葡超",
       "match_zh": "賓菲加 v 布拉加",
-      "had": "1.26 / 5.0 / 7.0",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.27 / 4.9 / 7.0",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -266,10 +310,10 @@
         "cond": "3.0/3.5",
         "line": 3.25,
         "label": "入球細 3.0/3.5 球",
-        "odds": 1.88,
+        "odds": 1.82,
         "eff_p": 0.6251,
-        "ev_pct": 18.2,
-        "score": 35.19919999999999,
+        "ev_pct": 14.8,
+        "score": 31.780100000000004,
         "backed_side": "BOTH",
         "rationale": "模型總xG 2.85｜主近5場均3.4球、客近5場均2.4球｜歐戰疲勞:主(歐霸 12-10)/客(歐協聯 12-10)"
       },
@@ -304,10 +348,10 @@
         "cond": "2.5/3.0",
         "line": 2.75,
         "label": "入球細 2.5/3.0 球",
-        "odds": 1.68,
+        "odds": 1.64,
         "eff_p": 0.6636,
-        "ev_pct": 13.1,
-        "score": 30.985599999999994,
+        "ev_pct": 10.6,
+        "score": 28.52799999999999,
         "backed_side": "BOTH",
         "rationale": "模型總xG 2.24｜主近5場均2.4球、客近5場均1.8球"
       },
@@ -331,48 +375,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0583": {
-      "kickOffTime": "2026-12-15T03:00:00.000+08:00",
-      "first_seen_hkt": "12-15 01:49",
-      "had": {
-        "H": 1.72,
-        "A": 3.35,
-        "D": 3.95
-      },
-      "hil_u": {
-        "3.5": 1.75,
-        "3.5/4.0": 1.59,
-        "4.5": 1.34
-      }
-    },
-    "FB0582": {
-      "kickOffTime": "2026-12-15T03:00:00.000+08:00",
-      "first_seen_hkt": "12-15 01:49",
-      "had": {
-        "A": 3.75,
-        "D": 4.45,
-        "H": 1.56
-      },
-      "hil_u": {
-        "3.5": 2.13,
-        "3.5/4.0": 1.92,
-        "4.5": 1.47
-      }
-    },
-    "FB0528": {
-      "kickOffTime": "2026-12-15T03:30:00.000+08:00",
-      "first_seen_hkt": "12-15 01:49",
-      "had": {
-        "H": 2.27,
-        "A": 2.78,
-        "D": 3.0
-      },
-      "hil_u": {
-        "2.5": 1.79,
-        "2.5/3.0": 1.6,
-        "3.5": 1.27
-      }
-    },
     "FB0512": {
       "kickOffTime": "2026-12-15T03:45:00.000+08:00",
       "first_seen_hkt": "12-15 01:49",
