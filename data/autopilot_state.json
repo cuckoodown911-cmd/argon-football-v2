@@ -142,8 +142,8 @@
       "ko_hkt": "12-15 01:30",
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 熱拿亞",
-      "fav_zh": "阿特蘭大 @ 1.66",
-      "reason": "抽水過重(EV -19.8%)＋周中歐協聯 12-10疲勞"
+      "fav_zh": "阿特蘭大 @ 1.63",
+      "reason": "抽水過重(EV -21.4%)＋周中歐協聯 12-10疲勞"
     },
     {
       "fid": "FB0512",
@@ -151,22 +151,13 @@
       "ko_hkt": "12-15 03:45",
       "league_zh": "意甲",
       "match_zh": "祖雲達斯 v 蒙沙",
-      "fav_zh": "祖雲達斯 @ 1.27",
-      "reason": "抽水過重(EV -21.0%)＋周中歐霸 12-10疲勞"
-    },
-    {
-      "fid": "FB0467",
-      "kickOffTime": "2026-12-15T04:00:00.000+08:00",
-      "ko_hkt": "12-15 04:00",
-      "league_zh": "英超",
-      "match_zh": "侯城 v 熱刺",
-      "fav_zh": "熱刺 @ 1.68",
-      "reason": "抽水過重(EV -44.6%)"
+      "fav_zh": "祖雲達斯 @ 1.25",
+      "reason": "抽水過重(EV -22.3%)＋周中歐霸 12-10疲勞"
     }
   ],
-  "last_run_utc": "2026-12-14T13:00:14.653086+00:00",
+  "last_run_utc": "2026-12-14T14:58:16.884944+00:00",
   "last_heartbeat_date": "2026-12-14",
-  "radar_sig": "FB0467,FB0510,FB0512,FB0528,FB0539,FB0543,FB0544",
+  "radar_sig": "FB0467,FB0510,FB0512,FB0528,FB0539,FB0543,FB0544,FB0612",
   "upcoming_radar": [
     {
       "fid": "FB0543",
@@ -174,8 +165,8 @@
       "ko_hkt": "12-15 01:30",
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 熱拿亞",
-      "had": "1.66 / 3.7 / 3.85",
-      "stage_note": "將於 12-14 19:30 HKT 啟動 T-6h",
+      "had": "1.63 / 3.75 / 3.95",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -185,8 +176,8 @@
       "ko_hkt": "12-15 03:30",
       "league_zh": "西乙",
       "match_zh": "CD艾丹斯 v FC安道爾",
-      "had": "2.24 / 3.1 / 2.75",
-      "stage_note": "將於 12-14 21:30 HKT 啟動 T-6h",
+      "had": "2.27 / 3.0 / 2.78",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -196,8 +187,8 @@
       "ko_hkt": "12-15 03:45",
       "league_zh": "意甲",
       "match_zh": "祖雲達斯 v 蒙沙",
-      "had": "1.27 / 4.7 / 7.5",
-      "stage_note": "將於 12-14 21:45 HKT 啟動 T-6h",
+      "had": "1.25 / 4.8 / 7.75",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -208,7 +199,7 @@
       "league_zh": "法乙",
       "match_zh": "索察 v 蒙彼利埃",
       "had": "3.45 / 3.2 / 1.88",
-      "stage_note": "將於 12-14 21:45 HKT 啟動 T-6h",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -218,10 +209,10 @@
       "ko_hkt": "12-15 04:00",
       "league_zh": "英超",
       "match_zh": "侯城 v 熱刺",
-      "had": "4.05 / 3.5 / 1.68",
-      "stage_note": "將於 12-14 22:00 HKT 啟動 T-6h",
+      "had": "3.75 / 3.3 / 1.78",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": true,
-      "has_trap": true
+      "has_trap": false
     },
     {
       "fid": "FB0510",
@@ -229,8 +220,8 @@
       "ko_hkt": "12-15 04:00",
       "league_zh": "西甲",
       "match_zh": "愛斯賓奴 v 切爾達",
-      "had": "2.44 / 3.0 / 2.57",
-      "stage_note": "將於 12-14 22:00 HKT 啟動 T-6h",
+      "had": "2.45 / 2.83 / 2.68",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -240,8 +231,19 @@
       "ko_hkt": "12-15 04:15",
       "league_zh": "葡超",
       "match_zh": "賓菲加 v 布拉加",
-      "had": "1.31 / 4.55 / 6.6",
-      "stage_note": "將於 12-14 22:15 HKT 啟動 T-6h",
+      "had": "1.26 / 4.9 / 7.25",
+      "stage_note": "正在 T6H 覆核窗口",
+      "has_preview": true,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0612",
+      "kickOffTime": "2026-12-15T22:50:00.000+08:00",
+      "ko_hkt": "12-15 22:50",
+      "league_zh": "沙特聯",
+      "match_zh": "艾哈森 v 艾卡迪沙",
+      "had": "8.25 / 5.7 / 1.19",
+      "stage_note": "將於 12-15 16:50 HKT 啟動 T-6h",
       "has_preview": false,
       "has_trap": false
     }
@@ -261,28 +263,66 @@
         "line": 2.75,
         "label": "入球細 2.5/3.0 球",
         "odds": 1.71,
-        "eff_p": 0.6604,
-        "ev_pct": 14.4,
-        "score": 32.2106,
+        "eff_p": 0.6636,
+        "ev_pct": 14.9,
+        "score": 32.8359,
         "backed_side": "BOTH",
-        "rationale": "模型總xG 2.25｜主近5場均2.4球、客近5場均1.8球"
+        "rationale": "模型總xG 2.24｜主近5場均2.4球、客近5場均1.8球"
       },
       "sim_summary": {
         "minute_weight": 0.5,
-        "ht_draw_pct": 47.8,
-        "ht_00_pct": 37.4,
-        "late_76_90_xg": 0.49,
+        "ht_draw_pct": 47.9,
+        "ht_00_pct": 37.6,
+        "late_76_90_xg": 0.48,
         "red_risk_pct": 10.6,
-        "if_ht_00_u25_pct": 86.4,
+        "if_ht_00_u25_pct": 86.5,
         "phase_xg": {
-          "0-15'": 0.279,
-          "16-30'": 0.328,
-          "31-45'": 0.372,
-          "46-60'": 0.371,
-          "61-75'": 0.419,
-          "76-90+'": 0.486
+          "0-15'": 0.277,
+          "16-30'": 0.326,
+          "31-45'": 0.37,
+          "46-60'": 0.368,
+          "61-75'": 0.417,
+          "76-90+'": 0.483
         },
-        "top3_scores": "1:1(15%) / 0:0(11%) / 1:0(11%)"
+        "top3_scores": "1:1(15%) / 0:0(12%) / 1:0(11%)"
+      }
+    },
+    {
+      "fid": "FB0544",
+      "kickOffTime": "2026-12-15T04:15:00.000+08:00",
+      "ko_hkt": "12-15 04:15",
+      "t6_hkt": "12-14 22:15",
+      "league_zh": "葡超",
+      "match_zh": "賓菲加 v 布拉加",
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.0/3.5",
+        "line": 3.25,
+        "label": "入球細 3.0/3.5 球",
+        "odds": 1.77,
+        "eff_p": 0.6252,
+        "ev_pct": 11.9,
+        "score": 28.93325,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.85｜主近5場均3.4球、客近5場均2.4球｜歐戰疲勞:主(歐霸 12-10)/客(歐協聯 12-10)"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 40.8,
+        "ht_00_pct": 28.9,
+        "late_76_90_xg": 0.61,
+        "red_risk_pct": 17.5,
+        "if_ht_00_u25_pct": 78.1,
+        "phase_xg": {
+          "0-15'": 0.352,
+          "16-30'": 0.412,
+          "31-45'": 0.466,
+          "46-60'": 0.465,
+          "61-75'": 0.526,
+          "76-90+'": 0.61
+        },
+        "top3_scores": "1:1(12%) / 2:0(10%) / 2:1(10%)"
       }
     }
   ]
