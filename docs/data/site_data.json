@@ -1,8 +1,8 @@
 {
   "meta": {
     "engine_name": "Argon 純足球情報與賽果預測引擎 v2（歐洲五大聯賽・100% 獨立於莊家賠率）",
-    "updated_at_hkt": "2026-12-15 10:35 HKT",
-    "updated_at_utc": "2026-12-15T02:35:22+00:00",
+    "updated_at_hkt": "2026-12-15 21:21 HKT",
+    "updated_at_utc": "2026-12-15T13:21:24+00:00",
     "strict_odds_blind": true,
     "repo": "cuckoodown911-cmd/argon-football-v2",
     "repo_url": "https://github.com/cuckoodown911-cmd/argon-football-v2",
@@ -121,6 +121,20 @@
     }
   },
   "posts": [
+    {
+      "id": "post-20261215132124",
+      "published_at_hkt": "2026-12-15 21:21 HKT",
+      "published_at_utc": "2026-12-15T13:21:24+00:00",
+      "category": "全面刷新",
+      "title": "五大聯賽全線情報刷新（70 場最新預測）",
+      "summary_zh": "已更新未來 5 日共 70 場歐洲五大聯賽純足球預測與 100 隊對手修正戰力榜。",
+      "body_markdown": "### 五大聯賽純足球情報已全面刷新\n\n- 已補齊最新完場賽果（新核銷 `0` 場），並更新未來 5 日共 **`70`** 場五大聯賽預測。\n\n#### 焦點場次速覽\n- **[沙特聯] al_hazem vs al_qadsiah**（`2026-12-15`）：預期 `0.81:2.74`｜主 `7.8%` / 和 `15.1%` / 客 `77.1%`\n- **[沙特聯] 吉達艾阿里 vs al_ettifaq**（`2026-12-15`）：預期 `2.45:1.25`｜主 `63.1%` / 和 `19.7%` / 客 `17.2%`\n- **[英甲] barnsley vs milton_keynes_dons**（`2026-12-15`）：預期 `1.06:2.14`｜主 `17.0%` / 和 `22.0%` / 客 `61.1%`\n- **[英甲] doncaster_rovers vs oxford_united**（`2026-12-15`）：預期 `1.07:2.09`｜主 `17.7%` / 和 `22.4%` / 客 `59.9%`\n- **[英甲] peterborough_united vs notts_county**（`2026-12-15`）：預期 `0.63:0.96`｜主 `22.1%` / 和 `37.3%` / 客 `40.6%`\n- **[英乙] colchester_united vs port_vale**（`2026-12-15`）：預期 `1.16:1.14`｜主 `34.9%` / 和 `31.0%` / 客 `34.0%`\n- **[日職] 大阪飛腳 vs 柏雷素爾**（`2026-12-16`）：預期 `1.12:1.56`｜主 `26.2%` / 和 `27.6%` / 客 `46.3%`\n- **[日職] 鹿島鹿角 vs 町田澤維亞**（`2026-12-16`）：預期 `1.03:1.91`｜主 `19.1%` / 和 `24.2%` / 客 `56.7%`",
+      "tags": [
+        "五大聯賽",
+        "情報更新"
+      ],
+      "source_issue_number": null
+    },
     {
       "id": "post-20261215023522",
       "published_at_hkt": "2026-12-15 10:35 HKT",
@@ -393,331 +407,6 @@
     }
   ],
   "predictions": [
-    {
-      "prediction_id": "ALEAGUE|2026-12-15|adelaide_united_fc|brisbane_roar_fc",
-      "league": "ALEAGUE",
-      "match_date": "2026-12-15",
-      "kickoff_utc": "2026-12-15T08:30Z",
-      "home_team": "adelaide_united_fc",
-      "away_team": "brisbane_roar_fc",
-      "home_name_zh": "adelaide_united_fc",
-      "away_name_zh": "brisbane_roar_fc",
-      "official_xi_confirmed": false,
-      "lambda_home": 0.854,
-      "lambda_away": 1.761,
-      "expected_total_goals": 2.616,
-      "prob_home_win": 0.1682,
-      "prob_draw": 0.2542,
-      "prob_away_win": 0.5776,
-      "prob_btts_yes": 0.4867,
-      "prob_over_25": 0.4855,
-      "prob_under_25": 0.5145,
-      "top_scorelines": [
-        {
-          "score": "1:1",
-          "prob_pct": 12.1
-        },
-        {
-          "score": "0:1",
-          "prob_pct": 11.78
-        },
-        {
-          "score": "0:2",
-          "prob_pct": 11.34
-        },
-        {
-          "score": "1:2",
-          "prob_pct": 9.69
-        },
-        {
-          "score": "0:0",
-          "prob_pct": 8.41
-        }
-      ],
-      "ah_home_fair_table": {
-        "-1.5": {
-          "p_win": 0.0564,
-          "p_half_win": 0.0,
-          "p_push": 0.0,
-          "p_half_loss": 0.0,
-          "p_loss": 0.9436,
-          "effective_home_prob": 0.0564,
-          "effective_away_prob": 0.9436,
-          "ex_push_home_prob": 0.0564,
-          "fair_home_odds": 17.737,
-          "fair_away_odds": 1.06
-        },
-        "-1.25": {
-          "p_win": 0.0564,
-          "p_half_win": 0.0,
-          "p_push": 0.0,
-          "p_half_loss": 0.1119,
-          "p_loss": 0.8318,
-          "effective_home_prob": 0.0843,
-          "effective_away_prob": 0.9157,
-          "ex_push_home_prob": 0.0564,
-          "fair_home_odds": 17.737,
-          "fair_away_odds": 1.06
-        },
-        "-1": {
-          "p_win": 0.0564,
-          "p_half_win": 0.0,
-          "p_push": 0.1119,
-          "p_half_loss": 0.0,
-          "p_loss": 0.8318,
-          "effective_home_prob": 0.1123,
-          "effective_away_prob": 0.8877,
-          "ex_push_home_prob": 0.0635,
-          "fair_home_odds": 15.753,
-          "fair_away_odds": 1.068
-        },
-        "-0.75": {
-          "p_win": 0.0564,
-          "p_half_win": 0.1119,
-          "p_push": 0.0,
-          "p_half_loss": 0.0,
-          "p_loss": 0.8318,
-          "effective_home_prob": 0.1403,
-          "effective_away_prob": 0.8597,
-          "ex_push_home_prob": 0.1123,
-          "fair_home_odds": 8.904,
-          "fair_away_odds": 1.127
-        },
-        "-0.5": {
-          "p_win": 0.1682,
-          "p_half_win": 0.0,
-          "p_push": 0.0,
-          "p_half_loss": 0.0,
-          "p_loss": 0.8318,
-          "effective_home_prob": 0.1682,
-          "effective_away_prob": 0.8318,
-          "ex_push_home_prob": 0.1682,
-          "fair_home_odds": 5.944,
-          "fair_away_odds": 1.202
-        },
-        "-0.25": {
-          "p_win": 0.1682,
-          "p_half_win": 0.0,
-          "p_push": 0.0,
-          "p_half_loss": 0.2542,
-          "p_loss": 0.5776,
-          "effective_home_prob": 0.2318,
-          "effective_away_prob": 0.7682,
-          "ex_push_home_prob": 0.1682,
-          "fair_home_odds": 5.944,
-          "fair_away_odds": 1.202
-        },
-        "+0": {
-          "p_win": 0.1682,
-          "p_half_win": 0.0,
-          "p_push": 0.2542,
-          "p_half_loss": 0.0,
-          "p_loss": 0.5776,
-          "effective_home_prob": 0.2953,
-          "effective_away_prob": 0.7047,
-          "ex_push_home_prob": 0.2256,
-          "fair_home_odds": 4.433,
-          "fair_away_odds": 1.291
-        },
-        "+0.25": {
-          "p_win": 0.1682,
-          "p_half_win": 0.2542,
-          "p_push": 0.0,
-          "p_half_loss": 0.0,
-          "p_loss": 0.5776,
-          "effective_home_prob": 0.3589,
-          "effective_away_prob": 0.6411,
-          "ex_push_home_prob": 0.2953,
-          "fair_home_odds": 3.386,
-          "fair_away_odds": 1.419
-        },
-        "+0.5": {
-          "p_win": 0.4224,
-          "p_half_win": 0.0,
-          "p_push": 0.0,
-          "p_half_loss": 0.0,
-          "p_loss": 0.5776,
-          "effective_home_prob": 0.4224,
-          "effective_away_prob": 0.5776,
-          "ex_push_home_prob": 0.4224,
-          "fair_home_odds": 2.367,
-          "fair_away_odds": 1.731
-        },
-        "+0.75": {
-          "p_win": 0.4224,
-          "p_half_win": 0.0,
-          "p_push": 0.0,
-          "p_half_loss": 0.2423,
-          "p_loss": 0.3353,
-          "effective_home_prob": 0.483,
-          "effective_away_prob": 0.517,
-          "ex_push_home_prob": 0.4224,
-          "fair_home_odds": 2.367,
-          "fair_away_odds": 1.731
-        },
-        "+1": {
-          "p_win": 0.4224,
-          "p_half_win": 0.0,
-          "p_push": 0.2423,
-          "p_half_loss": 0.0,
-          "p_loss": 0.3353,
-          "effective_home_prob": 0.5435,
-          "effective_away_prob": 0.4565,
-          "ex_push_home_prob": 0.5575,
-          "fair_home_odds": 1.794,
-          "fair_away_odds": 2.26
-        },
-        "+1.25": {
-          "p_win": 0.4224,
-          "p_half_win": 0.2423,
-          "p_push": 0.0,
-          "p_half_loss": 0.0,
-          "p_loss": 0.3353,
-          "effective_home_prob": 0.6041,
-          "effective_away_prob": 0.3959,
-          "ex_push_home_prob": 0.5435,
-          "fair_home_odds": 1.84,
-          "fair_away_odds": 2.191
-        },
-        "+1.5": {
-          "p_win": 0.6647,
-          "p_half_win": 0.0,
-          "p_push": 0.0,
-          "p_half_loss": 0.0,
-          "p_loss": 0.3353,
-          "effective_home_prob": 0.6647,
-          "effective_away_prob": 0.3353,
-          "ex_push_home_prob": 0.6647,
-          "fair_home_odds": 1.504,
-          "fair_away_odds": 2.982
-        }
-      },
-      "ou_fair_table": {
-        "1.5": {
-          "p_over": 0.7466,
-          "p_half_over": 0.0,
-          "p_push": 0.0,
-          "p_half_under": 0.0,
-          "p_under": 0.2534,
-          "effective_over_prob": 0.7466,
-          "effective_under_prob": 0.2534,
-          "fair_over_odds": 1.339,
-          "fair_under_odds": 3.946
-        },
-        "2": {
-          "p_over": 0.4855,
-          "p_half_over": 0.0,
-          "p_push": 0.2611,
-          "p_half_under": 0.0,
-          "p_under": 0.2534,
-          "effective_over_prob": 0.616,
-          "effective_under_prob": 0.384,
-          "fair_over_odds": 1.522,
-          "fair_under_odds": 2.916
-        },
-        "2.25": {
-          "p_over": 0.4855,
-          "p_half_over": 0.0,
-          "p_push": 0.0,
-          "p_half_under": 0.2611,
-          "p_under": 0.2534,
-          "effective_over_prob": 0.5507,
-          "effective_under_prob": 0.4493,
-          "fair_over_odds": 2.06,
-          "fair_under_odds": 1.943
-        },
-        "2.5": {
-          "p_over": 0.4855,
-          "p_half_over": 0.0,
-          "p_push": 0.0,
-          "p_half_under": 0.0,
-          "p_under": 0.5145,
-          "effective_over_prob": 0.4855,
-          "effective_under_prob": 0.5145,
-          "fair_over_odds": 2.06,
-          "fair_under_odds": 1.943
-        },
-        "2.75": {
-          "p_over": 0.2674,
-          "p_half_over": 0.2181,
-          "p_push": 0.0,
-          "p_half_under": 0.0,
-          "p_under": 0.5145,
-          "effective_over_prob": 0.4309,
-          "effective_under_prob": 0.5691,
-          "fair_over_odds": 2.657,
-          "fair_under_odds": 1.604
-        },
-        "3": {
-          "p_over": 0.2674,
-          "p_half_over": 0.0,
-          "p_push": 0.2181,
-          "p_half_under": 0.0,
-          "p_under": 0.5145,
-          "effective_over_prob": 0.3764,
-          "effective_under_prob": 0.6236,
-          "fair_over_odds": 2.924,
-          "fair_under_odds": 1.52
-        },
-        "3.25": {
-          "p_over": 0.2674,
-          "p_half_over": 0.0,
-          "p_push": 0.0,
-          "p_half_under": 0.2181,
-          "p_under": 0.5145,
-          "effective_over_prob": 0.3219,
-          "effective_under_prob": 0.6781,
-          "fair_over_odds": 3.74,
-          "fair_under_odds": 1.365
-        },
-        "3.5": {
-          "p_over": 0.2674,
-          "p_half_over": 0.0,
-          "p_push": 0.0,
-          "p_half_under": 0.0,
-          "p_under": 0.7326,
-          "effective_over_prob": 0.2674,
-          "effective_under_prob": 0.7326,
-          "fair_over_odds": 3.74,
-          "fair_under_odds": 1.365
-        }
-      },
-      "primary_leaning_zh": "純球賽偏向客勝（brisbane_roar_fc 57.8% vs 和 25.4% vs 主 16.8%）",
-      "confidence_band_zh": "中分化度（存在結構優勢）",
-      "home_power_index": -0.5423,
-      "away_power_index": 0.3986,
-      "attribution_home": {
-        "己方正選進攻": 0.0,
-        "對方防線／門將缺損": 0.0,
-        "體能與休息差": 5.5,
-        "角球／死球相剋": 0.0,
-        "把握力回歸修正": 0.0
-      },
-      "attribution_away": {
-        "己方正選進攻": 0.0,
-        "對方防線／門將缺損": 0.0,
-        "體能與休息差": -5.5,
-        "角球／死球相剋": 0.0,
-        "把握力回歸修正": 0.0
-      },
-      "home_lineup_notes": [
-        "暫無主要核心傷停報告（仍待官方 22 人正選確認）"
-      ],
-      "away_lineup_notes": [
-        "暫無主要核心傷停報告（仍待官方 22 人正選確認）"
-      ],
-      "tactical_notes_zh": [
-        "客隊體能：僅休 3 日（短休疲勞影響攻守強度）"
-      ],
-      "news_headlines": [
-        "A-League Men Stocks: Giovanni Savarese, Melbourne Victory hold on for precious win",
-        "Anderson's outrageous volley puts Phoenix in front",
-        "Grimaldi's brace seals emotional win for Victory"
-      ],
-      "minute_sim_summary": {},
-      "league_zh": "澳職",
-      "kickoff_hkt": "12-15 16:30 HKT"
-    },
     {
       "prediction_id": "SAUDI|2026-12-15|al_hazem|al_qadsiah",
       "league": "SAUDI",
@@ -2682,289 +2371,289 @@
       "home_name_zh": "大阪飛腳",
       "away_name_zh": "柏雷素爾",
       "official_xi_confirmed": false,
-      "lambda_home": 1.21,
-      "lambda_away": 1.705,
-      "expected_total_goals": 2.915,
-      "prob_home_win": 0.2603,
-      "prob_draw": 0.2612,
-      "prob_away_win": 0.4785,
-      "prob_btts_yes": 0.5854,
-      "prob_over_25": 0.5574,
-      "prob_under_25": 0.4426,
+      "lambda_home": 1.125,
+      "lambda_away": 1.564,
+      "expected_total_goals": 2.689,
+      "prob_home_win": 0.2616,
+      "prob_draw": 0.2755,
+      "prob_away_win": 0.4629,
+      "prob_btts_yes": 0.5459,
+      "prob_over_25": 0.5037,
+      "prob_under_25": 0.4963,
       "top_scorelines": [
         {
           "score": "1:1",
-          "prob_pct": 12.3
-        },
-        {
-          "score": "1:2",
-          "prob_pct": 9.53
+          "prob_pct": 13.15
         },
         {
           "score": "0:1",
-          "prob_pct": 8.12
+          "prob_pct": 9.43
+        },
+        {
+          "score": "1:2",
+          "prob_pct": 9.35
         },
         {
           "score": "0:2",
-          "prob_pct": 7.88
+          "prob_pct": 8.31
         },
         {
-          "score": "2:1",
-          "prob_pct": 6.77
+          "score": "0:0",
+          "prob_pct": 7.99
         }
       ],
       "ah_home_fair_table": {
         "-1.5": {
-          "p_win": 0.1105,
+          "p_win": 0.107,
           "p_half_win": 0.0,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.8895,
-          "effective_home_prob": 0.1105,
-          "effective_away_prob": 0.8895,
-          "ex_push_home_prob": 0.1105,
-          "fair_home_odds": 9.049,
-          "fair_away_odds": 1.124
+          "p_loss": 0.893,
+          "effective_home_prob": 0.107,
+          "effective_away_prob": 0.893,
+          "ex_push_home_prob": 0.107,
+          "fair_home_odds": 9.345,
+          "fair_away_odds": 1.12
         },
         "-1.25": {
-          "p_win": 0.1105,
+          "p_win": 0.107,
           "p_half_win": 0.0,
           "p_push": 0.0,
-          "p_half_loss": 0.1498,
-          "p_loss": 0.7397,
-          "effective_home_prob": 0.148,
-          "effective_away_prob": 0.852,
-          "ex_push_home_prob": 0.1105,
-          "fair_home_odds": 9.049,
-          "fair_away_odds": 1.124
+          "p_half_loss": 0.1546,
+          "p_loss": 0.7384,
+          "effective_home_prob": 0.1457,
+          "effective_away_prob": 0.8543,
+          "ex_push_home_prob": 0.107,
+          "fair_home_odds": 9.345,
+          "fair_away_odds": 1.12
         },
         "-1": {
-          "p_win": 0.1105,
+          "p_win": 0.107,
           "p_half_win": 0.0,
-          "p_push": 0.1498,
+          "p_push": 0.1546,
           "p_half_loss": 0.0,
-          "p_loss": 0.7397,
-          "effective_home_prob": 0.1854,
-          "effective_away_prob": 0.8146,
-          "ex_push_home_prob": 0.13,
-          "fair_home_odds": 7.694,
-          "fair_away_odds": 1.149
+          "p_loss": 0.7384,
+          "effective_home_prob": 0.1843,
+          "effective_away_prob": 0.8157,
+          "ex_push_home_prob": 0.1266,
+          "fair_home_odds": 7.9,
+          "fair_away_odds": 1.145
         },
         "-0.75": {
-          "p_win": 0.1105,
-          "p_half_win": 0.1498,
+          "p_win": 0.107,
+          "p_half_win": 0.1546,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.7397,
+          "p_loss": 0.7384,
           "effective_home_prob": 0.2229,
           "effective_away_prob": 0.7771,
-          "ex_push_home_prob": 0.1854,
-          "fair_home_odds": 5.393,
-          "fair_away_odds": 1.228
+          "ex_push_home_prob": 0.1843,
+          "fair_home_odds": 5.426,
+          "fair_away_odds": 1.226
         },
         "-0.5": {
-          "p_win": 0.2603,
+          "p_win": 0.2616,
           "p_half_win": 0.0,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.7397,
-          "effective_home_prob": 0.2603,
-          "effective_away_prob": 0.7397,
-          "ex_push_home_prob": 0.2603,
-          "fair_home_odds": 3.842,
-          "fair_away_odds": 1.352
+          "p_loss": 0.7384,
+          "effective_home_prob": 0.2616,
+          "effective_away_prob": 0.7384,
+          "ex_push_home_prob": 0.2616,
+          "fair_home_odds": 3.823,
+          "fair_away_odds": 1.354
         },
         "-0.25": {
-          "p_win": 0.2603,
+          "p_win": 0.2616,
           "p_half_win": 0.0,
           "p_push": 0.0,
-          "p_half_loss": 0.2612,
-          "p_loss": 0.4785,
-          "effective_home_prob": 0.3256,
-          "effective_away_prob": 0.6744,
-          "ex_push_home_prob": 0.2603,
-          "fair_home_odds": 3.842,
-          "fair_away_odds": 1.352
+          "p_half_loss": 0.2755,
+          "p_loss": 0.4629,
+          "effective_home_prob": 0.3304,
+          "effective_away_prob": 0.6696,
+          "ex_push_home_prob": 0.2616,
+          "fair_home_odds": 3.823,
+          "fair_away_odds": 1.354
         },
         "+0": {
-          "p_win": 0.2603,
+          "p_win": 0.2616,
           "p_half_win": 0.0,
-          "p_push": 0.2612,
+          "p_push": 0.2755,
           "p_half_loss": 0.0,
-          "p_loss": 0.4785,
-          "effective_home_prob": 0.3909,
-          "effective_away_prob": 0.6091,
-          "ex_push_home_prob": 0.3523,
-          "fair_home_odds": 2.838,
-          "fair_away_odds": 1.544
+          "p_loss": 0.4629,
+          "effective_home_prob": 0.3993,
+          "effective_away_prob": 0.6007,
+          "ex_push_home_prob": 0.361,
+          "fair_home_odds": 2.77,
+          "fair_away_odds": 1.565
         },
         "+0.25": {
-          "p_win": 0.2603,
-          "p_half_win": 0.2612,
+          "p_win": 0.2616,
+          "p_half_win": 0.2755,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.4785,
-          "effective_home_prob": 0.4562,
-          "effective_away_prob": 0.5438,
-          "ex_push_home_prob": 0.3909,
-          "fair_home_odds": 2.558,
-          "fair_away_odds": 1.642
+          "p_loss": 0.4629,
+          "effective_home_prob": 0.4682,
+          "effective_away_prob": 0.5318,
+          "ex_push_home_prob": 0.3993,
+          "fair_home_odds": 2.504,
+          "fair_away_odds": 1.665
         },
         "+0.5": {
-          "p_win": 0.5215,
+          "p_win": 0.5371,
           "p_half_win": 0.0,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.4785,
-          "effective_home_prob": 0.5215,
-          "effective_away_prob": 0.4785,
-          "ex_push_home_prob": 0.5215,
-          "fair_home_odds": 1.918,
-          "fair_away_odds": 2.09
+          "p_loss": 0.4629,
+          "effective_home_prob": 0.5371,
+          "effective_away_prob": 0.4629,
+          "ex_push_home_prob": 0.5371,
+          "fair_home_odds": 1.862,
+          "fair_away_odds": 2.16
         },
         "+0.75": {
-          "p_win": 0.5215,
+          "p_win": 0.5371,
           "p_half_win": 0.0,
           "p_push": 0.0,
-          "p_half_loss": 0.2156,
-          "p_loss": 0.2629,
-          "effective_home_prob": 0.5754,
-          "effective_away_prob": 0.4246,
-          "ex_push_home_prob": 0.5215,
-          "fair_home_odds": 1.918,
-          "fair_away_odds": 2.09
+          "p_half_loss": 0.2197,
+          "p_loss": 0.2433,
+          "effective_home_prob": 0.592,
+          "effective_away_prob": 0.408,
+          "ex_push_home_prob": 0.5371,
+          "fair_home_odds": 1.862,
+          "fair_away_odds": 2.16
         },
         "+1": {
-          "p_win": 0.5215,
+          "p_win": 0.5371,
           "p_half_win": 0.0,
-          "p_push": 0.2156,
+          "p_push": 0.2197,
           "p_half_loss": 0.0,
-          "p_loss": 0.2629,
-          "effective_home_prob": 0.6293,
-          "effective_away_prob": 0.3707,
-          "ex_push_home_prob": 0.6648,
-          "fair_home_odds": 1.504,
-          "fair_away_odds": 2.983
+          "p_loss": 0.2433,
+          "effective_home_prob": 0.6469,
+          "effective_away_prob": 0.3531,
+          "ex_push_home_prob": 0.6882,
+          "fair_home_odds": 1.453,
+          "fair_away_odds": 3.208
         },
         "+1.25": {
-          "p_win": 0.5215,
-          "p_half_win": 0.2156,
+          "p_win": 0.5371,
+          "p_half_win": 0.2197,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.2629,
-          "effective_home_prob": 0.6832,
-          "effective_away_prob": 0.3168,
-          "ex_push_home_prob": 0.6293,
-          "fair_home_odds": 1.589,
-          "fair_away_odds": 2.697
+          "p_loss": 0.2433,
+          "effective_home_prob": 0.7018,
+          "effective_away_prob": 0.2982,
+          "ex_push_home_prob": 0.6469,
+          "fair_home_odds": 1.546,
+          "fair_away_odds": 2.832
         },
         "+1.5": {
-          "p_win": 0.7371,
+          "p_win": 0.7567,
           "p_half_win": 0.0,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.2629,
-          "effective_home_prob": 0.7371,
-          "effective_away_prob": 0.2629,
-          "ex_push_home_prob": 0.7371,
-          "fair_home_odds": 1.357,
-          "fair_away_odds": 3.803
+          "p_loss": 0.2433,
+          "effective_home_prob": 0.7567,
+          "effective_away_prob": 0.2433,
+          "ex_push_home_prob": 0.7567,
+          "fair_home_odds": 1.321,
+          "fair_away_odds": 4.111
         }
       },
       "ou_fair_table": {
         "1.5": {
-          "p_over": 0.7989,
+          "p_over": 0.7613,
           "p_half_over": 0.0,
           "p_push": 0.0,
           "p_half_under": 0.0,
-          "p_under": 0.2011,
-          "effective_over_prob": 0.7989,
-          "effective_under_prob": 0.2011,
-          "fair_over_odds": 1.252,
-          "fair_under_odds": 4.973
+          "p_under": 0.2387,
+          "effective_over_prob": 0.7613,
+          "effective_under_prob": 0.2387,
+          "fair_over_odds": 1.314,
+          "fair_under_odds": 4.189
         },
         "2": {
-          "p_over": 0.5574,
+          "p_over": 0.5037,
           "p_half_over": 0.0,
-          "p_push": 0.2415,
+          "p_push": 0.2576,
           "p_half_under": 0.0,
-          "p_under": 0.2011,
-          "effective_over_prob": 0.6782,
-          "effective_under_prob": 0.3218,
-          "fair_over_odds": 1.361,
-          "fair_under_odds": 3.772
+          "p_under": 0.2387,
+          "effective_over_prob": 0.6325,
+          "effective_under_prob": 0.3675,
+          "fair_over_odds": 1.474,
+          "fair_under_odds": 3.11
         },
         "2.25": {
-          "p_over": 0.5574,
+          "p_over": 0.5037,
           "p_half_over": 0.0,
           "p_push": 0.0,
-          "p_half_under": 0.2415,
-          "p_under": 0.2011,
-          "effective_over_prob": 0.6178,
-          "effective_under_prob": 0.3822,
-          "fair_over_odds": 1.794,
-          "fair_under_odds": 2.26
+          "p_half_under": 0.2576,
+          "p_under": 0.2387,
+          "effective_over_prob": 0.5681,
+          "effective_under_prob": 0.4319,
+          "fair_over_odds": 1.985,
+          "fair_under_odds": 2.015
         },
         "2.5": {
-          "p_over": 0.5574,
+          "p_over": 0.5037,
           "p_half_over": 0.0,
           "p_push": 0.0,
           "p_half_under": 0.0,
-          "p_under": 0.4426,
-          "effective_over_prob": 0.5574,
-          "effective_under_prob": 0.4426,
-          "fair_over_odds": 1.794,
-          "fair_under_odds": 2.26
+          "p_under": 0.4963,
+          "effective_over_prob": 0.5037,
+          "effective_under_prob": 0.4963,
+          "fair_over_odds": 1.985,
+          "fair_under_odds": 2.015
         },
         "2.75": {
-          "p_over": 0.3337,
-          "p_half_over": 0.2238,
+          "p_over": 0.2835,
+          "p_half_over": 0.2202,
           "p_push": 0.0,
           "p_half_under": 0.0,
-          "p_under": 0.4426,
-          "effective_over_prob": 0.5015,
-          "effective_under_prob": 0.4985,
-          "fair_over_odds": 2.244,
-          "fair_under_odds": 1.804
+          "p_under": 0.4963,
+          "effective_over_prob": 0.4486,
+          "effective_under_prob": 0.5514,
+          "fair_over_odds": 2.541,
+          "fair_under_odds": 1.649
         },
         "3": {
-          "p_over": 0.3337,
+          "p_over": 0.2835,
           "p_half_over": 0.0,
-          "p_push": 0.2238,
+          "p_push": 0.2202,
           "p_half_under": 0.0,
-          "p_under": 0.4426,
-          "effective_over_prob": 0.4455,
-          "effective_under_prob": 0.5545,
-          "fair_over_odds": 2.326,
-          "fair_under_odds": 1.754
+          "p_under": 0.4963,
+          "effective_over_prob": 0.3936,
+          "effective_under_prob": 0.6064,
+          "fair_over_odds": 2.751,
+          "fair_under_odds": 1.571
         },
         "3.25": {
-          "p_over": 0.3337,
+          "p_over": 0.2835,
           "p_half_over": 0.0,
           "p_push": 0.0,
-          "p_half_under": 0.2238,
-          "p_under": 0.4426,
-          "effective_over_prob": 0.3896,
-          "effective_under_prob": 0.6104,
-          "fair_over_odds": 2.997,
-          "fair_under_odds": 1.501
+          "p_half_under": 0.2202,
+          "p_under": 0.4963,
+          "effective_over_prob": 0.3385,
+          "effective_under_prob": 0.6615,
+          "fair_over_odds": 3.528,
+          "fair_under_odds": 1.396
         },
         "3.5": {
-          "p_over": 0.3337,
+          "p_over": 0.2835,
           "p_half_over": 0.0,
           "p_push": 0.0,
           "p_half_under": 0.0,
-          "p_under": 0.6663,
-          "effective_over_prob": 0.3337,
-          "effective_under_prob": 0.6663,
-          "fair_over_odds": 2.997,
-          "fair_under_odds": 1.501
+          "p_under": 0.7165,
+          "effective_over_prob": 0.2835,
+          "effective_under_prob": 0.7165,
+          "fair_over_odds": 3.528,
+          "fair_under_odds": 1.396
         }
       },
-      "primary_leaning_zh": "純球賽偏向客勝（柏雷素爾 47.9% vs 和 26.1% vs 主 26.0%）",
+      "primary_leaning_zh": "純球賽偏向客勝（柏雷素爾 46.3% vs 和 27.5% vs 主 26.2%）",
       "confidence_band_zh": "低分化度（高方差膠著局）",
-      "home_power_index": -0.0968,
-      "away_power_index": 0.4675,
+      "home_power_index": -0.0843,
+      "away_power_index": 0.4712,
       "attribution_home": {
         "己方正選進攻": 0.0,
         "對方防線／門將缺損": 0.0,
@@ -3007,289 +2696,289 @@
       "home_name_zh": "鹿島鹿角",
       "away_name_zh": "町田澤維亞",
       "official_xi_confirmed": false,
-      "lambda_home": 1.026,
-      "lambda_away": 1.89,
-      "expected_total_goals": 2.916,
-      "prob_home_win": 0.1914,
-      "prob_draw": 0.2435,
-      "prob_away_win": 0.5651,
-      "prob_btts_yes": 0.5551,
-      "prob_over_25": 0.5578,
-      "prob_under_25": 0.4422,
+      "lambda_home": 1.035,
+      "lambda_away": 1.909,
+      "expected_total_goals": 2.944,
+      "prob_home_win": 0.191,
+      "prob_draw": 0.2417,
+      "prob_away_win": 0.5673,
+      "prob_btts_yes": 0.5595,
+      "prob_over_25": 0.5641,
+      "prob_under_25": 0.4359,
       "top_scorelines": [
         {
           "score": "1:1",
-          "prob_pct": 11.55
+          "prob_pct": 11.44
         },
         {
           "score": "1:2",
-          "prob_pct": 9.92
+          "prob_pct": 9.93
         },
         {
           "score": "0:2",
-          "prob_pct": 9.67
+          "prob_pct": 9.6
         },
         {
           "score": "0:1",
-          "prob_pct": 9.18
+          "prob_pct": 9.01
         },
         {
-          "score": "0:0",
-          "prob_pct": 6.46
+          "score": "1:3",
+          "prob_pct": 6.32
         }
       ],
       "ah_home_fair_table": {
         "-1.5": {
-          "p_win": 0.072,
+          "p_win": 0.0722,
           "p_half_win": 0.0,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.928,
-          "effective_home_prob": 0.072,
-          "effective_away_prob": 0.928,
-          "ex_push_home_prob": 0.072,
-          "fair_home_odds": 13.893,
+          "p_loss": 0.9278,
+          "effective_home_prob": 0.0722,
+          "effective_away_prob": 0.9278,
+          "ex_push_home_prob": 0.0722,
+          "fair_home_odds": 13.858,
           "fair_away_odds": 1.078
         },
         "-1.25": {
-          "p_win": 0.072,
+          "p_win": 0.0722,
           "p_half_win": 0.0,
           "p_push": 0.0,
-          "p_half_loss": 0.1194,
-          "p_loss": 0.8086,
-          "effective_home_prob": 0.1018,
-          "effective_away_prob": 0.8982,
-          "ex_push_home_prob": 0.072,
-          "fair_home_odds": 13.893,
+          "p_half_loss": 0.1189,
+          "p_loss": 0.809,
+          "effective_home_prob": 0.1019,
+          "effective_away_prob": 0.8981,
+          "ex_push_home_prob": 0.0722,
+          "fair_home_odds": 13.858,
           "fair_away_odds": 1.078
         },
         "-1": {
-          "p_win": 0.072,
+          "p_win": 0.0722,
           "p_half_win": 0.0,
-          "p_push": 0.1194,
+          "p_push": 0.1189,
           "p_half_loss": 0.0,
-          "p_loss": 0.8086,
-          "effective_home_prob": 0.1317,
-          "effective_away_prob": 0.8683,
-          "ex_push_home_prob": 0.0817,
-          "fair_home_odds": 12.233,
+          "p_loss": 0.809,
+          "effective_home_prob": 0.1316,
+          "effective_away_prob": 0.8684,
+          "ex_push_home_prob": 0.0819,
+          "fair_home_odds": 12.211,
           "fair_away_odds": 1.089
         },
         "-0.75": {
-          "p_win": 0.072,
-          "p_half_win": 0.1194,
+          "p_win": 0.0722,
+          "p_half_win": 0.1189,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.8086,
-          "effective_home_prob": 0.1616,
-          "effective_away_prob": 0.8384,
-          "ex_push_home_prob": 0.1317,
-          "fair_home_odds": 7.593,
+          "p_loss": 0.809,
+          "effective_home_prob": 0.1613,
+          "effective_away_prob": 0.8387,
+          "ex_push_home_prob": 0.1316,
+          "fair_home_odds": 7.599,
           "fair_away_odds": 1.152
         },
         "-0.5": {
-          "p_win": 0.1914,
+          "p_win": 0.191,
           "p_half_win": 0.0,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.8086,
-          "effective_home_prob": 0.1914,
-          "effective_away_prob": 0.8086,
-          "ex_push_home_prob": 0.1914,
-          "fair_home_odds": 5.224,
-          "fair_away_odds": 1.237
+          "p_loss": 0.809,
+          "effective_home_prob": 0.191,
+          "effective_away_prob": 0.809,
+          "ex_push_home_prob": 0.191,
+          "fair_home_odds": 5.234,
+          "fair_away_odds": 1.236
         },
         "-0.25": {
-          "p_win": 0.1914,
+          "p_win": 0.191,
           "p_half_win": 0.0,
           "p_push": 0.0,
-          "p_half_loss": 0.2435,
-          "p_loss": 0.5651,
-          "effective_home_prob": 0.2523,
-          "effective_away_prob": 0.7477,
-          "ex_push_home_prob": 0.1914,
-          "fair_home_odds": 5.224,
-          "fair_away_odds": 1.237
+          "p_half_loss": 0.2417,
+          "p_loss": 0.5673,
+          "effective_home_prob": 0.2515,
+          "effective_away_prob": 0.7485,
+          "ex_push_home_prob": 0.191,
+          "fair_home_odds": 5.234,
+          "fair_away_odds": 1.236
         },
         "+0": {
-          "p_win": 0.1914,
+          "p_win": 0.191,
           "p_half_win": 0.0,
-          "p_push": 0.2435,
+          "p_push": 0.2417,
           "p_half_loss": 0.0,
-          "p_loss": 0.5651,
-          "effective_home_prob": 0.3131,
-          "effective_away_prob": 0.6869,
-          "ex_push_home_prob": 0.253,
-          "fair_home_odds": 3.953,
-          "fair_away_odds": 1.339
+          "p_loss": 0.5673,
+          "effective_home_prob": 0.3119,
+          "effective_away_prob": 0.6881,
+          "ex_push_home_prob": 0.2519,
+          "fair_home_odds": 3.969,
+          "fair_away_odds": 1.337
         },
         "+0.25": {
-          "p_win": 0.1914,
-          "p_half_win": 0.2435,
+          "p_win": 0.191,
+          "p_half_win": 0.2417,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.5651,
-          "effective_home_prob": 0.374,
-          "effective_away_prob": 0.626,
-          "ex_push_home_prob": 0.3131,
-          "fair_home_odds": 3.194,
-          "fair_away_odds": 1.456
+          "p_loss": 0.5673,
+          "effective_home_prob": 0.3723,
+          "effective_away_prob": 0.6277,
+          "ex_push_home_prob": 0.3119,
+          "fair_home_odds": 3.206,
+          "fair_away_odds": 1.453
         },
         "+0.5": {
-          "p_win": 0.4349,
+          "p_win": 0.4327,
           "p_half_win": 0.0,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.5651,
-          "effective_home_prob": 0.4349,
-          "effective_away_prob": 0.5651,
-          "ex_push_home_prob": 0.4349,
-          "fair_home_odds": 2.3,
-          "fair_away_odds": 1.769
+          "p_loss": 0.5673,
+          "effective_home_prob": 0.4327,
+          "effective_away_prob": 0.5673,
+          "ex_push_home_prob": 0.4327,
+          "fair_home_odds": 2.311,
+          "fair_away_odds": 1.763
         },
         "+0.75": {
-          "p_win": 0.4349,
+          "p_win": 0.4327,
           "p_half_win": 0.0,
           "p_push": 0.0,
-          "p_half_loss": 0.2289,
-          "p_loss": 0.3363,
-          "effective_home_prob": 0.4921,
-          "effective_away_prob": 0.5079,
-          "ex_push_home_prob": 0.4349,
-          "fair_home_odds": 2.3,
-          "fair_away_odds": 1.769
+          "p_half_loss": 0.2281,
+          "p_loss": 0.3392,
+          "effective_home_prob": 0.4898,
+          "effective_away_prob": 0.5102,
+          "ex_push_home_prob": 0.4327,
+          "fair_home_odds": 2.311,
+          "fair_away_odds": 1.763
         },
         "+1": {
-          "p_win": 0.4349,
+          "p_win": 0.4327,
           "p_half_win": 0.0,
-          "p_push": 0.2289,
+          "p_push": 0.2281,
           "p_half_loss": 0.0,
-          "p_loss": 0.3363,
-          "effective_home_prob": 0.5493,
-          "effective_away_prob": 0.4507,
-          "ex_push_home_prob": 0.5639,
-          "fair_home_odds": 1.773,
-          "fair_away_odds": 2.293
+          "p_loss": 0.3392,
+          "effective_home_prob": 0.5468,
+          "effective_away_prob": 0.4532,
+          "ex_push_home_prob": 0.5606,
+          "fair_home_odds": 1.784,
+          "fair_away_odds": 2.276
         },
         "+1.25": {
-          "p_win": 0.4349,
-          "p_half_win": 0.2289,
+          "p_win": 0.4327,
+          "p_half_win": 0.2281,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.3363,
-          "effective_home_prob": 0.6065,
-          "effective_away_prob": 0.3935,
-          "ex_push_home_prob": 0.5493,
-          "fair_home_odds": 1.821,
-          "fair_away_odds": 2.219
+          "p_loss": 0.3392,
+          "effective_home_prob": 0.6038,
+          "effective_away_prob": 0.3962,
+          "ex_push_home_prob": 0.5468,
+          "fair_home_odds": 1.829,
+          "fair_away_odds": 2.206
         },
         "+1.5": {
-          "p_win": 0.6637,
+          "p_win": 0.6608,
           "p_half_win": 0.0,
           "p_push": 0.0,
           "p_half_loss": 0.0,
-          "p_loss": 0.3363,
-          "effective_home_prob": 0.6637,
-          "effective_away_prob": 0.3363,
-          "ex_push_home_prob": 0.6637,
-          "fair_home_odds": 1.507,
-          "fair_away_odds": 2.974
+          "p_loss": 0.3392,
+          "effective_home_prob": 0.6608,
+          "effective_away_prob": 0.3392,
+          "ex_push_home_prob": 0.6608,
+          "fair_home_odds": 1.513,
+          "fair_away_odds": 2.948
         }
       },
       "ou_fair_table": {
         "1.5": {
-          "p_over": 0.7985,
+          "p_over": 0.8027,
           "p_half_over": 0.0,
           "p_push": 0.0,
           "p_half_under": 0.0,
-          "p_under": 0.2015,
-          "effective_over_prob": 0.7985,
-          "effective_under_prob": 0.2015,
-          "fair_over_odds": 1.252,
-          "fair_under_odds": 4.962
+          "p_under": 0.1973,
+          "effective_over_prob": 0.8027,
+          "effective_under_prob": 0.1973,
+          "fair_over_odds": 1.246,
+          "fair_under_odds": 5.068
         },
         "2": {
-          "p_over": 0.5578,
+          "p_over": 0.5641,
           "p_half_over": 0.0,
-          "p_push": 0.2407,
+          "p_push": 0.2386,
           "p_half_under": 0.0,
-          "p_under": 0.2015,
-          "effective_over_prob": 0.6781,
-          "effective_under_prob": 0.3219,
-          "fair_over_odds": 1.361,
-          "fair_under_odds": 3.768
+          "p_under": 0.1973,
+          "effective_over_prob": 0.6834,
+          "effective_under_prob": 0.3166,
+          "fair_over_odds": 1.35,
+          "fair_under_odds": 3.859
         },
         "2.25": {
-          "p_over": 0.5578,
+          "p_over": 0.5641,
           "p_half_over": 0.0,
           "p_push": 0.0,
-          "p_half_under": 0.2407,
-          "p_under": 0.2015,
-          "effective_over_prob": 0.6179,
-          "effective_under_prob": 0.3821,
-          "fair_over_odds": 1.793,
-          "fair_under_odds": 2.261
+          "p_half_under": 0.2386,
+          "p_under": 0.1973,
+          "effective_over_prob": 0.6237,
+          "effective_under_prob": 0.3763,
+          "fair_over_odds": 1.773,
+          "fair_under_odds": 2.294
         },
         "2.5": {
-          "p_over": 0.5578,
+          "p_over": 0.5641,
           "p_half_over": 0.0,
           "p_push": 0.0,
           "p_half_under": 0.0,
-          "p_under": 0.4422,
-          "effective_over_prob": 0.5578,
-          "effective_under_prob": 0.4422,
-          "fair_over_odds": 1.793,
-          "fair_under_odds": 2.261
+          "p_under": 0.4359,
+          "effective_over_prob": 0.5641,
+          "effective_under_prob": 0.4359,
+          "fair_over_odds": 1.773,
+          "fair_under_odds": 2.294
         },
         "2.75": {
-          "p_over": 0.334,
-          "p_half_over": 0.2238,
+          "p_over": 0.3402,
+          "p_half_over": 0.2239,
           "p_push": 0.0,
           "p_half_under": 0.0,
-          "p_under": 0.4422,
-          "effective_over_prob": 0.5018,
-          "effective_under_prob": 0.4982,
-          "fair_over_odds": 2.243,
-          "fair_under_odds": 1.805
+          "p_under": 0.4359,
+          "effective_over_prob": 0.5081,
+          "effective_under_prob": 0.4919,
+          "fair_over_odds": 2.212,
+          "fair_under_odds": 1.825
         },
         "3": {
-          "p_over": 0.334,
+          "p_over": 0.3402,
           "p_half_over": 0.0,
-          "p_push": 0.2238,
+          "p_push": 0.2239,
           "p_half_under": 0.0,
-          "p_under": 0.4422,
-          "effective_over_prob": 0.4459,
-          "effective_under_prob": 0.5541,
-          "fair_over_odds": 2.324,
-          "fair_under_odds": 1.755
+          "p_under": 0.4359,
+          "effective_over_prob": 0.4521,
+          "effective_under_prob": 0.5479,
+          "fair_over_odds": 2.282,
+          "fair_under_odds": 1.78
         },
         "3.25": {
-          "p_over": 0.334,
+          "p_over": 0.3402,
           "p_half_over": 0.0,
           "p_push": 0.0,
-          "p_half_under": 0.2238,
-          "p_under": 0.4422,
-          "effective_over_prob": 0.3899,
-          "effective_under_prob": 0.6101,
-          "fair_over_odds": 2.994,
-          "fair_under_odds": 1.501
+          "p_half_under": 0.2239,
+          "p_under": 0.4359,
+          "effective_over_prob": 0.3961,
+          "effective_under_prob": 0.6039,
+          "fair_over_odds": 2.94,
+          "fair_under_odds": 1.516
         },
         "3.5": {
-          "p_over": 0.334,
+          "p_over": 0.3402,
           "p_half_over": 0.0,
           "p_push": 0.0,
           "p_half_under": 0.0,
-          "p_under": 0.666,
-          "effective_over_prob": 0.334,
-          "effective_under_prob": 0.666,
-          "fair_over_odds": 2.994,
-          "fair_under_odds": 1.501
+          "p_under": 0.6598,
+          "effective_over_prob": 0.3402,
+          "effective_under_prob": 0.6598,
+          "fair_over_odds": 2.94,
+          "fair_under_odds": 1.516
         }
       },
-      "primary_leaning_zh": "純球賽偏向客勝（町田澤維亞 56.5% vs 和 24.3% vs 主 19.1%）",
+      "primary_leaning_zh": "純球賽偏向客勝（町田澤維亞 56.7% vs 和 24.2% vs 主 19.1%）",
       "confidence_band_zh": "中分化度（存在結構優勢）",
-      "home_power_index": 0.2289,
-      "away_power_index": 0.7818,
+      "home_power_index": 0.203,
+      "away_power_index": 0.7749,
       "attribution_home": {
         "己方正選進攻": 0.0,
         "對方防線／門將缺損": 0.0,
@@ -12051,9 +11740,9 @@
         "死球相剋：主隊場均角球 6.7 次壓制客隊防守（客場均失 5.9 角）"
       ],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -12700,9 +12389,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -13671,9 +13360,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -13994,9 +13683,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -14319,9 +14008,9 @@
         "死球相剋：主隊場均角球 7.0 次壓制客隊防守（客場均失 4.6 角）"
       ],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -14645,9 +14334,9 @@
         "死球相剋：主隊場均角球 5.1 次壓制客隊防守（客場均失 6.4 角）"
       ],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -14971,9 +14660,9 @@
         "客隊把握力雷達：近期入球遠高於 xG（存在回落風險）（差值 +0.35/場）"
       ],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -15296,9 +14985,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.35/場）"
       ],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -15622,9 +15311,9 @@
         "死球相剋：主隊場均角球 6.3 次壓制客隊防守（客場均失 6.8 角）"
       ],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -16595,9 +16284,9 @@
         "死球相剋：客隊場均角球 6.0 次具死球威脅（主場均失 5.5 角）"
       ],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -16921,9 +16610,9 @@
         "死球相剋：主隊場均角球 7.8 次壓制客隊防守（客場均失 3.4 角）"
       ],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -18873,9 +18562,9 @@
         "主隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.46/場）"
       ],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -19198,9 +18887,9 @@
         "主隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.56/場）"
       ],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -19524,9 +19213,9 @@
         "死球相剋：主隊場均角球 2.8 次壓制客隊防守（客場均失 8.9 角）"
       ],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -20501,9 +20190,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.52/場）"
       ],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -21150,9 +20839,9 @@
         "死球相剋：客隊場均角球 5.5 次具死球威脅（主場均失 6.0 角）"
       ],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -21475,9 +21164,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.61/場）"
       ],
       "news_headlines": [
-        "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-        "Are Man United's players mentally prepared for a relegation battle?",
-        "Ogden: Man United risk relegation without January signings"
+        "'An embarrassment': Wayne Rooney rips into Man United, Bruno Fernandes a 'liability'",
+        "Gerrard on Slot's comments about Liverpool departure: 'Respectfully, don't speak'",
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -22769,9 +22458,9 @@
         "主隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.57/場）"
       ],
       "news_headlines": [
+        "Transfer rumors, news: Bayern Munich eye Arsenal's Kai Havertz as Harry Kane backup",
         "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
-        "Bayern Munich lose again to sink to third in Bundesliga",
-        "Harry Kane: I hit Lionel Messi and Cristiano Ronaldo's level thanks to José Mourinho"
+        "Bayern Munich lose again to sink to third in Bundesliga"
       ],
       "minute_sim_summary": {},
       "league_zh": "德甲",
@@ -25734,7 +25423,7 @@
   "ledger": [
     {
       "prediction_id": "SERIEA|2026-12-20|venezia|monza",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -25798,7 +25487,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-20|torino|cagliari",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -25862,7 +25551,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-20|genoa|udinese",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -25923,7 +25612,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-20|fiorentina|bologna",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -25986,7 +25675,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-20|atalanta|napoli",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -26050,7 +25739,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-20|vallecano|malaga",
-      "logged_at_utc": "2026-12-15T02:34:16+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -26114,7 +25803,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-20|la_coruna|real_madrid",
-      "logged_at_utc": "2026-12-15T02:34:17+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -26177,7 +25866,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-20|getafe|levante",
-      "logged_at_utc": "2026-12-15T02:34:16+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -26238,7 +25927,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-20|celta|ath_madrid",
-      "logged_at_utc": "2026-12-15T02:34:16+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -26299,7 +25988,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-20|alaves|elche",
-      "logged_at_utc": "2026-12-15T02:34:16+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -26360,7 +26049,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-20|sunderland|crystal_palace",
-      "logged_at_utc": "2026-12-15T02:33:50+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -26424,7 +26113,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-20|nottm_forest|everton",
-      "logged_at_utc": "2026-12-15T02:33:50+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -26487,7 +26176,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-20|brighton|ipswich",
-      "logged_at_utc": "2026-12-15T02:33:50+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -26550,7 +26239,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-20|arsenal|man_united",
-      "logged_at_utc": "2026-12-15T02:33:50+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -26613,7 +26302,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-20|union_berlin|hoffenheim",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -26677,7 +26366,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-20|schalke_04|mgladbach",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -26740,7 +26429,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-20|freiburg|stuttgart",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -26803,7 +26492,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-19|sassuolo|parma",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -26864,7 +26553,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-19|roma|juventus",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -26927,7 +26616,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-19|milan|como",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -26990,7 +26679,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-19|valencia|espanol",
-      "logged_at_utc": "2026-12-15T02:34:16+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -27051,7 +26740,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-19|sevilla|santander",
-      "logged_at_utc": "2026-12-15T02:34:16+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -27114,7 +26803,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-19|osasuna|villarreal",
-      "logged_at_utc": "2026-12-15T02:34:16+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -27177,7 +26866,7 @@
     },
     {
       "prediction_id": "LALIGA|2026-12-19|barcelona|sociedad",
-      "logged_at_utc": "2026-12-15T02:34:16+00:00",
+      "logged_at_utc": "2026-12-15T13:20:36+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LALIGA",
@@ -27241,7 +26930,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-19|man_city|hull",
-      "logged_at_utc": "2026-12-15T02:33:49+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -27305,7 +26994,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-19|liverpool|tottenham",
-      "logged_at_utc": "2026-12-15T02:33:50+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -27369,7 +27058,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-19|leeds|fulham",
-      "logged_at_utc": "2026-12-15T02:33:49+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -27432,7 +27121,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-19|brentford|newcastle",
-      "logged_at_utc": "2026-12-15T02:33:49+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -27493,7 +27182,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-19|bournemouth|coventry",
-      "logged_at_utc": "2026-12-15T02:33:49+00:00",
+      "logged_at_utc": "2026-12-15T13:20:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -27557,7 +27246,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-19|rb_leipzig|dortmund",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -27620,7 +27309,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-19|mainz|fc_koln",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -27684,7 +27373,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-19|leverkusen|ein_frankfurt",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -27747,7 +27436,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-19|elversberg|hamburg",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -27808,7 +27497,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-19|augsburg|paderborn",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -27869,7 +27558,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-18|lecce|inter",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -27933,7 +27622,7 @@
     },
     {
       "prediction_id": "SERIEA|2026-12-18|frosinone|lazio",
-      "logged_at_utc": "2026-12-15T02:34:27+00:00",
+      "logged_at_utc": "2026-12-15T13:20:45+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEA",
@@ -27998,7 +27687,7 @@
     },
     {
       "prediction_id": "BUNDESLIGA|2026-12-18|bayern_munich|werder_bremen",
-      "logged_at_utc": "2026-12-15T02:34:05+00:00",
+      "logged_at_utc": "2026-12-15T13:20:28+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BUNDESLIGA",
@@ -28061,7 +27750,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|universitatea_craiova|copenhagen",
-      "logged_at_utc": "2026-12-15T02:35:01+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28122,7 +27811,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|twente|kairat",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28183,7 +27872,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|red_star_belgrade|trabzonspor",
-      "logged_at_utc": "2026-12-15T02:35:01+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28244,7 +27933,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|panathinaikos|brighton",
-      "logged_at_utc": "2026-12-15T02:35:01+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28307,7 +27996,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|pafos|hearts",
-      "logged_at_utc": "2026-12-15T02:35:01+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28368,7 +28057,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|nordsjaelland|kups",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28429,7 +28118,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|monaco|lincoln_red_imps",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28490,7 +28179,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|midtjylland|hajduk_split",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28551,7 +28240,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|lugano|sint_truiden",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28612,7 +28301,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|kauno_zalgiris|freiburg",
-      "logged_at_utc": "2026-12-15T02:35:01+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28673,7 +28362,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|jablonec|iberia_1999",
-      "logged_at_utc": "2026-12-15T02:35:01+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28734,7 +28423,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|inter_d_escaldes|agf_aarhus",
-      "logged_at_utc": "2026-12-15T02:35:01+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28795,7 +28484,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|gent|brann",
-      "logged_at_utc": "2026-12-15T02:35:01+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28856,7 +28545,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|cska_sofia|thun",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28917,7 +28606,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|braga|egnatia",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -28978,7 +28667,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|borac_banja_luka|riga_fc",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -29039,7 +28728,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|atalanta|mjallby",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -29102,7 +28791,7 @@
     },
     {
       "prediction_id": "UECL|2026-12-17|ajax|getafe",
-      "logged_at_utc": "2026-12-15T02:35:00+00:00",
+      "logged_at_utc": "2026-12-15T13:21:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "UECL",
@@ -29165,7 +28854,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-17|al_riyadh|al_ittihad",
-      "logged_at_utc": "2026-12-15T02:35:08+00:00",
+      "logged_at_utc": "2026-12-15T13:21:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -29226,7 +28915,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-17|al_hilal|abha",
-      "logged_at_utc": "2026-12-15T02:35:08+00:00",
+      "logged_at_utc": "2026-12-15T13:21:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -29287,7 +28976,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-17|crewe_alexandra|salford_city",
-      "logged_at_utc": "2026-12-15T02:35:22+00:00",
+      "logged_at_utc": "2026-12-15T13:21:24+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -29348,7 +29037,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-16|al_shabab|neom_sc",
-      "logged_at_utc": "2026-12-15T02:35:08+00:00",
+      "logged_at_utc": "2026-12-15T13:21:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -29409,7 +29098,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-16|al_fayha|al_nassr",
-      "logged_at_utc": "2026-12-15T02:35:08+00:00",
+      "logged_at_utc": "2026-12-15T13:21:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -29470,7 +29159,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-16|al_fateh|al_kholood",
-      "logged_at_utc": "2026-12-15T02:35:08+00:00",
+      "logged_at_utc": "2026-12-15T13:21:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -29531,7 +29220,7 @@
     },
     {
       "prediction_id": "JLEAGUE|2026-12-16|kashima_antlers|machida_zelvia",
-      "logged_at_utc": "2026-12-15T02:34:53+00:00",
+      "logged_at_utc": "2026-12-15T13:21:07+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "JLEAGUE",
@@ -29542,28 +29231,28 @@
       "home_name_zh": "鹿島鹿角",
       "away_name_zh": "町田澤維亞",
       "official_xi_confirmed": false,
-      "lambda_home": 1.026,
-      "lambda_away": 1.89,
-      "prob_home_win": 0.1914,
-      "prob_draw": 0.2435,
-      "prob_away_win": 0.5651,
-      "prob_over_25": 0.5578,
-      "prob_btts_yes": 0.5551,
+      "lambda_home": 1.035,
+      "lambda_away": 1.909,
+      "prob_home_win": 0.191,
+      "prob_draw": 0.2417,
+      "prob_away_win": 0.5673,
+      "prob_over_25": 0.5641,
+      "prob_btts_yes": 0.5595,
       "top_scorelines": [
         {
           "score": "1:1",
-          "prob_pct": 11.55
+          "prob_pct": 11.44
         },
         {
           "score": "1:2",
-          "prob_pct": 9.92
+          "prob_pct": 9.93
         },
         {
           "score": "0:2",
-          "prob_pct": 9.67
+          "prob_pct": 9.6
         }
       ],
-      "primary_leaning_zh": "純球賽偏向客勝（町田澤維亞 56.5% vs 和 24.3% vs 主 19.1%）",
+      "primary_leaning_zh": "純球賽偏向客勝（町田澤維亞 56.7% vs 和 24.2% vs 主 19.1%）",
       "confidence_band_zh": "中分化度（存在結構優勢）",
       "attribution_home": {
         "己方正選進攻": 0.0,
@@ -29594,7 +29283,7 @@
     },
     {
       "prediction_id": "JLEAGUE|2026-12-16|gamba_osaka|kashiwa_reysol",
-      "logged_at_utc": "2026-12-15T02:34:53+00:00",
+      "logged_at_utc": "2026-12-15T13:21:07+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "JLEAGUE",
@@ -29605,28 +29294,28 @@
       "home_name_zh": "大阪飛腳",
       "away_name_zh": "柏雷素爾",
       "official_xi_confirmed": false,
-      "lambda_home": 1.21,
-      "lambda_away": 1.705,
-      "prob_home_win": 0.2603,
-      "prob_draw": 0.2612,
-      "prob_away_win": 0.4785,
-      "prob_over_25": 0.5574,
-      "prob_btts_yes": 0.5854,
+      "lambda_home": 1.125,
+      "lambda_away": 1.564,
+      "prob_home_win": 0.2616,
+      "prob_draw": 0.2755,
+      "prob_away_win": 0.4629,
+      "prob_over_25": 0.5037,
+      "prob_btts_yes": 0.5459,
       "top_scorelines": [
         {
           "score": "1:1",
-          "prob_pct": 12.3
-        },
-        {
-          "score": "1:2",
-          "prob_pct": 9.53
+          "prob_pct": 13.15
         },
         {
           "score": "0:1",
-          "prob_pct": 8.12
+          "prob_pct": 9.43
+        },
+        {
+          "score": "1:2",
+          "prob_pct": 9.35
         }
       ],
-      "primary_leaning_zh": "純球賽偏向客勝（柏雷素爾 47.9% vs 和 26.1% vs 主 26.0%）",
+      "primary_leaning_zh": "純球賽偏向客勝（柏雷素爾 46.3% vs 和 27.5% vs 主 26.2%）",
       "confidence_band_zh": "低分化度（高方差膠著局）",
       "attribution_home": {
         "己方正選進攻": 0.0,
@@ -29657,7 +29346,7 @@
     },
     {
       "prediction_id": "GREECE|2026-12-16|atromitos|aek_athens",
-      "logged_at_utc": "2026-12-15T02:34:51+00:00",
+      "logged_at_utc": "2026-12-15T13:21:06+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "GREECE",
@@ -29722,7 +29411,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-15|al_hazem|al_qadsiah",
-      "logged_at_utc": "2026-12-15T02:35:08+00:00",
+      "logged_at_utc": "2026-12-15T13:21:15+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -29785,7 +29474,7 @@
     },
     {
       "prediction_id": "SAUDI|2026-12-15|al_ahli|al_ettifaq",
-      "logged_at_utc": "2026-12-15T02:35:08+00:00",
+      "logged_at_utc": "2026-12-15T13:21:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SAUDI",
@@ -29848,7 +29537,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-15|colchester_united|port_vale",
-      "logged_at_utc": "2026-12-15T02:35:22+00:00",
+      "logged_at_utc": "2026-12-15T13:21:24+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -29912,7 +29601,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-15|peterborough_united|notts_county",
-      "logged_at_utc": "2026-12-15T02:35:15+00:00",
+      "logged_at_utc": "2026-12-15T13:21:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -29976,7 +29665,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-15|doncaster_rovers|oxford_united",
-      "logged_at_utc": "2026-12-15T02:35:15+00:00",
+      "logged_at_utc": "2026-12-15T13:21:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -30040,7 +29729,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-15|barnsley|milton_keynes_dons",
-      "logged_at_utc": "2026-12-15T02:35:15+00:00",
+      "logged_at_utc": "2026-12-15T13:21:20+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
