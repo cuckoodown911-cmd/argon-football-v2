@@ -1,5 +1,5 @@
 # 📊 Argon Football v2.9 實戰勝率與盈虧全紀錄
-- 最後更新：`2026-12-15 14:13 HKT`（每次完場自動核銷並重新繪製圖表，零隱瞞輸單，亦包含早段話入但後期 CANCEL 場次）
+- 最後更新：`2026-12-15 14:15 HKT`（每次完場自動核銷並重新繪製圖表，零隱瞞輸單，亦包含早段話入但後期 CANCEL 場次）
 - 👉 返回查看今日最新心水與排雷看板：[autopilot_latest.md](./autopilot_latest.md) ｜ 全場原始數據：[daily_raw_packet.md](./daily_raw_packet.md)
 
 ## ⏱️ 四時間段入市策略多線對比（早盤 >6h → T-6h → T-2h → T-45m）
