@@ -29,9 +29,9 @@
         "cond": "0.0",
         "line": 0.0,
         "label": "米爾頓凱恩斯客勝",
-        "odds": 1.9,
+        "odds": 1.97,
         "eff_p": 0.6153,
-        "ev_pct": 16.9,
+        "ev_pct": 21.2,
         "score": 29.21299999999998,
         "backed_side": "A",
         "rationale": "模型勝率 62%，今季作客場均失 1.50 球（近4輪1勝）"
@@ -43,6 +43,12 @@
           "odds": 1.9,
           "ev": 16.9,
           "hkt": "19:53"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.97,
+          "ev": 21.2,
+          "hkt": "01:06"
         }
       ],
       "h_fatigue": null,
@@ -66,7 +72,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-15T11:53:27.620474+00:00"
     },
     "FB0600": {
@@ -108,6 +114,12 @@
           "odds": 1.89,
           "ev": 25.3,
           "hkt": "19:53"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.89,
+          "ev": 25.3,
+          "hkt": "01:06"
         }
       ],
       "h_fatigue": null,
@@ -131,7 +143,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-15T11:53:27.620474+00:00"
     },
     "FB0601": {
@@ -173,6 +185,12 @@
           "odds": 1.89,
           "ev": 48.8,
           "hkt": "19:53"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.89,
+          "ev": 48.8,
+          "hkt": "01:06"
         }
       ],
       "h_fatigue": null,
@@ -196,26 +214,15 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-15T11:53:27.620474+00:00"
     }
   },
   "recent_traps": [],
-  "last_run_utc": "2026-12-15T15:40:35.214918+00:00",
+  "last_run_utc": "2026-12-15T17:06:55.673945+00:00",
   "last_heartbeat_date": "2026-12-15",
-  "radar_sig": "FB0599,FB0600,FB0601,FB0602,FB0603,FB0604,FB0613,FB0638,FB0650",
+  "radar_sig": "FB0599,FB0600,FB0601,FB0602,FB0603,FB0604,FB0626,FB0638,FB0650",
   "upcoming_radar": [
-    {
-      "fid": "FB0613",
-      "kickOffTime": "2026-12-16T01:00:00.000+08:00",
-      "ko_hkt": "12-16 01:00",
-      "league_zh": "沙特聯",
-      "match_zh": "吉達艾阿里 v 伊蒂法克",
-      "had": "1.33 / 4.6 / 6.0",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0602",
       "kickOffTime": "2026-12-16T03:45:00.000+08:00",
@@ -223,7 +230,7 @@
       "league_zh": "英甲",
       "match_zh": "班士利 v 米爾頓凱恩斯",
       "had": "2.85 / 3.65 / 1.97",
-      "stage_note": "正在 T6H 覆核窗口",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -234,7 +241,7 @@
       "league_zh": "英甲",
       "match_zh": "唐卡士打 v 牛津聯",
       "had": "2.86 / 3.45 / 2.03",
-      "stage_note": "正在 T6H 覆核窗口",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -244,8 +251,8 @@
       "ko_hkt": "12-16 03:45",
       "league_zh": "英甲",
       "match_zh": "彼德堡 v 諾士郡",
-      "had": "2.11 / 3.25 / 2.85",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "2.13 / 3.15 / 2.88",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -255,8 +262,8 @@
       "ko_hkt": "12-16 03:45",
       "league_zh": "英乙",
       "match_zh": "高車士打 v 維爾港",
-      "had": "3.0 / 3.1 / 2.1",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "2.97 / 3.1 / 2.11",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -303,6 +310,17 @@
       "stage_note": "將於 12-16 14:45 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB0626",
+      "kickOffTime": "2026-12-17T00:00:00.000+08:00",
+      "ko_hkt": "12-17 00:00",
+      "league_zh": "沙特聯",
+      "match_zh": "艾費哈 v 艾納斯",
+      "had": "9.0 / 5.8 / 1.17",
+      "stage_note": "將於 12-16 16:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
     }
   ],
   "upcoming_preview": [
@@ -320,9 +338,9 @@
         "line": 2.5,
         "label": "入球細 2.5 球",
         "odds": 1.89,
-        "eff_p": 0.7875,
+        "eff_p": 0.7874,
         "ev_pct": 48.8,
-        "score": 67.73749999999998,
+        "score": 67.71619999999999,
         "backed_side": "BOTH",
         "rationale": "模型總xG 1.59｜主近5場均2.0球、客近5場均1.2球"
       },
@@ -372,7 +390,7 @@
         "red_risk_pct": 16.8,
         "if_ht_00_u25_pct": 77.1,
         "phase_xg": {
-          "0-15'": 0.362,
+          "0-15'": 0.363,
           "16-30'": 0.424,
           "31-45'": 0.48,
           "46-60'": 0.477,
@@ -396,9 +414,9 @@
         "line": 0.25,
         "label": "牛津聯 讓球 (-0.25)",
         "odds": 1.89,
-        "eff_p": 0.6596,
+        "eff_p": 0.6595,
         "ev_pct": 25.3,
-        "score": 39.80209999999999,
+        "score": 39.77599999999999,
         "backed_side": "A",
         "rationale": "模型有效勝率 66%，今季作客場均失 1.25 球（防線穩健）"
       },
@@ -434,9 +452,9 @@
         "line": 0.25,
         "label": "米爾頓凱恩斯 讓球 (-0.25)",
         "odds": 1.85,
-        "eff_p": 0.6707,
+        "eff_p": 0.6706,
         "ev_pct": 24.9,
-        "score": 39.6559,
+        "score": 39.6537,
         "backed_side": "A",
         "rationale": "模型有效勝率 67%，今季作客場均失 1.50 球（防線穩健）"
       },
@@ -1067,6 +1085,48 @@
         "3.5/4.0": 1.71,
         "4.5": 1.37
       }
+    },
+    "FB0662": {
+      "kickOffTime": "2026-12-17T01:45:00.000+08:00",
+      "first_seen_hkt": "12-16 01:06",
+      "had": {
+        "H": 12.5,
+        "A": 1.09,
+        "D": 7.75
+      },
+      "hil_u": {
+        "4.5": 1.57,
+        "4.0/4.5": 1.7,
+        "5.5": 1.27
+      }
+    },
+    "FB0663": {
+      "kickOffTime": "2026-12-17T03:00:00.000+08:00",
+      "first_seen_hkt": "12-16 01:06",
+      "had": {
+        "H": 14.0,
+        "A": 1.08,
+        "D": 7.75
+      },
+      "hil_u": {
+        "4.5": 1.58,
+        "4.0/4.5": 1.72,
+        "5.5": 1.28
+      }
+    },
+    "FB0664": {
+      "kickOffTime": "2026-12-17T04:00:00.000+08:00",
+      "first_seen_hkt": "12-16 01:06",
+      "had": {
+        "H": 1.04,
+        "A": 21.0,
+        "D": 9.75
+      },
+      "hil_u": {
+        "4.5": 1.74,
+        "4.5/5.0": 1.59,
+        "5.5": 1.36
+      }
     }
   },
   "stage_tracker": {
@@ -1101,6 +1161,19 @@
         "T6H": {
           "action": "BUY",
           "hkt": "12-15 19:53",
+          "pick_label": "入球細 2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.89,
+          "model_p": 0.7875,
+          "ev_pct": 48.8
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-16 01:06",
           "pick_label": "入球細 2.5 球",
           "market": "HIL",
           "side": "Under",
@@ -1153,6 +1226,19 @@
           "odds": 1.9,
           "model_p": 0.6153,
           "ev_pct": 16.9
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-16 01:06",
+          "pick_label": "米爾頓凱恩斯客勝",
+          "market": "HAD",
+          "side": "A",
+          "line": 0.0,
+          "cond": "0.0",
+          "backed_side": "A",
+          "odds": 1.97,
+          "model_p": 0.6153,
+          "ev_pct": 21.2
         }
       }
     },
@@ -1187,6 +1273,19 @@
         "T6H": {
           "action": "BUY",
           "hkt": "12-15 19:53",
+          "pick_label": "牛津聯 讓球 (-0.25)",
+          "market": "HDC",
+          "side": "A",
+          "line": 0.25,
+          "cond": "0.0/+0.5",
+          "backed_side": "A",
+          "odds": 1.89,
+          "model_p": 0.6596,
+          "ev_pct": 25.3
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-16 01:06",
           "pick_label": "牛津聯 讓球 (-0.25)",
           "market": "HDC",
           "side": "A",
