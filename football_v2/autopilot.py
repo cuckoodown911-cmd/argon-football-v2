@@ -55,8 +55,11 @@ LATEST_MD_PATH = ROOT_DIR / "docs" / "autopilot_latest.md"
 STAGE_KEYS = ("EARLY", "T6H", "T2H", "T45M")
 
 EFL_NO_SHORT_FAV = frozenset({"CHAMPIONSHIP", "LEAGUE1", "LEAGUE2"})
+EFL_LOWER_TIERS = frozenset({"LEAGUE1", "LEAGUE2"})
 CALENDAR_YEAR_LEAGUES = frozenset({"NORWAY", "SWEDEN", "FINLAND", "MLS", "BRASILEIRAO"})
 MARQUEE_LEAGUES = frozenset({"EPL", "SERIEA", "LALIGA", "BUNDESLIGA", "LIGUE1", "UCL", "UEL", "JLEAGUE"})
+MAX_SANE_EV_PCT = 22.0
+MAX_SANE_EV_EFL_LOWER = 18.0
 
 
 def _now_utc() -> datetime:
@@ -332,6 +335,23 @@ def _season_splits(clean_matches: list[MatchRecord], team: str, since_date: str)
     }
 
 
+def _days_since_last_match(matches: list[MatchRecord], team_id: str, ko_utc_iso: str) -> int | None:
+    """計算球隊對上一場聯賽距今開波日數，用於偵測英系低組別周中 3–4 天快車輪換高危期。"""
+    ko_dt = _parse_iso(ko_utc_iso)
+    if not ko_dt:
+        return None
+    ko_day = ko_dt.date()
+    prev_dates = [
+        datetime.strptime(m.match_date[:10], "%Y-%m-%d").date()
+        for m in matches
+        if (m.home_team == team_id or m.away_team == team_id) and m.match_date
+    ]
+    before = [d for d in prev_dates if d < ko_day]
+    if not before:
+        return None
+    return (ko_day - max(before)).days
+
+
 def _evaluate_pick_options(
     m: dict[str, Any],
     pred: Any,
@@ -339,11 +359,14 @@ def _evaluate_pick_options(
     a_split: dict[str, Any],
     h_fatigue: str | None,
     a_fatigue: str | None,
+    h_rest_days: int | None = None,
+    a_rest_days: int | None = None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
     """嚴格執行永久「寧缺勿濫・零無謂風險」閘口，回傳 (最佳候選盤口或None, 高危熱門排雷警示或None)。"""
     lg = m["league"]
     pools = m.get("pools") or {}
     had_combs = (pools.get("HAD") or [{}])[0].get("combs") or {}
+    max_ev = MAX_SANE_EV_EFL_LOWER if lg in EFL_LOWER_TIERS else MAX_SANE_EV_PCT
 
     trap_note: dict[str, Any] | None = None
     if lg in MARQUEE_LEAGUES:
@@ -376,6 +399,13 @@ def _evaluate_pick_options(
     if lg in CALENDAR_YEAR_LEAGUES and (h_split["all"]["gp"] >= 29 or a_split["all"]["gp"] >= 29):
         return None, trap_note
 
+    # 英系低組別（英冠／英甲／英乙）周中 3–4 天快車極易大面積輪換 3–5 名主力，直接跳過！
+    if lg in EFL_NO_SHORT_FAV and (
+        (h_rest_days is not None and h_rest_days <= 4)
+        or (a_rest_days is not None and a_rest_days <= 4)
+    ):
+        return None, trap_note
+
     candidates: list[dict[str, Any]] = []
 
     # A. 主客和 HAD
@@ -386,15 +416,18 @@ def _evaluate_pick_options(
         o = had_combs.get(side)
         if not o or o < 1.50 or prob < 0.50:
             continue
+        if lg in EFL_LOWER_TIERS and side == "A":
+            continue
         if lg in EFL_NO_SHORT_FAV and o < 1.80:
             continue
         ev_pct = (prob * o - 1.0) * 100.0
-        if ev_pct < 5.0:
+        if ev_pct < 5.0 or ev_pct > max_ev:
             continue
         v_stat = team_split[venue_key]
         if v_stat["gp"] >= 5 and v_stat["ga_avg"] >= 1.60:
             continue
-        if team_split["l5_gp"] >= 4 and (team_split["l4_wins"] == 0 or team_split["l5_ga_avg"] >= 1.80):
+        min_l4_wins = 2 if side == "A" else 1
+        if team_split["l5_gp"] >= 4 and (team_split["l4_wins"] < min_l4_wins or team_split["l5_ga_avg"] >= 1.80):
             continue
         if fat:
             continue
@@ -430,6 +463,8 @@ def _evaluate_pick_options(
             o = (ln.get("combs") or {}).get(side)
             if not o or o < 1.55 or p_win < 0.48:
                 continue
+            if lg in EFL_LOWER_TIERS and side == "A":
+                continue
             own_line = lv if side == "H" else -lv
             if (side == "A" and own_line <= -1.25) or own_line > 0.0:
                 continue
@@ -441,12 +476,13 @@ def _evaluate_pick_options(
             else:
                 ev_pct = (row["p_loss"] * (o - 1) + row["p_half_loss"] * (o - 1) * 0.5 - row["p_half_win"] * 0.5 - row["p_win"]) * 100.0
                 ep = row["effective_away_prob"]
-            if ev_pct < 5.0 or ep < 0.56:
+            if ev_pct < 5.0 or ev_pct > max_ev or ep < 0.56:
                 continue
             v_stat = team_split[venue_key]
             if v_stat["gp"] >= 5 and v_stat["ga_avg"] >= 1.60:
                 continue
-            if team_split["l5_gp"] >= 4 and (team_split["l4_wins"] == 0 or team_split["l5_ga_avg"] >= 1.80):
+            min_l4_wins = 2 if side == "A" else 1
+            if team_split["l5_gp"] >= 4 and (team_split["l4_wins"] < min_l4_wins or team_split["l5_ga_avg"] >= 1.80):
                 continue
             if fat:
                 continue
@@ -485,7 +521,7 @@ def _evaluate_pick_options(
             else:
                 ev_pct = (row["p_under"] * (o - 1) + row["p_half_under"] * (o - 1) * 0.5 - row["p_half_over"] * 0.5 - row["p_over"]) * 100.0
                 ep = row["effective_under_prob"]
-            if ev_pct < 3.5 or ep < 0.58:
+            if ev_pct < 3.5 or ev_pct > max_ev or ep < 0.58:
                 continue
 
             if sn == "Under":
@@ -854,7 +890,11 @@ def run_multistage_pipeline(
         since_dt = f"{now_hkt.year}-01-01" if lg in CALENDAR_YEAR_LEAGUES else f"{now_hkt.year if now_hkt.month >= 7 else now_hkt.year - 1}-07-01"
         h_split = _season_splits(histories[lg], hid, since_dt)
         a_split = _season_splits(histories[lg], aid, since_dt)
-        best_opt, trap_note = _evaluate_pick_options(m, pred, h_split, a_split, h_fat, a_fat)
+        h_rest = _days_since_last_match(histories[lg], hid, m["kickOffTime"])
+        a_rest = _days_since_last_match(histories[lg], aid, m["kickOffTime"])
+        best_opt, trap_note = _evaluate_pick_options(
+            m, pred, h_split, a_split, h_fat, a_fat, h_rest_days=h_rest, a_rest_days=a_rest
+        )
         return hid, aid, pred, best_opt, trap_note, h_fat, a_fat
 
     t6h_new: list[dict[str, Any]] = []

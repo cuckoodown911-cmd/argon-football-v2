@@ -38,7 +38,7 @@
     "ACL": {"name_zh": "亞冠", "tier": "global_espn", "fd_code": null, "espn_slug": "afc.champions", "default_avg_goals": 2.85, "seasons_history": ["2627"]},
     "ALEAGUE": {"name_zh": "澳職", "tier": "global_espn", "fd_code": null, "espn_slug": "aus.1", "default_avg_goals": 3.05, "seasons_history": ["2627"]},
     "SAUDI": {"name_zh": "沙特聯", "tier": "global_espn", "fd_code": null, "espn_slug": "ksa.1", "default_avg_goals": 2.95, "seasons_history": ["2627"]},
-    "LEAGUE1": {"name_zh": "英甲", "tier": "global_espn", "fd_code": null, "espn_slug": "eng.3", "default_avg_goals": 2.65, "seasons_history": ["2627"]},
-    "LEAGUE2": {"name_zh": "英乙", "tier": "global_espn", "fd_code": null, "espn_slug": "eng.4", "default_avg_goals": 2.60, "seasons_history": ["2627"]}
+    "LEAGUE1": {"name_zh": "英甲", "tier": "europe_extended", "fd_code": "E2", "espn_slug": "eng.3", "default_avg_goals": 2.65, "seasons_history": ["2425", "2526", "2627"]},
+    "LEAGUE2": {"name_zh": "英乙", "tier": "europe_extended", "fd_code": "E3", "espn_slug": "eng.4", "default_avg_goals": 2.60, "seasons_history": ["2425", "2526", "2627"]}
   }
 }

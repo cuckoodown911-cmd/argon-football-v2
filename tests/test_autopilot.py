@@ -324,6 +324,87 @@ class TestAutopilotV28(unittest.TestCase):
             self.assertIn("+0.36u", svg)
             self.assertIn("-0.29u", svg)
 
+    def test_v291_ev_cap_efl_midweek_and_team_aliases(self) -> None:
+        from types import SimpleNamespace
+        from football_v2.autopilot import _days_since_last_match, _evaluate_pick_options
+        from football_v2.ingestion import MatchRecord
+
+        # 1) football-data E2/E3 短隊名 ↔ ESPN 全名必須 100% 對齊
+        self.assertEqual(canonical_team_id("Peterboro"), canonical_team_id("Peterborough United"))
+        self.assertEqual(canonical_team_id("Oxford"), canonical_team_id("Oxford United"))
+        self.assertEqual(canonical_team_id("Doncaster"), canonical_team_id("Doncaster Rovers"))
+        self.assertEqual(canonical_team_id("Sheffield Weds"), canonical_team_id("Sheffield Wednesday"))
+        self.assertEqual(canonical_team_id("Bristol Rvs"), canonical_team_id("Bristol Rovers"))
+
+        # 2) 周中 3 日快車偵測
+        recs = [MatchRecord("m1", "LEAGUE1", "2627", "2026-12-12", "peterborough_united", "barnsley", 0, 0)]
+        self.assertEqual(_days_since_last_match(recs, "peterborough_united", "2026-12-15T19:45:00Z"), 3)
+
+        # 3) 過度誇張 EV (+48%) 與英甲周中快車／英甲客勝均必須被硬閘口攔截
+        split_ok = {
+            "all": {"gp": 18, "ga_avg": 1.1},
+            "home": {"gp": 9, "ga_avg": 1.0, "blowout_gf3": 0},
+            "away": {"gp": 9, "ga_avg": 1.1, "blowout_gf3": 0},
+            "l5_gp": 5,
+            "l4_wins": 3,
+            "l5_tot_avg": 2.0,
+            "l5_u25_cnt": 3,
+            "l5_ga_avg": 1.0,
+        }
+        pred_absurd = SimpleNamespace(
+            prob_home_win=0.25,
+            prob_away_win=0.62,
+            expected_total_goals=1.60,
+            ah_home_fair_table={},
+            ou_fair_table={
+                "2.5": {
+                    "p_over": 0.21,
+                    "p_half_over": 0.0,
+                    "p_half_under": 0.0,
+                    "p_under": 0.79,
+                    "effective_over_prob": 0.21,
+                    "effective_under_prob": 0.79,
+                }
+            },
+        )
+        m_l1 = {
+            "fid": "FB0601",
+            "kickOffTime": "2026-12-15T19:45:00Z",
+            "league": "LEAGUE1",
+            "league_zh": "英甲",
+            "home_ch": "彼德堡",
+            "away_ch": "諾士郡",
+            "pools": {
+                "HAD": [{"combs": {"H": 2.11, "D": 3.25, "A": 1.95}}],
+                "HIL": [{"cond": "2.5", "combs": {"H": 1.80, "L": 1.93}}],
+            },
+        }
+        # 即使無周中疲勞，+52% EV 同英甲客勝都必須被攔截
+        opt_absurd, _ = _evaluate_pick_options(m_l1, pred_absurd, split_ok, split_ok, None, None, h_rest_days=7, a_rest_days=7)
+        self.assertIsNone(opt_absurd)
+
+        # 合理 EV (+10%) 喺非周中可以過關，但遇上英甲 3 天快車必須被攔截！
+        pred_sane = SimpleNamespace(
+            prob_home_win=0.40,
+            prob_away_win=0.30,
+            expected_total_goals=2.15,
+            ah_home_fair_table={},
+            ou_fair_table={
+                "2.5": {
+                    "p_over": 0.40,
+                    "p_half_over": 0.0,
+                    "p_half_under": 0.0,
+                    "p_under": 0.60,
+                    "effective_over_prob": 0.40,
+                    "effective_under_prob": 0.60,
+                }
+            },
+        )
+        opt_ok, _ = _evaluate_pick_options(m_l1, pred_sane, split_ok, split_ok, None, None, h_rest_days=7, a_rest_days=7)
+        self.assertIsNotNone(opt_ok)
+        opt_midweek, _ = _evaluate_pick_options(m_l1, pred_sane, split_ok, split_ok, None, None, h_rest_days=3, a_rest_days=3)
+        self.assertIsNone(opt_midweek)
+
 
 if __name__ == "__main__":
     unittest.main()
