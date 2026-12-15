@@ -61,7 +61,7 @@ jobs:
         run: |
           git config user.name "Argon Football Autopilot"
           git config user.email "actions@users.noreply.github.com"
-          for f in data/autopilot_state.json data/autopilot_ledger.jsonl docs/autopilot_latest.md docs/daily_raw_packet.md docs/results.md docs/results_chart.svg; do
+          for f in data/autopilot_state.json data/autopilot_ledger.jsonl data/stage_ledger.jsonl docs/autopilot_latest.md docs/daily_raw_packet.md docs/results.md docs/results_chart.svg docs/stage_chart.svg; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then

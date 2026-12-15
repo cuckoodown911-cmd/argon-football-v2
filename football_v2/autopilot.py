@@ -50,7 +50,9 @@ def _notify_all(subject: str, html_msg: str, dry_run: bool = False) -> dict[str,
 HKT = timezone(timedelta(hours=8))
 STATE_PATH = DATA_DIR / "autopilot_state.json"
 LEDGER_PATH = DATA_DIR / "autopilot_ledger.jsonl"
+STAGE_LEDGER_PATH = DATA_DIR / "stage_ledger.jsonl"
 LATEST_MD_PATH = ROOT_DIR / "docs" / "autopilot_latest.md"
+STAGE_KEYS = ("EARLY", "T6H", "T2H", "T45M")
 
 EFL_NO_SHORT_FAV = frozenset({"CHAMPIONSHIP", "LEAGUE1", "LEAGUE2"})
 CALENDAR_YEAR_LEAGUES = frozenset({"NORWAY", "SWEDEN", "FINLAND", "MLS", "BRASILEIRAO"})
@@ -110,11 +112,87 @@ def format_odds_trajectory(history: list[dict[str, Any]]) -> str:
     return " → ".join(parts) if parts else "-"
 
 
+def record_stage_snapshot(
+    state: dict[str, Any],
+    meta: dict[str, Any],
+    stage_key: str,
+    action: str,
+    pick: dict[str, Any] | None,
+    odds: float | None,
+    model_p: float | None,
+    ev_pct: float | None,
+    now_utc: datetime,
+    reason: str = "",
+    overwrite: bool = False,
+) -> None:
+    """於每個自動巡邏時間段（EARLY / T6H / T2H / T45M）永久鎖定當時的推介盤口、水位與模型勝率。"""
+    fid = meta.get("fid")
+    if not fid or stage_key not in STAGE_KEYS:
+        return
+    tracker = state.setdefault("stage_tracker", {})
+    entry = tracker.get(fid)
+    if entry is None:
+        ko_str = meta.get("kickOffTime", "")
+        entry = {
+            "fid": fid,
+            "kickOffTime": ko_str,
+            "ko_hkt": meta.get("ko_hkt") or _fmt_hkt(ko_str),
+            "league": meta.get("league") or "",
+            "league_zh": meta.get("league_zh") or meta.get("tourn_ch") or meta.get("league") or "",
+            "espn_slug": meta.get("espn_slug") or "",
+            "home_en": meta.get("home_en") or "",
+            "away_en": meta.get("away_en") or "",
+            "home_ch": meta.get("home_ch") or "",
+            "away_ch": meta.get("away_ch") or "",
+            "settled": False,
+            "final_status": "TRACKING",
+            "final_reason": "",
+            "stages": {},
+        }
+        tracker[fid] = entry
+
+    stages = entry.setdefault("stages", {})
+    if stage_key not in stages or overwrite:
+        snap: dict[str, Any] = {
+            "action": action,
+            "hkt": now_utc.astimezone(HKT).strftime("%m-%d %H:%M"),
+        }
+        if pick:
+            snap["pick_label"] = pick.get("label", "")
+            snap["market"] = pick.get("market", "")
+            snap["side"] = pick.get("side", "")
+            if pick.get("line") is not None:
+                snap["line"] = pick.get("line")
+            if pick.get("cond") is not None:
+                snap["cond"] = pick.get("cond")
+            if pick.get("backed_side"):
+                snap["backed_side"] = pick.get("backed_side")
+        if odds is not None:
+            snap["odds"] = round(float(odds), 2)
+        if model_p is not None:
+            snap["model_p"] = round(float(model_p), 4)
+        if ev_pct is not None:
+            snap["ev_pct"] = round(float(ev_pct), 1)
+        if reason:
+            snap["reason"] = reason
+        stages[stage_key] = snap
+
+    if action == "CANCEL":
+        entry["final_status"] = "CANCEL"
+        if reason:
+            entry["final_reason"] = reason
+    elif stage_key == "T45M" and action == "BUY":
+        entry["final_status"] = "GO"
+        if reason:
+            entry["final_reason"] = reason
+
+
 def _load_state() -> dict[str, Any]:
     if STATE_PATH.exists():
         try:
             data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
             data.setdefault("active_picks", {})
+            data.setdefault("stage_tracker", {})
             data.setdefault("recent_traps", [])
             data.setdefault("upcoming_radar", [])
             data.setdefault("upcoming_preview", [])
@@ -128,6 +206,7 @@ def _load_state() -> dict[str, Any]:
         "last_run_utc": None,
         "last_heartbeat_date": None,
         "active_picks": {},
+        "stage_tracker": {},
         "recent_traps": [],
         "upcoming_radar": [],
         "upcoming_preview": [],
@@ -567,6 +646,7 @@ def _run_t45m_guard_for_item(
     now_utc: datetime,
     dry_run: bool,
     late_discovery: bool = False,
+    state: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
     """執行開波前 T-45m 最終安檢（官方 11 人正選 vs 常規主力＋正選門將＋三階段水位走勢）。"""
     pk = item["pick"]
@@ -643,6 +723,20 @@ def _run_t45m_guard_for_item(
     item["checked_utc"] = now_utc.isoformat()
     item["lineup_report"] = guard
     item["final_reason"] = "；".join(cancel_reasons) if cancel_reasons else "；".join(notes)
+
+    if state is not None:
+        record_stage_snapshot(
+            state=state,
+            meta=item,
+            stage_key="T45M",
+            action="BUY" if verdict == "GO" else "CANCEL",
+            pick=pk,
+            odds=item["final_odds"],
+            model_p=pk.get("eff_p"),
+            ev_pct=live_ev,
+            now_utc=now_utc,
+            reason=item["final_reason"],
+        )
 
     traj = format_odds_trajectory(item.get("odds_history") or [])
     if verdict == "GO":
@@ -785,6 +879,30 @@ def run_multistage_pipeline(
                 rec = _build_item_record(m, hid, aid, pred, best_opt, h_fat, a_fat, "T-6h", now_utc)
                 active[fid] = rec
                 t6h_new.append(rec)
+                record_stage_snapshot(
+                    state=state,
+                    meta=rec,
+                    stage_key="T6H",
+                    action="BUY",
+                    pick=best_opt,
+                    odds=best_opt["odds"],
+                    model_p=best_opt.get("eff_p"),
+                    ev_pct=best_opt.get("ev_pct"),
+                    now_utc=now_utc,
+                )
+            elif fid in (state.get("stage_tracker") or {}):
+                record_stage_snapshot(
+                    state=state,
+                    meta=m,
+                    stage_key="T6H",
+                    action="SKIP",
+                    pick=None,
+                    odds=None,
+                    model_p=None,
+                    ev_pct=None,
+                    now_utc=now_utc,
+                    reason="T-6h 重算未達閘口",
+                )
 
         # === STAGE T-2h（開波前 1.4–3.5 小時二次重算＋新機會發掘）===
         elif stage == "T2H":
@@ -812,22 +930,69 @@ def run_multistage_pipeline(
                     existing["status"] = "CANCEL"
                     existing["final_reason"] = f"T-2h 提早走水／轉負 EV（{init_odds:.2f} → {live_odds if live_odds else '封盤'}，EV {live_ev:+.1f}%）"
                     t2h_cancelled.append(existing)
+                    record_stage_snapshot(
+                        state=state,
+                        meta=existing,
+                        stage_key="T2H",
+                        action="CANCEL",
+                        pick=pk,
+                        odds=live_odds or init_odds,
+                        model_p=pk.get("eff_p"),
+                        ev_pct=live_ev,
+                        now_utc=now_utc,
+                        reason=existing["final_reason"],
+                    )
                 else:
                     # 若有更新更好水位／資料一併更新
                     existing["pick"]["odds"] = live_odds
                     existing["pick"]["ev_pct"] = live_ev
                     t2h_confirmed.append(existing)
+                    record_stage_snapshot(
+                        state=state,
+                        meta=existing,
+                        stage_key="T2H",
+                        action="BUY",
+                        pick=existing["pick"],
+                        odds=live_odds,
+                        model_p=pk.get("eff_p"),
+                        ev_pct=live_ev,
+                        now_utc=now_utc,
+                    )
             elif not existing and best_opt and hid and aid and pred is not None:
                 # 臨近 T-2h 先浮現的新正 EV 機會！
                 rec = _build_item_record(m, hid, aid, pred, best_opt, h_fat, a_fat, "T-2h", now_utc)
                 rec["t2h_done"] = True
                 active[fid] = rec
                 t2h_confirmed.append(rec)
+                record_stage_snapshot(
+                    state=state,
+                    meta=rec,
+                    stage_key="T2H",
+                    action="BUY",
+                    pick=best_opt,
+                    odds=best_opt["odds"],
+                    model_p=best_opt.get("eff_p"),
+                    ev_pct=best_opt.get("ev_pct"),
+                    now_utc=now_utc,
+                )
+            elif not existing and fid in (state.get("stage_tracker") or {}):
+                record_stage_snapshot(
+                    state=state,
+                    meta=m,
+                    stage_key="T2H",
+                    action="SKIP",
+                    pick=None,
+                    odds=None,
+                    model_p=None,
+                    ev_pct=None,
+                    now_utc=now_utc,
+                    reason="T-2h 重算未達閘口",
+                )
 
         # === STAGE T-45m（開波前 10–80 分鐘官方 11 人正選最終拍板）===
         elif stage == "T45M":
             if existing and existing.get("status") == "PENDING":
-                dec = _run_t45m_guard_for_item(existing, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=False)
+                dec = _run_t45m_guard_for_item(existing, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=False, state=state)
                 if dec:
                     t45m_decisions.append(dec)
             elif not existing and 12.0 <= mins <= 75.0:
@@ -837,7 +1002,7 @@ def run_multistage_pipeline(
                     traps_found.append(trap_note)
                 if best_opt and best_opt["ev_pct"] >= 5.0 and hid and aid and pred is not None:
                     rec = _build_item_record(m, hid, aid, pred, best_opt, h_fat, a_fat, "T-45m", now_utc)
-                    dec = _run_t45m_guard_for_item(rec, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=True)
+                    dec = _run_t45m_guard_for_item(rec, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=True, state=state)
                     if dec and dec["verdict"] == "GO":
                         active[fid] = rec
                         t45m_decisions.append(dec)
@@ -853,17 +1018,39 @@ def run_multistage_pipeline(
         if mins < 3.0:
             item["status"] = "CANCEL"
             item["final_reason"] = "開波前未能確認官方陣容，自動跳過"
+            pk = item["pick"]
+            record_stage_snapshot(
+                state=state,
+                meta=item,
+                stage_key="T45M",
+                action="CANCEL",
+                pick=pk,
+                odds=pk.get("odds"),
+                model_p=pk.get("eff_p"),
+                ev_pct=pk.get("ev_pct"),
+                now_utc=now_utc,
+                reason=item["final_reason"],
+            )
         elif 3.0 <= mins < 10.0:
-            dec = _run_t45m_guard_for_item(item, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=False)
+            dec = _run_t45m_guard_for_item(item, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=False, state=state)
             if dec:
                 t45m_decisions.append(dec)
 
-    # 清理超過 48 小時前已完結舊場次
+    # 清理超過 48 小時前已完結舊場次（stage_tracker 保留至已核銷滿 72 小時或開波滿 96 小時）
     cutoff_old = now_utc - timedelta(hours=48)
     for fid in list(active.keys()):
         ko_dt = _parse_iso(active[fid].get("kickOffTime", ""))
         if ko_dt and ko_dt < cutoff_old and active[fid].get("status") in ("CANCEL", "SETTLED"):
             del active[fid]
+    tracker = state.setdefault("stage_tracker", {})
+    cutoff_settled = now_utc - timedelta(hours=72)
+    cutoff_stale = now_utc - timedelta(hours=96)
+    for fid in list(tracker.keys()):
+        ko_dt = _parse_iso(tracker[fid].get("kickOffTime", ""))
+        if not ko_dt:
+            continue
+        if (tracker[fid].get("settled") and ko_dt < cutoff_settled) or ko_dt < cutoff_stale:
+            del tracker[fid]
 
     # 4. 發送各階段精準 Telegram 推送（零空訊息轟炸！）
     notifications: list[dict[str, Any]] = []
@@ -913,6 +1100,7 @@ def run_multistage_pipeline(
         hb_traps: list[dict[str, Any]] = []
         hb_preview: list[dict[str, Any]] = []
         radar_rows: list[dict[str, Any]] = []
+        early_meta_by_fid: dict[str, tuple[float, dict[str, Any]]] = {}
         for m in sorted(upcoming_24h, key=lambda x: x["kickOffTime"]):
             ko_dt = _parse_iso(m["kickOffTime"])
             mins = (ko_dt - now_utc).total_seconds() / 60.0 if ko_dt else 999.0
@@ -950,6 +1138,7 @@ def run_multistage_pipeline(
             if trap_note:
                 hb_traps.append(trap_note)
             if best_opt:
+                early_meta_by_fid[m["fid"]] = (mins, m)
                 hb_preview.append(
                     {
                         "fid": m["fid"],
@@ -967,6 +1156,23 @@ def run_multistage_pipeline(
         state["upcoming_preview"] = hb_preview[:4]
         state["upcoming_radar"] = radar_rows[:20]
         state["radar_sig"] = radar_sig
+
+        # 鎖定早盤（>6h，即開波前 >480 分鐘）正式展示給用戶的重點候選，供完場多階段對比！
+        for p_item in hb_preview[:4]:
+            info_m = early_meta_by_fid.get(p_item["fid"])
+            if info_m and info_m[0] > 480.0:
+                pk_e = p_item["pick"]
+                record_stage_snapshot(
+                    state=state,
+                    meta=info_m[1],
+                    stage_key="EARLY",
+                    action="BUY",
+                    pick=pk_e,
+                    odds=pk_e["odds"],
+                    model_p=pk_e.get("eff_p"),
+                    ev_pct=pk_e.get("ev_pct"),
+                    now_utc=now_utc,
+                )
 
         if do_heartbeat:
             if do_scheduled_heartbeat:
@@ -1006,6 +1212,33 @@ def run_multistage_pipeline(
                 existing_traps.append(t)
                 seen_fids.add(t["fid"])
         state["recent_traps"] = existing_traps[-6:]
+
+    # 保底同步：若 upcoming_preview 已有 >6h 候選但尚未寫入 stage_tracker，即時補鎖 EARLY 快照
+    for p_item in (state.get("upcoming_preview") or [])[:4]:
+        pfid = p_item.get("fid")
+        if not pfid or pfid in (state.get("stage_tracker") or {}):
+            continue
+        ko_dt = _parse_iso(p_item.get("kickOffTime", ""))
+        mins_p = (ko_dt - now_utc).total_seconds() / 60.0 if ko_dt else 0.0
+        m_full = hkjc_by_fid.get(pfid)
+        if m_full and mins_p > 480.0 and p_item.get("pick"):
+            lg_code = m_full.get("league")
+            if lg_code and lg_code in leagues_cfg:
+                m_full = dict(m_full)
+                m_full["league_zh"] = leagues_cfg[lg_code].get("name_zh") or m_full.get("tourn_ch") or lg_code
+                m_full["espn_slug"] = leagues_cfg[lg_code].get("espn_slug") or ""
+                pk_p = p_item["pick"]
+                record_stage_snapshot(
+                    state=state,
+                    meta=m_full,
+                    stage_key="EARLY",
+                    action="BUY",
+                    pick=pk_p,
+                    odds=pk_p["odds"],
+                    model_p=pk_p.get("eff_p"),
+                    ev_pct=pk_p.get("ev_pct"),
+                    now_utc=now_utc,
+                )
 
     # 6. 自動產出 100% 純客觀、無模型結論之全賽程原始資料包（供 Gemini 獨立盲測後再對牌！）
     if not fatigue_map and all_hkjc:
@@ -1101,10 +1334,119 @@ def _verify_process_honestly(pk: dict[str, Any], pnl: float, box: dict[str, Any]
     return f"{tag}（{stat_str}）"
 
 
+def settle_stage_tracker(
+    state: dict[str, Any],
+    now_utc: datetime | None = None,
+    stage_ledger_path: Any = STAGE_LEDGER_PATH,
+    fetch_box_fn: Any = fetch_official_boxscore,
+    box_cache: dict[str, dict[str, Any] | None] | None = None,
+) -> list[dict[str, Any]]:
+    """完場後為所有曾於 EARLY / T6H / T2H / T45M 觸發買入之場次（即使後期被 CANCEL）全階段獨立核銷。"""
+    now_dt = now_utc or _now_utc()
+    tracker = state.get("stage_tracker") or {}
+    cache = box_cache if box_cache is not None else {}
+
+    existing_fids: set[str] = set()
+    if stage_ledger_path.exists():
+        for line in stage_ledger_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+                if rec.get("fid"):
+                    existing_fids.add(str(rec["fid"]))
+            except Exception:
+                continue
+
+    stage_settled: list[dict[str, Any]] = []
+    for fid, entry in list(tracker.items()):
+        if entry.get("settled"):
+            continue
+        stages = entry.get("stages") or {}
+        if not any(s.get("action") == "BUY" for s in stages.values()):
+            continue
+        ko = _parse_iso(entry.get("kickOffTime", ""))
+        if not ko or now_dt < ko + timedelta(minutes=110):
+            continue
+
+        if fid in existing_fids:
+            entry["settled"] = True
+            continue
+
+        if fid not in cache:
+            cache[fid] = fetch_box_fn(
+                entry.get("espn_slug") or "",
+                entry.get("home_en") or "",
+                entry.get("away_en") or "",
+                entry.get("kickOffTime") or "",
+            )
+        box = cache[fid]
+        if not box:
+            continue
+
+        hg, ag = int(box["home_goals"]), int(box["away_goals"])
+        settled_stages: dict[str, dict[str, Any]] = {}
+        ref_buy_stage: dict[str, Any] | None = None
+
+        for sk in STAGE_KEYS:
+            if sk not in stages:
+                continue
+            st_snap = dict(stages[sk])
+            act = st_snap.get("action")
+            if act == "BUY" and st_snap.get("market") and st_snap.get("odds") is not None:
+                res_tag, pnl = _settle_unit_pnl(st_snap, float(st_snap["odds"]), hg, ag)
+                st_snap["result"] = res_tag
+                st_snap["pnl_u"] = pnl
+                ref_buy_stage = st_snap
+            elif act == "CANCEL" and st_snap.get("market") and st_snap.get("odds") is not None:
+                av_res, av_pnl = _settle_unit_pnl(st_snap, float(st_snap["odds"]), hg, ag)
+                st_snap["result"] = "⏭️ 取消"
+                st_snap["pnl_u"] = 0.0
+                st_snap["avoided_result"] = av_res
+                st_snap["avoided_pnl_u"] = av_pnl
+            else:
+                st_snap["result"] = "➖ 略過"
+                st_snap["pnl_u"] = 0.0
+            settled_stages[sk] = st_snap
+
+        if ref_buy_stage is not None:
+            proc_txt = _verify_process_honestly(ref_buy_stage, float(ref_buy_stage.get("pnl_u", 0.0)), box)
+        else:
+            proc_txt = "（無買入階段）"
+
+        ko_date_hkt = ko.astimezone(HKT).strftime("%Y-%m-%d")
+        row = {
+            "fid": fid,
+            "ko_hkt": entry.get("ko_hkt") or _fmt_hkt(entry.get("kickOffTime", "")),
+            "date": ko_date_hkt,
+            "league": entry.get("league") or "",
+            "league_zh": entry.get("league_zh") or entry.get("league") or "",
+            "match": f"{entry.get('home_ch','')} v {entry.get('away_ch','')}",
+            "score": f"{hg}-{ag}",
+            "final_status": entry.get("final_status") or "TRACKING",
+            "final_reason": entry.get("final_reason") or "",
+            "process_audit": proc_txt,
+            "settled_utc": now_dt.isoformat(),
+            "stages": settled_stages,
+        }
+
+        stage_ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        with stage_ledger_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+        entry["settled"] = True
+        entry["settlement_score"] = f"{hg}-{ag}"
+        stage_settled.append(row)
+
+    return stage_settled
+
+
 def run_settle(state: dict[str, Any], dry_run: bool = False) -> list[dict[str, Any]]:
     now_utc = _now_utc()
     active = state.get("active_picks") or {}
     settled_rows: list[dict[str, Any]] = []
+    box_cache: dict[str, dict[str, Any] | None] = {}
 
     for fid, item in list(active.items()):
         if item.get("status") != "GO":
@@ -1118,6 +1460,7 @@ def run_settle(state: dict[str, Any], dry_run: bool = False) -> list[dict[str, A
             item["away_en"],
             item["kickOffTime"],
         )
+        box_cache[fid] = box
         if not box:
             continue
 
@@ -1163,21 +1506,47 @@ def run_settle(state: dict[str, Any], dry_run: bool = False) -> list[dict[str, A
             )
         settled_rows.append(item)
 
-    if settled_rows:
+    # 同步結算全部 4 時間段追蹤場次（包含早期話入但臨場 CANCEL 嘅場！）
+    stage_settled = settle_stage_tracker(state, now_utc=now_utc, box_cache=box_cache)
+    go_fids = {r["fid"] for r in settled_rows}
+    early_only_settled = [r for r in stage_settled if r["fid"] not in go_fids]
+
+    if settled_rows or early_only_settled:
         tot_pnl = sum(r["settlement"]["pnl_u"] for r in settled_rows)
         lines = [
-            f"📊 <b>Argon 自動完場覆盤＋過程驗屍（{_now_hkt().strftime('%m/%d %H:%M')} HKT）</b>",
-            f"本次核銷 <b>{len(settled_rows)}</b> 場｜淨盈虧：<b>{tot_pnl:+.2f}u</b>",
-            "",
+            f"📊 <b>Argon 自動完場覆盤＋全時間段核銷（{_now_hkt().strftime('%m/%d %H:%M')} HKT）</b>",
         ]
-        for r in settled_rows:
-            st = r["settlement"]
-            lines.append(
-                f"• 【{r['league_zh']}】<b>{r['home_ch']} {st['score']} {r['away_ch']}</b>\n"
-                f"  推介：{r['pick']['label']} @ {r['final_odds']:.2f} → <b>{st['result']} ({st['pnl_u']:+.2f}u)</b>\n"
-                f"  🔍 {st['process_audit']}"
-            )
-        subj = f"[Argon][完場覆盤] {len(settled_rows)} 場核銷（淨盈虧 {tot_pnl:+.2f}u）"
+        if settled_rows:
+            lines.append(f"臨場 GO 核銷 <b>{len(settled_rows)}</b> 場｜淨盈虧：<b>{tot_pnl:+.2f}u</b>")
+            lines.append("")
+            for r in settled_rows:
+                st = r["settlement"]
+                lines.append(
+                    f"• 【{r['league_zh']}】<b>{r['home_ch']} {st['score']} {r['away_ch']}</b>\n"
+                    f"  推介：{r['pick']['label']} @ {r['final_odds']:.2f} → <b>{st['result']} ({st['pnl_u']:+.2f}u)</b>\n"
+                    f"  🔍 {st['process_audit']}"
+                )
+        if early_only_settled:
+            if settled_rows:
+                lines.append("")
+            lines.append(f"⏱ <b>早段追蹤／後期撤回場次賽果回報（{len(early_only_settled)} 場）</b>")
+            stage_zh = {"EARLY": "早盤>6h", "T6H": "T-6h", "T2H": "T-2h", "T45M": "T-45m"}
+            for sr in early_only_settled:
+                st_bits: list[str] = []
+                for sk in STAGE_KEYS:
+                    sd = (sr.get("stages") or {}).get(sk)
+                    if not sd:
+                        continue
+                    if sd.get("action") == "BUY":
+                        st_bits.append(f"{stage_zh[sk]}:{sd['result']}({sd['pnl_u']:+.2f}u)")
+                    elif sd.get("action") == "CANCEL":
+                        st_bits.append(f"{stage_zh[sk]}:撤回")
+                lines.append(
+                    f"• 【{sr['league_zh']}】<b>{sr['match']} ({sr['score']})</b>\n"
+                    f"  各時段：{' ｜ '.join(st_bits)}\n"
+                    f"  🔍 {sr['process_audit']}"
+                )
+        subj = f"[Argon][完場覆盤] GO {len(settled_rows)} 場 ({tot_pnl:+.2f}u) / 早段追蹤 {len(early_only_settled)} 場"
         _notify_all(subj, "\n".join(lines), dry_run=dry_run)
 
     return settled_rows

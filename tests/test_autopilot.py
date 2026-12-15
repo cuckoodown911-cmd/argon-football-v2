@@ -152,16 +152,28 @@ class TestAutopilotV28(unittest.TestCase):
             md_p = Path(td) / "results.md"
 
             # 1) 驗證實盤帳本整體結構（隨未來完場核銷增加永遠通過）
-            live_info = generate_results_artifacts(ledger_path=LEDGER_PATH, svg_path=svg_p, md_path=md_p)
+            stage_svg_p = Path(td) / "stage_chart.svg"
+            live_info = generate_results_artifacts(
+                ledger_path=LEDGER_PATH,
+                svg_path=svg_p,
+                md_path=md_p,
+                stage_svg_path=stage_svg_p,
+            )
             self.assertGreaterEqual(live_info["total"], 22)
             a_st = live_info["all_stats"]
             self.assertEqual(a_st["wins"] + a_st["pushes"] + a_st["losses"], a_st["total"])
+            self.assertTrue(stage_svg_p.read_text(encoding="utf-8").startswith("<svg "))
 
             # 2) 驗證 12/10–12/13 基準 22 場精確盈虧與勝率
             base_lines = [ln for ln in LEDGER_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()][:22]
             base_ledger = Path(td) / "base22.jsonl"
             base_ledger.write_text("\n".join(base_lines) + "\n", encoding="utf-8")
-            info = generate_results_artifacts(ledger_path=base_ledger, svg_path=svg_p, md_path=md_p)
+            info = generate_results_artifacts(
+                ledger_path=base_ledger,
+                svg_path=svg_p,
+                md_path=md_p,
+                stage_svg_path=stage_svg_p,
+            )
 
             self.assertEqual(info["total"], 22)
             self.assertEqual(info["all_stats"]["net_u"], 1.46)
@@ -180,6 +192,7 @@ class TestAutopilotV28(unittest.TestCase):
             self.assertIn("+1.46u", svg_txt)
             self.assertIn("+3.83u", svg_txt)
             self.assertIn("![Argon 實戰盈虧與勝率走勢圖](./results_chart.svg)", md_txt)
+            self.assertIn("![Argon 四時間段入市策略多線對比圖](./stage_chart.svg)", md_txt)
             self.assertIn("京都不死鳥 v 千葉市原", md_txt)
 
             # 3) 跨年測試：確保 2027-01-02 紀錄正確歸入 2026-12-12 後階段
@@ -208,9 +221,95 @@ class TestAutopilotV28(unittest.TestCase):
                 + "\n",
                 encoding="utf-8",
             )
-            cross_info = generate_results_artifacts(ledger_path=cross_ledger, svg_path=svg_p, md_path=md_p)
+            cross_info = generate_results_artifacts(
+                ledger_path=cross_ledger,
+                svg_path=svg_p,
+                md_path=md_p,
+                stage_svg_path=stage_svg_p,
+            )
             self.assertEqual(cross_info["post12_stats"]["total"], 9)
             self.assertEqual(cross_info["post12_stats"]["net_u"], 4.90)
+
+    def test_four_stage_locking_settlement_and_chart_rendering(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from football_v2.autopilot import record_stage_snapshot, settle_stage_tracker
+        from football_v2.results_chart import compute_stage_stats, load_ledger, render_stage_comparison_svg
+
+        state: dict = {"stage_tracker": {}}
+        t0 = datetime(2026, 12, 14, 11, 11, tzinfo=timezone.utc)
+        t1 = datetime(2026, 12, 14, 12, 52, tzinfo=timezone.utc)
+        t2 = datetime(2026, 12, 14, 16, 39, tzinfo=timezone.utc)
+        t3 = datetime(2026, 12, 14, 19, 41, tzinfo=timezone.utc)
+        t_ft = datetime(2026, 12, 14, 23, 0, tzinfo=timezone.utc)
+
+        hull_meta = {
+            "fid": "FB0467",
+            "kickOffTime": "2026-12-15T04:00:00+08:00",
+            "league": "EPL",
+            "league_zh": "英超",
+            "espn_slug": "eng.1",
+            "home_en": "Hull City",
+            "away_en": "Tottenham",
+            "home_ch": "侯城",
+            "away_ch": "熱刺",
+        }
+        hull_pk = {"market": "HIL", "side": "Under", "line": 2.75, "cond": "2.5/3.0", "label": "入球細 2.5/3.0 球"}
+        record_stage_snapshot(state, hull_meta, "EARLY", "BUY", hull_pk, 1.71, 0.6604, 14.4, t0)
+        # 重複寫入同一階段不得覆蓋原先鎖定嘅機率與水位！
+        record_stage_snapshot(state, hull_meta, "EARLY", "BUY", hull_pk, 1.55, 0.7200, 11.0, t1)
+        self.assertEqual(state["stage_tracker"]["FB0467"]["stages"]["EARLY"]["odds"], 1.71)
+        self.assertEqual(state["stage_tracker"]["FB0467"]["stages"]["EARLY"]["model_p"], 0.6604)
+
+        record_stage_snapshot(state, hull_meta, "T6H", "BUY", hull_pk, 1.71, 0.6636, 14.9, t1)
+        record_stage_snapshot(state, hull_meta, "T2H", "BUY", hull_pk, 1.71, 0.6636, 14.9, t2)
+        record_stage_snapshot(state, hull_meta, "T45M", "CANCEL", hull_pk, 1.64, 0.6636, 10.3, t3, reason="主力輪換")
+
+        benf_meta = {
+            "fid": "FB0544",
+            "kickOffTime": "2026-12-15T04:15:00+08:00",
+            "league": "LIGA_PORTUGAL",
+            "league_zh": "葡超",
+            "espn_slug": "por.1",
+            "home_en": "Benfica",
+            "away_en": "Braga",
+            "home_ch": "賓菲加",
+            "away_ch": "布拉加",
+        }
+        benf_pk = {"market": "HIL", "side": "Under", "line": 3.25, "cond": "3.0/3.5", "label": "入球細 3.0/3.5 球"}
+        record_stage_snapshot(state, benf_meta, "T6H", "BUY", benf_pk, 1.77, 0.6252, 11.9, t1)
+        record_stage_snapshot(state, benf_meta, "T2H", "CANCEL", benf_pk, 1.88, 0.6252, 18.8, t2, reason="走水")
+
+        def _fake_box(_slug: str, home_en: str, _away_en: str, _ko: str) -> dict:
+            if home_en == "Hull City":
+                return {"home_goals": 2, "away_goals": 0, "home_poss": "20", "away_poss": "80", "home_shots": "11", "home_sot": "5", "away_shots": "21", "away_sot": "6"}
+            return {"home_goals": 3, "away_goals": 2, "home_poss": "61", "away_poss": "39", "home_shots": "27", "home_sot": "10", "away_shots": "12", "away_sot": "5"}
+
+        with tempfile.TemporaryDirectory() as td:
+            sl_path = Path(td) / "stage_ledger.jsonl"
+            settled = settle_stage_tracker(state, now_utc=t_ft, stage_ledger_path=sl_path, fetch_box_fn=_fake_box)
+            self.assertEqual(len(settled), 2)
+            # 重跑不得重複寫入！
+            settled_again = settle_stage_tracker(state, now_utc=t_ft, stage_ledger_path=sl_path, fetch_box_fn=_fake_box)
+            self.assertEqual(len(settled_again), 0)
+
+            rows = load_ledger(sl_path)
+            st = compute_stage_stats(rows)
+            self.assertEqual(st["by_stage"]["EARLY"]["net_u"], 0.71)
+            self.assertEqual(st["by_stage"]["EARLY"]["win_rate"], 100.0)
+            self.assertEqual(st["by_stage"]["T6H"]["net_u"], -0.29)
+            self.assertEqual(st["by_stage"]["T6H"]["win_rate"], 50.0)
+            self.assertEqual(st["by_stage"]["T2H"]["net_u"], 0.71)
+            self.assertEqual(st["by_stage"]["T2H"]["cancel_saved_u"], 1.0)
+            self.assertEqual(st["by_stage"]["T45M"]["total"], 0)
+            self.assertEqual(st["by_stage"]["T45M"]["cancel_saved_u"], -0.64)
+            self.assertEqual(st["total_saved_u"], 0.36)
+
+            svg = render_stage_comparison_svg(rows, "2026-12-15 09:10 HKT")
+            self.assertTrue(svg.startswith("<svg "))
+            self.assertIn("</svg>", svg)
+            self.assertIn("+0.36u", svg)
+            self.assertIn("-0.29u", svg)
 
 
 if __name__ == "__main__":
