@@ -41,6 +41,19 @@ class TestAutopilotV28(unittest.TestCase):
         kept = _prune_expired_traps(traps, now)
         self.assertEqual([t["fid"] for t in kept], ["NEW1"])
 
+    def test_filter_visible_active_hides_old_finished_games(self) -> None:
+        from football_v2.autopilot import _filter_visible_active
+
+        now = datetime(2026, 12, 15, 11, 50, tzinfo=timezone.utc)  # 19:50 HKT
+        active = {
+            "OLD_CANCEL": {"fid": "OLD_CANCEL", "status": "CANCEL", "kickOffTime": "2026-12-15T04:00:00+08:00"},
+            "RECENT_CANCEL": {"fid": "RECENT_CANCEL", "status": "CANCEL", "kickOffTime": "2026-12-15T18:00:00+08:00"},
+            "LIVE_GO": {"fid": "LIVE_GO", "status": "GO", "kickOffTime": "2026-12-15T18:30:00+08:00"},
+            "UPCOMING": {"fid": "UPCOMING", "status": "PENDING", "kickOffTime": "2026-12-16T03:45:00+08:00"},
+        }
+        visible = _filter_visible_active(active, now)
+        self.assertEqual([x["fid"] for x in visible], ["RECENT_CANCEL", "LIVE_GO", "UPCOMING"])
+
     def test_new_team_aliases(self) -> None:
         self.assertEqual(canonical_team_id("Manchester Utd"), "man_united")
         self.assertEqual(canonical_team_id("Guadalajara Chivas"), "guadalajara")

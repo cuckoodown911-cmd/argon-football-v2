@@ -1036,8 +1036,8 @@ def run_multistage_pipeline(
             if dec:
                 t45m_decisions.append(dec)
 
-    # 清理超過 48 小時前已完結舊場次（stage_tracker 保留至已核銷滿 72 小時或開波滿 96 小時）
-    cutoff_old = now_utc - timedelta(hours=48)
+    # 清理開波已過 3 小時的 CANCEL / SETTLED 舊場（stage_tracker 保留至已核銷滿 72 小時或開波滿 96 小時，絕不遺失紀錄）
+    cutoff_old = now_utc - timedelta(hours=3)
     for fid in list(active.keys()):
         ko_dt = _parse_iso(active[fid].get("kickOffTime", ""))
         if ko_dt and ko_dt < cutoff_old and active[fid].get("status") in ("CANCEL", "SETTLED"):
@@ -1109,16 +1109,16 @@ def run_multistage_pipeline(
             had_c = ((m.get("pools") or {}).get("HAD") or [{}])[0].get("combs") or {}
             had_txt = f"{had_c.get('H','-')} / {had_c.get('D','-')} / {had_c.get('A','-')}"
             if ko_dt:
-                t6_hkt = (ko_dt - timedelta(hours=6)).astimezone(HKT).strftime("%m-%d %H:%M")
+                t6_hkt = (ko_dt - timedelta(hours=8)).astimezone(HKT).strftime("%m-%d %H:%M")
             else:
                 t6_hkt = "-"
             if st_win:
                 stage_txt = f"正在 {st_win} 覆核窗口"
             elif mins > 480.0:
-                stage_txt = f"將於 {t6_hkt} HKT 啟動 T-6h"
+                stage_txt = f"將於 {t6_hkt} HKT 起啟動 T-6h"
             elif mins > 210.0:
-                t2_hkt = (ko_dt - timedelta(hours=2)).astimezone(HKT).strftime("%H:%M") if ko_dt else "-"
-                stage_txt = f"待 {t2_hkt} HKT 進入 T-2h"
+                t2_hkt = (ko_dt - timedelta(hours=3, minutes=30)).astimezone(HKT).strftime("%H:%M") if ko_dt else "-"
+                stage_txt = f"待 {t2_hkt} HKT 起進入 T-2h"
             else:
                 stage_txt = "待開波前 T-45m 正選安檢"
 
@@ -1552,11 +1552,29 @@ def run_settle(state: dict[str, Any], dry_run: bool = False) -> list[dict[str, A
     return settled_rows
 
 
+def _filter_visible_active(active: dict[str, Any], now_utc: datetime) -> list[dict[str, Any]]:
+    """過濾已開波超過 3 小時且完結／取消的舊場，讓看板只保留活躍與剛完場賽事。"""
+    cutoff = now_utc - timedelta(hours=3)
+    kept: list[dict[str, Any]] = []
+    for item in active.values():
+        ko_dt = _parse_iso(item.get("kickOffTime", ""))
+        st = item.get("status", "PENDING")
+        if ko_dt and ko_dt < cutoff and st in ("CANCEL", "SETTLED"):
+            continue
+        kept.append(item)
+    kept.sort(key=lambda x: x.get("kickOffTime", ""))
+    return kept
+
+
 def _write_latest_markdown(state: dict[str, Any]) -> None:
     now_utc = _now_utc()
     now_hkt = now_utc.astimezone(HKT).strftime("%Y-%m-%d %H:%M HKT")
-    active = state.get("active_picks") or {}
-    previews = _prune_expired_traps(state.get("upcoming_preview") or [], now_utc)
+    visible_active = _filter_visible_active(state.get("active_picks") or {}, now_utc)
+    active_fids = {item.get("fid") for item in visible_active}
+    previews = [
+        p for p in _prune_expired_traps(state.get("upcoming_preview") or [], now_utc)
+        if p.get("fid") not in active_fids
+    ]
     traps = _prune_expired_traps(state.get("recent_traps") or [], now_utc)
     radar = _prune_expired_traps(state.get("upcoming_radar") or [], now_utc)
 
@@ -1568,10 +1586,10 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
         "",
         "## 🎯 當前追蹤場次（已進入 T-6h / T-2h / T-45m / FT）",
     ]
-    if not active:
-        lines.append("- 目前暫無已進入覆核窗口並通過零無謂風險閘口之活躍場次。")
+    if not visible_active:
+        lines.append("- 目前暫無已進入覆核窗口並通過零無謂風險閘口之活躍場次（已完場／取消場次均已自動歸檔至 [results.md](./results.md)）。")
     else:
-        for item in sorted(active.values(), key=lambda x: x.get("kickOffTime", "")):
+        for item in visible_active:
             pk = item["pick"]
             st = item.get("status", "PENDING")
             traj = format_odds_trajectory(item.get("odds_history") or [])
@@ -1592,7 +1610,7 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
             lines.append(
                 f"- 🔎 `{p['ko_hkt']}` 【{p['league_zh']}】**{p['match_zh']}** — "
                 f"**{pk['label']} @ {pk['odds']:.2f}**（勝率 {pk['eff_p']*100:.0f}%｜EV {pk['ev_pct']:+.1f}%｜"
-                f"預計 `{p.get('t6_hkt', '-')}` 進入 T-6h 自動覆核）"
+                f"預計 `{p.get('t6_hkt', '-')}` 起進入 T-6h 自動覆核）"
             )
             if sim_line:
                 lines.append(f"  - {sim_line}")
