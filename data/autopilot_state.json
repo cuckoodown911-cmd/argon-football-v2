@@ -222,7 +222,7 @@
     }
   },
   "recent_traps": [],
-  "last_run_utc": "2026-12-15T21:26:02.923351+00:00",
+  "last_run_utc": "2026-12-15T22:43:46.198467+00:00",
   "last_heartbeat_date": "2026-12-15",
   "radar_sig": "FB0603,FB0604,FB0626,FB0638,FB0650",
   "upcoming_radar": [
@@ -837,6 +837,20 @@
         "2.5": 1.63,
         "3.5": 1.21
       }
+    },
+    "FB0665": {
+      "kickOffTime": "2026-12-16T19:00:00.000+08:00",
+      "first_seen_hkt": "12-16 06:43",
+      "had": {
+        "H": 4.85,
+        "A": 1.43,
+        "D": 4.4
+      },
+      "hil_u": {
+        "3.5": 1.66,
+        "3.0/3.5": 1.85,
+        "4.5": 1.25
+      }
     }
   },
   "stage_tracker": {
@@ -851,7 +865,7 @@
       "away_en": "Notts County",
       "home_ch": "彼德堡",
       "away_ch": "諾士郡",
-      "settled": false,
+      "settled": true,
       "final_status": "CANCEL",
       "final_reason": "開波前未能確認官方陣容，自動跳過",
       "stages": {
@@ -908,7 +922,8 @@
           "ev_pct": 48.8,
           "reason": "開波前未能確認官方陣容，自動跳過"
         }
-      }
+      },
+      "settlement_score": "1-4"
     },
     "FB0602": {
       "fid": "FB0602",
@@ -921,7 +936,7 @@
       "away_en": "Milton Keynes Dons",
       "home_ch": "班士利",
       "away_ch": "米爾頓凱恩斯",
-      "settled": false,
+      "settled": true,
       "final_status": "CANCEL",
       "final_reason": "開波前未能確認官方陣容，自動跳過",
       "stages": {
@@ -978,7 +993,8 @@
           "ev_pct": 21.2,
           "reason": "開波前未能確認官方陣容，自動跳過"
         }
-      }
+      },
+      "settlement_score": "1-1"
     },
     "FB0600": {
       "fid": "FB0600",
@@ -991,7 +1007,7 @@
       "away_en": "Oxford Utd",
       "home_ch": "唐卡士打",
       "away_ch": "牛津聯",
-      "settled": false,
+      "settled": true,
       "final_status": "CANCEL",
       "final_reason": "開波前未能確認官方陣容，自動跳過",
       "stages": {
@@ -1048,7 +1064,8 @@
           "ev_pct": 25.3,
           "reason": "開波前未能確認官方陣容，自動跳過"
         }
-      }
+      },
+      "settlement_score": "1-0"
     },
     "FB0603": {
       "fid": "FB0603",
