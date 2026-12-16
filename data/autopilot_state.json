@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.9.0",
+  "schema_version": "3.0.0",
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
@@ -121,73 +121,11 @@
     }
   },
   "recent_traps": [],
-  "last_run_utc": "2026-12-16T15:18:31.148619+00:00",
+  "last_run_utc": "2026-12-16T15:49:32.186266+00:00",
   "last_heartbeat_date": "2026-12-16",
-  "radar_sig": "FB0626,FB0678",
-  "upcoming_radar": [
-    {
-      "fid": "FB0626",
-      "kickOffTime": "2026-12-17T00:00:00.000+08:00",
-      "ko_hkt": "12-17 00:00",
-      "league_zh": "沙特聯",
-      "match_zh": "艾費哈 v 艾納斯",
-      "had": "9.5 / 5.9 / 1.16",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": true,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0678",
-      "kickOffTime": "2026-12-17T22:45:00.000+08:00",
-      "ko_hkt": "12-17 22:45",
-      "league_zh": "沙特聯",
-      "match_zh": "艾利雅德 v 伊蒂哈德",
-      "had": "6.1 / 4.35 / 1.35",
-      "stage_note": "將於 12-17 14:45 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    }
-  ],
-  "upcoming_preview": [
-    {
-      "fid": "FB0626",
-      "kickOffTime": "2026-12-17T00:00:00.000+08:00",
-      "ko_hkt": "12-17 00:00",
-      "t6_hkt": "12-16 16:00",
-      "league_zh": "沙特聯",
-      "match_zh": "艾費哈 v 艾納斯",
-      "pick": {
-        "market": "HIL",
-        "side": "Under",
-        "cond": "3.5",
-        "line": 3.5,
-        "label": "入球細 3.5 球",
-        "odds": 1.75,
-        "eff_p": 0.5915,
-        "ev_pct": 3.5,
-        "score": 17.708500000000008,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 3.24｜主近5場均3.4球、客近5場均3.4球"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 37.2,
-        "ht_00_pct": 23.9,
-        "late_76_90_xg": 0.7,
-        "red_risk_pct": 16.8,
-        "if_ht_00_u25_pct": 71.9,
-        "phase_xg": {
-          "0-15'": 0.407,
-          "16-30'": 0.475,
-          "31-45'": 0.536,
-          "46-60'": 0.533,
-          "61-75'": 0.6,
-          "76-90+'": 0.697
-        },
-        "top3_scores": "1:1(10%) / 1:2(10%) / 0:2(9%)"
-      }
-    }
-  ],
+  "radar_sig": "",
+  "upcoming_radar": [],
+  "upcoming_preview": [],
   "raw_odds_open": {
     "FB0596": {
       "kickOffTime": "2026-12-17T00:00:00.000+08:00",
@@ -1232,7 +1170,8 @@
           "backed_side": "BOTH",
           "odds": 1.75,
           "model_p": 0.5915,
-          "ev_pct": 3.5
+          "ev_pct": 3.5,
+          "closing_odds": 1.75
         },
         "T6H": {
           "action": "SKIP",
@@ -1246,5 +1185,6 @@
         }
       }
     }
-  }
+  },
+  "xg_radar": []
 }
