@@ -3,125 +3,9 @@
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
-  "active_picks": {
-    "FB0650": {
-      "fid": "FB0650",
-      "kickOffTime": "2026-12-16T22:30:00.000+08:00",
-      "ko_hkt": "12-16 22:30",
-      "league": "SAUDI",
-      "league_zh": "沙特聯",
-      "espn_slug": "ksa.1",
-      "home_en": "Al Fateh",
-      "away_en": "Al Kholood",
-      "home_ch": "艾法特",
-      "away_ch": "艾科魯特",
-      "hid": "al_fateh",
-      "aid": "al_kholood",
-      "xg_h": 1.32,
-      "xg_a": 2.15,
-      "xg_tot": 3.47,
-      "p_h": 0.2131,
-      "p_d": 0.228,
-      "p_a": 0.559,
-      "pick": {
-        "market": "HIL",
-        "side": "Over",
-        "cond": "2.5/3.0",
-        "line": 2.75,
-        "label": "入球大 2.5/3.0 球",
-        "odds": 1.76,
-        "eff_p": 0.6205,
-        "ev_pct": 10.3,
-        "score": 29.085,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 3.47｜主近5場均2.8球、客近5場均4.2球"
-      },
-      "initial_odds": 1.79,
-      "odds_history": [
-        {
-          "stage": "T-6h",
-          "odds": 1.79,
-          "ev": 12.2,
-          "hkt": "15:25"
-        },
-        {
-          "stage": "T-2h",
-          "odds": 1.76,
-          "ev": 10.3,
-          "hkt": "19:23"
-        },
-        {
-          "stage": "T-45m",
-          "odds": 1.75,
-          "ev": 7.8,
-          "hkt": "22:24"
-        }
-      ],
-      "h_fatigue": null,
-      "a_fatigue": null,
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 36.3,
-        "ht_00_pct": 21.6,
-        "late_76_90_xg": 0.75,
-        "red_risk_pct": 16.8,
-        "if_ht_00_u25_pct": 68.3,
-        "phase_xg": {
-          "0-15'": 0.435,
-          "16-30'": 0.508,
-          "31-45'": 0.574,
-          "46-60'": 0.571,
-          "61-75'": 0.643,
-          "76-90+'": 0.748
-        },
-        "top3_scores": "1:1(10%) / 1:2(10%) / 0:2(7%)"
-      },
-      "status": "CANCEL",
-      "t6h_done": true,
-      "t2h_done": true,
-      "created_utc": "2026-12-16T07:25:43.097848+00:00",
-      "final_odds": 1.75,
-      "final_ev": 7.8,
-      "checked_utc": "2026-12-16T14:24:49.599595+00:00",
-      "lineup_report": {
-        "status": "lineups_confirmed",
-        "lineups_ready": true,
-        "event_id": "401900853",
-        "home": {
-          "games_checked": 5,
-          "today_gk": "Adrian Semper",
-          "regular_gk": "Adrian Semper",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Zaydou Youssef",
-            "Wilfried Kanga"
-          ],
-          "missing_count": 2,
-          "starters_count": 11
-        },
-        "away": {
-          "games_checked": 5,
-          "today_gk": "Hamed Al-Shanqiti",
-          "regular_gk": "Hamed Al-Shanqiti",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Julien Domingues",
-            "Edgaras Utkus",
-            "Antoin Bikoula"
-          ],
-          "missing_count": 3,
-          "starters_count": 11
-        },
-        "espn_injuries": {
-          "home": [],
-          "away": []
-        }
-      },
-      "final_reason": "客隊缺 3 名常規主力（Julien Domingues, Edgaras Utkus, Antoin Bikoula）"
-    }
-  },
+  "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-16T17:21:39.868056+00:00",
+  "last_run_utc": "2026-12-16T17:54:12.968908+00:00",
   "last_heartbeat_date": "2026-12-16",
   "radar_sig": "",
   "upcoming_radar": [],
@@ -369,20 +253,6 @@
         "3.5": 1.86,
         "3.5/4.0": 1.71,
         "4.5": 1.37
-      }
-    },
-    "FB0662": {
-      "kickOffTime": "2026-12-17T01:45:00.000+08:00",
-      "first_seen_hkt": "12-16 01:06",
-      "had": {
-        "H": 12.5,
-        "A": 1.09,
-        "D": 7.75
-      },
-      "hil_u": {
-        "4.5": 1.57,
-        "4.0/4.5": 1.7,
-        "5.5": 1.27
       }
     },
     "FB0663": {
