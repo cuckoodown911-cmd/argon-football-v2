@@ -4,7 +4,7 @@
 
 > 💡 **一鍵即測用法（免識 GitHub）**：撳上面綠色 **「TEST v3.0｜RUN SCAN + PUSH TELEGRAM & MUSE」** 掣 → 跳去預填好嘅頁面直接撳綠色 **Create** 掣（唔使改任何字）→ 約 15 秒內雲端會重跑 v3.0、推送測試快報去 **Telegram 同 Muse**、刷新看板並自動關閉測試單。
 
-- 最後巡邏：`2026-12-17 01:54 HKT`（鎖定 **8 大真實 HxG 主戰場**：五大聯賽＋英冠＋荷甲＋葡超｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV`）
+- 最後巡邏：`2026-12-17 02:45 HKT`（鎖定 **8 大真實 HxG 主戰場**：五大聯賽＋英冠＋荷甲＋葡超｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV`）
 - 📊 實戰勝率圖表、四線對比與 CLV：[results.md](./results.md) ｜ 全場 5 組客觀盲測資料包：[daily_raw_packet.md](./daily_raw_packet.md)
 - 未來 24 小時 8 大主戰場賽程：**0 場**（無真實 xG 聯賽與英甲／英乙已降級純觀察，載於 `daily_raw_packet.md`）
 
