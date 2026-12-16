@@ -1,5 +1,5 @@
 # Argon v3.0 Whole Picture 雙分區全自動安檢看板
-- 最後巡邏：`2026-12-16 23:49 HKT`（鎖定 **8 大真實 HxG 主戰場**：五大聯賽＋英冠＋荷甲＋葡超｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV`）
+- 最後巡邏：`2026-12-16 23:58 HKT`（鎖定 **8 大真實 HxG 主戰場**：五大聯賽＋英冠＋荷甲＋葡超｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV`）
 - 📊 實戰勝率圖表、四線對比與 CLV：[results.md](./results.md) ｜ 全場 5 組客觀盲測資料包：[daily_raw_packet.md](./daily_raw_packet.md)
 - 未來 24 小時 8 大主戰場賽程：**0 場**（無真實 xG 聯賽與英甲／英乙已降級純觀察，載於 `daily_raw_packet.md`）
 
