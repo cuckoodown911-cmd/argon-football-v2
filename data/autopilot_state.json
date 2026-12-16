@@ -129,49 +129,18 @@
         },
         "top3_scores": "1:1(12%) / 1:2(10%) / 0:1(9%)"
       },
-      "status": "PENDING",
+      "status": "MISSED",
       "t6h_done": false,
       "t2h_done": true,
-      "created_utc": "2026-12-16T08:28:08.147129+00:00"
+      "created_utc": "2026-12-16T08:28:08.147129+00:00",
+      "final_reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）"
     }
   },
-  "recent_traps": [
-    {
-      "fid": "FB0604",
-      "kickOffTime": "2026-12-16T18:00:00.000+08:00",
-      "ko_hkt": "12-16 18:00",
-      "league_zh": "日職",
-      "match_zh": "大阪飛腳 v 柏雷素爾",
-      "fav_zh": "柏雷素爾 @ 1.70",
-      "reason": "抽水過重(EV -13.9%)"
-    }
-  ],
-  "last_run_utc": "2026-12-16T09:28:01.519827+00:00",
+  "recent_traps": [],
+  "last_run_utc": "2026-12-16T10:25:27.039253+00:00",
   "last_heartbeat_date": "2026-12-16",
-  "radar_sig": "FB0603,FB0604,FB0626,FB0638,FB0650",
+  "radar_sig": "FB0626,FB0638,FB0650",
   "upcoming_radar": [
-    {
-      "fid": "FB0603",
-      "kickOffTime": "2026-12-16T18:00:00.000+08:00",
-      "ko_hkt": "12-16 18:00",
-      "league_zh": "日職",
-      "match_zh": "鹿島鹿角 v 町田澤維亞",
-      "had": "2.38 / 3.15 / 2.53",
-      "stage_note": "將於 12-16 10:00 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0604",
-      "kickOffTime": "2026-12-16T18:00:00.000+08:00",
-      "ko_hkt": "12-16 18:00",
-      "league_zh": "日職",
-      "match_zh": "大阪飛腳 v 柏雷素爾",
-      "had": "3.4 / 3.75 / 1.75",
-      "stage_note": "將於 12-16 10:00 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0650",
       "kickOffTime": "2026-12-16T22:30:00.000+08:00",
@@ -179,7 +148,7 @@
       "league_zh": "沙特聯",
       "match_zh": "艾法特 v 艾科魯特",
       "had": "2.62 / 3.3 / 2.23",
-      "stage_note": "將於 12-16 14:30 HKT 起啟動 T-6h",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -189,8 +158,8 @@
       "ko_hkt": "12-16 22:45",
       "league_zh": "沙特聯",
       "match_zh": "艾沙比 v 尼奧姆SC",
-      "had": "1.99 / 3.4 / 2.98",
-      "stage_note": "將於 12-16 14:45 HKT 起啟動 T-6h",
+      "had": "2.17 / 3.45 / 2.62",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -200,9 +169,9 @@
       "ko_hkt": "12-17 00:00",
       "league_zh": "沙特聯",
       "match_zh": "艾費哈 v 艾納斯",
-      "had": "9.0 / 5.8 / 1.17",
-      "stage_note": "將於 12-16 16:00 HKT 起啟動 T-6h",
-      "has_preview": true,
+      "had": "8.25 / 5.5 / 1.2",
+      "stage_note": "正在 T6H 覆核窗口",
+      "has_preview": false,
       "has_trap": false
     }
   ],
@@ -220,10 +189,10 @@
         "cond": "2.5/3.0",
         "line": 2.75,
         "label": "入球大 2.5/3.0 球",
-        "odds": 1.79,
+        "odds": 1.76,
         "eff_p": 0.6205,
-        "ev_pct": 12.2,
-        "score": 29.085,
+        "ev_pct": 10.5,
+        "score": 27.383999999999997,
         "backed_side": "BOTH",
         "rationale": "模型總xG 3.47｜主近5場均2.8球、客近5場均4.2球"
       },
@@ -244,75 +213,9 @@
         },
         "top3_scores": "1:1(10%) / 1:2(10%) / 0:2(7%)"
       }
-    },
-    {
-      "fid": "FB0626",
-      "kickOffTime": "2026-12-17T00:00:00.000+08:00",
-      "ko_hkt": "12-17 00:00",
-      "t6_hkt": "12-16 16:00",
-      "league_zh": "沙特聯",
-      "match_zh": "艾費哈 v 艾納斯",
-      "pick": {
-        "market": "HIL",
-        "side": "Under",
-        "cond": "3.5",
-        "line": 3.5,
-        "label": "入球細 3.5 球",
-        "odds": 1.75,
-        "eff_p": 0.5915,
-        "ev_pct": 3.5,
-        "score": 17.708500000000008,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 3.24｜主近5場均3.4球、客近5場均3.4球"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 37.2,
-        "ht_00_pct": 23.9,
-        "late_76_90_xg": 0.7,
-        "red_risk_pct": 16.8,
-        "if_ht_00_u25_pct": 71.9,
-        "phase_xg": {
-          "0-15'": 0.407,
-          "16-30'": 0.475,
-          "31-45'": 0.536,
-          "46-60'": 0.533,
-          "61-75'": 0.6,
-          "76-90+'": 0.697
-        },
-        "top3_scores": "1:1(10%) / 1:2(10%) / 0:2(9%)"
-      }
     }
   ],
   "raw_odds_open": {
-    "FB0603": {
-      "kickOffTime": "2026-12-16T18:00:00.000+08:00",
-      "first_seen_hkt": "12-15 12:17",
-      "had": {
-        "H": 2.38,
-        "A": 2.53,
-        "D": 3.15
-      },
-      "hil_u": {
-        "2.5": 1.75,
-        "2.5/3.0": 1.56,
-        "3.5": 1.25
-      }
-    },
-    "FB0604": {
-      "kickOffTime": "2026-12-16T18:00:00.000+08:00",
-      "first_seen_hkt": "12-15 12:17",
-      "had": {
-        "H": 3.4,
-        "A": 1.75,
-        "D": 3.75
-      },
-      "hil_u": {
-        "2.5": 2.2,
-        "2.5/3.0": 1.95,
-        "3.5": 1.45
-      }
-    },
     "FB0621": {
       "kickOffTime": "2026-12-16T21:30:00.000+08:00",
       "first_seen_hkt": "12-15 16:25",
@@ -965,8 +868,8 @@
       "home_ch": "鹿島鹿角",
       "away_ch": "町田澤維亞",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "MISSED",
+      "final_reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）",
       "stages": {
         "EARLY": {
           "action": "BUY",
@@ -990,6 +893,20 @@
           "action": "SKIP",
           "hkt": "12-16 15:25",
           "reason": "T-2h 重算未達閘口"
+        },
+        "T45M": {
+          "action": "MISSED",
+          "hkt": "12-16 18:25",
+          "pick_label": "町田澤維亞 讓球 (-0.25)",
+          "market": "HDC",
+          "side": "A",
+          "line": 0.25,
+          "cond": "0.0/+0.5",
+          "backed_side": "A",
+          "odds": 1.98,
+          "model_p": 0.5963,
+          "ev_pct": 18.2,
+          "reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）"
         }
       }
     },
