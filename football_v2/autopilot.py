@@ -1397,12 +1397,12 @@ def run_multistage_pipeline(
                 state["last_heartbeat_date"] = today_str
 
             lines = [
-                f"🌅 <b>Argon v2.9 24/7 多階段自動巡邏快報（{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>",
-                f"未來 24 小時共有 <b>{len(upcoming_24h)}</b> 場支援聯賽賽事；每場以 <b>50/50 分鐘級動態模擬</b> 按 <b>T-6h → T-2h → T-45m 官方正選</b> 逐場覆核！",
+                f"🌅 <b>Argon v3.0 Whole Picture 雙分區巡邏快報（{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>",
+                f"未來 24 小時共有 <b>{len(upcoming_24h)}</b> 場 <b>8 大真實 HxG 主戰場</b>賽事（五大聯賽＋英冠＋荷甲＋葡超）；按 <b>T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢</b> 逐場覆核！",
                 "",
             ]
             if hb_preview[:4]:
-                lines.append("👀 <b>今日值得重點留意候選（將於各自開波前自動多輪重算）：</b>")
+                lines.append("🎯 <b>主區早盤重點候選（1.65–2.25 穩健盤｜將於開波前自動覆核）：</b>")
                 for item in sorted(hb_preview[:4], key=lambda x: x["ko_hkt"]):
                     pk = item["pick"]
                     sim_line = _format_sim_line(item.get("sim_summary"))
@@ -1411,7 +1411,14 @@ def run_multistage_pipeline(
                         + (f"\n  {sim_line}" if sim_line else "")
                     )
             else:
-                lines.append("🛑 <b>暫時未來 24 小時未見明顯低風險候選，系統會繼續自動巡邏捕捉臨場新機會！</b>")
+                lines.append("🛑 <b>暫時未來 24 小時 8 大主戰場未見合規候選（盃賽及無真實 HxG 聯賽已隔離至純觀察區）。</b>")
+
+            if hb_xg_radar[:4]:
+                lines.append("")
+                lines.append("💎 <b>獨立副區：xG 背離錯價雷達（唔混入主帳本）：</b>")
+                for xr in hb_xg_radar[:4]:
+                    icon = "📈 欠運反彈" if xr.get("kind") == "REBOUND" else "⚠️ 假熱門"
+                    lines.append(f"• [{icon}] <code>{xr['ko_hkt']}</code> 【{xr['league_zh']}】{xr['match_zh']} — {xr['summary']}")
 
             if hb_traps[:5]:
                 lines.append("")
@@ -1420,7 +1427,7 @@ def run_multistage_pipeline(
                     lines.append(f"• <code>{t['ko_hkt']}</code> 【{t['league_zh']}】{t['match_zh']} — 勿追 {t['fav_zh']}（{t['reason']}）")
 
             msg = "\n".join(lines)
-            subj = f"[Argon v2.9][每日巡邏快報] {now_hkt.strftime('%m/%d %H:%M')} HKT（{len(hb_preview[:4])} 候選 / {len(hb_traps[:5])} 排雷）"
+            subj = f"[Argon v3.0][雙分區巡邏快報] {now_hkt.strftime('%m/%d %H:%M')} HKT（主區 {len(hb_preview[:4])} / 雷達 {len(hb_xg_radar[:4])} / 排雷 {len(hb_traps[:5])}）"
             notifications.append({"stage": "HEARTBEAT", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
     elif traps_found:
         existing_traps = _prune_expired_traps(state.get("recent_traps") or [], now_utc)
@@ -1815,8 +1822,25 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
     traps = _prune_expired_traps(state.get("recent_traps") or [], now_utc)
     radar = _prune_expired_traps(state.get("upcoming_radar") or [], now_utc)
 
+    test_issue_url = (
+        "https://github.com/cuckoodown911-cmd/argon-football-v2/issues/new"
+        "?title=%5BTEST%5D+%E7%AB%8B%E5%8D%B3%E6%B8%AC%E8%A9%A6+Argon+v3.0+%E6%8E%83%E6%8F%8F%E4%B8%A6%E7%99%BC%E9%80%81+Telegram+%E5%90%8C+Muse"
+        "&body=%E7%9B%B4%E6%8E%A5%E6%92%B3%E4%B8%8B%E9%9D%A2%E7%B6%A0%E8%89%B2%E3%80%8CCreate%E3%80%8D%E6%88%96%E3%80%8CSubmit+new+issue%E3%80%8D%E6%8E%A3%E5%8D%B3%E5%8F%AF%EF%BC%88%E4%B8%8D%E5%BF%85%E6%94%B9%E4%BB%BB%E4%BD%95%E5%AD%97%EF%BC%89%E3%80%82%E9%9B%B2%E7%AB%AF%E6%9C%83%E6%96%BC+15+%E7%A7%92%E5%85%A7%E9%87%8D%E8%B7%91+v3.0+%E6%8E%83%E6%8F%8F%E3%80%81%E7%99%BC%E9%80%81%E6%B8%AC%E8%A9%A6%E9%80%9A%E7%9F%A5%E5%8E%BB+Telegram+%E5%90%8C+Muse%EF%BC%8C%E5%AE%8C%E6%88%90%E5%BE%8C%E6%9C%83%E8%87%AA%E5%8B%95%E5%9B%9E%E8%A6%86%E4%B8%A6%E9%97%9C%E9%96%89%E6%AD%A4%E6%B8%AC%E8%A9%A6%E5%96%AE%E3%80%82"
+    )
+    actions_url = "https://github.com/cuckoodown911-cmd/argon-football-v2/actions/workflows/autopilot_247.yml"
+
     lines = [
         "# Argon v3.0 Whole Picture 雙分區全自動安檢看板",
+        "",
+        (
+            f"[![TEST v3.0 一鍵掃描＋推送 Telegram & Muse](https://img.shields.io/badge/TEST_v3.0-Run_Scan_%2B_Push_Telegram_%26_Muse-16a34a?style=for-the-badge)]({test_issue_url}) "
+            "[![戰績與 CLV 圖表](https://img.shields.io/badge/Results_%26_CLV-Charts-0284c7?style=for-the-badge)](./results.md) "
+            "[![盲測原始資料包](https://img.shields.io/badge/Blind_Raw_Packet-5_Groups-7c3aed?style=for-the-badge)](./daily_raw_packet.md) "
+            f"[![GitHub Actions 手動跑](https://img.shields.io/badge/GitHub_Actions-Workflow-334155?style=for-the-badge)]({actions_url})"
+        ),
+        "",
+        "> 💡 **一鍵即測用法（免識 GitHub）**：撳上面綠色 **「TEST v3.0｜RUN SCAN + PUSH TELEGRAM & MUSE」** 掣 → 跳去預填好嘅頁面直接撳綠色 **Create** 掣（唔使改任何字）→ 約 15 秒內雲端會重跑 v3.0、推送測試快報去 **Telegram 同 Muse**、刷新看板並自動關閉測試單。",
+        "",
         f"- 最後巡邏：`{now_hkt}`（鎖定 **8 大真實 HxG 主戰場**：五大聯賽＋英冠＋荷甲＋葡超｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV`）",
         "- 📊 實戰勝率圖表、四線對比與 CLV：[results.md](./results.md) ｜ 全場 5 組客觀盲測資料包：[daily_raw_packet.md](./daily_raw_packet.md)",
         f"- 未來 24 小時 8 大主戰場賽程：**{len(radar)} 場**（無真實 xG 聯賽與英甲／英乙已降級純觀察，載於 `daily_raw_packet.md`）",
