@@ -68,6 +68,71 @@
       "t6h_done": true,
       "t2h_done": false,
       "created_utc": "2026-12-16T07:25:43.097848+00:00"
+    },
+    "FB0603": {
+      "fid": "FB0603",
+      "kickOffTime": "2026-12-16T18:00:00.000+08:00",
+      "ko_hkt": "12-16 18:00",
+      "league": "JLEAGUE",
+      "league_zh": "日職",
+      "espn_slug": "jpn.1",
+      "home_en": "Kashima Antlers",
+      "away_en": "Machida Zelvia",
+      "home_ch": "鹿島鹿角",
+      "away_ch": "町田澤維亞",
+      "hid": "kashima_antlers",
+      "aid": "machida_zelvia",
+      "xg_h": 1.09,
+      "xg_a": 1.81,
+      "xg_tot": 2.9,
+      "p_h": 0.2123,
+      "p_d": 0.2552,
+      "p_a": 0.5325,
+      "pick": {
+        "market": "HDC",
+        "side": "A",
+        "cond": "0.0/+0.5",
+        "line": 0.25,
+        "label": "町田澤維亞 讓球 (-0.25)",
+        "odds": 1.98,
+        "eff_p": 0.5963,
+        "ev_pct": 18.2,
+        "score": 31.313599999999994,
+        "backed_side": "A",
+        "rationale": "模型有效勝率 60%，今季作客場均失 0.50 球（防線穩健）"
+      },
+      "initial_odds": 1.98,
+      "odds_history": [
+        {
+          "stage": "T-2h",
+          "odds": 1.98,
+          "ev": 18.2,
+          "hkt": "16:28"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 40.5,
+        "ht_00_pct": 27.9,
+        "late_76_90_xg": 0.62,
+        "red_risk_pct": 16.8,
+        "if_ht_00_u25_pct": 77.1,
+        "phase_xg": {
+          "0-15'": 0.363,
+          "16-30'": 0.424,
+          "31-45'": 0.48,
+          "46-60'": 0.477,
+          "61-75'": 0.538,
+          "76-90+'": 0.625
+        },
+        "top3_scores": "1:1(12%) / 1:2(10%) / 0:1(9%)"
+      },
+      "status": "PENDING",
+      "t6h_done": false,
+      "t2h_done": true,
+      "created_utc": "2026-12-16T08:28:08.147129+00:00"
     }
   },
   "recent_traps": [
@@ -81,7 +146,7 @@
       "reason": "抽水過重(EV -13.9%)"
     }
   ],
-  "last_run_utc": "2026-12-16T07:25:49.688316+00:00",
+  "last_run_utc": "2026-12-16T08:28:14.523138+00:00",
   "last_heartbeat_date": "2026-12-16",
   "radar_sig": "FB0603,FB0604,FB0626,FB0638,FB0650",
   "upcoming_radar": [
@@ -998,6 +1063,11 @@
           "odds": 1.75,
           "model_p": 0.5915,
           "ev_pct": 3.5
+        },
+        "T6H": {
+          "action": "SKIP",
+          "hkt": "12-16 16:28",
+          "reason": "T-6h 重算未達閘口"
         }
       }
     }
