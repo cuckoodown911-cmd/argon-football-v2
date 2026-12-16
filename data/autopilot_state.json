@@ -121,7 +121,7 @@
     }
   },
   "recent_traps": [],
-  "last_run_utc": "2026-12-16T16:04:07.597359+00:00",
+  "last_run_utc": "2026-12-16T16:40:59.006704+00:00",
   "last_heartbeat_date": "2026-12-16",
   "radar_sig": "",
   "upcoming_radar": [],
@@ -1043,7 +1043,7 @@
       "away_en": "Al Kholood",
       "home_ch": "艾法特",
       "away_ch": "艾科魯特",
-      "settled": false,
+      "settled": true,
       "final_status": "CANCEL",
       "final_reason": "客隊缺 3 名常規主力（Julien Domingues, Edgaras Utkus, Antoin Bikoula）",
       "stages": {
@@ -1100,7 +1100,8 @@
           "ev_pct": 7.8,
           "reason": "客隊缺 3 名常規主力（Julien Domingues, Edgaras Utkus, Antoin Bikoula）"
         }
-      }
+      },
+      "settlement_score": "1-2"
     },
     "FB0626": {
       "fid": "FB0626",
