@@ -5,7 +5,7 @@
   "last_scan_sig": "",
   "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-16T01:29:25.901573+00:00",
+  "last_run_utc": "2026-12-16T02:22:04.045520+00:00",
   "last_heartbeat_date": "2026-12-16",
   "radar_sig": "FB0603,FB0604,FB0626,FB0638,FB0650",
   "upcoming_radar": [
@@ -839,6 +839,11 @@
           "odds": 2.53,
           "model_p": 0.5212,
           "ev_pct": 31.9
+        },
+        "T6H": {
+          "action": "SKIP",
+          "hkt": "12-16 10:21",
+          "reason": "T-6h 重算未達閘口"
         }
       }
     },
