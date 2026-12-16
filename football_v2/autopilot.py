@@ -180,8 +180,8 @@ def record_stage_snapshot(
             snap["reason"] = reason
         stages[stage_key] = snap
 
-    if action == "CANCEL":
-        entry["final_status"] = "CANCEL"
+    if action in ("CANCEL", "MISSED"):
+        entry["final_status"] = action
         if reason:
             entry["final_reason"] = reason
     elif stage_key == "T45M" and action == "BUY":
@@ -1048,6 +1048,7 @@ def run_multistage_pipeline(
                         t45m_decisions.append(dec)
 
     # 3. 補漏：檢查已在 active_picks 但尚未處理且已進入 T-45m（或已開波過期）的場次
+    missed_t45m: list[dict[str, Any]] = []
     for fid, item in list(active.items()):
         if item.get("status") != "PENDING":
             continue
@@ -1056,14 +1057,14 @@ def run_multistage_pipeline(
             continue
         mins = (ko - now_utc).total_seconds() / 60.0
         if mins < 3.0:
-            item["status"] = "CANCEL"
-            item["final_reason"] = "開波前未能確認官方陣容，自動跳過"
+            item["status"] = "MISSED"
+            item["final_reason"] = "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）"
             pk = item["pick"]
             record_stage_snapshot(
                 state=state,
                 meta=item,
                 stage_key="T45M",
-                action="CANCEL",
+                action="MISSED",
                 pick=pk,
                 odds=pk.get("odds"),
                 model_p=pk.get("eff_p"),
@@ -1071,16 +1072,17 @@ def run_multistage_pipeline(
                 now_utc=now_utc,
                 reason=item["final_reason"],
             )
+            missed_t45m.append(item)
         elif 3.0 <= mins < 10.0:
             dec = _run_t45m_guard_for_item(item, hkjc_by_fid, mins, now_utc, dry_run=dry_run, late_discovery=False, state=state)
             if dec:
                 t45m_decisions.append(dec)
 
-    # 清理開波已過 3 小時的 CANCEL / SETTLED 舊場（stage_tracker 保留至已核銷滿 72 小時或開波滿 96 小時，絕不遺失紀錄）
+    # 清理開波已過 3 小時的 CANCEL / MISSED / SETTLED 舊場（stage_tracker 保留至已核銷滿 72 小時或開波滿 96 小時，絕不遺失紀錄）
     cutoff_old = now_utc - timedelta(hours=3)
     for fid in list(active.keys()):
         ko_dt = _parse_iso(active[fid].get("kickOffTime", ""))
-        if ko_dt and ko_dt < cutoff_old and active[fid].get("status") in ("CANCEL", "SETTLED"):
+        if ko_dt and ko_dt < cutoff_old and active[fid].get("status") in ("CANCEL", "MISSED", "SETTLED"):
             del active[fid]
     tracker = state.setdefault("stage_tracker", {})
     cutoff_settled = now_utc - timedelta(hours=72)
@@ -1094,6 +1096,18 @@ def run_multistage_pipeline(
 
     # 4. 發送各階段精準 Telegram 推送（零空訊息轟炸！）
     notifications: list[dict[str, Any]] = []
+
+    if missed_t45m:
+        lines = [
+            f"⚠️ <b>T-45m 排程延遲警示（{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>",
+            "GitHub 免費排程剛才延遲，錯過以下場次開波前正選安檢窗口（<b>未發 GO，亦不會在圖表冒充 CANCEL 避雷</b>）：",
+        ]
+        for item in missed_t45m:
+            pk = item["pick"]
+            lines.append(f"• <code>{item['ko_hkt']}</code> 【{item['league_zh']}】<b>{item['home_ch']} v {item['away_ch']}</b>（原候選：{pk['label']}）")
+        msg = "\n".join(lines)
+        subj = f"[Argon][排程延遲警示] {len(missed_t45m)} 場錯過 T-45m 正選安檢窗口"
+        notifications.append({"stage": "MISSED_T45M", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
 
     if t6h_new:
         lines = [f"📋 <b>T-6h 早盤初選預告（v2.9｜{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>"]
@@ -1445,6 +1459,9 @@ def settle_stage_tracker(
                 st_snap["pnl_u"] = 0.0
                 st_snap["avoided_result"] = av_res
                 st_snap["avoided_pnl_u"] = av_pnl
+            elif act == "MISSED":
+                st_snap["result"] = "⏱️ 錯過窗口"
+                st_snap["pnl_u"] = 0.0
             else:
                 st_snap["result"] = "➖ 略過"
                 st_snap["pnl_u"] = 0.0
@@ -1599,7 +1616,7 @@ def _filter_visible_active(active: dict[str, Any], now_utc: datetime) -> list[di
     for item in active.values():
         ko_dt = _parse_iso(item.get("kickOffTime", ""))
         st = item.get("status", "PENDING")
-        if ko_dt and ko_dt < cutoff and st in ("CANCEL", "SETTLED"):
+        if ko_dt and ko_dt < cutoff and st in ("CANCEL", "MISSED", "SETTLED"):
             continue
         kept.append(item)
     kept.sort(key=lambda x: x.get("kickOffTime", ""))

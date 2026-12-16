@@ -742,6 +742,8 @@ def _fmt_stage_cell(sd: dict[str, Any] | None) -> str:
         else:
             tag = "撤回"
         return f"⏭️ 取消 (`@{odds:.2f}`)<br>{tag}"
+    if act == "MISSED":
+        return "⏱️ 錯過窗口<br>排程延遲未推送"
     return "➖ 略過"
 
 
