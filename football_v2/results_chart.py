@@ -1,4 +1,4 @@
-"""Argon Football v2.9 — 實戰戰績圖表（純標準庫 SVG）與公開戰績看板自動生成器。
+"""Argon Football v3.0 — 實戰戰績圖表（純標準庫 SVG）、CLV 追蹤與公開戰績看板自動生成器。
 
 功能：
 - 讀取 data/autopilot_ledger.jsonl 全部真實核銷紀錄（絕不隱瞞任何輸單）。
@@ -6,7 +6,8 @@
   1. 4 張核心 KPI 卡（總戰績／12-11 零無謂風險新標準／12-12 傷停紅線後／近 5 場走勢）
   2. 累積淨盈虧走勢曲線（標註 12/11 新標準里程碑與逐單盈虧點）
   3. 每日淨盈虧柱狀圖 ＋ 新舊標準勝率對比條
-- 自動生成 docs/results.md（直接內嵌 results_chart.svg 與完整逐場實戰核銷表），
+- 自動計算各時段與主帳本 CLV（Closing Line Value，落注價 vs 開波前收盤價優勢 %）。
+- 自動生成 docs/results.md（直接內嵌 results_chart.svg、stage_chart.svg 與完整逐場實戰核銷表），
   讓用戶可直接分享 GitHub 連結給朋友即時查看最新戰績圖表！
 """
 
@@ -60,6 +61,8 @@ def compute_stats(rows: list[dict[str, Any]]) -> dict[str, Any]:
     win_rate = (wins / decided * 100.0) if decided > 0 else 0.0
     net_u = round(sum(float(r.get("pnl_u", 0.0)) for r in rows), 2)
     roi = (net_u / total * 100.0) if total > 0 else 0.0
+    clvs = [float(r["clv_pct"]) for r in rows if r.get("clv_pct") is not None]
+    avg_clv_pct = round(sum(clvs) / len(clvs), 2) if clvs else None
     return {
         "total": total,
         "wins": wins,
@@ -68,6 +71,8 @@ def compute_stats(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "win_rate": round(win_rate, 1),
         "net_u": net_u,
         "roi": round(roi, 1),
+        "clv_n": len(clvs),
+        "avg_clv_pct": avg_clv_pct,
     }
 
 
@@ -359,7 +364,7 @@ def render_results_svg(rows: list[dict[str, Any]], updated_hkt: str) -> str:
   <rect width="{W}" height="{H}" rx="16" fill="url(#bgGrad)"/>
 
   <!-- 頂部標題 -->
-  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">📊 Argon Football v2.9 實戰戰績與累積盈虧走勢圖</text>
+  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">📊 Argon Football v3.0 實戰戰績與累積盈虧走勢圖</text>
   <text x="32" y="64" fill="#94a3b8" font-size="12.5">100% 實事求是全紀錄（含全部輸單與射門過程驗屍｜完場自動刷新）</text>
   <text x="{W - 32}" y="42" fill="#64748b" font-size="12" text-anchor="end">更新：{html.escape(updated_hkt)}</text>
 
@@ -392,7 +397,7 @@ def render_results_svg(rows: list[dict[str, Any]], updated_hkt: str) -> str:
 
 
 def compute_stage_stats(stage_rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """統計 EARLY / T6H / T2H / T45M 四個自動時間段各自的實戰勝率、鎖定模型平均機率、盈虧與 CANCEL 避雷價值。"""
+    """統計 EARLY / T6H / T2H / T45M 四個自動時間段各自的實戰勝率、鎖定模型平均機率、CLV、盈虧與 CANCEL 避雷價值。"""
     by_stage: dict[str, dict[str, Any]] = {}
     total_cancels = 0
     total_saved_u = 0.0
@@ -421,6 +426,9 @@ def compute_stage_stats(stage_rows: list[dict[str, Any]]) -> dict[str, Any]:
         probs = [float(b["model_p"]) * 100.0 for b in buys if b.get("model_p") is not None]
         avg_model_p = round(sum(probs) / len(probs), 1) if probs else None
 
+        clvs = [float(b["clv_pct"]) for b in buys if b.get("clv_pct") is not None]
+        avg_clv_pct = round(sum(clvs) / len(clvs), 2) if clvs else None
+
         # 撤回淨價值 = -(假設未撤回買入之盈虧)：成功避開 -1.00u 記 +1.00u；錯失 +0.64u 贏單記 -0.64u
         c_saved = round(sum(-float(c.get("avoided_pnl_u", 0.0)) for c in cancels if c.get("avoided_pnl_u") is not None), 2)
         c_avoided_loss = sum(1 for c in cancels if float(c.get("avoided_pnl_u", 0.0)) < 0)
@@ -438,6 +446,8 @@ def compute_stage_stats(stage_rows: list[dict[str, Any]]) -> dict[str, Any]:
             "losses": losses,
             "win_rate": win_rate,
             "avg_model_p": avg_model_p,
+            "clv_n": len(clvs),
+            "avg_clv_pct": avg_clv_pct,
             "net_u": net_u,
             "roi": roi,
             "cancel_count": len(cancels),
@@ -694,7 +704,7 @@ def render_stage_comparison_svg(stage_rows: list[dict[str, Any]], updated_hkt: s
   <rect width="{W}" height="{H}" rx="16" fill="url(#stageBgGrad)"/>
 
   <!-- 頂部標題 -->
-  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">⏱️ Argon v2.9 四時間段入市策略多線對比圖</text>
+  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">⏱️ Argon v3.0 四時間段入市策略多線對比圖</text>
   <text x="32" y="64" fill="#94a3b8" font-size="12.5">早盤 &gt;6h → T-6h → T-2h → T-45m｜以各次自動運行鎖定水位與模型勝率獨立結算（含後期 CANCEL 場次）</text>
   <text x="{W - 32}" y="42" fill="#64748b" font-size="12" text-anchor="end">更新：{html.escape(updated_hkt)}</text>
 
@@ -731,9 +741,11 @@ def _fmt_stage_cell(sd: dict[str, Any] | None) -> str:
         odds = float(sd.get("odds") or 0.0)
         mp = sd.get("model_p")
         p_txt = f" ({mp*100:.0f}%)" if mp is not None else ""
+        clv = sd.get("clv_pct")
+        clv_txt = f"<br>CLV `{float(clv):+.1f}%`" if clv is not None else ""
         res = sd.get("result", "")
         pnl = float(sd.get("pnl_u") or 0.0)
-        return f"**{res} `{pnl:+.2f}u`**<br>`@{odds:.2f}`{p_txt}"
+        return f"**{res} `{pnl:+.2f}u`**<br>`@{odds:.2f}`{p_txt}{clv_txt}"
     if act == "CANCEL":
         odds = float(sd.get("odds") or 0.0)
         av = sd.get("avoided_pnl_u")
@@ -774,34 +786,35 @@ def generate_results_artifacts(
     stage_svg_path.write_text(stage_svg_content, encoding="utf-8")
 
     md_lines = [
-        "# 📊 Argon Football v2.9 實戰勝率與盈虧全紀錄",
-        f"- 最後更新：`{now_hkt}`（每次完場自動核銷並重新繪製圖表，零隱瞞輸單，亦包含早段話入但後期 CANCEL 場次）",
-        "- 👉 返回查看今日最新心水與排雷看板：[autopilot_latest.md](./autopilot_latest.md) ｜ 全場原始數據：[daily_raw_packet.md](./daily_raw_packet.md)",
+        "# 📊 Argon Football v3.0 實戰勝率、CLV 與盈虧全紀錄",
+        f"- 最後更新：`{now_hkt}`（每次完場自動核銷、計算 CLV 收盤價優勢並重新繪製圖表，零隱瞞輸單）",
+        "- 👉 返回查看今日雙分區看板：[autopilot_latest.md](./autopilot_latest.md) ｜ Whole Picture 原始數據：[daily_raw_packet.md](./daily_raw_packet.md)",
         "",
         "## ⏱️ 四時間段入市策略多線對比（早盤 >6h → T-6h → T-2h → T-45m）",
-        "> 專為**提早落注 vs 等臨場正選**而設：每次自動巡邏鎖定當時水位與模型勝率，完場後**連同後期被 `CANCEL` 嘅場次一併獨立核銷**，真實檢驗幾時買最著數、臨場撤回係避雷定走寶！",
+        "> 專為**提早落注 vs 等臨場正選**而設：每次自動巡邏鎖定當時水位與模型勝率，完場後**連同後期被 `CANCEL` 嘅場次一併獨立核銷**，並以 `CLV = (落注價 / 開波前收盤價 - 1) × 100%` 檢驗是否真正跑贏市場收盤價！",
         "",
         "![Argon 四時間段入市策略多線對比圖](./stage_chart.svg)",
         "",
-        "| 自動時間段 | 買入場數 | 贏 / 走 / 輸 | 實際勝率 | 鎖定模型均率 | 累積淨盈虧 | ROI | 該階段撤回淨值 |",
-        "| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| 自動時間段 | 買入場數 | 贏 / 走 / 輸 | 實際勝率 | 鎖定模型均率 | 平均 CLV | 累積淨盈虧 | ROI | 該階段撤回淨值 |",
+        "| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for key, label, _, _, _, _, _ in STAGE_SPECS:
         s = stage_st["by_stage"][key]
         wr_txt = f"**{s['win_rate']:.1f}%**" if s["total"] > 0 else "待累積"
         mp_txt = f"{s['avg_model_p']:.1f}%" if s["avg_model_p"] is not None else "—"
+        clv_txt = f"`{s['avg_clv_pct']:+.2f}%` ({s['clv_n']}場)" if s.get("avg_clv_pct") is not None else "待累積"
         roi_txt = f"**{s['roi']:+.1f}%**" if s["total"] > 0 else "—"
         c_txt = f"{s['cancel_count']} 場 (`{s['cancel_saved_u']:+.2f}u`)" if s["cancel_count"] > 0 else "—"
         md_lines.append(
             f"| **{label}** | {s['total']} | {s['wins']} / {s['pushes']} / {s['losses']} | "
-            f"{wr_txt} | {mp_txt} | **{_fmt_u(s['net_u'])}** | {roi_txt} | {c_txt} |"
+            f"{wr_txt} | {mp_txt} | {clv_txt} | **{_fmt_u(s['net_u'])}** | {roi_txt} | {c_txt} |"
         )
 
     if stage_rows:
         md_lines.extend(
             [
                 "",
-                "### 🔎 多階段逐場核銷對照表（最新排最前｜括號內為當時鎖定模型勝率）",
+                "### 🔎 多階段逐場核銷對照表（最新排最前｜括號內為鎖定模型勝率，附 CLV 收盤價優勢）",
                 "| # | 開波 (HKT) | 聯賽 | 對賽 (比數) | 推介盤口 | 早盤 >6h | T-6h | T-2h | T-45m 臨場 | 誠實過程驗屍 |",
                 "| :---: | :---: | :---: | --- | --- | :---: | :---: | :---: | :---: | --- |",
             ]
@@ -823,6 +836,11 @@ def generate_results_artifacts(
                 f"{_fmt_stage_cell(st_map.get('T2H'))} | {_fmt_stage_cell(st_map.get('T45M'))} | {audit} |"
             )
 
+    def _fmt_clv_summary(st: dict[str, Any]) -> str:
+        if st.get("avg_clv_pct") is None:
+            return "待累積"
+        return f"`{st['avg_clv_pct']:+.2f}%` ({st['clv_n']}場)"
+
     md_lines.extend(
         [
             "",
@@ -832,15 +850,15 @@ def generate_results_artifacts(
             "",
             "![Argon 實戰盈虧與勝率走勢圖](./results_chart.svg)",
             "",
-            "| 階段 | 總場數 | 贏（含贏半） | 走盤 | 輸（含輸半） | 去走盤勝率 | 累積淨盈虧 | ROI |",
-            "| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-            f"| **全部馬會實戰總計（12/10 起）** | {all_st['total']} | {all_st['wins']} | {all_st['pushes']} | {all_st['losses']} | **{all_st['win_rate']:.1f}%** | **{_fmt_u(all_st['net_u'])}** | **{all_st['roi']:+.1f}%** |",
-            f"| **⚡ 啟用「零無謂風險」新標準（12/11 起）** | {strict_st['total']} | {strict_st['wins']} | {strict_st['pushes']} | {strict_st['losses']} | **{strict_st['win_rate']:.1f}%** | **{_fmt_u(strict_st['net_u'])}** | **{strict_st['roi']:+.1f}%** |",
-            f"| **🛡️ 鎖死「傷停紅線＋棄作客深盤」（12/12 起）** | {post12_st['total']} | {post12_st['wins']} | {post12_st['pushes']} | {post12_st['losses']} | **{post12_st['win_rate']:.1f}%** | **{_fmt_u(post12_st['net_u'])}** | **{post12_st['roi']:+.1f}%** |",
+            "| 階段 | 總場數 | 贏（含贏半） | 走盤 | 輸（含輸半） | 去走盤勝率 | 平均 CLV | 累積淨盈虧 | ROI |",
+            "| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+            f"| **全部馬會實戰總計（12/10 起）** | {all_st['total']} | {all_st['wins']} | {all_st['pushes']} | {all_st['losses']} | **{all_st['win_rate']:.1f}%** | {_fmt_clv_summary(all_st)} | **{_fmt_u(all_st['net_u'])}** | **{all_st['roi']:+.1f}%** |",
+            f"| **⚡ 啟用「零無謂風險」新標準（12/11 起）** | {strict_st['total']} | {strict_st['wins']} | {strict_st['pushes']} | {strict_st['losses']} | **{strict_st['win_rate']:.1f}%** | {_fmt_clv_summary(strict_st)} | **{_fmt_u(strict_st['net_u'])}** | **{strict_st['roi']:+.1f}%** |",
+            f"| **🛡️ 鎖死「傷停紅線＋棄作客深盤」（12/12 起）** | {post12_st['total']} | {post12_st['wins']} | {post12_st['pushes']} | {post12_st['losses']} | **{post12_st['win_rate']:.1f}%** | {_fmt_clv_summary(post12_st)} | **{_fmt_u(post12_st['net_u'])}** | **{post12_st['roi']:+.1f}%** |",
             "",
             "### 🧾 歷史主帳本逐場核銷紀錄（最新排最前）",
-            "| # | 日期 (HKT) | 聯賽 | 對賽 | 推介盤口 @ 賠率 | 比數 | 結算與盈虧 | 誠實過程驗屍與檢討 |",
-            "| :---: | :---: | :---: | --- | --- | :---: | :---: | --- |",
+            "| # | 日期 (HKT) | 聯賽 | 對賽 | 推介盤口 @ 賠率 | CLV | 比數 | 結算與盈虧 | 誠實過程驗屍與檢討 |",
+            "| :---: | :---: | :---: | --- | --- | :---: | :---: | :---: | --- |",
         ]
     )
     for idx in range(len(rows), 0, -1):
@@ -848,10 +866,12 @@ def generate_results_artifacts(
         lg_disp = r.get("league_zh") or r.get("league") or "-"
         odds_v = float(r.get("final_odds") or 0.0)
         pnl_v = float(r.get("pnl_u") or 0.0)
+        clv_v = r.get("clv_pct")
+        clv_cell = f"`{float(clv_v):+.1f}%`" if clv_v is not None else "—"
         audit = str(r.get("process_audit") or "-").replace("|", "｜")
         md_lines.append(
             f"| {idx} | `{r.get('ko_hkt', _row_date_label(r))}` | {lg_disp} | {r.get('match','-')} | "
-            f"{r.get('pick','-')} `@ {odds_v:.2f}` | `{r.get('score','-')}` | "
+            f"{r.get('pick','-')} `@ {odds_v:.2f}` | {clv_cell} | `{r.get('score','-')}` | "
             f"**{r.get('result','-')} ({pnl_v:+.2f}u)** | {audit} |"
         )
 

@@ -125,9 +125,31 @@ class TestAutopilotV28(unittest.TestCase):
             },
         ]
         hist = [
-            MatchRecord("m1", "EPL", "2627", "2026-12-01", "hull", "brighton", 2, 0, home_red=0, away_red=0),
-            MatchRecord("m2", "EPL", "2627", "2026-12-06", "tottenham", "arsenal", 1, 1, home_red=0, away_red=0),
+            MatchRecord(
+                "m1", "EPL", "2627", "2026-12-01", "hull", "brighton", 2, 0,
+                home_xg=1.45, away_xg=0.72, home_shots=13, away_shots=8,
+                home_sot=5, away_sot=2, home_corners=6, away_corners=3,
+                home_fouls=11, away_fouls=12, home_red=0, away_red=0,
+            ),
+            MatchRecord(
+                "m2", "EPL", "2627", "2026-12-06", "tottenham", "arsenal", 1, 1,
+                home_xg=1.60, away_xg=1.10, home_shots=15, away_shots=11,
+                home_sot=6, away_sot=4, home_corners=7, away_corners=5,
+                home_fouls=10, away_fouls=9, home_red=0, away_red=0,
+            ),
         ]
+
+        def _fake_core(_slug: str, team_en: str) -> dict:
+            if "Hull" in team_en:
+                return {
+                    "top3_attackers": [{"name": "O. McBurnie", "goals": 7, "assists": 3, "share_pct": 32.0}],
+                    "top2_defenders": [{"name": "S. Ajayi", "starts": 15}, {"name": "L. Coyle", "starts": 13}],
+                }
+            return {
+                "top3_attackers": [{"name": "M. Kudus", "goals": 4, "assists": 4, "share_pct": 28.0}],
+                "top2_defenders": [{"name": "M. van de Ven", "starts": 14}, {"name": "C. Romero", "starts": 12}],
+            }
+
         state: dict = {"raw_odds_open": {"FB0467": {"kickOffTime": "2026-12-14T20:00:00Z", "had": {"H": 4.05, "D": 3.50, "A": 1.68}, "hil_u": {"2.5/3.0": 1.71}}}}
         with tempfile.TemporaryDirectory() as td:
             out_p = Path(td) / "daily_raw_packet.md"
@@ -142,16 +164,23 @@ class TestAutopilotV28(unittest.TestCase):
                 season_splits_fn=_season_splits,
                 red_rate_fn=_team_red_card_rate,
                 output_path=out_p,
+                fetch_core_fn=_fake_core,
+                inspect_lineups_fn=None,
             )
             txt = out_p.read_text(encoding="utf-8")
             self.assertEqual(info["supported_count"], 1)
             self.assertEqual(info["other_count"], 1)
             self.assertIn("侯城 (Hull City) v 熱刺 (Tottenham)", txt)
             self.assertIn("主3.75(開4.05)", txt)
+            self.assertIn("真實HxG", txt)
+            self.assertIn("運氣背離", txt)
+            self.assertIn("Top3火力", txt)
+            self.assertIn("Top2後衛", txt)
+            self.assertIn("O. McBurnie(7入3助/32%)", txt)
             self.assertIn("巴拉福特", txt)
-            # 確保正文中零模型結論劇透（真正盲測！）
+            # 確保正文中零模型結論劇透（允許客觀歷史真實 HxG，禁止模型預期/勝率/EV/推介）
             body = txt.split("## 一、", 1)[1]
-            for forbidden in ("EV +", "模型勝率", "勿追", "GO 照買", "CANCEL", "xG"):
+            for forbidden in ("EV +", "模型勝率", "模型總xG", "勿追", "GO 照買", "CANCEL", "推介"):
                 self.assertNotIn(forbidden, body)
 
     def test_results_chart_and_ledger_stats(self) -> None:
@@ -404,6 +433,105 @@ class TestAutopilotV28(unittest.TestCase):
         self.assertIsNotNone(opt_ok)
         opt_midweek, _ = _evaluate_pick_options(m_l1, pred_sane, split_ok, split_ok, None, None, h_rest_days=3, a_rest_days=3)
         self.assertIsNone(opt_midweek)
+
+    def test_v30_dual_zone_radar_clv_and_smart_t45m_guard(self) -> None:
+        from unittest.mock import patch
+        import football_v2.autopilot as ap
+        from football_v2.raw_packet import CORE_XG_LEAGUES
+        from football_v2.results_chart import compute_stage_stats
+
+        # 1) 主戰場必須嚴格鎖死 8 大真實 HxG 聯賽
+        self.assertEqual(
+            CORE_XG_LEAGUES,
+            {"EPL", "LALIGA", "SERIEA", "BUNDESLIGA", "LIGUE1", "CHAMPIONSHIP", "EREDIVISIE", "LIGA_PORTUGAL"},
+        )
+        self.assertNotIn("LEAGUE1", CORE_XG_LEAGUES)
+        self.assertNotIn("JLEAGUE", CORE_XG_LEAGUES)
+        self.assertNotIn("SAUDI", CORE_XG_LEAGUES)
+
+        # 2) CLV 計算與統計表加總
+        self.assertEqual(ap.compute_clv_pct(1.71, 1.64), 4.27)
+        self.assertEqual(ap.compute_clv_pct(1.77, 1.88), -5.85)
+        self.assertIsNone(ap.compute_clv_pct(None, 1.80))
+        st_clv = compute_stage_stats([
+            {"stages": {"T6H": {"action": "BUY", "pnl_u": 0.71, "clv_pct": 4.27, "model_p": 0.66}}},
+            {"stages": {"T6H": {"action": "BUY", "pnl_u": -1.0, "clv_pct": -5.85, "model_p": 0.62}}},
+        ])
+        self.assertEqual(st_clv["by_stage"]["T6H"]["clv_n"], 2)
+        self.assertEqual(st_clv["by_stage"]["T6H"]["avg_clv_pct"], -0.79)
+
+        # 3) 獨立副區：xG 背離錯價雷達（欠運反彈 2.10-3.20 + 靠運假熱門 <= 1.85）
+        m_radar = {
+            "fid": "FB9001",
+            "kickOffTime": "2026-12-20T15:00:00Z",
+            "league_zh": "英超",
+            "home_ch": "布萊頓",
+            "away_ch": "熱刺",
+            "pools": {"HAD": [{"combs": {"H": 2.55, "D": 3.30, "A": 1.78}}]},
+        }
+        h_unlucky = {"l6_xg_n": 6, "l6_xgd": 3.2, "l6_gd": 0, "l6_luck_delta": -3.2}
+        a_lucky = {"l6_xg_n": 6, "l6_xgd": 0.2, "l6_gd": 4, "l6_luck_delta": 3.8}
+        alerts = ap.evaluate_xg_divergence_radar(m_radar, h_unlucky, a_lucky)
+        kinds = {a["kind"] for a in alerts}
+        self.assertEqual(kinds, {"REBOUND", "OVERPERFORM_FAV"})
+
+        # 4) 智能 T-45m 陣容安檢：Under 容忍欠缺進攻手，但頭 2 名主力後衛齊缺必須 CANCEL；HAD 缺火力 >=30% 必須 CANCEL
+        now = datetime(2026, 12, 20, 14, 20, tzinfo=timezone.utc)
+        hkjc_map = {
+            "FB9002": {
+                "fid": "FB9002",
+                "pools": {
+                    "HIL": [{"cond": "2.5", "combs": {"H": 1.95, "L": 1.82}}],
+                    "HAD": [{"combs": {"H": 1.85, "D": 3.40, "A": 4.00}}],
+                },
+            }
+        }
+        base_item_u = {
+            "fid": "FB9002",
+            "kickOffTime": "2026-12-20T15:00:00Z",
+            "ko_hkt": "12-20 23:00",
+            "league": "EPL",
+            "league_zh": "英超",
+            "espn_slug": "eng.1",
+            "home_en": "Arsenal",
+            "away_en": "Everton",
+            "home_ch": "阿仙奴",
+            "away_ch": "愛華頓",
+            "initial_odds": 1.82,
+            "odds_history": [],
+            "pick": {"market": "HIL", "side": "Under", "cond": "2.5", "line": 2.5, "odds": 1.82, "eff_p": 0.62, "ev_pct": 12.8, "backed_side": "BOTH", "label": "入球細 2.5 球", "rationale": "測試理由"},
+        }
+        guard_fwd_missing = {
+            "lineups_ready": True,
+            "home": {"regular_gk_missing": False, "regular_gk": "Raya", "today_gk": "Raya", "missing_count": 3, "missing_regulars": ["FwdA", "FwdB", "MidC"], "missing_firepower_pct": 38.0, "missing_top3_attackers": ["FwdA(38%)"], "missing_top2_defenders": []},
+            "away": {"regular_gk_missing": False, "regular_gk": "Pickford", "today_gk": "Pickford", "missing_count": 1, "missing_regulars": ["Bench1"], "missing_firepower_pct": 5.0, "missing_top3_attackers": [], "missing_top2_defenders": []},
+        }
+        guard_def_missing = {
+            "lineups_ready": True,
+            "home": {"regular_gk_missing": False, "regular_gk": "Raya", "today_gk": "Raya", "missing_count": 2, "missing_regulars": ["Gabriel", "Saliba"], "missing_firepower_pct": 4.0, "missing_top3_attackers": [], "missing_top2_defenders": ["Gabriel", "Saliba"]},
+            "away": {"regular_gk_missing": False, "regular_gk": "Pickford", "today_gk": "Pickford", "missing_count": 0, "missing_regulars": [], "missing_firepower_pct": 0.0, "missing_top3_attackers": [], "missing_top2_defenders": []},
+        }
+        with patch.object(ap, "inspect_prematch_lineups", return_value=guard_fwd_missing):
+            item_u_go = dict(base_item_u, odds_history=[])
+            res_u_go = ap._run_t45m_guard_for_item(item_u_go, hkjc_map, 40.0, now, dry_run=True)
+            self.assertEqual(res_u_go["verdict"], "GO")
+
+            # 同樣缺 38% 火力，換成支持主勝 HAD 則必須 CANCEL！
+            item_had_cancel = dict(
+                base_item_u,
+                initial_odds=1.85,
+                odds_history=[],
+                pick={"market": "HAD", "side": "H", "cond": "0.0", "line": 0.0, "odds": 1.85, "eff_p": 0.61, "ev_pct": 12.8, "backed_side": "H", "label": "阿仙奴主勝", "rationale": "測試理由"},
+            )
+            res_had = ap._run_t45m_guard_for_item(item_had_cancel, hkjc_map, 40.0, now, dry_run=True)
+            self.assertEqual(res_had["verdict"], "CANCEL")
+            self.assertIn("進攻火力", item_had_cancel["final_reason"])
+
+        with patch.object(ap, "inspect_prematch_lineups", return_value=guard_def_missing):
+            item_u_cancel = dict(base_item_u, odds_history=[])
+            res_u_cancel = ap._run_t45m_guard_for_item(item_u_cancel, hkjc_map, 40.0, now, dry_run=True)
+            self.assertEqual(res_u_cancel["verdict"], "CANCEL")
+            self.assertIn("頭2名主力後衛齊缺", item_u_cancel["final_reason"])
 
 
 if __name__ == "__main__":

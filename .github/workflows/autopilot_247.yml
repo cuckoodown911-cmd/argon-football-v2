@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Argon v2.9 Multi-Stage Autopilot
+      - name: Run Argon v3.0 Multi-Stage Autopilot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -66,7 +66,7 @@ jobs:
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(autopilot): update v2.9 state, ledger, results chart & raw packet"
+            git commit -m "chore(autopilot): update v3.0 state, ledger, results chart & raw packet"
             git pull --rebase origin main || true
             git push
           fi

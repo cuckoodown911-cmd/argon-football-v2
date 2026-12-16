@@ -237,13 +237,170 @@ def _get_team_regular_baseline(
     }
 
 
+_ESPN_TEAMS_CACHE: dict[str, list[dict[str, str]]] = {}
+_ESPN_CORE_CACHE: dict[tuple[str, str], dict[str, Any]] = {}
+
+
+def resolve_espn_team_id(espn_slug: str, team_en: str) -> str | None:
+    """透過 ESPN 聯賽球隊清單解析球隊 ID（同一次執行內自動記憶體快取）。"""
+    if not espn_slug or not team_en:
+        return None
+    teams = _ESPN_TEAMS_CACHE.get(espn_slug)
+    if teams is None:
+        data = _fetch_json(f"{ESPN_BASE}/{espn_slug}/teams", timeout=10)
+        teams = []
+        if data:
+            for sp in data.get("sports") or []:
+                for lg in sp.get("leagues") or []:
+                    for tw in lg.get("teams") or []:
+                        t = tw.get("team") or {}
+                        tid = str(t.get("id") or "")
+                        dname = str(t.get("displayName") or "")
+                        sname = str(t.get("shortDisplayName") or "")
+                        if tid and dname:
+                            teams.append({"id": tid, "name": dname, "short": sname})
+        _ESPN_TEAMS_CACHE[espn_slug] = teams
+    for t in teams:
+        if _teams_match(team_en, t["name"]) or (t["short"] and _teams_match(team_en, t["short"])):
+            return t["id"]
+    return None
+
+
+def fetch_team_core_profile(
+    espn_slug: str,
+    team_id_or_name: str,
+    *,
+    is_id: bool = False,
+) -> dict[str, Any]:
+    """從 ESPN 公開 roster?enable=stats 提取：
+    1) Top 3 進攻核心（姓名、入球、助攻、佔全隊 G+A 火力百分比）
+    2) Top 2 主力後衛（按聯賽實際正選次數 = appearances - subIns 排序）
+    3) 全隊貢獻者火力佔比對照表（供 T-75m/T-45m 精準計算缺陣火力 %）
+    """
+    empty: dict[str, Any] = {
+        "team_id": None,
+        "total_team_ga": 0,
+        "top3_attackers": [],
+        "top2_defenders": [],
+        "share_by_id": {},
+        "share_by_name": {},
+    }
+    if not espn_slug or not team_id_or_name:
+        return empty
+    tid = str(team_id_or_name) if is_id else resolve_espn_team_id(espn_slug, team_id_or_name)
+    if not tid:
+        return empty
+    cache_key = (espn_slug, tid)
+    if cache_key in _ESPN_CORE_CACHE:
+        return _ESPN_CORE_CACHE[cache_key]
+
+    data = _fetch_json(f"{ESPN_BASE}/{espn_slug}/teams/{tid}/roster?enable=stats", timeout=10)
+    if not data:
+        return empty
+
+    attackers: list[dict[str, Any]] = []
+    defenders: list[dict[str, Any]] = []
+    total_ga = 0.0
+
+    for ath in data.get("athletes") or []:
+        pid = str(ath.get("id") or "")
+        name = str(ath.get("displayName") or "").strip()
+        if not name:
+            continue
+        pos_obj = ath.get("position") or {}
+        pos_abbr = str(pos_obj.get("abbreviation") or "").upper()
+        pos_disp = str(pos_obj.get("displayName") or "").lower()
+
+        st_map: dict[str, float] = {}
+        for cat in ((ath.get("statistics") or {}).get("splits") or {}).get("categories") or []:
+            for s in cat.get("stats") or []:
+                sname = s.get("name")
+                if sname:
+                    try:
+                        st_map[sname] = float(s.get("value") or 0.0)
+                    except (TypeError, ValueError):
+                        pass
+
+        goals = int(round(st_map.get("totalGoals", 0.0)))
+        assists = int(round(st_map.get("goalAssists", 0.0)))
+        sot = int(round(st_map.get("shotsOnTarget", 0.0)))
+        apps = int(round(st_map.get("appearances", 0.0)))
+        sub_ins = int(round(st_map.get("subIns", 0.0)))
+        starts = max(0, apps - sub_ins)
+        ga = goals + assists
+        total_ga += ga
+
+        if ga > 0 or sot > 0:
+            attackers.append(
+                {
+                    "id": pid,
+                    "name": name,
+                    "pos": pos_abbr,
+                    "goals": goals,
+                    "assists": assists,
+                    "ga": ga,
+                    "sot": sot,
+                    "starts": starts,
+                }
+            )
+        if pos_abbr == "D" or "defen" in pos_disp:
+            defenders.append(
+                {
+                    "id": pid,
+                    "name": name,
+                    "starts": starts,
+                    "apps": apps,
+                }
+            )
+
+    denom = total_ga if total_ga > 0 else 1.0
+    share_by_id: dict[str, float] = {}
+    share_by_name: dict[str, float] = {}
+    for p in attackers:
+        sh = round(p["ga"] / denom * 100.0, 1) if p["ga"] > 0 else 0.0
+        p["share_pct"] = sh
+        if sh > 0:
+            if p["id"]:
+                share_by_id[p["id"]] = sh
+            share_by_name[p["name"]] = sh
+
+    attackers.sort(key=lambda x: (x["ga"], x["goals"], x["sot"], x["starts"]), reverse=True)
+    defenders.sort(key=lambda x: (x["starts"], x["apps"]), reverse=True)
+
+    profile = {
+        "team_id": tid,
+        "total_team_ga": int(round(total_ga)),
+        "top3_attackers": [
+            {
+                "id": p["id"],
+                "name": p["name"],
+                "goals": p["goals"],
+                "assists": p["assists"],
+                "ga": p["ga"],
+                "share_pct": p["share_pct"],
+            }
+            for p in attackers[:3]
+            if p["ga"] > 0
+        ],
+        "top2_defenders": [
+            {"id": d["id"], "name": d["name"], "starts": d["starts"], "apps": d["apps"]}
+            for d in defenders[:2]
+            if d["apps"] > 0
+        ],
+        "share_by_id": share_by_id,
+        "share_by_name": share_by_name,
+    }
+    _ESPN_CORE_CACHE[cache_key] = profile
+    return profile
+
+
 def inspect_prematch_lineups(
     espn_slug: str,
     home_en: str,
     away_en: str,
     kickoff_iso: str,
 ) -> dict[str, Any]:
-    """臨場官方 11 人正選對比過去 5 場常規主力，輸出自動紅線檢測報告。"""
+    """臨場官方 11 人正選對比過去 5 場常規主力＋Top 3 核心火力佔比＋Top 2 主力後衛，輸出自動紅線檢測報告。"""
     ev = find_espn_event(espn_slug, home_en, away_en, kickoff_iso)
     if not ev:
         return {"status": "event_not_found", "lineups_ready": False}
@@ -277,30 +434,78 @@ def inspect_prematch_lineups(
             "espn_injuries": espn_injuries,
         }
 
-    # 兩隊官方 11 人正選已出 -> 並行計算過去 5 場常規主力並做 Diff！
-    with ThreadPoolExecutor(max_workers=2) as ex:
+    # 兩隊官方 11 人正選已出 -> 並行計算過去 5 場常規主力 ＋ 本季 Top 3 火力核心＆Top 2 後衛！
+    with ThreadPoolExecutor(max_workers=4) as ex:
         f_h = ex.submit(_get_team_regular_baseline, espn_slug, ev["home_team_id"], ev["event_id"])
         f_a = ex.submit(_get_team_regular_baseline, espn_slug, ev["away_team_id"], ev["event_id"])
+        f_hc = ex.submit(fetch_team_core_profile, espn_slug, ev["home_team_id"], is_id=True)
+        f_ac = ex.submit(fetch_team_core_profile, espn_slug, ev["away_team_id"], is_id=True)
         h_base = f_h.result()
         a_base = f_a.result()
+        h_core = f_hc.result()
+        a_core = f_ac.result()
 
-    def _diff(xi: list[dict[str, str]], gk_today: str | None, base: dict[str, Any]) -> dict[str, Any]:
+    def _diff(
+        xi: list[dict[str, str]],
+        gk_today: str | None,
+        base: dict[str, Any],
+        core: dict[str, Any],
+    ) -> dict[str, Any]:
         xi_ids = {s["id"] for s in xi}
         xi_names = {s["name"] for s in xi}
-        missing = [
-            reg["name"]
+        missing_regs = [
+            reg
             for reg in base["regular_starters"]
             if reg["id"] not in xi_ids and reg["name"] not in xi_names
         ]
+        missing_names = [r["name"] for r in missing_regs]
         reg_gk = base.get("regular_gk")
         gk_missing = bool(reg_gk and gk_today and reg_gk != gk_today and reg_gk not in xi_names)
+
+        # 計算缺陣進攻火力 %（只統計「常規主力」或「隊內 Top 3 得分核心」缺陣者，防止冷板凳球員虛增）
+        share_by_id = core.get("share_by_id") or {}
+        share_by_name = core.get("share_by_name") or {}
+        counted_keys: set[str] = set()
+        missing_fp = 0.0
+        missing_top3: list[str] = []
+
+        for atk in core.get("top3_attackers") or []:
+            aid, aname = atk.get("id", ""), atk.get("name", "")
+            if aid not in xi_ids and aname not in xi_names:
+                sh = float(atk.get("share_pct") or 0.0)
+                missing_fp += sh
+                counted_keys.add(aid or aname)
+                counted_keys.add(aname)
+                missing_top3.append(f"{aname}({sh:.0f}%)")
+
+        for reg in missing_regs:
+            rid, rname = reg.get("id", ""), reg.get("name", "")
+            if rid in counted_keys or rname in counted_keys:
+                continue
+            sh = float(share_by_id.get(rid) or share_by_name.get(rname) or 0.0)
+            if sh > 0:
+                missing_fp += sh
+                counted_keys.add(rid or rname)
+                counted_keys.add(rname)
+
+        top2_defs = core.get("top2_defenders") or []
+        missing_top2_defs = [
+            d["name"]
+            for d in top2_defs
+            if d.get("id") not in xi_ids and d.get("name") not in xi_names
+        ]
+
         return {
             "games_checked": base["games_checked"],
             "today_gk": gk_today,
             "regular_gk": reg_gk,
             "regular_gk_missing": gk_missing,
-            "missing_regulars": missing,
-            "missing_count": len(missing),
+            "missing_regulars": missing_names,
+            "missing_count": len(missing_names),
+            "missing_firepower_pct": round(min(100.0, missing_fp), 1),
+            "missing_top3_attackers": missing_top3,
+            "top2_defenders": [d["name"] for d in top2_defs],
+            "missing_top2_defenders": missing_top2_defs,
             "starters_count": len(xi),
         }
 
@@ -308,8 +513,8 @@ def inspect_prematch_lineups(
         "status": "lineups_confirmed",
         "lineups_ready": True,
         "event_id": ev["event_id"],
-        "home": _diff(h_xi, h_gk, h_base),
-        "away": _diff(a_xi, a_gk, a_base),
+        "home": _diff(h_xi, h_gk, h_base, h_core),
+        "away": _diff(a_xi, a_gk, a_base, a_core),
         "espn_injuries": espn_injuries,
     }
 
