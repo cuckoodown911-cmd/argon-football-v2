@@ -5,8 +5,8 @@
   "last_scan_sig": "",
   "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-15T22:47:48.799902+00:00",
-  "last_heartbeat_date": "2026-12-15",
+  "last_run_utc": "2026-12-16T00:11:53.409098+00:00",
+  "last_heartbeat_date": "2026-12-16",
   "radar_sig": "FB0603,FB0604,FB0626,FB0638,FB0650",
   "upcoming_radar": [
     {
@@ -17,7 +17,7 @@
       "match_zh": "鹿島鹿角 v 町田澤維亞",
       "had": "2.38 / 3.15 / 2.53",
       "stage_note": "將於 12-16 10:00 HKT 起啟動 T-6h",
-      "has_preview": true,
+      "has_preview": false,
       "has_trap": false
     },
     {
@@ -66,44 +66,6 @@
     }
   ],
   "upcoming_preview": [
-    {
-      "fid": "FB0603",
-      "kickOffTime": "2026-12-16T18:00:00.000+08:00",
-      "ko_hkt": "12-16 18:00",
-      "t6_hkt": "12-16 10:00",
-      "league_zh": "日職",
-      "match_zh": "鹿島鹿角 v 町田澤維亞",
-      "pick": {
-        "market": "HAD",
-        "side": "A",
-        "cond": "0.0",
-        "line": 0.0,
-        "label": "町田澤維亞客勝",
-        "odds": 2.53,
-        "eff_p": 0.5325,
-        "ev_pct": 34.7,
-        "score": 45.37249999999999,
-        "backed_side": "A",
-        "rationale": "模型勝率 53%，今季作客場均失 0.50 球（近4輪2勝）"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 40.5,
-        "ht_00_pct": 27.9,
-        "late_76_90_xg": 0.62,
-        "red_risk_pct": 16.8,
-        "if_ht_00_u25_pct": 77.1,
-        "phase_xg": {
-          "0-15'": 0.363,
-          "16-30'": 0.424,
-          "31-45'": 0.48,
-          "46-60'": 0.477,
-          "61-75'": 0.538,
-          "76-90+'": 0.625
-        },
-        "top3_scores": "1:1(12%) / 1:2(10%) / 0:1(9%)"
-      }
-    },
     {
       "fid": "FB0650",
       "kickOffTime": "2026-12-16T22:30:00.000+08:00",
