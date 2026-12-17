@@ -4,10 +4,20 @@
   "last_scan_slot": null,
   "last_scan_sig": "",
   "active_picks": {},
-  "recent_traps": [],
-  "last_run_utc": "2026-12-17T18:44:40.951410+00:00",
+  "recent_traps": [
+    {
+      "fid": "FB0692",
+      "kickOffTime": "2026-12-19T03:00:00.000+08:00",
+      "ko_hkt": "12-19 03:00",
+      "league_zh": "荷甲",
+      "match_zh": "泰斯達 v 威廉二世",
+      "fav_zh": "泰斯達 @ 1.56",
+      "reason": "近4輪聯賽0勝"
+    }
+  ],
+  "last_run_utc": "2026-12-17T19:29:23.860845+00:00",
   "last_heartbeat_date": "2026-12-17",
-  "radar_sig": "FB0685",
+  "radar_sig": "FB0685,FB0692",
   "upcoming_radar": [
     {
       "fid": "FB0685",
@@ -19,24 +29,21 @@
       "stage_note": "將於 12-18 17:30 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB0692",
+      "kickOffTime": "2026-12-19T03:00:00.000+08:00",
+      "ko_hkt": "12-19 03:00",
+      "league_zh": "荷甲",
+      "match_zh": "泰斯達 v 威廉二世",
+      "had": "1.56 / 3.9 / 4.25",
+      "stage_note": "將於 12-18 19:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [],
   "raw_odds_open": {
-    "FB0645": {
-      "kickOffTime": "2026-12-18T03:00:00.000+08:00",
-      "first_seen_hkt": "12-16 21:24",
-      "had": {
-        "D": 5.9,
-        "H": 11.0,
-        "A": 1.14
-      },
-      "hil_u": {
-        "3.5": 1.62,
-        "3.0/3.5": 1.74,
-        "4.5": 1.24
-      }
-    },
     "FB0659": {
       "kickOffTime": "2026-12-18T04:00:00.000+08:00",
       "first_seen_hkt": "12-16 22:24",
