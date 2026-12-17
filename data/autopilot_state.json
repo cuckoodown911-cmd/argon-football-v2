@@ -5,10 +5,22 @@
   "last_scan_sig": "",
   "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-17T17:21:03.303541+00:00",
+  "last_run_utc": "2026-12-17T17:56:36.287275+00:00",
   "last_heartbeat_date": "2026-12-17",
-  "radar_sig": "",
-  "upcoming_radar": [],
+  "radar_sig": "FB0685",
+  "upcoming_radar": [
+    {
+      "fid": "FB0685",
+      "kickOffTime": "2026-12-19T01:30:00.000+08:00",
+      "ko_hkt": "12-19 01:30",
+      "league_zh": "意甲",
+      "match_zh": "費辛隆尼 v 拉素",
+      "had": "2.7 / 3.85 / 1.99",
+      "stage_note": "將於 12-18 17:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    }
+  ],
   "upcoming_preview": [],
   "raw_odds_open": {
     "FB0673": {
