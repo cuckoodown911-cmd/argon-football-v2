@@ -11,8 +11,8 @@
       "ko_hkt": "12-19 03:00",
       "league_zh": "荷甲",
       "match_zh": "泰斯達 v 威廉二世",
-      "fav_zh": "泰斯達 @ 1.56",
-      "reason": "近4輪聯賽0勝"
+      "fav_zh": "泰斯達 @ 1.53",
+      "reason": "抽水過重(EV -12.6%)＋近4輪聯賽0勝"
     },
     {
       "fid": "FB0693",
@@ -49,11 +49,20 @@
       "match_zh": "薩斯索羅 v 帕爾馬",
       "fav_zh": "薩斯索羅 @ 1.70",
       "reason": "抽水過重(EV -25.0%)"
+    },
+    {
+      "fid": "FB0753",
+      "kickOffTime": "2026-12-19T22:30:00.000+08:00",
+      "ko_hkt": "12-19 22:30",
+      "league_zh": "德甲",
+      "match_zh": "利華古遜 v 法蘭克福",
+      "fav_zh": "利華古遜 @ 1.33",
+      "reason": "抽水過重(EV -14.6%)"
     }
   ],
-  "last_run_utc": "2026-12-18T14:23:04.369020+00:00",
+  "last_run_utc": "2026-12-18T15:17:34.976219+00:00",
   "last_heartbeat_date": "2026-12-18",
-  "radar_sig": "FB0685,FB0692,FB0693,FB0695,FB0698,FB0715,FB0716,FB0811,FB0812,FB0813,FB0814,FB0815,FB1002",
+  "radar_sig": "FB0685,FB0692,FB0693,FB0695,FB0698,FB0715,FB0716,FB0717,FB0752,FB0753,FB0755,FB0757,FB0811,FB0812,FB0813,FB0814,FB0815,FB0820,FB0821,FB0822,FB0823,FB0828,FB0829,FB1002,FB1003,FB1004,FB1005",
   "upcoming_radar": [
     {
       "fid": "FB0685",
@@ -61,7 +70,7 @@
       "ko_hkt": "12-19 01:30",
       "league_zh": "意甲",
       "match_zh": "費辛隆尼 v 拉素",
-      "had": "2.98 / 3.95 / 1.84",
+      "had": "2.96 / 3.9 / 1.85",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -72,8 +81,8 @@
       "ko_hkt": "12-19 03:00",
       "league_zh": "荷甲",
       "match_zh": "泰斯達 v 威廉二世",
-      "had": "1.56 / 3.85 / 4.3",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "1.53 / 3.9 / 4.5",
+      "stage_note": "待 23:30 HKT 起進入 T-2h",
       "has_preview": false,
       "has_trap": true
     },
@@ -83,7 +92,7 @@
       "ko_hkt": "12-19 03:30",
       "league_zh": "德甲",
       "match_zh": "拜仁慕尼黑 v 雲達不來梅",
-      "had": "1.2 / 6.0 / 7.5",
+      "had": "1.22 / 5.9 / 7.0",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -94,7 +103,7 @@
       "ko_hkt": "12-19 03:45",
       "league_zh": "意甲",
       "match_zh": "萊切 v 國際米蘭",
-      "had": "9.5 / 6.1 / 1.15",
+      "had": "9.75 / 6.0 / 1.15",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -197,9 +206,124 @@
       "stage_note": "將於 12-19 14:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
+    },
+    {
+      "fid": "FB0753",
+      "kickOffTime": "2026-12-19T22:30:00.000+08:00",
+      "ko_hkt": "12-19 22:30",
+      "league_zh": "德甲",
+      "match_zh": "利華古遜 v 法蘭克福",
+      "had": "1.33 / 5.1 / 5.4",
+      "stage_note": "將於 12-19 14:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
+    },
+    {
+      "fid": "FB0752",
+      "kickOffTime": "2026-12-19T22:30:00.000+08:00",
+      "ko_hkt": "12-19 22:30",
+      "league_zh": "德甲",
+      "match_zh": "艾華斯堡 v 漢堡",
+      "had": "1.59 / 3.95 / 3.95",
+      "stage_note": "將於 12-19 14:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0755",
+      "kickOffTime": "2026-12-19T22:30:00.000+08:00",
+      "ko_hkt": "12-19 22:30",
+      "league_zh": "德甲",
+      "match_zh": "緬恩斯 v 科隆",
+      "had": "1.77 / 3.65 / 3.4",
+      "stage_note": "將於 12-19 14:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0757",
+      "kickOffTime": "2026-12-19T22:30:00.000+08:00",
+      "ko_hkt": "12-19 22:30",
+      "league_zh": "德甲",
+      "match_zh": "奧格斯堡 v 柏達邦",
+      "had": "1.44 / 4.5 / 4.55",
+      "stage_note": "將於 12-19 14:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
+    },
+    {
+      "fid": "FB1005",
+      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
+      "ko_hkt": "12-19 23:00",
+      "league_zh": "英超",
+      "match_zh": "曼城 v 侯城",
+      "had": "1.12 / 6.7 / 11.0",
+      "stage_note": "將於 12-19 15:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
+    },
+    {
+      "fid": "FB1004",
+      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
+      "ko_hkt": "12-19 23:00",
+      "league_zh": "英超",
+      "match_zh": "般尼茅夫 v 高雲地利",
+      "had": "1.27 / 4.95 / 7.25",
+      "stage_note": "將於 12-19 15:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
+    },
+    {
+      "fid": "FB1003",
+      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
+      "ko_hkt": "12-19 23:00",
+      "league_zh": "英超",
+      "match_zh": "列斯聯 v 富咸",
+      "had": "1.61 / 3.55 / 4.45",
+      "stage_note": "將於 12-19 15:00 HKT 起啟動 T-6h",
+      "has_preview": true,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [
+    {
+      "fid": "FB1003",
+      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
+      "ko_hkt": "12-19 23:00",
+      "t6_hkt": "12-19 15:00",
+      "league_zh": "英超",
+      "match_zh": "列斯聯 v 富咸",
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "2.5/3.0",
+        "line": 2.75,
+        "label": "入球細 2.5/3.0 球",
+        "odds": 1.67,
+        "eff_p": 0.6277,
+        "ev_pct": 6.5,
+        "score": 23.5969,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.38｜主近5場均2.6球、客近5場均2.6球"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 45.8,
+        "ht_00_pct": 35.2,
+        "late_76_90_xg": 0.51,
+        "red_risk_pct": 9.2,
+        "if_ht_00_u25_pct": 84.6,
+        "phase_xg": {
+          "0-15'": 0.296,
+          "16-30'": 0.347,
+          "31-45'": 0.393,
+          "46-60'": 0.392,
+          "61-75'": 0.443,
+          "76-90+'": 0.513
+        },
+        "top3_scores": "1:1(14%) / 1:0(12%) / 0:0(10%)"
+      }
+    },
     {
       "fid": "FB0811",
       "kickOffTime": "2026-12-19T20:30:00.000+08:00",
@@ -280,20 +404,6 @@
         "2.5": 1.85,
         "2.5/3.0": 1.66,
         "3.5": 1.3
-      }
-    },
-    "FB0767": {
-      "kickOffTime": "2026-12-18T22:45:00.000+08:00",
-      "first_seen_hkt": "12-17 19:39",
-      "had": {
-        "H": 1.85,
-        "A": 3.4,
-        "D": 3.35
-      },
-      "hil_u": {
-        "2.5": 1.95,
-        "2.5/3.0": 1.75,
-        "3.5": 1.35
       }
     },
     "FB0685": {
@@ -1791,6 +1901,20 @@
         "2.5/3.0": 1.84,
         "3.5": 1.38
       }
+    },
+    "FB0737": {
+      "kickOffTime": "2026-12-20T04:30:00.000+08:00",
+      "first_seen_hkt": "12-18 23:17",
+      "had": {
+        "H": 1.75,
+        "A": 3.85,
+        "D": 3.3
+      },
+      "hil_u": {
+        "2.5": 1.78,
+        "2.5/3.0": 1.62,
+        "3.5": 1.28
+      }
     }
   },
   "stage_tracker": {
@@ -2204,6 +2328,36 @@
           "ev_pct": 6.6
         }
       }
+    },
+    "FB1003": {
+      "fid": "FB1003",
+      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
+      "ko_hkt": "12-19 23:00",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Leeds",
+      "away_en": "Fulham",
+      "home_ch": "列斯聯",
+      "away_ch": "富咸",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "EARLY": {
+          "action": "BUY",
+          "hkt": "12-18 23:17",
+          "pick_label": "入球細 2.5/3.0 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.75,
+          "cond": "2.5/3.0",
+          "backed_side": "BOTH",
+          "odds": 1.67,
+          "model_p": 0.6277,
+          "ev_pct": 6.5
+        }
+      }
     }
   },
   "xg_radar": [
@@ -2229,11 +2383,11 @@
       "league_zh": "意甲",
       "match_zh": "費辛隆尼 v 拉素",
       "team_zh": "拉素",
-      "odds": 1.84,
+      "odds": 1.85,
       "luck_delta": 6.23,
       "xgd": -0.23,
       "gd": 6,
-      "summary": "勿盲追 拉素 @ 1.84（近6場實際 +6 球遠超真實HxG -0.23｜運氣超額 +6.23）"
+      "summary": "勿盲追 拉素 @ 1.85（近6場實際 +6 球遠超真實HxG -0.23｜運氣超額 +6.23）"
     },
     {
       "kind": "OVERPERFORM_FAV",
