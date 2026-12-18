@@ -11,8 +11,17 @@
       "ko_hkt": "12-19 03:00",
       "league_zh": "荷甲",
       "match_zh": "泰斯達 v 威廉二世",
-      "fav_zh": "泰斯達 @ 1.53",
-      "reason": "抽水過重(EV -12.6%)＋近4輪聯賽0勝"
+      "fav_zh": "泰斯達 @ 1.63",
+      "reason": "近4輪聯賽0勝"
+    },
+    {
+      "fid": "FB0695",
+      "kickOffTime": "2026-12-19T03:30:00.000+08:00",
+      "ko_hkt": "12-19 03:30",
+      "league_zh": "德甲",
+      "match_zh": "拜仁慕尼黑 v 雲達不來梅",
+      "fav_zh": "拜仁慕尼黑 @ 1.14",
+      "reason": "抽水過重(EV -12.2%)"
     },
     {
       "fid": "FB0693",
@@ -49,20 +58,11 @@
       "match_zh": "薩斯索羅 v 帕爾馬",
       "fav_zh": "薩斯索羅 @ 1.70",
       "reason": "抽水過重(EV -25.0%)"
-    },
-    {
-      "fid": "FB0753",
-      "kickOffTime": "2026-12-19T22:30:00.000+08:00",
-      "ko_hkt": "12-19 22:30",
-      "league_zh": "德甲",
-      "match_zh": "利華古遜 v 法蘭克福",
-      "fav_zh": "利華古遜 @ 1.33",
-      "reason": "抽水過重(EV -14.6%)"
     }
   ],
-  "last_run_utc": "2026-12-18T17:53:10.752619+00:00",
+  "last_run_utc": "2026-12-18T18:47:19.206799+00:00",
   "last_heartbeat_date": "2026-12-18",
-  "radar_sig": "FB0692,FB0693,FB0695,FB0698,FB0715,FB0716,FB0717,FB0721,FB0725,FB0726,FB0727,FB0730,FB0752,FB0753,FB0755,FB0756,FB0757,FB0811,FB0812,FB0813,FB0814,FB0815,FB0820,FB0821,FB0822,FB0823,FB0828,FB0829,FB1002,FB1003,FB1004,FB1005",
+  "radar_sig": "FB0692,FB0693,FB0695,FB0698,FB0715,FB0716,FB0717,FB0721,FB0725,FB0726,FB0727,FB0730,FB0731,FB0752,FB0753,FB0755,FB0756,FB0757,FB0811,FB0812,FB0813,FB0814,FB0815,FB0820,FB0821,FB0822,FB0823,FB0828,FB0829,FB1002,FB1003,FB1004,FB1005",
   "upcoming_radar": [
     {
       "fid": "FB0692",
@@ -70,7 +70,7 @@
       "ko_hkt": "12-19 03:00",
       "league_zh": "荷甲",
       "match_zh": "泰斯達 v 威廉二世",
-      "had": "1.53 / 3.9 / 4.5",
+      "had": "1.63 / 3.7 / 4.0",
       "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -81,10 +81,10 @@
       "ko_hkt": "12-19 03:30",
       "league_zh": "德甲",
       "match_zh": "拜仁慕尼黑 v 雲達不來梅",
-      "had": "1.2 / 6.0 / 7.5",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.14 / 6.9 / 9.0",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
-      "has_trap": false
+      "has_trap": true
     },
     {
       "fid": "FB0693",
@@ -93,7 +93,7 @@
       "league_zh": "意甲",
       "match_zh": "萊切 v 國際米蘭",
       "had": "9.75 / 6.0 / 1.15",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -104,7 +104,7 @@
       "league_zh": "英冠",
       "match_zh": "西布朗 v 錫菲聯",
       "had": "1.94 / 3.0 / 3.5",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
