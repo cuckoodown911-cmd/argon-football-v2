@@ -60,21 +60,10 @@
       "reason": "抽水過重(EV -14.6%)"
     }
   ],
-  "last_run_utc": "2026-12-18T17:21:17.849190+00:00",
+  "last_run_utc": "2026-12-18T17:53:10.752619+00:00",
   "last_heartbeat_date": "2026-12-18",
-  "radar_sig": "FB0685,FB0692,FB0693,FB0695,FB0698,FB0715,FB0716,FB0717,FB0721,FB0725,FB0752,FB0753,FB0755,FB0757,FB0811,FB0812,FB0813,FB0814,FB0815,FB0820,FB0821,FB0822,FB0823,FB0828,FB0829,FB1002,FB1003,FB1004,FB1005",
+  "radar_sig": "FB0692,FB0693,FB0695,FB0698,FB0715,FB0716,FB0717,FB0721,FB0725,FB0726,FB0727,FB0730,FB0752,FB0753,FB0755,FB0756,FB0757,FB0811,FB0812,FB0813,FB0814,FB0815,FB0820,FB0821,FB0822,FB0823,FB0828,FB0829,FB1002,FB1003,FB1004,FB1005",
   "upcoming_radar": [
-    {
-      "fid": "FB0685",
-      "kickOffTime": "2026-12-19T01:30:00.000+08:00",
-      "ko_hkt": "12-19 01:30",
-      "league_zh": "意甲",
-      "match_zh": "費辛隆尼 v 拉素",
-      "had": "2.63 / 3.85 / 2.03",
-      "stage_note": "待開波前 T-45m 正選安檢",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0692",
       "kickOffTime": "2026-12-19T03:00:00.000+08:00",
@@ -82,7 +71,7 @@
       "league_zh": "荷甲",
       "match_zh": "泰斯達 v 威廉二世",
       "had": "1.53 / 3.9 / 4.5",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -92,7 +81,7 @@
       "ko_hkt": "12-19 03:30",
       "league_zh": "德甲",
       "match_zh": "拜仁慕尼黑 v 雲達不來梅",
-      "had": "1.2 / 6.0 / 7.25",
+      "had": "1.2 / 6.0 / 7.5",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -103,7 +92,7 @@
       "ko_hkt": "12-19 03:45",
       "league_zh": "意甲",
       "match_zh": "萊切 v 國際米蘭",
-      "had": "10.0 / 6.1 / 1.15",
+      "had": "9.75 / 6.0 / 1.15",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -257,7 +246,7 @@
       "ko_hkt": "12-19 23:00",
       "league_zh": "英超",
       "match_zh": "曼城 v 侯城",
-      "had": "1.12 / 6.7 / 11.0",
+      "had": "1.14 / 6.4 / 10.0",
       "stage_note": "將於 12-19 15:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
@@ -283,6 +272,17 @@
       "stage_note": "將於 12-19 15:00 HKT 起啟動 T-6h",
       "has_preview": true,
       "has_trap": true
+    },
+    {
+      "fid": "FB0823",
+      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
+      "ko_hkt": "12-19 23:00",
+      "league_zh": "英冠",
+      "match_zh": "般尼 v 史篤城",
+      "had": "2.35 / 3.05 / 2.63",
+      "stage_note": "將於 12-19 15:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
     }
   ],
   "upcoming_preview": [
@@ -364,48 +364,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0685": {
-      "kickOffTime": "2026-12-19T01:30:00.000+08:00",
-      "first_seen_hkt": "12-17 19:39",
-      "had": {
-        "H": 2.7,
-        "A": 1.99,
-        "D": 3.85
-      },
-      "hil_u": {
-        "3.5": 1.85,
-        "3.5/4.0": 1.7,
-        "4.5": 1.33
-      }
-    },
-    "FB0696": {
-      "kickOffTime": "2026-12-19T01:30:00.000+08:00",
-      "first_seen_hkt": "12-17 19:39",
-      "had": {
-        "H": 1.64,
-        "A": 3.95,
-        "D": 3.7
-      },
-      "hil_u": {
-        "2.5": 2.27,
-        "2.5/3.0": 2.01,
-        "3.5": 1.46
-      }
-    },
-    "FB0697": {
-      "kickOffTime": "2026-12-19T01:30:00.000+08:00",
-      "first_seen_hkt": "12-17 19:39",
-      "had": {
-        "H": 3.35,
-        "A": 1.77,
-        "D": 3.7
-      },
-      "hil_u": {
-        "3.5": 1.57,
-        "3.0/3.5": 1.72,
-        "4.5": 1.21
-      }
-    },
     "FB0692": {
       "kickOffTime": "2026-12-19T03:00:00.000+08:00",
       "first_seen_hkt": "12-17 21:36",
