@@ -60,9 +60,9 @@
       "reason": "抽水過重(EV -14.6%)"
     }
   ],
-  "last_run_utc": "2026-12-18T15:17:34.976219+00:00",
+  "last_run_utc": "2026-12-18T15:55:50.151268+00:00",
   "last_heartbeat_date": "2026-12-18",
-  "radar_sig": "FB0685,FB0692,FB0693,FB0695,FB0698,FB0715,FB0716,FB0717,FB0752,FB0753,FB0755,FB0757,FB0811,FB0812,FB0813,FB0814,FB0815,FB0820,FB0821,FB0822,FB0823,FB0828,FB0829,FB1002,FB1003,FB1004,FB1005",
+  "radar_sig": "FB0685,FB0692,FB0693,FB0695,FB0698,FB0715,FB0716,FB0717,FB0721,FB0752,FB0753,FB0755,FB0757,FB0811,FB0812,FB0813,FB0814,FB0815,FB0820,FB0821,FB0822,FB0823,FB0828,FB0829,FB1002,FB1003,FB1004,FB1005",
   "upcoming_radar": [
     {
       "fid": "FB0685",
@@ -82,7 +82,7 @@
       "league_zh": "荷甲",
       "match_zh": "泰斯達 v 威廉二世",
       "had": "1.53 / 3.9 / 4.5",
-      "stage_note": "待 23:30 HKT 起進入 T-2h",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -92,8 +92,8 @@
       "ko_hkt": "12-19 03:30",
       "league_zh": "德甲",
       "match_zh": "拜仁慕尼黑 v 雲達不來梅",
-      "had": "1.22 / 5.9 / 7.0",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "1.2 / 6.0 / 7.5",
+      "stage_note": "待 00:00 HKT 起進入 T-2h",
       "has_preview": false,
       "has_trap": false
     },
@@ -103,8 +103,8 @@
       "ko_hkt": "12-19 03:45",
       "league_zh": "意甲",
       "match_zh": "萊切 v 國際米蘭",
-      "had": "9.75 / 6.0 / 1.15",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "9.75 / 6.1 / 1.15",
+      "stage_note": "待 00:15 HKT 起進入 T-2h",
       "has_preview": false,
       "has_trap": true
     },
