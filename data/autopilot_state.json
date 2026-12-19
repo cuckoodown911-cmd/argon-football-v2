@@ -74,45 +74,74 @@
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-19T04:56:54.803358+00:00"
+    },
+    "FB0727": {
+      "fid": "FB0727",
+      "kickOffTime": "2026-12-20T01:30:00.000+08:00",
+      "ko_hkt": "12-20 01:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Liverpool",
+      "away_en": "Tottenham",
+      "home_ch": "利物浦",
+      "away_ch": "熱刺",
+      "hid": "liverpool",
+      "aid": "tottenham",
+      "xg_h": 1.69,
+      "xg_a": 1.03,
+      "xg_tot": 2.73,
+      "p_h": 0.5188,
+      "p_d": 0.2667,
+      "p_a": 0.2145,
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.0/3.5",
+        "line": 3.25,
+        "label": "入球細 3.0/3.5 球",
+        "odds": 1.74,
+        "eff_p": 0.6531,
+        "ev_pct": 15.1,
+        "score": 32.7323,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.73｜主近5場均2.4球、客近5場均2.0球"
+      },
+      "initial_odds": 1.74,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 1.74,
+          "ev": 15.1,
+          "hkt": "17:55"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 42.0,
+        "ht_00_pct": 30.2,
+        "late_76_90_xg": 0.59,
+        "red_risk_pct": 12.0,
+        "if_ht_00_u25_pct": 79.8,
+        "phase_xg": {
+          "0-15'": 0.34,
+          "16-30'": 0.398,
+          "31-45'": 0.45,
+          "46-60'": 0.448,
+          "61-75'": 0.505,
+          "76-90+'": 0.586
+        },
+        "top3_scores": "1:1(13%) / 1:0(10%) / 2:1(10%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-19T09:55:53.873989+00:00"
     }
   },
   "recent_traps": [
-    {
-      "fid": "FB0757",
-      "kickOffTime": "2026-12-19T22:30:00.000+08:00",
-      "ko_hkt": "12-19 22:30",
-      "league_zh": "德甲",
-      "match_zh": "奧格斯堡 v 柏達邦",
-      "fav_zh": "奧格斯堡 @ 1.44",
-      "reason": "抽水過重(EV -19.5%)"
-    },
-    {
-      "fid": "FB1005",
-      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
-      "ko_hkt": "12-19 23:00",
-      "league_zh": "英超",
-      "match_zh": "曼城 v 侯城",
-      "fav_zh": "曼城 @ 1.13",
-      "reason": "抽水過重(EV -35.5%)"
-    },
-    {
-      "fid": "FB1003",
-      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
-      "ko_hkt": "12-19 23:00",
-      "league_zh": "英超",
-      "match_zh": "列斯聯 v 富咸",
-      "fav_zh": "列斯聯 @ 1.68",
-      "reason": "抽水過重(EV -20.8%)"
-    },
-    {
-      "fid": "FB0815",
-      "kickOffTime": "2026-12-19T20:30:00.000+08:00",
-      "ko_hkt": "12-19 20:30",
-      "league_zh": "英冠",
-      "match_zh": "史雲斯 v 普雷斯頓",
-      "fav_zh": "史雲斯 @ 1.44",
-      "reason": "抽水過重(EV -20.9%)"
-    },
     {
       "fid": "FB0821",
       "kickOffTime": "2026-12-19T23:00:00.000+08:00",
@@ -130,9 +159,45 @@
       "match_zh": "修咸頓 v 布力般流浪",
       "fav_zh": "修咸頓 @ 1.45",
       "reason": "抽水過重(EV -12.4%)"
+    },
+    {
+      "fid": "FB0715",
+      "kickOffTime": "2026-12-19T21:00:00.000+08:00",
+      "ko_hkt": "12-19 21:00",
+      "league_zh": "西甲",
+      "match_zh": "西維爾 v 桑坦德",
+      "fav_zh": "西維爾 @ 1.33",
+      "reason": "抽水過重(EV -17.7%)"
+    },
+    {
+      "fid": "FB0716",
+      "kickOffTime": "2026-12-19T22:00:00.000+08:00",
+      "ko_hkt": "12-19 22:00",
+      "league_zh": "意甲",
+      "match_zh": "薩斯索羅 v 帕爾馬",
+      "fav_zh": "薩斯索羅 @ 1.68",
+      "reason": "抽水過重(EV -25.9%)"
+    },
+    {
+      "fid": "FB0753",
+      "kickOffTime": "2026-12-19T22:30:00.000+08:00",
+      "ko_hkt": "12-19 22:30",
+      "league_zh": "德甲",
+      "match_zh": "利華古遜 v 法蘭克福",
+      "fav_zh": "利華古遜 @ 1.30",
+      "reason": "抽水過重(EV -16.5%)"
+    },
+    {
+      "fid": "FB0756",
+      "kickOffTime": "2026-12-20T01:30:00.000+08:00",
+      "ko_hkt": "12-20 01:30",
+      "league_zh": "德甲",
+      "match_zh": "RB萊比錫 v 多蒙特",
+      "fav_zh": "RB萊比錫 @ 1.66",
+      "reason": "抽水過重(EV -22.2%)"
     }
   ],
-  "last_run_utc": "2026-12-19T09:20:21.666259+00:00",
+  "last_run_utc": "2026-12-19T09:56:07.919219+00:00",
   "last_heartbeat_date": "2026-12-19",
   "radar_sig": "FB0715,FB0716,FB0717,FB0721,FB0725,FB0726,FB0727,FB0730,FB0731,FB0734,FB0735,FB0736,FB0737,FB0752,FB0753,FB0755,FB0756,FB0757,FB0811,FB0812,FB0813,FB0814,FB0815,FB0820,FB0821,FB0822,FB0823,FB0828,FB0829,FB1002,FB1003,FB1004,FB1005",
   "upcoming_radar": [
@@ -1987,6 +2052,62 @@
         "2.0/2.5": 1.71,
         "3.5": 1.17
       }
+    },
+    "FB0746": {
+      "kickOffTime": "2026-12-20T23:30:00.000+08:00",
+      "first_seen_hkt": "12-19 17:55",
+      "had": {
+        "H": 2.2,
+        "A": 2.92,
+        "D": 2.98
+      },
+      "hil_u": {
+        "2.5": 1.64,
+        "2.0/2.5": 1.81,
+        "3.5": 1.23
+      }
+    },
+    "FB0798": {
+      "kickOffTime": "2026-12-20T23:30:00.000+08:00",
+      "first_seen_hkt": "12-19 17:55",
+      "had": {
+        "H": 4.2,
+        "A": 1.53,
+        "D": 4.15
+      },
+      "hil_u": {
+        "3.5": 1.69,
+        "3.0/3.5": 1.88,
+        "4.5": 1.27
+      }
+    },
+    "FB0832": {
+      "kickOffTime": "2026-12-20T23:30:00.000+08:00",
+      "first_seen_hkt": "12-19 17:55",
+      "had": {
+        "A": 1.74,
+        "D": 4.05,
+        "H": 3.2
+      },
+      "hil_u": {
+        "3.5": 1.89,
+        "3.5/4.0": 1.71,
+        "4.5": 1.36
+      }
+    },
+    "FB0799": {
+      "kickOffTime": "2026-12-20T23:45:00.000+08:00",
+      "first_seen_hkt": "12-19 17:55",
+      "had": {
+        "H": 4.35,
+        "A": 1.49,
+        "D": 4.25
+      },
+      "hil_u": {
+        "3.5": 1.77,
+        "3.5/4.0": 1.61,
+        "4.5": 1.34
+      }
     }
   },
   "stage_tracker": {
@@ -2246,6 +2367,36 @@
           "action": "SKIP",
           "hkt": "12-19 15:16",
           "reason": "T-6h 重算未達閘口"
+        }
+      }
+    },
+    "FB0727": {
+      "fid": "FB0727",
+      "kickOffTime": "2026-12-20T01:30:00.000+08:00",
+      "ko_hkt": "12-20 01:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Liverpool",
+      "away_en": "Tottenham",
+      "home_ch": "利物浦",
+      "away_ch": "熱刺",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "T6H": {
+          "action": "BUY",
+          "hkt": "12-19 17:55",
+          "pick_label": "入球細 3.0/3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.25,
+          "cond": "3.0/3.5",
+          "backed_side": "BOTH",
+          "odds": 1.74,
+          "model_p": 0.6531,
+          "ev_pct": 15.1
         }
       }
     }
