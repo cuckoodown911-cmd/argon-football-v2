@@ -194,9 +194,9 @@
       "reason": "抽水過重(EV -14.8%)"
     }
   ],
-  "last_run_utc": "2026-12-19T17:59:14.115938+00:00",
+  "last_run_utc": "2026-12-19T18:39:01.239766+00:00",
   "last_heartbeat_date": "2026-12-19",
-  "radar_sig": "FB0728,FB0729,FB0734,FB0735,FB0736,FB0737,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0808,FB0809",
+  "radar_sig": "FB0728,FB0729,FB0734,FB0735,FB0736,FB0737,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0751,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0802,FB0808,FB0809",
   "upcoming_radar": [
     {
       "fid": "FB0734",
@@ -204,8 +204,8 @@
       "ko_hkt": "12-20 03:45",
       "league_zh": "意甲",
       "match_zh": "羅馬 v 祖雲達斯",
-      "had": "1.84 / 3.35 / 3.4",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.83 / 3.4 / 3.4",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -216,7 +216,7 @@
       "league_zh": "西甲",
       "match_zh": "巴塞隆拿 v 皇家蘇斯達",
       "had": "1.07 / 8.5 / 13.5",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "待開波前 T-45m 正選安檢",
       "has_preview": false,
       "has_trap": false
     },
@@ -227,7 +227,7 @@
       "league_zh": "荷甲",
       "match_zh": "烏德勒支 v 海倫芬",
       "had": "2.7 / 3.5 / 2.1",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "待開波前 T-45m 正選安檢",
       "has_preview": false,
       "has_trap": false
     },
@@ -460,20 +460,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0731": {
-      "kickOffTime": "2026-12-20T02:00:00.000+08:00",
-      "first_seen_hkt": "12-18 20:23",
-      "had": {
-        "H": 2.36,
-        "A": 2.68,
-        "D": 2.98
-      },
-      "hil_u": {
-        "2.5": 1.72,
-        "2.0/2.5": 1.9,
-        "3.5": 1.25
-      }
-    },
     "FB0733": {
       "kickOffTime": "2026-12-20T03:00:00.000+08:00",
       "first_seen_hkt": "12-18 21:30",
@@ -1816,11 +1802,11 @@
       "league_zh": "意甲",
       "match_zh": "羅馬 v 祖雲達斯",
       "team_zh": "羅馬",
-      "odds": 1.84,
+      "odds": 1.83,
       "luck_delta": 2.9,
       "xgd": 9.1,
       "gd": 12,
-      "summary": "勿盲追 羅馬 @ 1.84（近6場實際 +12 球遠超真實HxG +9.10｜運氣超額 +2.90）"
+      "summary": "勿盲追 羅馬 @ 1.83（近6場實際 +12 球遠超真實HxG +9.10｜運氣超額 +2.90）"
     }
   ]
 }
