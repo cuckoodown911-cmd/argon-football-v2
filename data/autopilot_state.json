@@ -3,141 +3,7 @@
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
-  "active_picks": {
-    "FB0727": {
-      "fid": "FB0727",
-      "kickOffTime": "2026-12-20T01:30:00.000+08:00",
-      "ko_hkt": "12-20 01:30",
-      "league": "EPL",
-      "league_zh": "英超",
-      "espn_slug": "eng.1",
-      "home_en": "Liverpool",
-      "away_en": "Tottenham",
-      "home_ch": "利物浦",
-      "away_ch": "熱刺",
-      "hid": "liverpool",
-      "aid": "tottenham",
-      "xg_h": 1.69,
-      "xg_a": 1.03,
-      "xg_tot": 2.73,
-      "p_h": 0.5188,
-      "p_d": 0.2667,
-      "p_a": 0.2145,
-      "pick": {
-        "market": "HIL",
-        "side": "Under",
-        "cond": "3.0/3.5",
-        "line": 3.25,
-        "label": "入球細 3.0/3.5 球",
-        "odds": 1.74,
-        "eff_p": 0.6531,
-        "ev_pct": 15.1,
-        "score": 32.7323,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 2.73｜主近5場均2.4球、客近5場均2.0球"
-      },
-      "initial_odds": 1.74,
-      "odds_history": [
-        {
-          "stage": "T-6h",
-          "odds": 1.74,
-          "ev": 15.1,
-          "hkt": "17:55"
-        },
-        {
-          "stage": "T-2h",
-          "odds": 1.74,
-          "ev": 15.1,
-          "hkt": "22:05"
-        },
-        {
-          "stage": "T-45m",
-          "odds": 1.97,
-          "ev": 30.1,
-          "hkt": "00:55"
-        }
-      ],
-      "h_fatigue": null,
-      "a_fatigue": null,
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 42.0,
-        "ht_00_pct": 30.2,
-        "late_76_90_xg": 0.59,
-        "red_risk_pct": 12.0,
-        "if_ht_00_u25_pct": 79.8,
-        "phase_xg": {
-          "0-15'": 0.34,
-          "16-30'": 0.398,
-          "31-45'": 0.45,
-          "46-60'": 0.448,
-          "61-75'": 0.505,
-          "76-90+'": 0.586
-        },
-        "top3_scores": "1:1(13%) / 1:0(10%) / 2:1(10%)"
-      },
-      "status": "CANCEL",
-      "t6h_done": true,
-      "t2h_done": true,
-      "created_utc": "2026-12-19T09:55:53.873989+00:00",
-      "closing_odds": 1.97,
-      "final_odds": 1.97,
-      "final_ev": 30.1,
-      "checked_utc": "2026-12-19T16:55:32.676825+00:00",
-      "lineup_report": {
-        "status": "lineups_confirmed",
-        "lineups_ready": true,
-        "event_id": "401879200",
-        "home": {
-          "games_checked": 5,
-          "today_gk": "Alisson Becker",
-          "regular_gk": "Alisson Becker",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Virgil van Dijk",
-            "Víctor Muñoz",
-            "Rio Ngumoha"
-          ],
-          "missing_count": 3,
-          "missing_firepower_pct": 16.7,
-          "missing_top3_attackers": [],
-          "top2_defenders": [
-            "Jérémy Jacquet",
-            "Virgil van Dijk"
-          ],
-          "missing_top2_defenders": [
-            "Virgil van Dijk"
-          ],
-          "starters_count": 11
-        },
-        "away": {
-          "games_checked": 5,
-          "today_gk": "Antonín Kinsky",
-          "regular_gk": "Antonín Kinsky",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Luca Williams-Barnett",
-            "Rodrigo Bentancur",
-            "Archie Gray"
-          ],
-          "missing_count": 3,
-          "missing_firepower_pct": 7.6,
-          "missing_top3_attackers": [],
-          "top2_defenders": [
-            "Jan Paul van Hecke",
-            "Micky van de Ven"
-          ],
-          "missing_top2_defenders": [],
-          "starters_count": 11
-        },
-        "espn_injuries": {
-          "home": [],
-          "away": []
-        }
-      },
-      "final_reason": "臨場異常走水（1.74 → 1.97）"
-    }
-  },
+  "active_picks": {},
   "recent_traps": [
     {
       "fid": "FB0791",
@@ -194,21 +60,10 @@
       "reason": "抽水過重(EV -14.9%)"
     }
   ],
-  "last_run_utc": "2026-12-19T20:01:10.276310+00:00",
+  "last_run_utc": "2026-12-19T20:35:48.920427+00:00",
   "last_heartbeat_date": "2026-12-19",
-  "radar_sig": "FB0728,FB0729,FB0737,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0749,FB0751,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0802,FB0805,FB0807,FB0808,FB0809",
+  "radar_sig": "FB0728,FB0729,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0749,FB0750,FB0751,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0802,FB0805,FB0807,FB0808,FB0809",
   "upcoming_radar": [
-    {
-      "fid": "FB0737",
-      "kickOffTime": "2026-12-20T04:30:00.000+08:00",
-      "ko_hkt": "12-20 04:30",
-      "league_zh": "葡超",
-      "match_zh": "阿洛卡 v AC卡薩比亞",
-      "had": "1.97 / 3.2 / 3.2",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0791",
       "kickOffTime": "2026-12-20T19:15:00.000+08:00",
@@ -391,7 +246,7 @@
       "ko_hkt": "12-21 01:00",
       "league_zh": "意甲",
       "match_zh": "熱拿亞 v 烏甸尼斯",
-      "had": "1.96 / 3.0 / 3.45",
+      "had": "2.05 / 2.97 / 3.25",
       "stage_note": "將於 12-20 17:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
@@ -415,6 +270,17 @@
       "match_zh": "基達菲 v 利雲特",
       "had": "2.22 / 2.98 / 2.88",
       "stage_note": "將於 12-20 17:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0802",
+      "kickOffTime": "2026-12-21T02:00:00.000+08:00",
+      "ko_hkt": "12-21 02:00",
+      "league_zh": "葡超",
+      "match_zh": "艾馬多拉 v 馬里迪莫",
+      "had": "1.97 / 3.15 / 3.25",
+      "stage_note": "將於 12-20 18:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
     }
@@ -457,23 +323,47 @@
         },
         "top3_scores": "1:1(11%) / 2:1(10%) / 2:0(10%)"
       }
+    },
+    {
+      "fid": "FB0750",
+      "kickOffTime": "2026-12-21T04:30:00.000+08:00",
+      "ko_hkt": "12-21 04:30",
+      "t6_hkt": "12-20 20:30",
+      "league_zh": "葡超",
+      "match_zh": "辛達卡拉 v 甘馬雷斯",
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "2.5",
+        "line": 2.5,
+        "label": "入球細 2.5 球",
+        "odds": 1.73,
+        "eff_p": 0.6518,
+        "ev_pct": 12.8,
+        "score": 28.404600000000002,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.10｜主近5場均2.6球、客近5場均1.6球"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 49.4,
+        "ht_00_pct": 40.0,
+        "late_76_90_xg": 0.45,
+        "red_risk_pct": 17.4,
+        "if_ht_00_u25_pct": 88.3,
+        "phase_xg": {
+          "0-15'": 0.26,
+          "16-30'": 0.306,
+          "31-45'": 0.347,
+          "46-60'": 0.346,
+          "61-75'": 0.391,
+          "76-90+'": 0.452
+        },
+        "top3_scores": "1:1(15%) / 0:0(13%) / 1:0(13%)"
+      }
     }
   ],
   "raw_odds_open": {
-    "FB0737": {
-      "kickOffTime": "2026-12-20T04:30:00.000+08:00",
-      "first_seen_hkt": "12-18 23:17",
-      "had": {
-        "H": 1.75,
-        "A": 3.85,
-        "D": 3.3
-      },
-      "hil_u": {
-        "2.5": 1.78,
-        "2.5/3.0": 1.62,
-        "3.5": 1.28
-      }
-    },
     "FB0738": {
       "kickOffTime": "2026-12-20T10:00:00.000+08:00",
       "first_seen_hkt": "12-19 04:55",
@@ -1611,6 +1501,36 @@
           "ev_pct": 14.4
         }
       }
+    },
+    "FB0750": {
+      "fid": "FB0750",
+      "kickOffTime": "2026-12-21T04:30:00.000+08:00",
+      "ko_hkt": "12-21 04:30",
+      "league": "LIGA_PORTUGAL",
+      "league_zh": "葡超",
+      "espn_slug": "por.1",
+      "home_en": "Santa Clara",
+      "away_en": "Guimaraes",
+      "home_ch": "辛達卡拉",
+      "away_ch": "甘馬雷斯",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "EARLY": {
+          "action": "BUY",
+          "hkt": "12-20 04:35",
+          "pick_label": "入球細 2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.73,
+          "model_p": 0.6518,
+          "ev_pct": 12.8
+        }
+      }
     }
   },
   "xg_radar": [
@@ -1636,11 +1556,11 @@
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 拿玻里",
       "team_zh": "拿玻里",
-      "odds": 2.26,
+      "odds": 2.38,
       "luck_delta": -7.4,
       "xgd": 5.4,
       "gd": -2,
-      "summary": "拿玻里 @ 2.26（近6場真實HxG淨勝 +5.40 但實際僅 -2 球｜運氣背離 -7.40）"
+      "summary": "拿玻里 @ 2.38（近6場真實HxG淨勝 +5.40 但實際僅 -2 球｜運氣背離 -7.40）"
     },
     {
       "kind": "OVERPERFORM_FAV",
@@ -1678,11 +1598,11 @@
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 拿玻里",
       "team_zh": "阿特蘭大",
-      "odds": 2.45,
+      "odds": 2.32,
       "luck_delta": -3.01,
       "xgd": 5.01,
       "gd": 2,
-      "summary": "阿特蘭大 @ 2.45（近6場真實HxG淨勝 +5.01 但實際僅 +2 球｜運氣背離 -3.01）"
+      "summary": "阿特蘭大 @ 2.32（近6場真實HxG淨勝 +5.01 但實際僅 +2 球｜運氣背離 -3.01）"
     },
     {
       "kind": "OVERPERFORM_FAV",
