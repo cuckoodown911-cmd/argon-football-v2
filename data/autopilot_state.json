@@ -73,7 +73,8 @@
       "status": "PENDING",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-19T09:55:53.873989+00:00"
+      "created_utc": "2026-12-19T09:55:53.873989+00:00",
+      "closing_odds": 1.8
     }
   },
   "recent_traps": [
@@ -132,7 +133,7 @@
       "reason": "抽水過重(EV -20.3%)＋周中歐協聯 12-17疲勞"
     }
   ],
-  "last_run_utc": "2026-12-19T15:51:08.514632+00:00",
+  "last_run_utc": "2026-12-19T16:17:45.557232+00:00",
   "last_heartbeat_date": "2026-12-19",
   "radar_sig": "FB0725,FB0726,FB0727,FB0728,FB0730,FB0731,FB0734,FB0735,FB0736,FB0737,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0756,FB0771,FB0772,FB0791,FB0795,FB0799,FB0809",
   "upcoming_radar": [
@@ -448,34 +449,6 @@
         "2.5": 1.93,
         "2.5/3.0": 1.72,
         "3.5": 1.33
-      }
-    },
-    "FB0841": {
-      "kickOffTime": "2026-12-20T00:00:00.000+08:00",
-      "first_seen_hkt": "12-18 19:39",
-      "had": {
-        "H": 1.89,
-        "A": 3.0,
-        "D": 3.7
-      },
-      "hil_u": {
-        "3.5": 1.69,
-        "3.0/3.5": 1.86,
-        "4.5": 1.26
-      }
-    },
-    "FB0836": {
-      "kickOffTime": "2026-12-20T00:00:00.000+08:00",
-      "first_seen_hkt": "12-18 19:39",
-      "had": {
-        "H": 1.73,
-        "A": 4.1,
-        "D": 3.2
-      },
-      "hil_u": {
-        "2.5": 1.65,
-        "2.0/2.5": 1.85,
-        "3.5": 1.21
       }
     },
     "FB0784": {
@@ -811,20 +784,6 @@
         "3.5": 1.74,
         "3.5/4.0": 1.57,
         "4.5": 1.29
-      }
-    },
-    "FB0848": {
-      "kickOffTime": "2026-12-20T00:00:00.000+08:00",
-      "first_seen_hkt": "12-19 12:15",
-      "had": {
-        "H": 1.42,
-        "A": 5.3,
-        "D": 4.15
-      },
-      "hil_u": {
-        "3.5": 1.53,
-        "3.0/3.5": 1.67,
-        "4.5": 1.19
       }
     },
     "FB0670": {
@@ -1716,48 +1675,6 @@
     }
   },
   "stage_tracker": {
-    "FB0626": {
-      "fid": "FB0626",
-      "kickOffTime": "2026-12-17T00:00:00.000+08:00",
-      "ko_hkt": "12-17 00:00",
-      "league": "SAUDI",
-      "league_zh": "沙特聯",
-      "espn_slug": "ksa.1",
-      "home_en": "Al Fayha",
-      "away_en": "Al Nassr",
-      "home_ch": "艾費哈",
-      "away_ch": "艾納斯",
-      "settled": true,
-      "final_status": "TRACKING",
-      "final_reason": "",
-      "stages": {
-        "EARLY": {
-          "action": "BUY",
-          "hkt": "12-16 04:02",
-          "pick_label": "入球細 3.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 3.5,
-          "cond": "3.5",
-          "backed_side": "BOTH",
-          "odds": 1.75,
-          "model_p": 0.5915,
-          "ev_pct": 3.5,
-          "closing_odds": 1.75
-        },
-        "T6H": {
-          "action": "SKIP",
-          "hkt": "12-16 16:28",
-          "reason": "T-6h 重算未達閘口"
-        },
-        "T2H": {
-          "action": "SKIP",
-          "hkt": "12-16 21:24",
-          "reason": "T-2h 重算未達閘口"
-        }
-      },
-      "settlement_score": "2-4"
-    },
     "FB0811": {
       "fid": "FB0811",
       "kickOffTime": "2026-12-19T20:30:00.000+08:00",
@@ -1900,7 +1817,8 @@
           "backed_side": "BOTH",
           "odds": 1.74,
           "model_p": 0.6531,
-          "ev_pct": 15.1
+          "ev_pct": 15.1,
+          "closing_odds": 1.8
         },
         "T2H": {
           "action": "BUY",
@@ -1913,7 +1831,8 @@
           "backed_side": "BOTH",
           "odds": 1.74,
           "model_p": 0.6531,
-          "ev_pct": 15.1
+          "ev_pct": 15.1,
+          "closing_odds": 1.8
         }
       }
     },
