@@ -4,163 +4,6 @@
   "last_scan_slot": null,
   "last_scan_sig": "",
   "active_picks": {
-    "FB0811": {
-      "fid": "FB0811",
-      "kickOffTime": "2026-12-19T20:30:00.000+08:00",
-      "ko_hkt": "12-19 20:30",
-      "league": "CHAMPIONSHIP",
-      "league_zh": "英冠",
-      "espn_slug": "eng.2",
-      "home_en": "Watford",
-      "away_en": "Bolton",
-      "home_ch": "屈福特",
-      "away_ch": "保頓",
-      "hid": "watford",
-      "aid": "bolton",
-      "xg_h": 1.54,
-      "xg_a": 1.62,
-      "xg_tot": 3.15,
-      "p_h": 0.3502,
-      "p_d": 0.2639,
-      "p_a": 0.3859,
-      "pick": {
-        "market": "HIL",
-        "side": "Over",
-        "cond": "2.5",
-        "line": 2.5,
-        "label": "入球大 2.5 球",
-        "odds": 1.75,
-        "eff_p": 0.6092,
-        "ev_pct": 6.6,
-        "score": 21.2308,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 3.15｜主近5場均3.0球、客近5場均3.6球"
-      },
-      "initial_odds": 1.75,
-      "odds_history": [
-        {
-          "stage": "T-6h",
-          "odds": 1.75,
-          "ev": 6.6,
-          "hkt": "12:56"
-        },
-        {
-          "stage": "T-2h",
-          "odds": 1.75,
-          "ev": 6.6,
-          "hkt": "17:19"
-        },
-        {
-          "stage": "T-45m",
-          "odds": 1.7,
-          "ev": 3.6,
-          "hkt": "19:35"
-        }
-      ],
-      "h_fatigue": null,
-      "a_fatigue": null,
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 39.7,
-        "ht_00_pct": 25.1,
-        "late_76_90_xg": 0.68,
-        "red_risk_pct": 14.6,
-        "if_ht_00_u25_pct": 73.4,
-        "phase_xg": {
-          "0-15'": 0.392,
-          "16-30'": 0.46,
-          "31-45'": 0.521,
-          "46-60'": 0.519,
-          "61-75'": 0.586,
-          "76-90+'": 0.681
-        },
-        "top3_scores": "1:1(12%) / 1:2(9%) / 2:1(8%)"
-      },
-      "status": "SETTLED",
-      "t6h_done": true,
-      "t2h_done": true,
-      "created_utc": "2026-12-19T04:56:54.803358+00:00",
-      "closing_odds": 1.7,
-      "final_odds": 1.7,
-      "final_ev": 3.6,
-      "checked_utc": "2026-12-19T11:35:51.247549+00:00",
-      "lineup_report": {
-        "status": "lineups_confirmed",
-        "lineups_ready": true,
-        "event_id": "401880079",
-        "home": {
-          "games_checked": 5,
-          "today_gk": "Federico Ravaglia",
-          "regular_gk": "Federico Ravaglia",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Omar-Haktab Traoré",
-            "Amin Nabizada"
-          ],
-          "missing_count": 2,
-          "missing_firepower_pct": 27.5,
-          "missing_top3_attackers": [
-            "Luca Kjerrumgaard(14%)",
-            "Amin Nabizada(10%)"
-          ],
-          "top2_defenders": [
-            "Matthew Pollock",
-            "Kévin Keben"
-          ],
-          "missing_top2_defenders": [
-            "Kévin Keben"
-          ],
-          "starters_count": 11
-        },
-        "away": {
-          "games_checked": 5,
-          "today_gk": "Gavin Bazunu",
-          "regular_gk": "Gavin Bazunu",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Akin Famewo"
-          ],
-          "missing_count": 1,
-          "missing_firepower_pct": 13.5,
-          "missing_top3_attackers": [
-            "Sam Dalby(14%)"
-          ],
-          "top2_defenders": [
-            "Gaizka Larrazabal",
-            "Max Conway"
-          ],
-          "missing_top2_defenders": [],
-          "starters_count": 11
-        },
-        "espn_injuries": {
-          "home": [],
-          "away": []
-        }
-      },
-      "final_reason": "主正選核實（缺火力 28%｜缺Top2後衛(Kévin Keben)｜龍門 Federico Ravaglia）；客正選核實（缺火力 14%｜Top2後衛齊整｜龍門 Gavin Bazunu）",
-      "settlement": {
-        "score": "3-2",
-        "result": "✅ 全贏",
-        "pnl_u": 0.7,
-        "closing_odds": 1.7,
-        "clv_pct": 0.0,
-        "process_audit": "✅ 過程高度吻合（控球 33.6%–66.4%｜射門 12(7中) vs 15(4中)）",
-        "boxscore": {
-          "event_id": "401880079",
-          "home_goals": 3,
-          "away_goals": 2,
-          "home_poss": "33.6",
-          "away_poss": "66.4",
-          "home_shots": "12",
-          "home_sot": "7",
-          "away_shots": "15",
-          "away_sot": "4",
-          "home_corners": "6",
-          "away_corners": "10"
-        },
-        "settled_utc": "2026-12-19T14:37:39.561747+00:00"
-      }
-    },
     "FB0727": {
       "fid": "FB0727",
       "kickOffTime": "2026-12-20T01:30:00.000+08:00",
@@ -235,6 +78,15 @@
   },
   "recent_traps": [
     {
+      "fid": "FB0727",
+      "kickOffTime": "2026-12-20T01:30:00.000+08:00",
+      "ko_hkt": "12-20 01:30",
+      "league_zh": "英超",
+      "match_zh": "利物浦 v 熱刺",
+      "fav_zh": "利物浦 @ 1.68",
+      "reason": "抽水過重(EV -12.8%)"
+    },
+    {
       "fid": "FB0756",
       "kickOffTime": "2026-12-20T01:30:00.000+08:00",
       "ko_hkt": "12-20 01:30",
@@ -280,29 +132,18 @@
       "reason": "抽水過重(EV -20.3%)＋周中歐協聯 12-17疲勞"
     }
   ],
-  "last_run_utc": "2026-12-19T15:15:15.046075+00:00",
+  "last_run_utc": "2026-12-19T15:51:08.514632+00:00",
   "last_heartbeat_date": "2026-12-19",
-  "radar_sig": "FB0721,FB0725,FB0726,FB0727,FB0728,FB0730,FB0731,FB0734,FB0735,FB0736,FB0737,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0756,FB0771,FB0772,FB0791,FB0795,FB0809",
+  "radar_sig": "FB0725,FB0726,FB0727,FB0728,FB0730,FB0731,FB0734,FB0735,FB0736,FB0737,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0756,FB0771,FB0772,FB0791,FB0795,FB0799,FB0809",
   "upcoming_radar": [
-    {
-      "fid": "FB0721",
-      "kickOffTime": "2026-12-19T23:30:00.000+08:00",
-      "ko_hkt": "12-19 23:30",
-      "league_zh": "荷甲",
-      "match_zh": "精英隊 v 阿爾克馬爾",
-      "had": "3.5 / 3.65 / 1.74",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0725",
       "kickOffTime": "2026-12-20T01:00:00.000+08:00",
       "ko_hkt": "12-20 01:00",
       "league_zh": "意甲",
       "match_zh": "AC米蘭 v 科木",
-      "had": "2.34 / 3.2 / 2.54",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "2.29 / 3.25 / 2.58",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -312,10 +153,10 @@
       "ko_hkt": "12-20 01:30",
       "league_zh": "英超",
       "match_zh": "利物浦 v 熱刺",
-      "had": "1.71 / 3.8 / 3.55",
+      "had": "1.68 / 3.85 / 3.65",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
-      "has_trap": false
+      "has_trap": true
     },
     {
       "fid": "FB0756",
@@ -356,7 +197,7 @@
       "ko_hkt": "12-20 02:00",
       "league_zh": "葡超",
       "match_zh": "艾華卡 v 基維辛迪",
-      "had": "2.29 / 2.98 / 2.77",
+      "had": "2.32 / 2.88 / 2.8",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -368,7 +209,7 @@
       "league_zh": "意甲",
       "match_zh": "羅馬 v 祖雲達斯",
       "had": "1.89 / 3.35 / 3.25",
-      "stage_note": "正在 T6H 覆核窗口",
+      "stage_note": "待 00:15 HKT 起進入 T-2h",
       "has_preview": false,
       "has_trap": false
     },
@@ -378,7 +219,7 @@
       "ko_hkt": "12-20 04:00",
       "league_zh": "西甲",
       "match_zh": "巴塞隆拿 v 皇家蘇斯達",
-      "had": "1.08 / 8.0 / 13.0",
+      "had": "1.07 / 8.5 / 13.5",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -444,7 +285,7 @@
       "ko_hkt": "12-20 21:30",
       "league_zh": "荷甲",
       "match_zh": "飛燕諾 v 川迪",
-      "had": "2.11 / 3.7 / 2.57",
+      "had": "2.05 / 3.7 / 2.67",
       "stage_note": "將於 12-20 13:30 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
@@ -503,6 +344,17 @@
       "stage_note": "將於 12-20 14:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
+    },
+    {
+      "fid": "FB0744",
+      "kickOffTime": "2026-12-20T22:00:00.000+08:00",
+      "ko_hkt": "12-20 22:00",
+      "league_zh": "意甲",
+      "match_zh": "威尼斯 v 蒙沙",
+      "had": "1.99 / 3.25 / 3.1",
+      "stage_note": "將於 12-20 14:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
     }
   ],
   "upcoming_preview": [
@@ -584,34 +436,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0721": {
-      "kickOffTime": "2026-12-19T23:30:00.000+08:00",
-      "first_seen_hkt": "12-18 17:31",
-      "had": {
-        "H": 3.75,
-        "A": 1.68,
-        "D": 3.7
-      },
-      "hil_u": {
-        "2.5": 2.3,
-        "2.5/3.0": 2.05,
-        "3.5": 1.49
-      }
-    },
-    "FB0720": {
-      "kickOffTime": "2026-12-19T23:30:00.000+08:00",
-      "first_seen_hkt": "12-18 17:31",
-      "had": {
-        "H": 1.59,
-        "A": 3.8,
-        "D": 4.15
-      },
-      "hil_u": {
-        "3.5": 1.81,
-        "3.5/4.0": 1.63,
-        "4.5": 1.36
-      }
-    },
     "FB0725": {
       "kickOffTime": "2026-12-20T01:00:00.000+08:00",
       "first_seen_hkt": "12-18 19:00",
@@ -2126,18 +1950,18 @@
   },
   "xg_radar": [
     {
-      "kind": "REBOUND",
-      "fid": "FB0795",
-      "kickOffTime": "2026-12-20T21:30:00.000+08:00",
-      "ko_hkt": "12-20 21:30",
+      "kind": "OVERPERFORM_FAV",
+      "fid": "FB0799",
+      "kickOffTime": "2026-12-20T23:45:00.000+08:00",
+      "ko_hkt": "12-20 23:45",
       "league_zh": "荷甲",
-      "match_zh": "飛燕諾 v 川迪",
-      "team_zh": "飛燕諾",
-      "odds": 2.11,
-      "luck_delta": -7.52,
+      "match_zh": "伊高斯 v 阿積士",
+      "team_zh": "阿積士",
+      "odds": 1.49,
+      "luck_delta": 5.48,
       "xgd": 2.52,
-      "gd": -5,
-      "summary": "飛燕諾 @ 2.11（近6場真實HxG淨勝 +2.52 但實際僅 -5 球｜運氣背離 -7.52）"
+      "gd": 8,
+      "summary": "勿盲追 阿積士 @ 1.49（近5場實際 +8 球遠超真實HxG +2.52｜運氣超額 +5.48）"
     },
     {
       "kind": "OVERPERFORM_FAV",
@@ -2147,11 +1971,11 @@
       "league_zh": "西甲",
       "match_zh": "巴塞隆拿 v 皇家蘇斯達",
       "team_zh": "巴塞隆拿",
-      "odds": 1.08,
+      "odds": 1.07,
       "luck_delta": 3.96,
       "xgd": 12.04,
       "gd": 16,
-      "summary": "勿盲追 巴塞隆拿 @ 1.08（近6場實際 +16 球遠超真實HxG +12.04｜運氣超額 +3.96）"
+      "summary": "勿盲追 巴塞隆拿 @ 1.07（近6場實際 +16 球遠超真實HxG +12.04｜運氣超額 +3.96）"
     },
     {
       "kind": "OVERPERFORM_FAV",
