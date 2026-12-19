@@ -194,32 +194,10 @@
       "reason": "抽水過重(EV -14.8%)"
     }
   ],
-  "last_run_utc": "2026-12-19T17:30:30.216698+00:00",
+  "last_run_utc": "2026-12-19T17:59:14.115938+00:00",
   "last_heartbeat_date": "2026-12-19",
-  "radar_sig": "FB0728,FB0729,FB0730,FB0731,FB0734,FB0735,FB0736,FB0737,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0808,FB0809",
+  "radar_sig": "FB0728,FB0729,FB0734,FB0735,FB0736,FB0737,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0808,FB0809",
   "upcoming_radar": [
-    {
-      "fid": "FB0730",
-      "kickOffTime": "2026-12-20T01:45:00.000+08:00",
-      "ko_hkt": "12-20 01:45",
-      "league_zh": "荷甲",
-      "match_zh": "幸運薛達 v 鹿特丹斯巴達",
-      "had": "2.33 / 3.35 / 2.47",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0731",
-      "kickOffTime": "2026-12-20T02:00:00.000+08:00",
-      "ko_hkt": "12-20 02:00",
-      "league_zh": "葡超",
-      "match_zh": "艾華卡 v 基維辛迪",
-      "had": "2.27 / 2.9 / 2.87",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0734",
       "kickOffTime": "2026-12-20T03:45:00.000+08:00",
@@ -417,6 +395,28 @@
       "stage_note": "將於 12-20 15:45 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
+    },
+    {
+      "fid": "FB0729",
+      "kickOffTime": "2026-12-21T00:30:00.000+08:00",
+      "ko_hkt": "12-21 00:30",
+      "league_zh": "英超",
+      "match_zh": "阿仙奴 v 曼聯",
+      "had": "1.27 / 5.1 / 6.7",
+      "stage_note": "將於 12-20 16:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
+    },
+    {
+      "fid": "FB0754",
+      "kickOffTime": "2026-12-21T00:30:00.000+08:00",
+      "ko_hkt": "12-21 00:30",
+      "league_zh": "德甲",
+      "match_zh": "柏林聯 v 賀芬咸",
+      "had": "3.8 / 3.95 / 1.62",
+      "stage_note": "將於 12-20 16:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [
@@ -460,20 +460,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0730": {
-      "kickOffTime": "2026-12-20T01:45:00.000+08:00",
-      "first_seen_hkt": "12-18 20:23",
-      "had": {
-        "H": 2.32,
-        "A": 2.45,
-        "D": 3.4
-      },
-      "hil_u": {
-        "2.5": 2.22,
-        "2.5/3.0": 1.98,
-        "3.5": 1.45
-      }
-    },
     "FB0731": {
       "kickOffTime": "2026-12-20T02:00:00.000+08:00",
       "first_seen_hkt": "12-18 20:23",
