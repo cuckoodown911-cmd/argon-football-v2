@@ -43,6 +43,12 @@
           "odds": 1.81,
           "ev": 14.4,
           "hkt": "11:58"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.81,
+          "ev": 14.4,
+          "hkt": "16:27"
         }
       ],
       "h_fatigue": null,
@@ -66,7 +72,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-20T03:58:28.910841+00:00"
     }
   },
@@ -126,7 +132,7 @@
       "reason": "抽水過重(EV -15.6%)"
     }
   ],
-  "last_run_utc": "2026-12-20T07:38:14.005339+00:00",
+  "last_run_utc": "2026-12-20T08:27:51.374582+00:00",
   "last_heartbeat_date": "2026-12-20",
   "radar_sig": "FB0728,FB0729,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0749,FB0750,FB0751,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0802,FB0805,FB0807,FB0808,FB0809",
   "upcoming_radar": [
@@ -468,20 +474,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0705": {
-      "kickOffTime": "2026-12-20T16:00:00.000+08:00",
-      "first_seen_hkt": "12-19 10:43",
-      "had": {
-        "H": 2.18,
-        "A": 2.48,
-        "D": 3.7
-      },
-      "hil_u": {
-        "3.5": 1.74,
-        "3.5/4.0": 1.57,
-        "4.5": 1.29
-      }
-    },
     "FB0670": {
       "kickOffTime": "2026-12-20T19:00:00.000+08:00",
       "first_seen_hkt": "12-19 13:37",
@@ -1691,6 +1683,19 @@
         "T6H": {
           "action": "BUY",
           "hkt": "12-20 11:58",
+          "pick_label": "入球細 3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.5,
+          "cond": "3.5",
+          "backed_side": "BOTH",
+          "odds": 1.81,
+          "model_p": 0.6318,
+          "ev_pct": 14.4
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-20 16:27",
           "pick_label": "入球細 3.5 球",
           "market": "HIL",
           "side": "Under",
