@@ -206,7 +206,7 @@
         },
         "top3_scores": "1:1(11%) / 1:2(9%) / 2:1(8%)"
       },
-      "status": "GO",
+      "status": "SETTLED",
       "t6h_done": false,
       "t2h_done": true,
       "created_utc": "2026-12-20T16:23:17.479434+00:00",
@@ -263,11 +263,33 @@
           "away": []
         }
       },
-      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）"
+      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）",
+      "settlement": {
+        "score": "2-2",
+        "result": "❌ 全輸",
+        "pnl_u": -1.0,
+        "closing_odds": 1.73,
+        "clv_pct": 0.0,
+        "process_audit": "❌ 節奏失控／攻門開放（控球 54.3%–45.7%｜射門 11(4中) vs 18(5中)）",
+        "boxscore": {
+          "event_id": "401874777",
+          "home_goals": 2,
+          "away_goals": 2,
+          "home_poss": "54.3",
+          "away_poss": "45.7",
+          "home_shots": "11",
+          "home_sot": "4",
+          "away_shots": "18",
+          "away_sot": "5",
+          "home_corners": "1",
+          "away_corners": "7"
+        },
+        "settled_utc": "2026-12-20T22:18:14.540183+00:00"
+      }
     }
   },
   "recent_traps": [],
-  "last_run_utc": "2026-12-20T21:22:41.039867+00:00",
+  "last_run_utc": "2026-12-20T22:18:25.283800+00:00",
   "last_heartbeat_date": "2026-12-20",
   "radar_sig": "FB0732,FB0806,FB0842,FB0843",
   "upcoming_radar": [
@@ -909,7 +931,7 @@
       "away_en": "Napoli",
       "home_ch": "阿特蘭大",
       "away_ch": "拿玻里",
-      "settled": false,
+      "settled": true,
       "final_status": "GO",
       "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）",
       "stages": {
@@ -941,7 +963,8 @@
           "ev_pct": 5.0,
           "reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）"
         }
-      }
+      },
+      "settlement_score": "2-2"
     },
     "FB0806": {
       "fid": "FB0806",
