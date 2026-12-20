@@ -74,6 +74,71 @@
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-20T03:58:28.910841+00:00"
+    },
+    "FB0747": {
+      "fid": "FB0747",
+      "kickOffTime": "2026-12-21T01:00:00.000+08:00",
+      "ko_hkt": "12-21 01:00",
+      "league": "SERIEA",
+      "league_zh": "意甲",
+      "espn_slug": "ita.1",
+      "home_en": "Genoa",
+      "away_en": "Udinese",
+      "home_ch": "熱拿亞",
+      "away_ch": "烏甸尼斯",
+      "hid": "genoa",
+      "aid": "udinese",
+      "xg_h": 1.57,
+      "xg_a": 1.19,
+      "xg_tot": 2.76,
+      "p_h": 0.487,
+      "p_d": 0.2536,
+      "p_a": 0.2594,
+      "pick": {
+        "market": "HIL",
+        "side": "Over",
+        "cond": "2.0/2.5",
+        "line": 2.25,
+        "label": "入球大 2.0/2.5 球",
+        "odds": 2.0,
+        "eff_p": 0.5826,
+        "ev_pct": 16.5,
+        "score": 31.342200000000002,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.76｜主近5場均3.2球、客近5場均3.0球"
+      },
+      "initial_odds": 2.0,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 2.0,
+          "ev": 16.5,
+          "hkt": "17:12"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 42.5,
+        "ht_00_pct": 29.8,
+        "late_76_90_xg": 0.6,
+        "red_risk_pct": 14.5,
+        "if_ht_00_u25_pct": 79.2,
+        "phase_xg": {
+          "0-15'": 0.343,
+          "16-30'": 0.402,
+          "31-45'": 0.456,
+          "46-60'": 0.454,
+          "61-75'": 0.514,
+          "76-90+'": 0.596
+        },
+        "top3_scores": "1:1(13%) / 1:0(9%) / 2:1(9%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-20T09:12:05.482751+00:00"
     }
   },
   "recent_traps": [
@@ -132,7 +197,7 @@
       "reason": "抽水過重(EV -15.6%)"
     }
   ],
-  "last_run_utc": "2026-12-20T08:27:51.374582+00:00",
+  "last_run_utc": "2026-12-20T09:12:14.761263+00:00",
   "last_heartbeat_date": "2026-12-20",
   "radar_sig": "FB0728,FB0729,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0749,FB0750,FB0751,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0802,FB0805,FB0807,FB0808,FB0809",
   "upcoming_radar": [
@@ -1335,20 +1400,6 @@
         "3.5": 1.45
       }
     },
-    "FB0860": {
-      "kickOffTime": "2026-12-20T17:00:00.000+08:00",
-      "first_seen_hkt": "12-20 11:12",
-      "had": {
-        "H": 1.73,
-        "A": 4.1,
-        "D": 3.2
-      },
-      "hil_u": {
-        "2.5": 1.65,
-        "2.0/2.5": 1.85,
-        "3.5": 1.22
-      }
-    },
     "FB0862": {
       "kickOffTime": "2026-12-20T19:15:00.000+08:00",
       "first_seen_hkt": "12-20 12:06",
@@ -1756,6 +1807,19 @@
         "EARLY": {
           "action": "BUY",
           "hkt": "12-20 12:06",
+          "pick_label": "入球大 2.0/2.5 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 2.25,
+          "cond": "2.0/2.5",
+          "backed_side": "BOTH",
+          "odds": 2.0,
+          "model_p": 0.5826,
+          "ev_pct": 16.5
+        },
+        "T6H": {
+          "action": "BUY",
+          "hkt": "12-20 17:12",
           "pick_label": "入球大 2.0/2.5 球",
           "market": "HIL",
           "side": "Over",
