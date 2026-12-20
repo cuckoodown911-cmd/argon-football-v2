@@ -196,6 +196,12 @@
           "odds": 1.68,
           "ev": 10.4,
           "hkt": "01:28"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.68,
+          "ev": 10.4,
+          "hkt": "03:42"
         }
       ],
       "h_fatigue": null,
@@ -217,11 +223,69 @@
         },
         "top3_scores": "1:1(15%) / 0:0(13%) / 1:0(13%)"
       },
-      "status": "PENDING",
+      "status": "CANCEL",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-20T12:53:06.617206+00:00",
-      "closing_odds": 1.68
+      "closing_odds": 1.68,
+      "final_odds": 1.68,
+      "final_ev": 10.4,
+      "checked_utc": "2026-12-20T19:42:06.142986+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401885359",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Lucas França",
+          "regular_gk": "Lucas França",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Daniel Borges",
+            "Vinícius Lopes",
+            "Pedro Pacheco",
+            "Lucas Soares",
+            "Fernando"
+          ],
+          "missing_count": 5,
+          "missing_firepower_pct": 23.3,
+          "missing_top3_attackers": [],
+          "top2_defenders": [
+            "Pedro Pacheco",
+            "Guilherme Romão"
+          ],
+          "missing_top2_defenders": [
+            "Pedro Pacheco"
+          ],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Oliwier Zych",
+          "regular_gk": "Oliwier Zych",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Beni Mukendi",
+            "Arnel Jakupovic"
+          ],
+          "missing_count": 2,
+          "missing_firepower_pct": 8.7,
+          "missing_top3_attackers": [],
+          "top2_defenders": [
+            "Tony Strata",
+            "João Mendes"
+          ],
+          "missing_top2_defenders": [
+            "João Mendes"
+          ],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "主隊大輪換缺 5 常規主力（Daniel Borges, Vinícius Lopes, Pedro Pacheco, Lucas Soares）；雙方均缺頭2主力後衛（主:Pedro Pacheco／客:João Mendes）"
     },
     "FB0807": {
       "fid": "FB0807",
@@ -357,24 +421,13 @@
       "league_zh": "西甲",
       "match_zh": "拉科魯尼亞 v 皇家馬德里",
       "fav_zh": "皇家馬德里 @ 1.08",
-      "reason": "抽水過重(EV -20.5%)"
+      "reason": "抽水過重(EV -20.6%)"
     }
   ],
-  "last_run_utc": "2026-12-20T19:06:00.969361+00:00",
+  "last_run_utc": "2026-12-20T19:43:04.499064+00:00",
   "last_heartbeat_date": "2026-12-20",
-  "radar_sig": "FB0750,FB0805,FB0807,FB0842",
+  "radar_sig": "FB0750,FB0805,FB0842",
   "upcoming_radar": [
-    {
-      "fid": "FB0807",
-      "kickOffTime": "2026-12-21T03:45:00.000+08:00",
-      "ko_hkt": "12-21 03:45",
-      "league_zh": "意甲",
-      "match_zh": "阿特蘭大 v 拿玻里",
-      "had": "2.19 / 3.6 / 2.5",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": true,
-      "has_trap": false
-    },
     {
       "fid": "FB0805",
       "kickOffTime": "2026-12-21T04:00:00.000+08:00",
@@ -392,9 +445,9 @@
       "ko_hkt": "12-21 04:30",
       "league_zh": "葡超",
       "match_zh": "辛達卡拉 v 甘馬雷斯",
-      "had": "2.38 / 3.0 / 2.63",
-      "stage_note": "待開波前 T-45m 正選安檢",
-      "has_preview": true,
+      "had": "2.43 / 3.0 / 2.58",
+      "stage_note": "正在 T45M 覆核窗口",
+      "has_preview": false,
       "has_trap": false
     },
     {
@@ -409,84 +462,7 @@
       "has_trap": false
     }
   ],
-  "upcoming_preview": [
-    {
-      "fid": "FB0750",
-      "kickOffTime": "2026-12-21T04:30:00.000+08:00",
-      "ko_hkt": "12-21 04:30",
-      "t6_hkt": "12-20 20:30",
-      "league_zh": "葡超",
-      "match_zh": "辛達卡拉 v 甘馬雷斯",
-      "pick": {
-        "market": "HIL",
-        "side": "Under",
-        "cond": "2.5",
-        "line": 2.5,
-        "label": "入球細 2.5 球",
-        "odds": 1.68,
-        "eff_p": 0.6573,
-        "ev_pct": 10.4,
-        "score": 24.886999999999997,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 2.08｜主近5場均2.6球、客近5場均1.6球"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 49.7,
-        "ht_00_pct": 40.4,
-        "late_76_90_xg": 0.45,
-        "red_risk_pct": 17.4,
-        "if_ht_00_u25_pct": 88.5,
-        "phase_xg": {
-          "0-15'": 0.257,
-          "16-30'": 0.303,
-          "31-45'": 0.343,
-          "46-60'": 0.342,
-          "61-75'": 0.387,
-          "76-90+'": 0.448
-        },
-        "top3_scores": "1:1(15%) / 0:0(13%) / 1:0(13%)"
-      }
-    },
-    {
-      "fid": "FB0807",
-      "kickOffTime": "2026-12-21T03:45:00.000+08:00",
-      "ko_hkt": "12-21 03:45",
-      "t6_hkt": "12-20 19:45",
-      "league_zh": "意甲",
-      "match_zh": "阿特蘭大 v 拿玻里",
-      "pick": {
-        "market": "HIL",
-        "side": "Under",
-        "cond": "3.5",
-        "line": 3.5,
-        "label": "入球細 3.5 球",
-        "odds": 1.73,
-        "eff_p": 0.6069,
-        "ev_pct": 5.0,
-        "score": 18.345499999999994,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 3.17｜主近5場均3.8球、客近5場均1.2球｜歐戰疲勞:主(歐協聯 12-17)"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 39.8,
-        "ht_00_pct": 25.2,
-        "late_76_90_xg": 0.69,
-        "red_risk_pct": 10.4,
-        "if_ht_00_u25_pct": 73.1,
-        "phase_xg": {
-          "0-15'": 0.391,
-          "16-30'": 0.458,
-          "31-45'": 0.519,
-          "46-60'": 0.519,
-          "61-75'": 0.589,
-          "76-90+'": 0.69
-        },
-        "top3_scores": "1:1(11%) / 1:2(9%) / 2:1(8%)"
-      }
-    }
-  ],
+  "upcoming_preview": [],
   "raw_odds_open": {
     "FB0807": {
       "kickOffTime": "2026-12-21T03:45:00.000+08:00",
@@ -949,8 +925,8 @@
       "home_ch": "辛達卡拉",
       "away_ch": "甘馬雷斯",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "CANCEL",
+      "final_reason": "主隊大輪換缺 5 常規主力（Daniel Borges, Vinícius Lopes, Pedro Pacheco, Lucas Soares）；雙方均缺頭2主力後衛（主:Pedro Pacheco／客:João Mendes）",
       "stages": {
         "EARLY": {
           "action": "BUY",
@@ -993,6 +969,20 @@
           "model_p": 0.6572,
           "ev_pct": 10.4,
           "closing_odds": 1.68
+        },
+        "T45M": {
+          "action": "CANCEL",
+          "hkt": "12-21 03:42",
+          "pick_label": "入球細 2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.68,
+          "model_p": 0.6572,
+          "ev_pct": 10.4,
+          "reason": "主隊大輪換缺 5 常規主力（Daniel Borges, Vinícius Lopes, Pedro Pacheco, Lucas Soares）；雙方均缺頭2主力後衛（主:Pedro Pacheco／客:João Mendes）"
         }
       }
     },
@@ -1116,20 +1106,5 @@
       }
     }
   },
-  "xg_radar": [
-    {
-      "kind": "REBOUND",
-      "fid": "FB0807",
-      "kickOffTime": "2026-12-21T03:45:00.000+08:00",
-      "ko_hkt": "12-21 03:45",
-      "league_zh": "意甲",
-      "match_zh": "阿特蘭大 v 拿玻里",
-      "team_zh": "拿玻里",
-      "odds": 2.5,
-      "luck_delta": -7.4,
-      "xgd": 5.4,
-      "gd": -2,
-      "summary": "拿玻里 @ 2.50（近6場真實HxG淨勝 +5.40 但實際僅 -2 球｜運氣背離 -7.40）"
-    }
-  ]
+  "xg_radar": []
 }
