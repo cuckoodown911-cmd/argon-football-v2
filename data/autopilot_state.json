@@ -3,7 +3,73 @@
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
-  "active_picks": {},
+  "active_picks": {
+    "FB0791": {
+      "fid": "FB0791",
+      "kickOffTime": "2026-12-20T19:15:00.000+08:00",
+      "ko_hkt": "12-20 19:15",
+      "league": "EREDIVISIE",
+      "league_zh": "荷甲",
+      "espn_slug": "ned.1",
+      "home_en": "NEC Nijmegen",
+      "away_en": "Den Haag",
+      "home_ch": "奈梅亨",
+      "away_ch": "海牙",
+      "hid": "nec_nijmegen",
+      "aid": "den_haag",
+      "xg_h": 2.0,
+      "xg_a": 1.07,
+      "xg_tot": 3.06,
+      "p_h": 0.5824,
+      "p_d": 0.2359,
+      "p_a": 0.1816,
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.5",
+        "line": 3.5,
+        "label": "入球細 3.5 球",
+        "odds": 1.81,
+        "eff_p": 0.6318,
+        "ev_pct": 14.4,
+        "score": 29.519000000000002,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 3.06｜主近5場均3.0球、客近5場均3.0球"
+      },
+      "initial_odds": 1.81,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 1.81,
+          "ev": 14.4,
+          "hkt": "11:58"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 38.6,
+        "ht_00_pct": 25.9,
+        "late_76_90_xg": 0.66,
+        "red_risk_pct": 18.2,
+        "if_ht_00_u25_pct": 74.6,
+        "phase_xg": {
+          "0-15'": 0.383,
+          "16-30'": 0.448,
+          "31-45'": 0.506,
+          "46-60'": 0.504,
+          "61-75'": 0.567,
+          "76-90+'": 0.659
+        },
+        "top3_scores": "1:1(11%) / 2:1(10%) / 2:0(10%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-20T03:58:28.910841+00:00"
+    }
+  },
   "recent_traps": [
     {
       "fid": "FB0791",
@@ -60,7 +126,7 @@
       "reason": "抽水過重(EV -14.9%)"
     }
   ],
-  "last_run_utc": "2026-12-20T03:12:48.203046+00:00",
+  "last_run_utc": "2026-12-20T03:58:43.021727+00:00",
   "last_heartbeat_date": "2026-12-20",
   "radar_sig": "FB0728,FB0729,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0749,FB0750,FB0751,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0802,FB0805,FB0807,FB0808,FB0809",
   "upcoming_radar": [
@@ -1477,6 +1543,19 @@
         "EARLY": {
           "action": "BUY",
           "hkt": "12-19 19:35",
+          "pick_label": "入球細 3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.5,
+          "cond": "3.5",
+          "backed_side": "BOTH",
+          "odds": 1.81,
+          "model_p": 0.6318,
+          "ev_pct": 14.4
+        },
+        "T6H": {
+          "action": "BUY",
+          "hkt": "12-20 11:58",
           "pick_label": "入球細 3.5 球",
           "market": "HIL",
           "side": "Under",
