@@ -4,153 +4,6 @@
   "last_scan_slot": null,
   "last_scan_sig": "",
   "active_picks": {
-    "FB0747": {
-      "fid": "FB0747",
-      "kickOffTime": "2026-12-21T01:00:00.000+08:00",
-      "ko_hkt": "12-21 01:00",
-      "league": "SERIEA",
-      "league_zh": "意甲",
-      "espn_slug": "ita.1",
-      "home_en": "Genoa",
-      "away_en": "Udinese",
-      "home_ch": "熱拿亞",
-      "away_ch": "烏甸尼斯",
-      "hid": "genoa",
-      "aid": "udinese",
-      "xg_h": 1.57,
-      "xg_a": 1.19,
-      "xg_tot": 2.76,
-      "p_h": 0.487,
-      "p_d": 0.2536,
-      "p_a": 0.2594,
-      "pick": {
-        "market": "HIL",
-        "side": "Over",
-        "cond": "2.0/2.5",
-        "line": 2.25,
-        "label": "入球大 2.0/2.5 球",
-        "odds": 1.93,
-        "eff_p": 0.5826,
-        "ev_pct": 12.4,
-        "score": 31.342200000000002,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 2.76｜主近5場均3.2球、客近5場均3.0球"
-      },
-      "initial_odds": 2.0,
-      "odds_history": [
-        {
-          "stage": "T-6h",
-          "odds": 2.0,
-          "ev": 16.5,
-          "hkt": "17:12"
-        },
-        {
-          "stage": "T-2h",
-          "odds": 1.93,
-          "ev": 12.4,
-          "hkt": "21:53"
-        },
-        {
-          "stage": "T-45m",
-          "odds": 2.02,
-          "ev": 13.6,
-          "hkt": "00:23"
-        }
-      ],
-      "h_fatigue": null,
-      "a_fatigue": null,
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 42.5,
-        "ht_00_pct": 29.8,
-        "late_76_90_xg": 0.6,
-        "red_risk_pct": 14.5,
-        "if_ht_00_u25_pct": 79.2,
-        "phase_xg": {
-          "0-15'": 0.343,
-          "16-30'": 0.402,
-          "31-45'": 0.456,
-          "46-60'": 0.454,
-          "61-75'": 0.514,
-          "76-90+'": 0.596
-        },
-        "top3_scores": "1:1(13%) / 1:0(9%) / 2:1(9%)"
-      },
-      "status": "SETTLED",
-      "t6h_done": true,
-      "t2h_done": true,
-      "created_utc": "2026-12-20T09:12:05.482751+00:00",
-      "closing_odds": 2.02,
-      "final_odds": 2.02,
-      "final_ev": 13.6,
-      "checked_utc": "2026-12-20T16:23:17.479434+00:00",
-      "lineup_report": {
-        "status": "lineups_confirmed",
-        "lineups_ready": true,
-        "event_id": "401875045",
-        "home": {
-          "games_checked": 5,
-          "today_gk": "Justin Bijlow",
-          "regular_gk": "Justin Bijlow",
-          "regular_gk_missing": false,
-          "missing_regulars": [],
-          "missing_count": 0,
-          "missing_firepower_pct": 0.0,
-          "missing_top3_attackers": [],
-          "top2_defenders": [
-            "Johan Vásquez",
-            "Alessandro Marcandalli"
-          ],
-          "missing_top2_defenders": [],
-          "starters_count": 11
-        },
-        "away": {
-          "games_checked": 5,
-          "today_gk": "Maduka Okoye",
-          "regular_gk": "Maduka Okoye",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Mërgim Vojvoda"
-          ],
-          "missing_count": 1,
-          "missing_firepower_pct": 4.2,
-          "missing_top3_attackers": [],
-          "top2_defenders": [
-            "Hassane Kamara",
-            "James Abankwah"
-          ],
-          "missing_top2_defenders": [],
-          "starters_count": 11
-        },
-        "espn_injuries": {
-          "home": [],
-          "away": []
-        }
-      },
-      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Justin Bijlow）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Maduka Okoye）",
-      "settlement": {
-        "score": "0-2",
-        "result": "⚠️ 輸半",
-        "pnl_u": -0.5,
-        "closing_odds": 2.02,
-        "clv_pct": 0.0,
-        "process_audit": "❌ 攻勢比預期悶（控球 56.8%–43.2%｜射門 9(2中) vs 13(8中)）",
-        "boxscore": {
-          "event_id": "401875045",
-          "home_goals": 0,
-          "away_goals": 2,
-          "home_poss": "56.8",
-          "away_poss": "43.2",
-          "home_shots": "9",
-          "home_sot": "2",
-          "away_shots": "13",
-          "away_sot": "8",
-          "home_corners": "3",
-          "away_corners": "4"
-        },
-        "settled_utc": "2026-12-20T19:05:43.465949+00:00"
-      }
-    },
     "FB0750": {
       "fid": "FB0750",
       "kickOffTime": "2026-12-21T04:30:00.000+08:00",
@@ -413,41 +266,20 @@
       "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）"
     }
   },
-  "recent_traps": [
-    {
-      "fid": "FB0805",
-      "kickOffTime": "2026-12-21T04:00:00.000+08:00",
-      "ko_hkt": "12-21 04:00",
-      "league_zh": "西甲",
-      "match_zh": "拉科魯尼亞 v 皇家馬德里",
-      "fav_zh": "皇家馬德里 @ 1.08",
-      "reason": "抽水過重(EV -20.6%)"
-    }
-  ],
-  "last_run_utc": "2026-12-20T19:43:04.499064+00:00",
+  "recent_traps": [],
+  "last_run_utc": "2026-12-20T20:23:02.905004+00:00",
   "last_heartbeat_date": "2026-12-20",
-  "radar_sig": "FB0750,FB0805,FB0842",
+  "radar_sig": "FB0732,FB0750,FB0806,FB0842",
   "upcoming_radar": [
-    {
-      "fid": "FB0805",
-      "kickOffTime": "2026-12-21T04:00:00.000+08:00",
-      "ko_hkt": "12-21 04:00",
-      "league_zh": "西甲",
-      "match_zh": "拉科魯尼亞 v 皇家馬德里",
-      "had": "13.0 / 7.5 / 1.08",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": true
-    },
     {
       "fid": "FB0750",
       "kickOffTime": "2026-12-21T04:30:00.000+08:00",
       "ko_hkt": "12-21 04:30",
       "league_zh": "葡超",
       "match_zh": "辛達卡拉 v 甘馬雷斯",
-      "had": "2.43 / 3.0 / 2.58",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
+      "had": "2.49 / 2.9 / 2.58",
+      "stage_note": "待開波前 T-45m 正選安檢",
+      "has_preview": true,
       "has_trap": false
     },
     {
@@ -460,52 +292,109 @@
       "stage_note": "將於 12-21 18:45 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB0732",
+      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
+      "ko_hkt": "12-22 04:00",
+      "league_zh": "英超",
+      "match_zh": "車路士 v 阿士東維拉",
+      "had": "1.88 / 3.6 / 3.15",
+      "stage_note": "將於 12-21 20:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0806",
+      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
+      "ko_hkt": "12-22 04:00",
+      "league_zh": "西甲",
+      "match_zh": "畢爾包 v 貝迪斯",
+      "had": "1.86 / 3.4 / 3.3",
+      "stage_note": "將於 12-21 20:00 HKT 起啟動 T-6h",
+      "has_preview": true,
+      "has_trap": false
     }
   ],
-  "upcoming_preview": [],
+  "upcoming_preview": [
+    {
+      "fid": "FB0750",
+      "kickOffTime": "2026-12-21T04:30:00.000+08:00",
+      "ko_hkt": "12-21 04:30",
+      "t6_hkt": "12-20 20:30",
+      "league_zh": "葡超",
+      "match_zh": "辛達卡拉 v 甘馬雷斯",
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "2.5",
+        "line": 2.5,
+        "label": "入球細 2.5 球",
+        "odds": 1.68,
+        "eff_p": 0.6574,
+        "ev_pct": 10.4,
+        "score": 24.90599999999999,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.08｜主近5場均2.6球、客近5場均1.6球"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 49.7,
+        "ht_00_pct": 40.4,
+        "late_76_90_xg": 0.45,
+        "red_risk_pct": 17.4,
+        "if_ht_00_u25_pct": 88.5,
+        "phase_xg": {
+          "0-15'": 0.257,
+          "16-30'": 0.303,
+          "31-45'": 0.343,
+          "46-60'": 0.342,
+          "61-75'": 0.387,
+          "76-90+'": 0.448
+        },
+        "top3_scores": "1:1(15%) / 0:0(13%) / 1:0(13%)"
+      }
+    },
+    {
+      "fid": "FB0806",
+      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
+      "ko_hkt": "12-22 04:00",
+      "t6_hkt": "12-21 20:00",
+      "league_zh": "西甲",
+      "match_zh": "畢爾包 v 貝迪斯",
+      "pick": {
+        "market": "HAD",
+        "side": "H",
+        "cond": "0.0",
+        "line": 0.0,
+        "label": "畢爾包主勝",
+        "odds": 1.86,
+        "eff_p": 0.5771,
+        "ev_pct": 7.3,
+        "score": 18.882599999999982,
+        "backed_side": "H",
+        "rationale": "模型勝率 58%，今季主場場均失 0.88 球（近4輪1勝）"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 38.9,
+        "ht_00_pct": 25.3,
+        "late_76_90_xg": 0.67,
+        "red_risk_pct": 17.5,
+        "if_ht_00_u25_pct": 73.8,
+        "phase_xg": {
+          "0-15'": 0.391,
+          "16-30'": 0.456,
+          "31-45'": 0.516,
+          "46-60'": 0.514,
+          "61-75'": 0.579,
+          "76-90+'": 0.672
+        },
+        "top3_scores": "1:1(11%) / 2:1(10%) / 2:0(8%)"
+      }
+    }
+  ],
   "raw_odds_open": {
-    "FB0807": {
-      "kickOffTime": "2026-12-21T03:45:00.000+08:00",
-      "first_seen_hkt": "12-19 22:05",
-      "had": {
-        "D": 3.55,
-        "H": 2.45,
-        "A": 2.26
-      },
-      "hil_u": {
-        "3.5": 1.54,
-        "3.0/3.5": 1.68,
-        "4.5": 1.2
-      }
-    },
-    "FB0805": {
-      "kickOffTime": "2026-12-21T04:00:00.000+08:00",
-      "first_seen_hkt": "12-19 22:05",
-      "had": {
-        "H": 10.0,
-        "A": 1.14,
-        "D": 6.4
-      },
-      "hil_u": {
-        "3.5": 1.87,
-        "3.5/4.0": 1.69,
-        "4.5": 1.38
-      }
-    },
-    "FB0804": {
-      "kickOffTime": "2026-12-21T04:00:00.000+08:00",
-      "first_seen_hkt": "12-19 22:05",
-      "had": {
-        "H": 1.29,
-        "A": 7.0,
-        "D": 4.6
-      },
-      "hil_u": {
-        "2.5": 2.29,
-        "2.5/3.0": 2.02,
-        "3.5": 1.47
-      }
-    },
     "FB0750": {
       "kickOffTime": "2026-12-21T04:30:00.000+08:00",
       "first_seen_hkt": "12-19 22:37",
@@ -982,7 +871,8 @@
           "odds": 1.68,
           "model_p": 0.6572,
           "ev_pct": 10.4,
-          "reason": "主隊大輪換缺 5 常規主力（Daniel Borges, Vinícius Lopes, Pedro Pacheco, Lucas Soares）；雙方均缺頭2主力後衛（主:Pedro Pacheco／客:João Mendes）"
+          "reason": "主隊大輪換缺 5 常規主力（Daniel Borges, Vinícius Lopes, Pedro Pacheco, Lucas Soares）；雙方均缺頭2主力後衛（主:Pedro Pacheco／客:João Mendes）",
+          "closing_odds": 1.68
         }
       }
     },
@@ -1104,7 +994,52 @@
           "reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）"
         }
       }
+    },
+    "FB0806": {
+      "fid": "FB0806",
+      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
+      "ko_hkt": "12-22 04:00",
+      "league": "LALIGA",
+      "league_zh": "西甲",
+      "espn_slug": "esp.1",
+      "home_en": "Bilbao",
+      "away_en": "Betis",
+      "home_ch": "畢爾包",
+      "away_ch": "貝迪斯",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "EARLY": {
+          "action": "BUY",
+          "hkt": "12-21 04:22",
+          "pick_label": "畢爾包主勝",
+          "market": "HAD",
+          "side": "H",
+          "line": 0.0,
+          "cond": "0.0",
+          "backed_side": "H",
+          "odds": 1.86,
+          "model_p": 0.5771,
+          "ev_pct": 7.3
+        }
+      }
     }
   },
-  "xg_radar": []
+  "xg_radar": [
+    {
+      "kind": "REBOUND",
+      "fid": "FB0806",
+      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
+      "ko_hkt": "12-22 04:00",
+      "league_zh": "西甲",
+      "match_zh": "畢爾包 v 貝迪斯",
+      "team_zh": "畢爾包",
+      "odds": 1.86,
+      "luck_delta": -6.08,
+      "xgd": 7.08,
+      "gd": 1,
+      "summary": "畢爾包 @ 1.86（近6場真實HxG淨勝 +7.08 但實際僅 +1 球｜運氣背離 -6.08）"
+    }
+  ]
 }
