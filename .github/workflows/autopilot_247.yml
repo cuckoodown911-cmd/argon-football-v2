@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Argon v3.0 Multi-Stage Autopilot
+      - name: Run Argon v4.0 Multi-Stage Autopilot & Dual-Sided Learning
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -58,15 +58,15 @@ jobs:
           fi
           python3 -m football_v2.autopilot --mode "$MODE" $FORCE_FLAG
 
-      - name: Commit updated autopilot state, ledger & results charts
+      - name: Commit updated autopilot state, ledgers & charts
         run: |
           git config user.name "Argon Football Autopilot"
           git config user.email "actions@users.noreply.github.com"
-          for f in data/autopilot_state.json data/autopilot_ledger.jsonl data/stage_ledger.jsonl docs/autopilot_latest.md docs/daily_raw_packet.md docs/results.md docs/results_chart.svg docs/stage_chart.svg; do
+          for f in data/autopilot_state.json data/autopilot_ledger.jsonl data/stage_ledger.jsonl data/learning_ledger.jsonl docs/autopilot_latest.md docs/daily_raw_packet.md docs/results.md docs/results_chart.svg docs/stage_chart.svg docs/learning_report.md docs/learning_chart.svg; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(autopilot): update v3.0 state, ledger, results chart & raw packet"
+            git commit -m "chore(autopilot): update v4.0 state, ledgers, charts & learning report"
             git pull --rebase origin main || true
             git push
           fi

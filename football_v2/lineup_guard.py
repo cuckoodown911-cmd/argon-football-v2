@@ -39,20 +39,38 @@ def _fetch_json(url: str, timeout: int = 12) -> dict[str, Any] | None:
         return None
 
 
-def _norm_tokens(name: str) -> set[str]:
+AMBIGUOUS_TEAM_TOKENS: frozenset[str] = frozenset({
+    "fc", "sc", "cf", "ac", "sv", "afc", "rcd", "cd", "ud", "fk", "sk", "kv", "kaa", "st",
+    "as", "ss", "us", "tsg", "vfl", "vfb", "fsv", "rb", "al", "el", "la", "de", "do", "da", "di",
+    "west", "east", "north", "south", "man", "manchester", "city", "united", "utd",
+    "real", "madrid", "milan", "sheffield", "paris", "athletic", "atletico", "sporting",
+    "club", "town", "rovers", "albion", "wanderers", "county", "olympique", "saint",
+    "inter", "union", "deportivo", "racing", "vitoria", "santa", "fortuna", "borussia",
+    "eintracht", "sparta", "bristol", "forest", "palace", "villa", "park", "rangers",
+    "royal", "central", "red", "star", "sport", "calcio", "hotspur", "albion", "wednesday",
+})
+
+
+def _distinctive_tokens(name: str) -> set[str]:
     cid = canonical_team_id(name or "")
-    toks = {t for t in cid.split("_") if len(t) >= 3 and t not in {"fc", "sc", "cf", "ac", "sv", "afc", "rcd", "cd", "ud", "fk", "sk", "kv", "kaa", "st"}}
-    return toks or {cid}
+    return {t for t in cid.split("_") if len(t) >= 3 and t not in AMBIGUOUS_TEAM_TOKENS}
 
 
 def _teams_match(name_a: str, name_b: str) -> bool:
+    """嚴格防碰撞隊名比對（杜絕 West Ham 誤配 West Brom、Man City 誤配 Man Utd 等假命中）。"""
     if not name_a or not name_b:
         return False
     ca, cb = canonical_team_id(name_a), canonical_team_id(name_b)
-    if ca == cb or ca in cb or cb in ca:
+    if not ca or not cb:
+        return False
+    if ca == cb:
         return True
-    ta, tb = _norm_tokens(name_a), _norm_tokens(name_b)
-    return bool(ta & tb)
+    ta, tb = _distinctive_tokens(name_a), _distinctive_tokens(name_b)
+    if ta and tb:
+        # 若雙方均有獨特關鍵詞（如 ham vs brom、city/utd 已剔除），必須獨特關鍵詞完全有交集且不衝突
+        if ta == tb or (len(ta & tb) >= 1 and (ta.issubset(tb) or tb.issubset(ta))):
+            return True
+    return False
 
 
 def detect_midweek_continental_fatigue(
@@ -241,10 +259,36 @@ _ESPN_TEAMS_CACHE: dict[str, list[dict[str, str]]] = {}
 _ESPN_CORE_CACHE: dict[tuple[str, str], dict[str, Any]] = {}
 
 
+# 針對跨聯賽／易撞名球會嘅顯式 (espn_slug, canonical_id) -> espn_team_id 靜態對照（防止任何模糊誤配）
+EXPLICIT_ESPN_TEAM_IDS: dict[tuple[str, str], str] = {
+    ("eng.1", "man_city"): "382",
+    ("eng.1", "man_united"): "360",
+    ("eng.1", "west_ham"): "371",
+    ("eng.2", "west_ham"): "371",
+    ("eng.2", "west_brom"): "383",
+    ("eng.1", "west_brom"): "383",
+    ("eng.2", "sheffield_united"): "398",
+    ("eng.2", "sheffield_wednesday"): "399",
+    ("ita.1", "inter"): "110",
+    ("ita.1", "ac_milan"): "103",
+    ("esp.1", "real_madrid"): "86",
+    ("esp.1", "atletico_madrid"): "1068",
+    ("esp.1", "real_sociedad"): "89",
+    ("esp.1", "real_betis"): "244",
+    ("fra.1", "psg"): "160",
+    ("fra.1", "paris_fc"): "6851",
+}
+
+
 def resolve_espn_team_id(espn_slug: str, team_en: str) -> str | None:
-    """透過 ESPN 聯賽球隊清單解析球隊 ID（同一次執行內自動記憶體快取）。"""
+    """透過顯式靜態表 → 精確 canonical_team_id → 唯一獨特詞三階段解析 ESPN 球隊 ID（零撞名風險）。"""
     if not espn_slug or not team_en:
         return None
+    target_cid = canonical_team_id(team_en)
+    explicit_id = EXPLICIT_ESPN_TEAM_IDS.get((espn_slug, target_cid))
+    if explicit_id:
+        return explicit_id
+
     teams = _ESPN_TEAMS_CACHE.get(espn_slug)
     if teams is None:
         data = _fetch_json(f"{ESPN_BASE}/{espn_slug}/teams", timeout=10)
@@ -260,9 +304,20 @@ def resolve_espn_team_id(espn_slug: str, team_en: str) -> str | None:
                         if tid and dname:
                             teams.append({"id": tid, "name": dname, "short": sname})
         _ESPN_TEAMS_CACHE[espn_slug] = teams
+
+    # Pass 1：全聯賽精確 canonical_team_id 比對（最高優先，絕不誤配別隊）
     for t in teams:
-        if _teams_match(team_en, t["name"]) or (t["short"] and _teams_match(team_en, t["short"])):
+        if canonical_team_id(t["name"]) == target_cid or (t["short"] and canonical_team_id(t["short"]) == target_cid):
             return t["id"]
+
+    # Pass 2：嚴格唯一獨特詞比對（只有剛好命中 1 隊先接受；>=2 隊即視為撞名，安全返回 None）
+    matched_ids = [
+        t["id"]
+        for t in teams
+        if _teams_match(team_en, t["name"]) or (t["short"] and _teams_match(team_en, t["short"]))
+    ]
+    if len(matched_ids) == 1:
+        return matched_ids[0]
     return None
 
 

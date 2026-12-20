@@ -1,0 +1,232 @@
+{
+  "schema_version": "4.0.0",
+  "updated_utc": "2026-12-20T03:58:13.359720+00:00",
+  "leagues": {
+    "BUNDESLIGA": {
+      "generation": 1,
+      "params": {
+        "half_life_days": 180.0,
+        "xg_weight": 0.7,
+        "home_adv_scale": 1.04,
+        "rho": -0.12,
+        "temperature": 0.9,
+        "goal_bias_scale": 1.04
+      },
+      "metrics": {
+        "n": 107,
+        "rps": 0.20339,
+        "ou25_brier": 0.20431,
+        "goals_mae": 1.5336,
+        "goals_bias": -0.0267
+      },
+      "last_checked_utc": "2026-12-20T03:58:13.359720+00:00",
+      "last_verdict": "晉升成功：OOS RPS 0.2039 → 0.2034 (-0.0006), O/U Brier -0.0042"
+    },
+    "CHAMPIONSHIP": {
+      "generation": 1,
+      "params": {
+        "half_life_days": 110.0,
+        "xg_weight": 0.7,
+        "home_adv_scale": 1.04,
+        "rho": -0.12,
+        "temperature": 1.0,
+        "goal_bias_scale": 1.0
+      },
+      "metrics": {
+        "n": 243,
+        "rps": 0.22023,
+        "ou25_brier": 0.25102,
+        "goals_mae": 1.3259,
+        "goals_bias": -0.1352
+      },
+      "last_checked_utc": "2026-12-20T03:58:13.359720+00:00",
+      "last_verdict": "晉升成功：OOS RPS 0.2212 → 0.2202 (-0.0009), O/U Brier -0.0019"
+    },
+    "EPL": {
+      "generation": 1,
+      "params": {
+        "half_life_days": 180.0,
+        "xg_weight": 0.7,
+        "home_adv_scale": 1.0,
+        "rho": -0.12,
+        "temperature": 0.9,
+        "goal_bias_scale": 0.96
+      },
+      "metrics": {
+        "n": 141,
+        "rps": 0.20717,
+        "ou25_brier": 0.24542,
+        "goals_mae": 1.3227,
+        "goals_bias": -0.0665
+      },
+      "last_checked_utc": "2026-12-20T03:58:13.359720+00:00",
+      "last_verdict": "晉升成功：OOS RPS 0.2077 → 0.2072 (-0.0005), O/U Brier -0.0035"
+    },
+    "EREDIVISIE": {
+      "generation": 1,
+      "params": {
+        "half_life_days": 180.0,
+        "xg_weight": 0.7,
+        "home_adv_scale": 0.96,
+        "rho": -0.12,
+        "temperature": 1.0,
+        "goal_bias_scale": 1.0
+      },
+      "metrics": {
+        "n": 131,
+        "rps": 0.20788,
+        "ou25_brier": 0.20466,
+        "goals_mae": 1.5349,
+        "goals_bias": 0.3082
+      },
+      "last_checked_utc": "2026-12-20T03:58:13.359720+00:00",
+      "last_verdict": "晉升成功：OOS RPS 0.2099 → 0.2079 (-0.0020), O/U Brier +0.0004"
+    },
+    "LALIGA": {
+      "generation": 1,
+      "params": {
+        "half_life_days": 180.0,
+        "xg_weight": 0.7,
+        "home_adv_scale": 0.96,
+        "rho": -0.12,
+        "temperature": 0.8,
+        "goal_bias_scale": 1.04
+      },
+      "metrics": {
+        "n": 155,
+        "rps": 0.19234,
+        "ou25_brier": 0.22044,
+        "goals_mae": 1.4824,
+        "goals_bias": 0.0332
+      },
+      "last_checked_utc": "2026-12-20T03:58:13.359720+00:00",
+      "last_verdict": "晉升成功：OOS RPS 0.1954 → 0.1923 (-0.0031), O/U Brier -0.0016"
+    },
+    "LIGA_PORTUGAL": {
+      "generation": 1,
+      "params": {
+        "half_life_days": 180.0,
+        "xg_weight": 0.7,
+        "home_adv_scale": 0.96,
+        "rho": -0.08,
+        "temperature": 0.8,
+        "goal_bias_scale": 1.04
+      },
+      "metrics": {
+        "n": 113,
+        "rps": 0.19044,
+        "ou25_brier": 0.24936,
+        "goals_mae": 1.2616,
+        "goals_bias": -0.0808
+      },
+      "last_checked_utc": "2026-12-20T03:58:13.359720+00:00",
+      "last_verdict": "晉升成功：OOS RPS 0.1929 → 0.1904 (-0.0024), O/U Brier -0.0007"
+    },
+    "LIGUE1": {
+      "generation": 0,
+      "params": {
+        "half_life_days": 260.0,
+        "xg_weight": 0.65,
+        "home_adv_scale": 1.0,
+        "rho": -0.08,
+        "temperature": 1.0,
+        "goal_bias_scale": 1.0
+      },
+      "metrics": {
+        "n": 119,
+        "rps": 0.21413,
+        "ou25_brier": 0.24291,
+        "goals_mae": 1.3805,
+        "goals_bias": -0.1807
+      },
+      "last_checked_utc": "2026-12-20T03:58:13.359720+00:00",
+      "last_verdict": "維持原參數（最佳候選 RPS 差 -0.0000 未達 0.0005 晉升門檻）"
+    },
+    "SERIEA": {
+      "generation": 1,
+      "params": {
+        "half_life_days": 180.0,
+        "xg_weight": 0.7,
+        "home_adv_scale": 1.04,
+        "rho": -0.04,
+        "temperature": 0.8,
+        "goal_bias_scale": 1.04
+      },
+      "metrics": {
+        "n": 142,
+        "rps": 0.18716,
+        "ou25_brier": 0.23778,
+        "goals_mae": 1.3302,
+        "goals_bias": -0.0075
+      },
+      "last_checked_utc": "2026-12-20T03:58:13.359720+00:00",
+      "last_verdict": "晉升成功：OOS RPS 0.1933 → 0.1872 (-0.0062), O/U Brier -0.0010"
+    }
+  },
+  "evolution_history": [
+    {
+      "run_utc": "2026-12-20T03:58:13.359720+00:00",
+      "eval_season": "2627",
+      "leagues_checked": 8,
+      "promoted_leagues": [
+        "BUNDESLIGA",
+        "CHAMPIONSHIP",
+        "EPL",
+        "EREDIVISIE",
+        "LALIGA",
+        "LIGA_PORTUGAL",
+        "SERIEA"
+      ],
+      "summary": {
+        "BUNDESLIGA": {
+          "gen": 1,
+          "rps": 0.20339,
+          "ou25_brier": 0.20431,
+          "promoted": true
+        },
+        "CHAMPIONSHIP": {
+          "gen": 1,
+          "rps": 0.22023,
+          "ou25_brier": 0.25102,
+          "promoted": true
+        },
+        "EPL": {
+          "gen": 1,
+          "rps": 0.20717,
+          "ou25_brier": 0.24542,
+          "promoted": true
+        },
+        "EREDIVISIE": {
+          "gen": 1,
+          "rps": 0.20788,
+          "ou25_brier": 0.20466,
+          "promoted": true
+        },
+        "LALIGA": {
+          "gen": 1,
+          "rps": 0.19234,
+          "ou25_brier": 0.22044,
+          "promoted": true
+        },
+        "LIGA_PORTUGAL": {
+          "gen": 1,
+          "rps": 0.19044,
+          "ou25_brier": 0.24936,
+          "promoted": true
+        },
+        "LIGUE1": {
+          "gen": 0,
+          "rps": 0.21413,
+          "ou25_brier": 0.24291,
+          "promoted": false
+        },
+        "SERIEA": {
+          "gen": 1,
+          "rps": 0.18716,
+          "ou25_brier": 0.23778,
+          "promoted": true
+        }
+      }
+    }
+  ]
+}

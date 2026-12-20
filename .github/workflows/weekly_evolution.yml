@@ -1,0 +1,47 @@
+name: Argon v4.0 Weekly 8-League Walk-Forward Self-Evolution
+
+on:
+  schedule:
+    # 每逢星期二 09:05 HKT（週一 UTC 01:05）完晒成輪 8 大聯賽後自動重訓各聯賽獨立參數
+    - cron: "5 1 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: argon-autopilot-247
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 8-League Independent Walk-Forward Evolution
+        run: |
+          python3 -m football_v2.learning_engine
+          python3 -c "from football_v2.learning_chart import generate_learning_artifacts; generate_learning_artifacts()"
+
+      - name: Commit evolved league_params.json & updated learning report
+        run: |
+          git config user.name "Argon Football Evolution"
+          git config user.email "actions@users.noreply.github.com"
+          for f in config/league_params.json docs/learning_report.md docs/learning_chart.svg; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(evolution): weekly v4.0 8-league walk-forward parameter update"
+            git pull --rebase origin main || true
+            git push
+          fi

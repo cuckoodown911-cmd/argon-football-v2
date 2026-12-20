@@ -1,0 +1,249 @@
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import football_v2.autopilot as ap
+from football_v2.learning_chart import generate_learning_artifacts
+from football_v2.learning_engine import (
+    TEMPERATURE_HARD_FLOOR,
+    get_effective_league_params,
+    save_all_league_params,
+)
+from football_v2.learning_ledger import (
+    ALL_GATE_CODES,
+    append_runtime_gate_block,
+    compute_learning_diagnostics,
+    load_learning_ledger,
+    power_devig_1x2,
+    record_learning_snapshot,
+    save_learning_ledger,
+    settle_learning_ledger,
+)
+from football_v2.lineup_guard import EXPLICIT_ESPN_TEAM_IDS, _teams_match, resolve_espn_team_id
+from football_v2.team_names import canonical_team_id
+
+
+class TestArgonV4Learning(unittest.TestCase):
+    def test_p0_no_fuzzy_team_name_collision(self) -> None:
+        # 杜絕 West Ham 誤配 West Bromwich Albion、Man City 誤配 Man Utd、Sheffield Utd 誤配 Sheffield Wed
+        self.assertFalse(_teams_match("West Ham", "West Bromwich Albion"))
+        self.assertFalse(_teams_match("West Ham United", "West Bromwich"))
+        self.assertFalse(_teams_match("Man City", "Manchester United"))
+        self.assertFalse(_teams_match("Sheffield United", "Sheffield Wednesday"))
+        self.assertFalse(_teams_match("AC Milan", "Inter Milan"))
+        self.assertFalse(_teams_match("Real Madrid", "Atletico Madrid"))
+        self.assertFalse(_teams_match("Real Madrid", "Real Sociedad"))
+        self.assertTrue(_teams_match("West Ham", "West Ham United"))
+        self.assertTrue(_teams_match("West Bromwich", "West Bromwich Albion"))
+        self.assertEqual(canonical_team_id("Monchengladbach"), "mgladbach")
+        self.assertEqual(canonical_team_id("West Bromwich"), "west_brom")
+        self.assertEqual(resolve_espn_team_id("eng.2", "West Ham"), EXPLICIT_ESPN_TEAM_IDS[("eng.2", "west_ham")])
+        self.assertEqual(resolve_espn_team_id("eng.2", "West Bromwich"), EXPLICIT_ESPN_TEAM_IDS[("eng.2", "west_brom")])
+
+    def test_p1_power_devig_and_temperature_floor(self) -> None:
+        probs = power_devig_1x2(1.80, 3.60, 4.20)
+        self.assertIsNotNone(probs)
+        self.assertAlmostEqual(sum(probs), 1.0, places=3)
+        # Power devig 應比簡單比例去水更偏向熱門（壓縮冷門抽水）
+        raw_inv = [1 / 1.80, 1 / 3.60, 1 / 4.20]
+        prop_h = raw_inv[0] / sum(raw_inv)
+        self.assertGreater(probs[0], prop_h)
+
+        # Temperature 硬底線 >= 0.80 必須嚴格生效
+        with tempfile.TemporaryDirectory() as td:
+            p_path = Path(td) / "league_params.json"
+            save_all_league_params(
+                {
+                    "schema_version": "4.0.0",
+                    "leagues": {
+                        "EPL": {
+                            "generation": 2,
+                            "params": {
+                                "half_life_days": 110.0,
+                                "xg_weight": 0.75,
+                                "home_adv_scale": 1.00,
+                                "rho": -0.08,
+                                "temperature": 0.60,  # 故意設低過 0.80
+                                "goal_bias_scale": 0.96,
+                            },
+                        }
+                    },
+                },
+                p_path,
+            )
+            eff = get_effective_league_params("EPL", {"ratings": {}, "simulator": {}}, p_path)
+            self.assertEqual(eff["simulator"]["temperature_1x2"], TEMPERATURE_HARD_FLOOR)
+            self.assertEqual(eff["ratings"]["xg_weight"], 0.75)
+            self.assertEqual(eff["simulator"]["goal_bias_scale"], 0.96)
+
+    def test_p2_all_12_gate_codes_sole_vs_co_blocker_and_hard_precedence(self) -> None:
+        self.assertEqual(len(ALL_GATE_CODES), 12)
+        for code in ("BAN_UNDERDOG_HDC", "BAN_AWAY_DEEP_HDC", "LINE_DRIFT_AGAINST", "UNDER_LINE_FLOOR", "T45M_LINEUP_CANCEL"):
+            self.assertIn(code, ALL_GATE_CODES)
+
+        # 測試 sole_blocker vs co_blocker 精確拆帳 + UNDER_LINE_FLOOR
+        split_clean = {
+            "all": {"gp": 15, "ga_avg": 1.0},
+            "home": {"gp": 8, "ga_avg": 1.0, "blowout_gf3": 0},
+            "away": {"gp": 7, "ga_avg": 1.1, "blowout_gf3": 0},
+            "l5_gp": 5, "l4_wins": 2, "l5_tot_avg": 2.4, "l5_u25_cnt": 3, "l5_ga_avg": 1.0,
+        }
+        split_leaky = {
+            "all": {"gp": 15, "ga_avg": 2.0},
+            "home": {"gp": 8, "ga_avg": 2.0, "blowout_gf3": 0},
+            "away": {"gp": 7, "ga_avg": 2.1, "blowout_gf3": 0},
+            "l5_gp": 5, "l4_wins": 1, "l5_tot_avg": 3.0, "l5_u25_cnt": 1, "l5_ga_avg": 2.2,
+        }
+        pred = SimpleNamespace(
+            prob_home_win=0.45,
+            prob_draw=0.27,
+            prob_away_win=0.28,
+            expected_total_goals=2.55,
+            lambda_home=1.35,
+            lambda_away=1.20,
+            ah_home_fair_table={
+                "-0.75": {"p_win": 0.30, "p_half_win": 0.10, "p_half_loss": 0.10, "p_loss": 0.50, "effective_home_prob": 0.38, "effective_away_prob": 0.62},
+            },
+            ou_fair_table={
+                "2.5": {"p_over": 0.38, "p_half_over": 0.0, "p_half_under": 0.0, "p_under": 0.62, "effective_over_prob": 0.38, "effective_under_prob": 0.62},
+            },
+        )
+        m = {
+            "fid": "FB9100",
+            "kickOffTime": "2026-12-20T15:00:00Z",
+            "league": "EPL",
+            "league_zh": "英超",
+            "home_ch": "賓福特",
+            "away_ch": "紐卡素",
+            "pools": {
+                "HAD": [{"combs": {"H": 1.76, "D": 3.60, "A": 3.90}}],
+                "HDC": [{"cond": "-0.5/-1.0", "combs": {"H": 2.00, "A": 1.85}}],
+                "HIL": [{"cond": "2.5", "combs": {"H": 1.95, "L": 1.80}}],
+            },
+        }
+        # 客隊乾淨防線受讓 +0.75 -> 應為 BAN_UNDERDOG_HDC sole_blocker；Under 2.5 (λ=2.55 > 2.40) -> UNDER_LINE_FLOOR sole_blocker
+        opt1, _, blocked1 = ap.evaluate_candidates_with_gate_audit(m, pred, split_clean, split_clean, None, None, 7, 7)
+        self.assertIsNone(opt1)
+        by_key1 = {f"{b['market']}:{b['side']}": b for b in blocked1}
+        self.assertEqual(by_key1["HDC:A"]["gate_codes"], ["BAN_UNDERDOG_HDC"])
+        self.assertEqual(by_key1["HDC:A"]["blocker_type"], "sole_blocker")
+        self.assertEqual(by_key1["HIL:Under"]["gate_codes"], ["UNDER_LINE_FLOOR"])
+        self.assertEqual(by_key1["HIL:Under"]["blocker_type"], "sole_blocker")
+
+        # 客隊漏水防線受讓 +0.75 -> 必須變為 co_blocker（BAN_UNDERDOG_HDC + LEAKY_DEFENSE_GA）
+        _, _, blocked2 = ap.evaluate_candidates_with_gate_audit(m, pred, split_clean, split_leaky, None, None, 7, 7)
+        by_key2 = {f"{b['market']}:{b['side']}": b for b in blocked2}
+        self.assertEqual(by_key2["HDC:A"]["blocker_type"], "co_blocker")
+        self.assertIn("BAN_UNDERDOG_HDC", by_key2["HDC:A"]["gate_codes"])
+        self.assertIn("LEAKY_DEFENSE_GA", by_key2["HDC:A"]["gate_codes"])
+
+        # Hard Precedence：漏水防線隊就算 xG 運氣背離 -4.62，絕不可出 REBOUND 觀察！
+        m_rad = {
+            "fid": "FB9101",
+            "kickOffTime": "2026-12-20T15:00:00Z",
+            "league_zh": "英冠",
+            "home_ch": "西布朗",
+            "away_ch": "拉素",
+            "pools": {"HAD": [{"combs": {"H": 1.92, "D": 3.20, "A": 1.91}}]},
+        }
+        wp_h = {"l6_xg_n": 6, "l6_xgd": 8.62, "l6_gd": 4, "l6_luck_delta": -4.62}
+        wp_a = {"l6_xg_n": 6, "l6_xgd": -0.23, "l6_gd": 6, "l6_luck_delta": 6.23}
+        # 乾淨防線西布朗 @1.92 應觸發 REBOUND；拉素 @1.91 應觸發 OVERPERFORM_FAV
+        r_clean = ap.evaluate_xg_divergence_radar(m_rad, wp_h, wp_a, h_split=split_clean, a_split=split_clean)
+        self.assertEqual({x["kind"] for x in r_clean}, {"REBOUND", "OVERPERFORM_FAV"})
+        # 若西布朗防線漏水，REBOUND 必須被 Hard Precedence 屏蔽
+        r_leaky = ap.evaluate_xg_divergence_radar(m_rad, wp_h, wp_a, h_split=split_leaky, a_split=split_clean)
+        self.assertEqual([x["kind"] for x in r_leaky], ["OVERPERFORM_FAV"])
+
+    def test_p3_cancel_no_flip_and_full_learning_loop(self) -> None:
+        now_pre = datetime(2026, 12, 20, 14, 20, tzinfo=timezone.utc)
+        now_ft = datetime(2026, 12, 20, 17, 30, tzinfo=timezone.utc)
+        m = {
+            "fid": "FB9200",
+            "kickOffTime": "2026-12-20T15:00:00Z",
+            "league": "EPL",
+            "league_zh": "英超",
+            "espn_slug": "eng.1",
+            "home_en": "Liverpool",
+            "away_en": "Tottenham",
+            "home_ch": "利物浦",
+            "away_ch": "熱刺",
+            "pools": {
+                "HAD": [{"combs": {"H": 1.75, "D": 3.70, "A": 3.90}}],
+                "HIL": [{"cond": "3.0/3.5", "combs": {"H": 1.80, "L": 1.97}}],
+            },
+        }
+        pred = SimpleNamespace(
+            prob_home_win=0.58,
+            prob_draw=0.22,
+            prob_away_win=0.20,
+            lambda_home=1.80,
+            lambda_away=1.10,
+            expected_total_goals=2.90,
+            ou_fair_table={"2.5": {"effective_over_prob": 0.56}},
+        )
+        rows_by_fid: dict = {}
+        record_learning_snapshot(
+            rows_by_fid,
+            m,
+            pred,
+            passed_pick=None,
+            blocked_candidates=[
+                {
+                    "market": "HDC", "side": "A", "cond": "-0.5/-1.0", "line": -0.75,
+                    "label": "熱刺 讓球 (+0.75)", "odds": 1.85, "eff_p": 0.60, "ev_pct": 11.0,
+                    "gate_codes": ["BAN_UNDERDOG_HDC"], "blocker_type": "sole_blocker",
+                }
+            ],
+            now_utc=now_pre,
+            league_params_tag="EPL:Gen1",
+        )
+        # 驗證 P3：T-45m 走水取消必須明示「0 注空倉觀望，嚴禁反手買對家」並寫入 LINE_DRIFT_AGAINST
+        item = {
+            "fid": "FB9200", "kickOffTime": "2026-12-20T15:00:00Z", "ko_hkt": "12-20 23:00",
+            "league": "EPL", "league_zh": "英超", "espn_slug": "eng.1",
+            "home_en": "Liverpool", "away_en": "Tottenham", "home_ch": "利物浦", "away_ch": "熱刺",
+            "initial_odds": 1.74, "odds_history": [],
+            "pick": {"market": "HIL", "side": "Under", "cond": "3.0/3.5", "line": 3.25, "odds": 1.74, "eff_p": 0.65, "ev_pct": 14.0, "backed_side": "BOTH", "label": "入球細 3.0/3.5 球", "rationale": "測試"},
+        }
+        guard_ok = {
+            "lineups_ready": True,
+            "home": {"regular_gk_missing": False, "regular_gk": "Alisson", "today_gk": "Alisson", "missing_count": 0, "missing_regulars": [], "missing_firepower_pct": 0.0, "missing_top3_attackers": [], "missing_top2_defenders": []},
+            "away": {"regular_gk_missing": False, "regular_gk": "Vicario", "today_gk": "Vicario", "missing_count": 0, "missing_regulars": [], "missing_firepower_pct": 0.0, "missing_top3_attackers": [], "missing_top2_defenders": []},
+        }
+        with patch.object(ap, "inspect_prematch_lineups", return_value=guard_ok):
+            dec = ap._run_t45m_guard_for_item(item, {"FB9200": m}, 40.0, now_pre, dry_run=True, learning_by_fid=rows_by_fid)
+            self.assertEqual(dec["verdict"], "CANCEL")
+            self.assertIn("嚴禁反手買對家", dec["message"])
+
+        with tempfile.TemporaryDirectory() as td:
+            lp = Path(td) / "learning_ledger.jsonl"
+            svg_p = Path(td) / "learning_chart.svg"
+            md_p = Path(td) / "learning_report.md"
+            save_learning_ledger(list(rows_by_fid.values()), lp)
+            settled = settle_learning_ledger(
+                now_utc=now_ft,
+                ledger_path=lp,
+                fetch_box_fn=lambda *_a: {"home_goals": 2, "away_goals": 1},
+            )
+            self.assertEqual(len(settled), 1)
+            diag = compute_learning_diagnostics(load_learning_ledger(lp))
+            self.assertEqual(diag["settled_n"], 1)
+            self.assertIsNotNone(diag["avg_model_rps"])
+            self.assertIsNotNone(diag["avg_market_rps"])
+            self.assertEqual(diag["gate_scorecard"]["LINE_DRIFT_AGAINST"]["sole"]["n"], 1)
+            self.assertEqual(diag["gate_scorecard"]["BAN_UNDERDOG_HDC"]["sole"]["n"], 1)
+
+            art = generate_learning_artifacts(ledger_path=lp, svg_path=svg_p, md_path=md_p)
+            self.assertTrue(svg_p.read_text(encoding="utf-8").startswith("<svg "))
+            md_txt = md_p.read_text(encoding="utf-8")
+            self.assertIn("給 Gemini 嘅《本週雙向錯題本與走寶清單》", md_txt)
+            self.assertIn("BAN_UNDERDOG_HDC", md_txt)
+            self.assertIn("嚴禁反手買對家", md_txt)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -235,10 +235,12 @@ def predict_match_pure_football(
     hp: TeamRatingProfile = rating_model.get_team(home_team)
     ap: TeamRatingProfile = rating_model.get_team(away_team)
 
-    home_adv = 1.0 if neutral_venue else rating_model.home_advantage
-    # 基礎對手修正預期入球（主客場分拆評分）
-    base_lam_h = rating_model.base_away_rate * home_adv * hp.home_attack * ap.away_defense
-    base_lam_a = rating_model.base_away_rate * ap.away_attack * hp.home_defense
+    home_adv_scale = 1.0 if neutral_venue else float(sim_cfg.get("home_adv_scale", 1.0))
+    goal_bias_scale = float(sim_cfg.get("goal_bias_scale", 1.0))
+    home_adv = 1.0 if neutral_venue else rating_model.home_advantage * home_adv_scale
+    # 基礎對手修正預期入球（主客場分拆評分＋聯賽獨立自學偏差修正）
+    base_lam_h = rating_model.base_away_rate * home_adv * hp.home_attack * ap.away_defense * goal_bias_scale
+    base_lam_a = rating_model.base_away_rate * ap.away_attack * hp.home_defense * goal_bias_scale
 
     # 乘上第二層純足球臨場情報乘數
     h_mult = intel.home_lambda_mult if intel is not None else 1.0
