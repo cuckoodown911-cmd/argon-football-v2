@@ -5,13 +5,11 @@
 > 💡 **一鍵即測用法（免識 GitHub）**：撳上面綠色 **「TEST v4.0｜RUN SCAN + PUSH TELEGRAM & MUSE」** 掣 → 跳去預填好嘅頁面直接撳綠色 **Create** 掣（唔使改任何字）→ 約 15 秒內雲端會重跑 v4.0、推送測試快報去 **Telegram 同 Muse**、刷新看板並自動關閉測試單。
 > 🛑 **鐵律**：`[CANCEL]` 永遠只代表 **0 注空倉觀望，嚴禁反手買對家**！
 
-- 最後巡邏：`2026-12-21 06:18 HKT`（鎖定 **8 大真實 HxG 主戰場**獨立自學參數｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV + 雙向學習`）
+- 最後巡邏：`2026-12-21 07:00 HKT`（鎖定 **8 大真實 HxG 主戰場**獨立自學參數｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV + 雙向學習`）
 - 🧠 雙向閉環自學與錯題本：[learning_report.md](./learning_report.md) ｜ 📊 實戰戰績與 CLV：[results.md](./results.md) ｜ 📦 42h 盲測原始包：[daily_raw_packet.md](./daily_raw_packet.md)
 - 未來 24 小時 8 大主戰場賽程：**4 場**（無真實 xG 聯賽與英甲／英乙已降級純觀察，載於 `daily_raw_packet.md`）
 
 ## 🎯 主區：高勝率穩健盤追蹤（1.65–2.25｜已進入 T-6h / T-2h / T-45m / FT）
-- **[SETTLED]** `12-21 03:45` 【意甲】阿特蘭大 v 拿玻里 — **入球細 3.5 球**（`T-2h 1.73 → T-45m 1.73`｜EV +5.0%） ｜ 主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）
-  - 🎬 分鐘模擬(v2.9)：頭3波膽 1:1(11%) / 1:2(9%) / 2:1(8%)｜半場和 40%（0-0 25%）｜紅牌風險 10%
 - **[CANCEL]** `12-21 04:30` 【葡超】辛達卡拉 v 甘馬雷斯 — **入球細 2.5 球**（`T-6h 1.68 → T-2h 1.68 → T-45m 1.68`｜EV +10.4%） ｜ 主隊大輪換缺 5 常規主力（Daniel Borges, Vinícius Lopes, Pedro Pacheco, Lucas Soares）；雙方均缺頭2主力後衛（主:Pedro Pacheco／客:João Mendes）
   - 🎬 分鐘模擬(v2.9)：頭3波膽 1:1(15%) / 0:0(13%) / 1:0(13%)｜半場和 50%（0-0 40%）｜紅牌風險 17%
 
