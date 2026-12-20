@@ -76,7 +76,7 @@
         },
         "top3_scores": "1:1(13%) / 1:0(9%) / 2:1(9%)"
       },
-      "status": "GO",
+      "status": "SETTLED",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-20T09:12:05.482751+00:00",
@@ -127,7 +127,29 @@
           "away": []
         }
       },
-      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Justin Bijlow）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Maduka Okoye）"
+      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Justin Bijlow）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Maduka Okoye）",
+      "settlement": {
+        "score": "0-2",
+        "result": "⚠️ 輸半",
+        "pnl_u": -0.5,
+        "closing_odds": 2.02,
+        "clv_pct": 0.0,
+        "process_audit": "❌ 攻勢比預期悶（控球 56.8%–43.2%｜射門 9(2中) vs 13(8中)）",
+        "boxscore": {
+          "event_id": "401875045",
+          "home_goals": 0,
+          "away_goals": 2,
+          "home_poss": "56.8",
+          "away_poss": "43.2",
+          "home_shots": "9",
+          "home_sot": "2",
+          "away_shots": "13",
+          "away_sot": "8",
+          "home_corners": "3",
+          "away_corners": "4"
+        },
+        "settled_utc": "2026-12-20T19:05:43.465949+00:00"
+      }
     },
     "FB0750": {
       "fid": "FB0750",
@@ -198,7 +220,8 @@
       "status": "PENDING",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-20T12:53:06.617206+00:00"
+      "created_utc": "2026-12-20T12:53:06.617206+00:00",
+      "closing_odds": 1.68
     },
     "FB0807": {
       "fid": "FB0807",
@@ -239,6 +262,12 @@
           "odds": 1.73,
           "ev": 5.0,
           "hkt": "00:23"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.73,
+          "ev": 5.0,
+          "hkt": "03:05"
         }
       ],
       "h_fatigue": "歐協聯 12-17",
@@ -260,23 +289,67 @@
         },
         "top3_scores": "1:1(11%) / 1:2(9%) / 2:1(8%)"
       },
-      "status": "PENDING",
+      "status": "GO",
       "t6h_done": false,
       "t2h_done": true,
       "created_utc": "2026-12-20T16:23:17.479434+00:00",
-      "closing_odds": 1.73
+      "closing_odds": 1.73,
+      "final_odds": 1.73,
+      "final_ev": 5.0,
+      "checked_utc": "2026-12-20T19:05:46.055408+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401874777",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Marco Sportiello",
+          "regular_gk": "Marco Sportiello",
+          "regular_gk_missing": false,
+          "missing_regulars": [],
+          "missing_count": 0,
+          "missing_firepower_pct": 0.0,
+          "missing_top3_attackers": [],
+          "top2_defenders": [
+            "Giorgio Scalvini",
+            "Davide Zappacosta"
+          ],
+          "missing_top2_defenders": [],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Vanja Milinkovic-Savic",
+          "regular_gk": "Vanja Milinkovic-Savic",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Amir Rrahmani",
+            "Sam Beukema",
+            "Frank Anguissa"
+          ],
+          "missing_count": 3,
+          "missing_firepower_pct": 24.2,
+          "missing_top3_attackers": [
+            "Kevin De Bruyne(18%)"
+          ],
+          "top2_defenders": [
+            "Amir Rrahmani",
+            "Giovanni Di Lorenzo"
+          ],
+          "missing_top2_defenders": [
+            "Amir Rrahmani"
+          ],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）"
     }
   },
   "recent_traps": [
-    {
-      "fid": "FB0749",
-      "kickOffTime": "2026-12-21T03:00:00.000+08:00",
-      "ko_hkt": "12-21 03:00",
-      "league_zh": "荷甲",
-      "match_zh": "燕豪芬 v 施禾利",
-      "fav_zh": "燕豪芬 @ 1.05",
-      "reason": "抽水過重(EV -18.0%)"
-    },
     {
       "fid": "FB0805",
       "kickOffTime": "2026-12-21T04:00:00.000+08:00",
@@ -287,40 +360,18 @@
       "reason": "抽水過重(EV -20.5%)"
     }
   ],
-  "last_run_utc": "2026-12-20T18:16:06.419564+00:00",
+  "last_run_utc": "2026-12-20T19:06:00.969361+00:00",
   "last_heartbeat_date": "2026-12-20",
-  "radar_sig": "FB0749,FB0750,FB0751,FB0805,FB0807",
+  "radar_sig": "FB0750,FB0805,FB0807,FB0842",
   "upcoming_radar": [
-    {
-      "fid": "FB0751",
-      "kickOffTime": "2026-12-21T02:30:00.000+08:00",
-      "ko_hkt": "12-21 02:30",
-      "league_zh": "德甲",
-      "match_zh": "史浩克04 v 慕遜加柏",
-      "had": "2.18 / 3.5 / 2.58",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0749",
-      "kickOffTime": "2026-12-21T03:00:00.000+08:00",
-      "ko_hkt": "12-21 03:00",
-      "league_zh": "荷甲",
-      "match_zh": "燕豪芬 v 施禾利",
-      "had": "1.05 / 8.75 / 17.0",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": true
-    },
     {
       "fid": "FB0807",
       "kickOffTime": "2026-12-21T03:45:00.000+08:00",
       "ko_hkt": "12-21 03:45",
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 拿玻里",
-      "had": "2.17 / 3.6 / 2.52",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "2.19 / 3.6 / 2.5",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -331,7 +382,7 @@
       "league_zh": "西甲",
       "match_zh": "拉科魯尼亞 v 皇家馬德里",
       "had": "13.0 / 7.5 / 1.08",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -342,8 +393,19 @@
       "league_zh": "葡超",
       "match_zh": "辛達卡拉 v 甘馬雷斯",
       "had": "2.38 / 3.0 / 2.63",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "待開波前 T-45m 正選安檢",
       "has_preview": true,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0842",
+      "kickOffTime": "2026-12-22T02:45:00.000+08:00",
+      "ko_hkt": "12-22 02:45",
+      "league_zh": "葡超",
+      "match_zh": "里奧艾維 v 賓菲加",
+      "had": "19.0 / 7.75 / 1.06",
+      "stage_note": "將於 12-21 18:45 HKT 起啟動 T-6h",
+      "has_preview": false,
       "has_trap": false
     }
   ],
@@ -400,9 +462,9 @@
         "line": 3.5,
         "label": "入球細 3.5 球",
         "odds": 1.73,
-        "eff_p": 0.607,
+        "eff_p": 0.6069,
         "ev_pct": 5.0,
-        "score": 18.365,
+        "score": 18.345499999999994,
         "backed_side": "BOTH",
         "rationale": "模型總xG 3.17｜主近5場均3.8球、客近5場均1.2球｜歐戰疲勞:主(歐協聯 12-17)"
       },
@@ -419,67 +481,13 @@
           "31-45'": 0.519,
           "46-60'": 0.519,
           "61-75'": 0.589,
-          "76-90+'": 0.689
+          "76-90+'": 0.69
         },
         "top3_scores": "1:1(11%) / 1:2(9%) / 2:1(8%)"
       }
     }
   ],
   "raw_odds_open": {
-    "FB0751": {
-      "kickOffTime": "2026-12-21T02:30:00.000+08:00",
-      "first_seen_hkt": "12-19 20:49",
-      "had": {
-        "H": 2.12,
-        "A": 2.66,
-        "D": 3.5
-      },
-      "hil_u": {
-        "2.5": 2.35,
-        "3.0/3.5": 1.64,
-        "3.5": 1.51
-      }
-    },
-    "FB0847": {
-      "kickOffTime": "2026-12-21T02:30:00.000+08:00",
-      "first_seen_hkt": "12-19 20:49",
-      "had": {
-        "H": 3.2,
-        "A": 2.1,
-        "D": 2.83
-      },
-      "hil_u": {
-        "2.5": 1.51,
-        "3.5": 1.17
-      }
-    },
-    "FB0749": {
-      "kickOffTime": "2026-12-21T03:00:00.000+08:00",
-      "first_seen_hkt": "12-19 21:27",
-      "had": {
-        "H": 1.06,
-        "A": 15.0,
-        "D": 8.5
-      },
-      "hil_u": {
-        "4.5": 1.7,
-        "4.5/5.0": 1.55,
-        "5.5": 1.34
-      }
-    },
-    "FB0851": {
-      "kickOffTime": "2026-12-21T03:00:00.000+08:00",
-      "first_seen_hkt": "12-19 21:27",
-      "had": {
-        "H": 27.0,
-        "A": 1.02,
-        "D": 10.5
-      },
-      "hil_u": {
-        "4.5": 1.78,
-        "5.5": 1.34
-      }
-    },
     "FB0807": {
       "kickOffTime": "2026-12-21T03:45:00.000+08:00",
       "first_seen_hkt": "12-19 22:05",
@@ -955,7 +963,8 @@
           "backed_side": "BOTH",
           "odds": 1.73,
           "model_p": 0.6518,
-          "ev_pct": 12.8
+          "ev_pct": 12.8,
+          "closing_odds": 1.68
         },
         "T6H": {
           "action": "BUY",
@@ -968,7 +977,8 @@
           "backed_side": "BOTH",
           "odds": 1.68,
           "model_p": 0.6572,
-          "ev_pct": 10.4
+          "ev_pct": 10.4,
+          "closing_odds": 1.68
         },
         "T2H": {
           "action": "BUY",
@@ -981,7 +991,8 @@
           "backed_side": "BOTH",
           "odds": 1.68,
           "model_p": 0.6572,
-          "ev_pct": 10.4
+          "ev_pct": 10.4,
+          "closing_odds": 1.68
         }
       }
     },
@@ -996,7 +1007,7 @@
       "away_en": "Udinese",
       "home_ch": "熱拿亞",
       "away_ch": "烏甸尼斯",
-      "settled": false,
+      "settled": true,
       "final_status": "GO",
       "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Justin Bijlow）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Maduka Okoye）",
       "stages": {
@@ -1056,7 +1067,8 @@
           "ev_pct": 13.6,
           "reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Justin Bijlow）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Maduka Okoye）"
         }
-      }
+      },
+      "settlement_score": "0-2"
     },
     "FB0807": {
       "fid": "FB0807",
@@ -1070,8 +1082,8 @@
       "home_ch": "阿特蘭大",
       "away_ch": "拿玻里",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "GO",
+      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）",
       "stages": {
         "T2H": {
           "action": "BUY",
@@ -1086,6 +1098,20 @@
           "model_p": 0.607,
           "ev_pct": 5.0,
           "closing_odds": 1.73
+        },
+        "T45M": {
+          "action": "BUY",
+          "hkt": "12-21 03:05",
+          "pick_label": "入球細 3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.5,
+          "cond": "3.5",
+          "backed_side": "BOTH",
+          "odds": 1.73,
+          "model_p": 0.607,
+          "ev_pct": 5.0,
+          "reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Marco Sportiello）；客正選核實（缺火力 24%｜缺Top2後衛(Amir Rrahmani)｜龍門 Vanja Milinkovic-Savic）"
         }
       }
     }
@@ -1099,11 +1125,11 @@
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 拿玻里",
       "team_zh": "拿玻里",
-      "odds": 2.52,
+      "odds": 2.5,
       "luck_delta": -7.4,
       "xgd": 5.4,
       "gd": -2,
-      "summary": "拿玻里 @ 2.52（近6場真實HxG淨勝 +5.40 但實際僅 -2 球｜運氣背離 -7.40）"
+      "summary": "拿玻里 @ 2.50（近6場真實HxG淨勝 +5.40 但實際僅 -2 球｜運氣背離 -7.40）"
     }
   ]
 }
