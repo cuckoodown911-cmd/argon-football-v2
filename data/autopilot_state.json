@@ -203,6 +203,71 @@
       "t6h_done": true,
       "t2h_done": false,
       "created_utc": "2026-12-20T09:12:05.482751+00:00"
+    },
+    "FB0750": {
+      "fid": "FB0750",
+      "kickOffTime": "2026-12-21T04:30:00.000+08:00",
+      "ko_hkt": "12-21 04:30",
+      "league": "LIGA_PORTUGAL",
+      "league_zh": "葡超",
+      "espn_slug": "por.1",
+      "home_en": "Santa Clara",
+      "away_en": "Guimaraes",
+      "home_ch": "辛達卡拉",
+      "away_ch": "甘馬雷斯",
+      "hid": "santa_clara",
+      "aid": "guimaraes",
+      "xg_h": 1.12,
+      "xg_a": 0.96,
+      "xg_tot": 2.08,
+      "p_h": 0.3931,
+      "p_d": 0.323,
+      "p_a": 0.2839,
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "2.5",
+        "line": 2.5,
+        "label": "入球細 2.5 球",
+        "odds": 1.68,
+        "eff_p": 0.6572,
+        "ev_pct": 10.4,
+        "score": 24.868,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.08｜主近5場均2.6球、客近5場均1.6球"
+      },
+      "initial_odds": 1.68,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 1.68,
+          "ev": 10.4,
+          "hkt": "20:53"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 49.7,
+        "ht_00_pct": 40.4,
+        "late_76_90_xg": 0.45,
+        "red_risk_pct": 17.4,
+        "if_ht_00_u25_pct": 88.5,
+        "phase_xg": {
+          "0-15'": 0.257,
+          "16-30'": 0.303,
+          "31-45'": 0.343,
+          "46-60'": 0.342,
+          "61-75'": 0.387,
+          "76-90+'": 0.448
+        },
+        "top3_scores": "1:1(15%) / 0:0(13%) / 1:0(13%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-20T12:53:06.617206+00:00"
     }
   },
   "recent_traps": [
@@ -252,7 +317,7 @@
       "reason": "抽水過重(EV -19.8%)"
     }
   ],
-  "last_run_utc": "2026-12-20T12:06:36.288086+00:00",
+  "last_run_utc": "2026-12-20T12:53:18.079188+00:00",
   "last_heartbeat_date": "2026-12-20",
   "radar_sig": "FB0728,FB0729,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0749,FB0750,FB0751,FB0754,FB0771,FB0772,FB0795,FB0799,FB0802,FB0805,FB0807,FB0808,FB0809",
   "upcoming_radar": [
@@ -556,62 +621,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0761": {
-      "kickOffTime": "2026-12-20T20:30:00.000+08:00",
-      "first_seen_hkt": "12-19 15:16",
-      "had": {
-        "H": 1.93,
-        "A": 3.0,
-        "D": 3.55
-      },
-      "hil_u": {
-        "2.5": 2.33,
-        "2.5/3.0": 2.07,
-        "3.5": 1.5
-      }
-    },
-    "FB0765": {
-      "kickOffTime": "2026-12-20T20:30:00.000+08:00",
-      "first_seen_hkt": "12-19 15:16",
-      "had": {
-        "H": 1.61,
-        "A": 3.85,
-        "D": 3.95
-      },
-      "hil_u": {
-        "3.5": 1.67,
-        "3.0/3.5": 1.85,
-        "4.5": 1.26
-      }
-    },
-    "FB0760": {
-      "kickOffTime": "2026-12-20T20:30:00.000+08:00",
-      "first_seen_hkt": "12-19 15:16",
-      "had": {
-        "H": 2.16,
-        "A": 2.76,
-        "D": 3.25
-      },
-      "hil_u": {
-        "2.5": 2.0,
-        "2.5/3.0": 1.75,
-        "3.5": 1.34
-      }
-    },
-    "FB0792": {
-      "kickOffTime": "2026-12-20T20:30:00.000+08:00",
-      "first_seen_hkt": "12-19 15:16",
-      "had": {
-        "H": 3.15,
-        "A": 1.92,
-        "D": 3.4
-      },
-      "hil_u": {
-        "2.5": 2.08,
-        "2.5/3.0": 1.9,
-        "3.5": 1.42
-      }
-    },
     "FB0741": {
       "kickOffTime": "2026-12-20T21:00:00.000+08:00",
       "first_seen_hkt": "12-19 15:16",
@@ -1672,6 +1681,19 @@
           "odds": 1.73,
           "model_p": 0.6518,
           "ev_pct": 12.8
+        },
+        "T6H": {
+          "action": "BUY",
+          "hkt": "12-20 20:53",
+          "pick_label": "入球細 2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.68,
+          "model_p": 0.6572,
+          "ev_pct": 10.4
         }
       }
     },
