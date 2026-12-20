@@ -49,6 +49,12 @@
           "odds": 1.81,
           "ev": 14.4,
           "hkt": "16:27"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.81,
+          "ev": 14.4,
+          "hkt": "18:34"
         }
       ],
       "h_fatigue": null,
@@ -70,11 +76,68 @@
         },
         "top3_scores": "1:1(11%) / 2:1(10%) / 2:0(10%)"
       },
-      "status": "PENDING",
+      "status": "GO",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-20T03:58:28.910841+00:00",
-      "closing_odds": 1.81
+      "closing_odds": 1.81,
+      "final_odds": 1.81,
+      "final_ev": 14.4,
+      "checked_utc": "2026-12-20T10:34:59.406530+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401875506",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Gonzalo Crettaz",
+          "regular_gk": "Gonzalo Crettaz",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Darko Nejasmic",
+            "Tjaronn Chery"
+          ],
+          "missing_count": 2,
+          "missing_firepower_pct": 21.1,
+          "missing_top3_attackers": [
+            "Tjaronn Chery(16%)"
+          ],
+          "top2_defenders": [
+            "Deveron Fonville",
+            "Tobias Storm"
+          ],
+          "missing_top2_defenders": [
+            "Tobias Storm"
+          ],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Kilian Nikiema",
+          "regular_gk": "Kilian Nikiema",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Nigel Thomas",
+            "Daryl van Mieghem"
+          ],
+          "missing_count": 2,
+          "missing_firepower_pct": 17.2,
+          "missing_top3_attackers": [
+            "Nigel Thomas(14%)"
+          ],
+          "top2_defenders": [
+            "Pascal Mulder",
+            "Milan Hokke"
+          ],
+          "missing_top2_defenders": [],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "主正選核實（缺火力 21%｜缺Top2後衛(Tobias Storm)｜龍門 Gonzalo Crettaz）；客正選核實（缺火力 17%｜Top2後衛齊整｜龍門 Kilian Nikiema）"
     },
     "FB0747": {
       "fid": "FB0747",
@@ -198,7 +261,7 @@
       "reason": "抽水過重(EV -15.6%)"
     }
   ],
-  "last_run_utc": "2026-12-20T09:54:11.428265+00:00",
+  "last_run_utc": "2026-12-20T10:35:09.104240+00:00",
   "last_heartbeat_date": "2026-12-20",
   "radar_sig": "FB0728,FB0729,FB0740,FB0741,FB0742,FB0743,FB0744,FB0745,FB0746,FB0747,FB0748,FB0749,FB0750,FB0751,FB0754,FB0771,FB0772,FB0791,FB0795,FB0799,FB0802,FB0805,FB0807,FB0808,FB0809",
   "upcoming_radar": [
@@ -1716,8 +1779,8 @@
       "home_ch": "奈梅亨",
       "away_ch": "海牙",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "GO",
+      "final_reason": "主正選核實（缺火力 21%｜缺Top2後衛(Tobias Storm)｜龍門 Gonzalo Crettaz）；客正選核實（缺火力 17%｜Top2後衛齊整｜龍門 Kilian Nikiema）",
       "stages": {
         "EARLY": {
           "action": "BUY",
@@ -1760,6 +1823,20 @@
           "model_p": 0.6318,
           "ev_pct": 14.4,
           "closing_odds": 1.81
+        },
+        "T45M": {
+          "action": "BUY",
+          "hkt": "12-20 18:34",
+          "pick_label": "入球細 3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.5,
+          "cond": "3.5",
+          "backed_side": "BOTH",
+          "odds": 1.81,
+          "model_p": 0.6318,
+          "ev_pct": 14.4,
+          "reason": "主正選核實（缺火力 21%｜缺Top2後衛(Tobias Storm)｜龍門 Gonzalo Crettaz）；客正選核實（缺火力 17%｜Top2後衛齊整｜龍門 Kilian Nikiema）"
         }
       }
     },
