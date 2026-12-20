@@ -168,6 +168,12 @@
           "odds": 1.68,
           "ev": 10.4,
           "hkt": "20:53"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.68,
+          "ev": 10.4,
+          "hkt": "01:28"
         }
       ],
       "h_fatigue": null,
@@ -191,7 +197,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-20T12:53:06.617206+00:00"
     },
     "FB0807": {
@@ -262,15 +268,6 @@
   },
   "recent_traps": [
     {
-      "fid": "FB0754",
-      "kickOffTime": "2026-12-21T00:30:00.000+08:00",
-      "ko_hkt": "12-21 00:30",
-      "league_zh": "德甲",
-      "match_zh": "柏林聯 v 賀芬咸",
-      "fav_zh": "賀芬咸 @ 1.51",
-      "reason": "抽水過重(EV -21.3%)"
-    },
-    {
       "fid": "FB0749",
       "kickOffTime": "2026-12-21T03:00:00.000+08:00",
       "ko_hkt": "12-21 03:00",
@@ -289,73 +286,18 @@
       "reason": "抽水過重(EV -19.8%)"
     }
   ],
-  "last_run_utc": "2026-12-20T16:23:36.918928+00:00",
+  "last_run_utc": "2026-12-20T17:28:48.980010+00:00",
   "last_heartbeat_date": "2026-12-20",
-  "radar_sig": "FB0729,FB0747,FB0748,FB0749,FB0750,FB0751,FB0754,FB0802,FB0805,FB0807,FB0808",
+  "radar_sig": "FB0749,FB0750,FB0751,FB0802,FB0805,FB0807",
   "upcoming_radar": [
-    {
-      "fid": "FB0729",
-      "kickOffTime": "2026-12-21T00:30:00.000+08:00",
-      "ko_hkt": "12-21 00:30",
-      "league_zh": "英超",
-      "match_zh": "阿仙奴 v 曼聯",
-      "had": "1.31 / 5.6 / 5.3",
-      "stage_note": "待開波前 T-45m 正選安檢",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0754",
-      "kickOffTime": "2026-12-21T00:30:00.000+08:00",
-      "ko_hkt": "12-21 00:30",
-      "league_zh": "德甲",
-      "match_zh": "柏林聯 v 賀芬咸",
-      "had": "4.25 / 4.25 / 1.51",
-      "stage_note": "待開波前 T-45m 正選安檢",
-      "has_preview": false,
-      "has_trap": true
-    },
-    {
-      "fid": "FB0747",
-      "kickOffTime": "2026-12-21T01:00:00.000+08:00",
-      "ko_hkt": "12-21 01:00",
-      "league_zh": "意甲",
-      "match_zh": "熱拿亞 v 烏甸尼斯",
-      "had": "1.96 / 2.96 / 3.5",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": true,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0748",
-      "kickOffTime": "2026-12-21T01:30:00.000+08:00",
-      "ko_hkt": "12-21 01:30",
-      "league_zh": "西甲",
-      "match_zh": "艾拉維斯 v 艾爾切",
-      "had": "1.61 / 3.6 / 4.25",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0808",
-      "kickOffTime": "2026-12-21T01:30:00.000+08:00",
-      "ko_hkt": "12-21 01:30",
-      "league_zh": "西甲",
-      "match_zh": "基達菲 v 利雲特",
-      "had": "2.16 / 2.9 / 3.05",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0802",
       "kickOffTime": "2026-12-21T02:00:00.000+08:00",
       "ko_hkt": "12-21 02:00",
       "league_zh": "葡超",
       "match_zh": "艾馬多拉 v 馬里迪莫",
-      "had": "1.97 / 3.15 / 3.25",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "2.03 / 3.15 / 3.1",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -366,7 +308,7 @@
       "league_zh": "德甲",
       "match_zh": "史浩克04 v 慕遜加柏",
       "had": "2.18 / 3.5 / 2.58",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -376,7 +318,7 @@
       "ko_hkt": "12-21 03:00",
       "league_zh": "荷甲",
       "match_zh": "燕豪芬 v 施禾利",
-      "had": "1.05 / 9.0 / 16.0",
+      "had": "1.05 / 8.75 / 17.0",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -387,7 +329,7 @@
       "ko_hkt": "12-21 03:45",
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 拿玻里",
-      "had": "2.21 / 3.6 / 2.47",
+      "had": "2.17 / 3.6 / 2.52",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
       "has_trap": false
@@ -399,7 +341,7 @@
       "league_zh": "西甲",
       "match_zh": "拉科魯尼亞 v 皇家馬德里",
       "had": "14.0 / 7.25 / 1.09",
-      "stage_note": "待 00:30 HKT 起進入 T-2h",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -410,50 +352,12 @@
       "league_zh": "葡超",
       "match_zh": "辛達卡拉 v 甘馬雷斯",
       "had": "2.33 / 3.0 / 2.7",
-      "stage_note": "正在 T6H 覆核窗口",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
       "has_trap": false
     }
   ],
   "upcoming_preview": [
-    {
-      "fid": "FB0747",
-      "kickOffTime": "2026-12-21T01:00:00.000+08:00",
-      "ko_hkt": "12-21 01:00",
-      "t6_hkt": "12-20 17:00",
-      "league_zh": "意甲",
-      "match_zh": "熱拿亞 v 烏甸尼斯",
-      "pick": {
-        "market": "HIL",
-        "side": "Over",
-        "cond": "2.0/2.5",
-        "line": 2.25,
-        "label": "入球大 2.0/2.5 球",
-        "odds": 2.02,
-        "eff_p": 0.581,
-        "ev_pct": 17.2,
-        "score": 32.01859999999999,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 2.75｜主近5場均3.2球、客近5場均3.0球"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 42.5,
-        "ht_00_pct": 29.9,
-        "late_76_90_xg": 0.59,
-        "red_risk_pct": 14.5,
-        "if_ht_00_u25_pct": 79.3,
-        "phase_xg": {
-          "0-15'": 0.342,
-          "16-30'": 0.401,
-          "31-45'": 0.455,
-          "46-60'": 0.453,
-          "61-75'": 0.512,
-          "76-90+'": 0.595
-        },
-        "top3_scores": "1:1(13%) / 1:0(9%) / 2:1(9%)"
-      }
-    },
     {
       "fid": "FB0750",
       "kickOffTime": "2026-12-21T04:30:00.000+08:00",
@@ -468,9 +372,9 @@
         "line": 2.5,
         "label": "入球細 2.5 球",
         "odds": 1.68,
-        "eff_p": 0.6571,
+        "eff_p": 0.6573,
         "ev_pct": 10.4,
-        "score": 24.848999999999997,
+        "score": 24.886999999999997,
         "backed_side": "BOTH",
         "rationale": "模型總xG 2.08｜主近5場均2.6球、客近5場均1.6球"
       },
@@ -532,62 +436,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0729": {
-      "kickOffTime": "2026-12-21T00:30:00.000+08:00",
-      "first_seen_hkt": "12-19 18:33",
-      "had": {
-        "H": 1.27,
-        "A": 6.7,
-        "D": 5.1
-      },
-      "hil_u": {
-        "3.5": 1.7,
-        "3.0/3.5": 1.9,
-        "4.5": 1.27
-      }
-    },
-    "FB0754": {
-      "kickOffTime": "2026-12-21T00:30:00.000+08:00",
-      "first_seen_hkt": "12-19 18:33",
-      "had": {
-        "H": 3.8,
-        "A": 1.62,
-        "D": 3.95
-      },
-      "hil_u": {
-        "3.5": 1.63,
-        "3.0/3.5": 1.8,
-        "4.5": 1.24
-      }
-    },
-    "FB0776": {
-      "kickOffTime": "2026-12-21T00:30:00.000+08:00",
-      "first_seen_hkt": "12-19 18:33",
-      "had": {
-        "H": 2.16,
-        "A": 2.93,
-        "D": 3.05
-      },
-      "hil_u": {
-        "2.5": 1.7,
-        "2.0/2.5": 1.93,
-        "3.5": 1.25
-      }
-    },
-    "FB0747": {
-      "kickOffTime": "2026-12-21T01:00:00.000+08:00",
-      "first_seen_hkt": "12-19 19:03",
-      "had": {
-        "H": 1.96,
-        "A": 3.45,
-        "D": 3.0
-      },
-      "hil_u": {
-        "2.5": 1.55,
-        "2.0/2.5": 1.72,
-        "3.5": 1.17
-      }
-    },
     "FB0748": {
       "kickOffTime": "2026-12-21T01:30:00.000+08:00",
       "first_seen_hkt": "12-19 19:35",
@@ -1215,6 +1063,19 @@
           "odds": 1.68,
           "model_p": 0.6572,
           "ev_pct": 10.4
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-21 01:28",
+          "pick_label": "入球細 2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.68,
+          "model_p": 0.6572,
+          "ev_pct": 10.4
         }
       }
     },
@@ -1331,11 +1192,11 @@
       "league_zh": "意甲",
       "match_zh": "阿特蘭大 v 拿玻里",
       "team_zh": "拿玻里",
-      "odds": 2.47,
+      "odds": 2.52,
       "luck_delta": -7.4,
       "xgd": 5.4,
       "gd": -2,
-      "summary": "拿玻里 @ 2.47（近6場真實HxG淨勝 +5.40 但實際僅 -2 球｜運氣背離 -7.40）"
+      "summary": "拿玻里 @ 2.52（近6場真實HxG淨勝 +5.40 但實際僅 -2 球｜運氣背離 -7.40）"
     }
   ]
 }
