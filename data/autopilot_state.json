@@ -49,6 +49,12 @@
           "odds": 1.82,
           "ev": 4.9,
           "hkt": "01:04"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.83,
+          "ev": 4.9,
+          "hkt": "03:15"
         }
       ],
       "h_fatigue": null,
@@ -70,10 +76,66 @@
         },
         "top3_scores": "1:1(11%) / 2:1(10%) / 2:0(8%)"
       },
-      "status": "PENDING",
+      "status": "CANCEL",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-21T12:18:55.157620+00:00"
+      "created_utc": "2026-12-21T12:18:55.157620+00:00",
+      "closing_odds": 1.83,
+      "final_odds": 1.83,
+      "final_ev": 4.9,
+      "checked_utc": "2026-12-21T19:15:06.527706+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401882765",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Unai Simón",
+          "regular_gk": "Unai Simón",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Álex Berenguer",
+            "Aitor Paredes",
+            "Peio Canales"
+          ],
+          "missing_count": 3,
+          "missing_firepower_pct": 33.4,
+          "missing_top3_attackers": [
+            "Álex Berenguer(29%)"
+          ],
+          "top2_defenders": [
+            "Yuri Berchiche",
+            "Aymeric Laporte"
+          ],
+          "missing_top2_defenders": [],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Álvaro Valles",
+          "regular_gk": "Álvaro Valles",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Fran García",
+            "Pablo Fornals",
+            "Antony"
+          ],
+          "missing_count": 3,
+          "missing_firepower_pct": 15.5,
+          "missing_top3_attackers": [],
+          "top2_defenders": [
+            "Natan",
+            "Héctor Bellerín"
+          ],
+          "missing_top2_defenders": [],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "主隊缺陣進攻火力達 33%（Álex Berenguer(29%)）"
     }
   },
   "recent_traps": [
@@ -83,33 +145,31 @@
       "ko_hkt": "12-22 04:45",
       "league_zh": "葡超",
       "match_zh": "法馬利卡奧 v 波圖",
-      "fav_zh": "波圖 @ 1.23",
-      "reason": "抽水過重(EV -18.0%)"
+      "fav_zh": "波圖 @ 1.22",
+      "reason": "抽水過重(EV -18.7%)"
+    },
+    {
+      "fid": "FB0894",
+      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
+      "ko_hkt": "12-23 02:45",
+      "league_zh": "葡超",
+      "match_zh": "布拉加 v 維塞烏",
+      "fav_zh": "布拉加 @ 1.34",
+      "reason": "抽水過重(EV -28.6%)＋周中歐協聯 12-17疲勞"
     }
   ],
-  "last_run_utc": "2026-12-21T18:21:54.109930+00:00",
+  "last_run_utc": "2026-12-21T19:15:19.976910+00:00",
   "last_heartbeat_date": "2026-12-21",
-  "radar_sig": "FB0732,FB0806,FB0842,FB0843",
+  "radar_sig": "FB0732,FB0806,FB0843,FB0894",
   "upcoming_radar": [
-    {
-      "fid": "FB0842",
-      "kickOffTime": "2026-12-22T02:45:00.000+08:00",
-      "ko_hkt": "12-22 02:45",
-      "league_zh": "葡超",
-      "match_zh": "里奧艾維 v 賓菲加",
-      "had": "19.0 / 7.75 / 1.06",
-      "stage_note": "將於 12-21 18:45 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0732",
       "kickOffTime": "2026-12-22T04:00:00.000+08:00",
       "ko_hkt": "12-22 04:00",
       "league_zh": "英超",
       "match_zh": "車路士 v 阿士東維拉",
-      "had": "1.88 / 3.6 / 3.15",
-      "stage_note": "將於 12-21 20:00 HKT 起啟動 T-6h",
+      "had": "1.87 / 3.55 / 3.2",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -119,8 +179,8 @@
       "ko_hkt": "12-22 04:00",
       "league_zh": "西甲",
       "match_zh": "畢爾包 v 貝迪斯",
-      "had": "1.86 / 3.4 / 3.3",
-      "stage_note": "將於 12-21 20:00 HKT 起啟動 T-6h",
+      "had": "1.83 / 3.4 / 3.4",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -130,10 +190,21 @@
       "ko_hkt": "12-22 04:45",
       "league_zh": "葡超",
       "match_zh": "法馬利卡奧 v 波圖",
-      "had": "7.0 / 4.15 / 1.33",
-      "stage_note": "將於 12-21 20:45 HKT 起啟動 T-6h",
+      "had": "9.0 / 4.95 / 1.22",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
-      "has_trap": false
+      "has_trap": true
+    },
+    {
+      "fid": "FB0894",
+      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
+      "ko_hkt": "12-23 02:45",
+      "league_zh": "葡超",
+      "match_zh": "布拉加 v 維塞烏",
+      "had": "1.34 / 4.35 / 6.2",
+      "stage_note": "將於 12-22 18:45 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [
@@ -150,10 +221,10 @@
         "cond": "0.0",
         "line": 0.0,
         "label": "畢爾包主勝",
-        "odds": 1.86,
+        "odds": 1.83,
         "eff_p": 0.5766,
-        "ev_pct": 7.2,
-        "score": 18.7796,
+        "ev_pct": 5.5,
+        "score": 17.049799999999994,
         "backed_side": "H",
         "rationale": "模型勝率 58%，今季主場場均失 0.88 球（近4輪1勝）"
       },
@@ -177,20 +248,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0842": {
-      "kickOffTime": "2026-12-22T02:45:00.000+08:00",
-      "first_seen_hkt": "12-20 12:06",
-      "had": {
-        "A": 1.06,
-        "D": 7.75,
-        "H": 19.0
-      },
-      "hil_u": {
-        "3.5": 2.15,
-        "3.5/4.0": 1.94,
-        "4.5": 1.5
-      }
-    },
     "FB0810": {
       "kickOffTime": "2026-12-22T03:30:00.000+08:00",
       "first_seen_hkt": "12-20 12:06",
@@ -482,6 +539,34 @@
       "hil_u": {
         "3.5": 1.83,
         "4.5": 1.35
+      }
+    },
+    "FB0891": {
+      "kickOffTime": "2026-12-23T20:50:00.000+08:00",
+      "first_seen_hkt": "12-22 03:15",
+      "had": {
+        "H": 2.18,
+        "A": 2.7,
+        "D": 3.3
+      },
+      "hil_u": {
+        "2.5": 1.97,
+        "2.5/3.0": 1.78,
+        "3.5": 1.36
+      }
+    },
+    "FB0890": {
+      "kickOffTime": "2026-12-23T20:50:00.000+08:00",
+      "first_seen_hkt": "12-22 03:15",
+      "had": {
+        "H": 2.98,
+        "A": 1.99,
+        "D": 3.4
+      },
+      "hil_u": {
+        "2.5": 2.07,
+        "2.5/3.0": 1.85,
+        "3.5": 1.4
       }
     }
   },
@@ -945,8 +1030,8 @@
       "home_ch": "畢爾包",
       "away_ch": "貝迪斯",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "CANCEL",
+      "final_reason": "主隊缺陣進攻火力達 33%（Álex Berenguer(29%)）",
       "stages": {
         "EARLY": {
           "action": "BUY",
@@ -959,7 +1044,8 @@
           "backed_side": "H",
           "odds": 1.86,
           "model_p": 0.5771,
-          "ev_pct": 7.3
+          "ev_pct": 7.3,
+          "closing_odds": 1.83
         },
         "T6H": {
           "action": "BUY",
@@ -972,7 +1058,8 @@
           "backed_side": "H",
           "odds": 1.83,
           "model_p": 0.5766,
-          "ev_pct": 5.5
+          "ev_pct": 5.5,
+          "closing_odds": 1.83
         },
         "T2H": {
           "action": "BUY",
@@ -985,25 +1072,25 @@
           "backed_side": "H",
           "odds": 1.82,
           "model_p": 0.5766,
-          "ev_pct": 4.9
+          "ev_pct": 4.9,
+          "closing_odds": 1.83
+        },
+        "T45M": {
+          "action": "CANCEL",
+          "hkt": "12-22 03:15",
+          "pick_label": "畢爾包主勝",
+          "market": "HAD",
+          "side": "H",
+          "line": 0.0,
+          "cond": "0.0",
+          "backed_side": "H",
+          "odds": 1.83,
+          "model_p": 0.5766,
+          "ev_pct": 4.9,
+          "reason": "主隊缺陣進攻火力達 33%（Álex Berenguer(29%)）"
         }
       }
     }
   },
-  "xg_radar": [
-    {
-      "kind": "REBOUND",
-      "fid": "FB0806",
-      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
-      "ko_hkt": "12-22 04:00",
-      "league_zh": "西甲",
-      "match_zh": "畢爾包 v 貝迪斯",
-      "team_zh": "畢爾包",
-      "odds": 1.86,
-      "luck_delta": -6.08,
-      "xgd": 7.08,
-      "gd": 1,
-      "summary": "畢爾包 @ 1.86（近6場真實HxG淨勝 +7.08 但實際僅 +1 球｜運氣背離 -6.08）"
-    }
-  ]
+  "xg_radar": []
 }
