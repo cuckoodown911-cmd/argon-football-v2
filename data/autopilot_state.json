@@ -3,141 +3,7 @@
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
-  "active_picks": {
-    "FB0806": {
-      "fid": "FB0806",
-      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
-      "ko_hkt": "12-22 04:00",
-      "league": "LALIGA",
-      "league_zh": "西甲",
-      "espn_slug": "esp.1",
-      "home_en": "Bilbao",
-      "away_en": "Betis",
-      "home_ch": "畢爾包",
-      "away_ch": "貝迪斯",
-      "hid": "ath_bilbao",
-      "aid": "betis",
-      "xg_h": 1.91,
-      "xg_a": 1.21,
-      "xg_tot": 3.12,
-      "p_h": 0.5766,
-      "p_d": 0.2262,
-      "p_a": 0.1972,
-      "pick": {
-        "market": "HAD",
-        "side": "H",
-        "cond": "0.0",
-        "line": 0.0,
-        "label": "畢爾包主勝",
-        "odds": 1.82,
-        "eff_p": 0.5766,
-        "ev_pct": 4.9,
-        "score": 17.049799999999994,
-        "backed_side": "H",
-        "rationale": "模型勝率 58%，今季主場場均失 0.88 球（近4輪1勝）"
-      },
-      "initial_odds": 1.83,
-      "odds_history": [
-        {
-          "stage": "T-6h",
-          "odds": 1.83,
-          "ev": 5.5,
-          "hkt": "20:18"
-        },
-        {
-          "stage": "T-2h",
-          "odds": 1.82,
-          "ev": 4.9,
-          "hkt": "01:04"
-        },
-        {
-          "stage": "T-45m",
-          "odds": 1.83,
-          "ev": 4.9,
-          "hkt": "03:15"
-        }
-      ],
-      "h_fatigue": null,
-      "a_fatigue": null,
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 38.9,
-        "ht_00_pct": 25.4,
-        "late_76_90_xg": 0.67,
-        "red_risk_pct": 17.5,
-        "if_ht_00_u25_pct": 73.9,
-        "phase_xg": {
-          "0-15'": 0.39,
-          "16-30'": 0.456,
-          "31-45'": 0.515,
-          "46-60'": 0.513,
-          "61-75'": 0.578,
-          "76-90+'": 0.671
-        },
-        "top3_scores": "1:1(11%) / 2:1(10%) / 2:0(8%)"
-      },
-      "status": "CANCEL",
-      "t6h_done": true,
-      "t2h_done": true,
-      "created_utc": "2026-12-21T12:18:55.157620+00:00",
-      "closing_odds": 1.83,
-      "final_odds": 1.83,
-      "final_ev": 4.9,
-      "checked_utc": "2026-12-21T19:15:06.527706+00:00",
-      "lineup_report": {
-        "status": "lineups_confirmed",
-        "lineups_ready": true,
-        "event_id": "401882765",
-        "home": {
-          "games_checked": 5,
-          "today_gk": "Unai Simón",
-          "regular_gk": "Unai Simón",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Álex Berenguer",
-            "Aitor Paredes",
-            "Peio Canales"
-          ],
-          "missing_count": 3,
-          "missing_firepower_pct": 33.4,
-          "missing_top3_attackers": [
-            "Álex Berenguer(29%)"
-          ],
-          "top2_defenders": [
-            "Yuri Berchiche",
-            "Aymeric Laporte"
-          ],
-          "missing_top2_defenders": [],
-          "starters_count": 11
-        },
-        "away": {
-          "games_checked": 5,
-          "today_gk": "Álvaro Valles",
-          "regular_gk": "Álvaro Valles",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Fran García",
-            "Pablo Fornals",
-            "Antony"
-          ],
-          "missing_count": 3,
-          "missing_firepower_pct": 15.5,
-          "missing_top3_attackers": [],
-          "top2_defenders": [
-            "Natan",
-            "Héctor Bellerín"
-          ],
-          "missing_top2_defenders": [],
-          "starters_count": 11
-        },
-        "espn_injuries": {
-          "home": [],
-          "away": []
-        }
-      },
-      "final_reason": "主隊缺陣進攻火力達 33%（Álex Berenguer(29%)）"
-    }
-  },
+  "active_picks": {},
   "recent_traps": [
     {
       "fid": "FB0894",
@@ -158,7 +24,7 @@
       "reason": "抽水過重(EV -13.3%)"
     }
   ],
-  "last_run_utc": "2026-12-21T22:56:15.514910+00:00",
+  "last_run_utc": "2026-12-21T23:37:20.949379+00:00",
   "last_heartbeat_date": "2026-12-21",
   "radar_sig": "FB0894,FB0895",
   "upcoming_radar": [
