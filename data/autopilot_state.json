@@ -158,7 +158,7 @@
       "reason": "抽水過重(EV -13.3%)"
     }
   ],
-  "last_run_utc": "2026-12-21T21:24:32.041814+00:00",
+  "last_run_utc": "2026-12-21T22:15:32.771692+00:00",
   "last_heartbeat_date": "2026-12-21",
   "radar_sig": "FB0894,FB0895",
   "upcoming_radar": [
@@ -464,6 +464,20 @@
         "2.5": 1.66,
         "2.0/2.5": 1.87,
         "3.5": 1.21
+      }
+    },
+    "FB0892": {
+      "kickOffTime": "2026-12-23T23:35:00.000+08:00",
+      "first_seen_hkt": "12-22 06:15",
+      "had": {
+        "H": 5.2,
+        "A": 1.4,
+        "D": 4.4
+      },
+      "hil_u": {
+        "3.5": 1.63,
+        "3.0/3.5": 1.8,
+        "4.5": 1.24
       }
     }
   },
@@ -926,7 +940,7 @@
       "away_en": "Betis",
       "home_ch": "畢爾包",
       "away_ch": "貝迪斯",
-      "settled": false,
+      "settled": true,
       "final_status": "CANCEL",
       "final_reason": "主隊缺陣進攻火力達 33%（Álex Berenguer(29%)）",
       "stages": {
@@ -986,7 +1000,8 @@
           "ev_pct": 4.9,
           "reason": "主隊缺陣進攻火力達 33%（Álex Berenguer(29%)）"
         }
-      }
+      },
+      "settlement_score": "2-1"
     }
   },
   "xg_radar": []
