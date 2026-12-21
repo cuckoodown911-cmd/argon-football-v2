@@ -5,7 +5,7 @@
 > 💡 **一鍵即測用法（免識 GitHub）**：撳上面綠色 **「TEST v4.0｜RUN SCAN + PUSH TELEGRAM & MUSE」** 掣 → 跳去預填好嘅頁面直接撳綠色 **Create** 掣（唔使改任何字）→ 約 15 秒內雲端會重跑 v4.0、推送測試快報去 **Telegram 同 Muse**、刷新看板並自動關閉測試單。
 > 🛑 **鐵律**：`[CANCEL]` 永遠只代表 **0 注空倉觀望，嚴禁反手買對家**！
 
-- 最後巡邏：`2026-12-22 01:05 HKT`（鎖定 **8 大真實 HxG 主戰場**獨立自學參數｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV + 雙向學習`）
+- 最後巡邏：`2026-12-22 01:45 HKT`（鎖定 **8 大真實 HxG 主戰場**獨立自學參數｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV + 雙向學習`）
 - 🧠 雙向閉環自學與錯題本：[learning_report.md](./learning_report.md) ｜ 📊 實戰戰績與 CLV：[results.md](./results.md) ｜ 📦 42h 盲測原始包：[daily_raw_packet.md](./daily_raw_packet.md)
 - 未來 24 小時 8 大主戰場賽程：**4 場**（無真實 xG 聯賽與英甲／英乙已降級純觀察，載於 `daily_raw_packet.md`）
 
