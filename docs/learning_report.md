@@ -1,5 +1,5 @@
 # 🧠 Argon Football v4.0 雙向閉環自學報告與《給 Gemini 錯題本》
-- 最後更新：`2026-12-21 17:35 HKT`（全量追蹤 8 大真實 HxG 聯賽預測精度 vs 馬會 Power-Devig 收盤價，同時審計 12 個閘口係「避雷神器」定「走寶元兇」）
+- 最後更新：`2026-12-21 18:28 HKT`（全量追蹤 8 大真實 HxG 聯賽預測精度 vs 馬會 Power-Devig 收盤價，同時審計 12 個閘口係「避雷神器」定「走寶元兇」）
 - 👉 返回：[雙分區主看板 (autopilot_latest.md)](./autopilot_latest.md) ｜ [實戰戰績與 CLV (results.md)](./results.md) ｜ [5 組盲測資料包 (daily_raw_packet.md)](./daily_raw_packet.md)
 
 ![Argon v4.0 雙向閉環自學進度看板](./learning_chart.svg)
