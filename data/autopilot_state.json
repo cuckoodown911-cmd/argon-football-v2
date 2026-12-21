@@ -158,40 +158,18 @@
       "reason": "抽水過重(EV -28.6%)＋周中歐協聯 12-17疲勞"
     }
   ],
-  "last_run_utc": "2026-12-21T19:15:19.976910+00:00",
+  "last_run_utc": "2026-12-21T19:58:13.633126+00:00",
   "last_heartbeat_date": "2026-12-21",
-  "radar_sig": "FB0732,FB0806,FB0843,FB0894",
+  "radar_sig": "FB0843,FB0894",
   "upcoming_radar": [
-    {
-      "fid": "FB0732",
-      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
-      "ko_hkt": "12-22 04:00",
-      "league_zh": "英超",
-      "match_zh": "車路士 v 阿士東維拉",
-      "had": "1.87 / 3.55 / 3.2",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0806",
-      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
-      "ko_hkt": "12-22 04:00",
-      "league_zh": "西甲",
-      "match_zh": "畢爾包 v 貝迪斯",
-      "had": "1.83 / 3.4 / 3.4",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": true,
-      "has_trap": false
-    },
     {
       "fid": "FB0843",
       "kickOffTime": "2026-12-22T04:45:00.000+08:00",
       "ko_hkt": "12-22 04:45",
       "league_zh": "葡超",
       "match_zh": "法馬利卡奧 v 波圖",
-      "had": "9.0 / 4.95 / 1.22",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "8.5 / 5.0 / 1.22",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -207,61 +185,8 @@
       "has_trap": true
     }
   ],
-  "upcoming_preview": [
-    {
-      "fid": "FB0806",
-      "kickOffTime": "2026-12-22T04:00:00.000+08:00",
-      "ko_hkt": "12-22 04:00",
-      "t6_hkt": "12-21 20:00",
-      "league_zh": "西甲",
-      "match_zh": "畢爾包 v 貝迪斯",
-      "pick": {
-        "market": "HAD",
-        "side": "H",
-        "cond": "0.0",
-        "line": 0.0,
-        "label": "畢爾包主勝",
-        "odds": 1.83,
-        "eff_p": 0.5766,
-        "ev_pct": 5.5,
-        "score": 17.049799999999994,
-        "backed_side": "H",
-        "rationale": "模型勝率 58%，今季主場場均失 0.88 球（近4輪1勝）"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 38.9,
-        "ht_00_pct": 25.4,
-        "late_76_90_xg": 0.67,
-        "red_risk_pct": 17.5,
-        "if_ht_00_u25_pct": 73.9,
-        "phase_xg": {
-          "0-15'": 0.39,
-          "16-30'": 0.456,
-          "31-45'": 0.515,
-          "46-60'": 0.513,
-          "61-75'": 0.578,
-          "76-90+'": 0.671
-        },
-        "top3_scores": "1:1(11%) / 2:1(10%) / 2:0(8%)"
-      }
-    }
-  ],
+  "upcoming_preview": [],
   "raw_odds_open": {
-    "FB0810": {
-      "kickOffTime": "2026-12-22T03:30:00.000+08:00",
-      "first_seen_hkt": "12-20 12:06",
-      "had": {
-        "H": 2.5,
-        "A": 2.47,
-        "D": 3.05
-      },
-      "hil_u": {
-        "2.5": 1.78,
-        "2.5/3.0": 1.59,
-        "3.5": 1.27
-      }
-    },
     "FB0732": {
       "kickOffTime": "2026-12-22T04:00:00.000+08:00",
       "first_seen_hkt": "12-20 12:06",
