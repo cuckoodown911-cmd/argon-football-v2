@@ -25,6 +25,7 @@ from football_v2.lineup_guard import fetch_team_core_profile, inspect_prematch_l
 HKT = timezone(timedelta(hours=8))
 RAW_PACKET_PATH = ROOT_DIR / "docs" / "daily_raw_packet.md"
 CALENDAR_YEAR_LEAGUES = frozenset({"NORWAY", "SWEDEN", "FINLAND", "MLS", "BRASILEIRAO"})
+APAC_AFTERNOON_LEAGUES = frozenset({"JLEAGUE", "ALEAGUE"})
 CORE_XG_LEAGUES = frozenset(
     {
         "EPL",
@@ -35,6 +36,8 @@ CORE_XG_LEAGUES = frozenset(
         "CHAMPIONSHIP",
         "EREDIVISIE",
         "LIGA_PORTUGAL",
+        "JLEAGUE",
+        "ALEAGUE",
     }
 )
 
@@ -399,16 +402,16 @@ def build_and_write_raw_packet(
                 core_profiles[k] = prof
 
     lines: list[str] = [
-        "# Argon v3.0 全賽程純客觀 Whole Picture 原始資料包（雙盲專用・不含模型結論）",
+        "# Argon v4.0 全賽程純客觀 Whole Picture 原始資料包（雙盲專用・不含模型結論）",
         f"- 更新時間：`{now_hkt.strftime('%Y-%m-%d %H:%M HKT')}`（覆蓋未來 {int(horizon_hours)} 小時香港馬會全場開盤賽事）",
-        f"- 賽程分層：**8 大真實 HxG 主戰場聯賽 {len(core_rows)} 場**（五大聯賽＋英冠＋荷甲＋葡超） ＋ **純觀察賽事 {len(watch_rows)} 場**（共 **{len(core_rows) + len(watch_rows)} 場**）",
-        "- ⚠️ **盲測隔離聲明**：本檔案只提供客觀賠率、歷史真實 HxG/AxG、近 6 場運氣背離、戰術節奏、ESPN 核心火力佔比與官方正選名單，**刻意隱藏所有模型預測勝率、預測總入球、EV 及推介標籤**，供獨立分析後再與 `docs/autopilot_latest.md` 對牌。",
+        f"- 賽程分層：**10 大高透明 HxG 主戰場聯賽 {len(core_rows)} 場**（8 歐洲夜波＋2 亞太晏晝波：日職 J1／澳職） ＋ **純觀察賽事 {len(watch_rows)} 場**（共 **{len(core_rows) + len(watch_rows)} 場**）",
+        "- ⚠️ **盲測隔離聲明**：本檔案只提供客觀賠率、歷史真實／射門 HxG/AxG、近 6 場運氣背離、戰術節奏、ESPN 核心火力佔比與官方正選名單，**刻意隱藏所有模型預測勝率、預測總入球、EV 及推介標籤**，供獨立分析後再與 `docs/autopilot_latest.md` 對牌。",
         "",
-        "## 一、8 大高透明真實 HxG 主戰場（完整 5 組客觀數據）",
+        "## 一、10 大高透明 HxG 主戰場（8 歐洲夜波 ＋ ☀️ 2 亞太晏晝波・完整 5 組客觀數據）",
     ]
 
     if not core_rows:
-        lines.append("- 未來 30 小時暫無 8 大主戰場聯賽（五大聯賽＋英冠＋荷甲＋葡超）開盤賽事。")
+        lines.append("- 未來 42 小時暫無 10 大主戰場聯賽（五大聯賽＋英冠＋荷甲＋葡超＋日職 J1＋澳職）開盤賽事。")
     else:
         for mins, ko, m in core_rows:
             lg = m["league"]
@@ -418,9 +421,10 @@ def build_and_write_raw_packet(
             pools = m.get("pools") or {}
             had_c = ((pools.get("HAD") or [{}])[0].get("combs") or {})
             op = raw_open.get(m["fid"]) or {}
+            apac_tag = "☀️ " if lg in APAC_AFTERNOON_LEAGUES else ""
 
             lines.append(
-                f"### `{ko_hkt} HKT` | `{m['fid']}` 【{lg_zh}】{m['home_ch']} ({m['home_en']}) v {m['away_ch']} ({m['away_en']})"
+                f"### {apac_tag}`{ko_hkt} HKT` | `{m['fid']}` 【{lg_zh}】{m['home_ch']} ({m['home_en']}) v {m['away_ch']} ({m['away_en']})"
             )
             lines.append(
                 f"- **馬會盤口**：主客和 `{_format_had_with_open(had_c, op.get('had'))}` ｜ 讓球 `{_format_hdc(pools)}` ｜ 大細 `{_format_hil(pools, op.get('hil_u'))}`"

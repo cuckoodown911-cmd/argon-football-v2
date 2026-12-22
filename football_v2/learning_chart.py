@@ -38,7 +38,15 @@ LEAGUE_ZH_MAP: dict[str, str] = {
     "CHAMPIONSHIP": "英冠",
     "EREDIVISIE": "荷甲",
     "LIGA_PORTUGAL": "葡超",
+    "JLEAGUE": "☀️日職",
+    "ALEAGUE": "☀️澳職",
 }
+
+ORDERED_CORE_LEAGUES: list[str] = [
+    "EPL", "LALIGA", "SERIEA", "BUNDESLIGA", "LIGUE1",
+    "CHAMPIONSHIP", "EREDIVISIE", "LIGA_PORTUGAL",
+    "JLEAGUE", "ALEAGUE",
+]
 
 LEAGUE_BLIND_SPOTS: dict[str, str] = {
     "EPL": "市場定價最有效率，極受 T-45m 傷停輪換影響；嚴守 CLV 與 temperature 校準。",
@@ -49,6 +57,8 @@ LEAGUE_BLIND_SPOTS: dict[str, str] = {
     "CHAMPIONSHIP": "3–4 日快車極密集，1.80 以下熱門爆冷頻率高。",
     "EREDIVISIE": "入球與門將波動極大，xG 權重高於 0.70 更抗噪。",
     "LIGA_PORTUGAL": "三強以外對賽偏細球，但三強對弱旅盤口抽水深。",
+    "JLEAGUE": "☀️晏晝主戰場：球隊實力接近、主場未必佔絕對優勢，ESPN 射門 HxG 與 T-45m 正選對避開亞冠輪換極關鍵。",
+    "ALEAGUE": "☀️晏晝主戰場：開放對攻且入球方差高（場均 >3 球），季初樣本較少，須嚴守防線漏水紅線與大細節奏校準。",
 }
 
 
@@ -57,8 +67,8 @@ def render_learning_svg(
     league_store: dict[str, Any],
     updated_hkt: str,
 ) -> str:
-    """繪製 1120x620 深色雙向閉環學習進度圖 SVG。"""
-    W, H = 1120, 620
+    """繪製 1120x696 深色雙向閉環學習進度圖 SVG（10 大聯賽：8 歐洲夜波＋2 亞太晏晝波）。"""
+    W, H = 1120, 696
     settled_n = diag["settled_n"]
     pending_n = diag["pending_n"]
     m_rps = diag["avg_model_rps"]
@@ -68,7 +78,7 @@ def render_learning_svg(
     g_bias = diag["goals_bias"]
 
     lgs_store = league_store.get("leagues") or {}
-    promoted_cnt = sum(1 for v in lgs_store.values() if int(v.get("generation", 0)) > 0)
+    promoted_cnt = sum(1 for lg in ORDERED_CORE_LEAGUES if int((lgs_store.get(lg) or {}).get("generation", 0)) > 0)
     oos_rps_vals = [float((v.get("metrics") or {}).get("rps")) for v in lgs_store.values() if (v.get("metrics") or {}).get("rps") is not None]
     avg_oos_rps = round(sum(oos_rps_vals) / len(oos_rps_vals), 4) if oos_rps_vals else None
 
@@ -82,7 +92,7 @@ def render_learning_svg(
         )
 
     c1_big = f"{settled_n} 場已核銷" if settled_n > 0 else f"待完場 ({pending_n} 場鎖定)"
-    c1_sub = f"累計鎖定 {diag['total_logged']} 場（8 大真實 HxG 聯賽全量）"
+    c1_sub = f"累計鎖定 {diag['total_logged']} 場（10 大 HxG 聯賽全量）"
 
     if m_rps is not None and mkt_rps is not None:
         c2_big = f"{m_rps:.4f} vs {mkt_rps:.4f}"
@@ -91,7 +101,7 @@ def render_learning_svg(
     elif avg_oos_rps is not None:
         c2_big = f"OOS {avg_oos_rps:.4f}"
         c2_col = "#38bdf8"
-        c2_sub = "26/27 8 聯賽樣本外基準（等待實盤完場累積）"
+        c2_sub = "26/27 10 聯賽樣本外基準（等待實盤完場累積）"
     else:
         c2_big = "待累積"
         c2_col = "#94a3b8"
@@ -100,20 +110,20 @@ def render_learning_svg(
     c3_big = f"O/U {ou_brier:.4f}" if ou_brier is not None else "待累積"
     c3_sub = f"入球偏差 {g_bias:+.2f} 球（MAE {diag['goals_mae']:.2f}）" if g_bias is not None else "完場後自動計算大小球 Brier 與偏差"
 
-    c4_big = f"{promoted_cnt} / 8 聯賽已進化"
-    c4_sub = "獨立 Walk-Forward 升級（Temp >= 0.80 護欄）"
+    c4_big = f"{promoted_cnt} / 10 聯賽已進化"
+    c4_sub = "8 歐洲夜波＋2 亞太晏晝波（Temp >= 0.80）"
 
     cards_svg = (
-        _kpi(32, 250, "全量學習樣本（8 大主戰場）", c1_big, c1_sub, "#38bdf8")
+        _kpi(32, 250, "全量學習樣本（10 大主戰場）", c1_big, c1_sub, "#38bdf8")
         + _kpi(298, 250, "Model RPS vs 馬會收盤價", c2_big, c2_sub, c2_col)
         + _kpi(564, 250, "大小球精度與入球偏差", c3_big, c3_sub, "#fbbf24")
-        + _kpi(830, 258, "8 大聯賽獨立自學狀態", c4_big, c4_sub, "#a855f7")
+        + _kpi(830, 258, "10 大聯賽獨立自學狀態", c4_big, c4_sub, "#a855f7")
     )
 
-    # 左側面板：8 大聯賽 RPS 對比（若有實盤則畫 Model vs Market RPS，否則畫 Walk-Forward OOS RPS）
+    # 左側面板：10 大聯賽 RPS 對比（若有實盤則畫 Model vs Market RPS，否則畫 Walk-Forward OOS RPS）
     lx0, lw = 52, 636
     lg_rows_svg: list[str] = []
-    ordered_lgs = ["EPL", "LALIGA", "SERIEA", "BUNDESLIGA", "LIGUE1", "CHAMPIONSHIP", "EREDIVISIE", "LIGA_PORTUGAL"]
+    ordered_lgs = ORDERED_CORE_LEAGUES
     use_live = settled_n >= 4
     bar_max_rps = 0.28
     bar_w_max = 320.0
@@ -216,23 +226,23 @@ def render_learning_svg(
   </defs>
   <rect width="{W}" height="{H}" rx="16" fill="url(#learnBg)"/>
   <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">🧠 Argon Football v4.0 雙向閉環自學進度看板</text>
-  <text x="32" y="64" fill="#94a3b8" font-size="12.5">8 大聯賽獨立 Walk-Forward 進化 ＋ Model RPS vs 馬會 Power-Devig 收盤價 ＋ 12 閘口避雷/走寶反事實審計</text>
+  <text x="32" y="64" fill="#94a3b8" font-size="12.5">10 大聯賽（8 歐洲夜波＋2 亞太晏晝波）獨立 Walk-Forward 進化 ＋ Model RPS vs 馬會收盤價 ＋ 12 閘口反事實審計</text>
   <text x="{W - 32}" y="42" fill="#64748b" font-size="12" text-anchor="end">更新：{html.escape(updated_hkt)}</text>
 
   {cards_svg}
 
-  <rect x="32" y="190" width="688" height="404" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1"/>
-  <text x="52" y="216" fill="#e2e8f0" font-size="14" font-weight="700">📉 8 大聯賽預測誤差表現（RPS 越低越準｜綠條＝跑贏馬會收盤價）</text>
+  <rect x="32" y="190" width="688" height="480" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1"/>
+  <text x="52" y="216" fill="#e2e8f0" font-size="14" font-weight="700">📉 10 大聯賽預測誤差表現（RPS 越低越準｜綠條＝跑贏馬會收盤價）</text>
   <text x="52" y="238" fill="#94a3b8" font-size="10.8">{html.escape("顯示：上條＝Argon 模型實盤 RPS｜下灰條＝馬會收盤價 RPS" if use_live else "實盤剛啟動（待完場 >=4 場切入實盤對比）；目前顯示 26/27 全季 Walk-Forward 樣本外 RPS")}</text>
   {"".join(lg_rows_svg)}
-  <text x="52" y="576" fill="#64748b" font-size="10.5">註：RPS 0.250＝隨機亂估；0.190–0.205＝頂尖莊家收盤基準。逢星期二自動重訓各聯賽參數。</text>
+  <text x="52" y="654" fill="#64748b" font-size="10.5">註：RPS 0.250＝隨機亂估；0.190–0.205＝頂尖莊家收盤基準。逢星期二自動重訓各聯賽參數。</text>
 
-  <rect x="734" y="190" width="354" height="404" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1"/>
+  <rect x="734" y="190" width="354" height="480" rx="12" fill="#111827" stroke="#1e293b" stroke-width="1"/>
   <text x="750" y="216" fill="#e2e8f0" font-size="14" font-weight="700">🎯 概率校準檢驗（綠＝實際｜灰＝預測）</text>
   {"".join(cal_svg)}
   <line x1="750" y1="406" x2="1072" y2="406" stroke="#1e293b" stroke-width="1"/>
   {"".join(gate_svg)}
-  <text x="750" y="582" fill="#64748b" font-size="10">Sole＝單一阻攔｜Co＝聯同防線/走水紅線共同阻攔</text>
+  <text x="750" y="656" fill="#64748b" font-size="10">Sole＝單一阻攔｜Co＝聯同防線/走水紅線共同阻攔</text>
 </svg>
 '''
     return svg
@@ -257,18 +267,18 @@ def generate_learning_artifacts(
     lgs_store = league_store.get("leagues") or {}
     md_lines = [
         "# 🧠 Argon Football v4.0 雙向閉環自學報告與《給 Gemini 錯題本》",
-        f"- 最後更新：`{now_hkt}`（全量追蹤 8 大真實 HxG 聯賽預測精度 vs 馬會 Power-Devig 收盤價，同時審計 12 個閘口係「避雷神器」定「走寶元兇」）",
+        f"- 最後更新：`{now_hkt}`（全量追蹤 **10 大 HxG 主戰場聯賽（8 歐洲夜波＋2 亞太晏晝波）** 預測精度 vs 馬會 Power-Devig 收盤價，同時審計 12 個閘口）",
         "- 👉 返回：[雙分區主看板 (autopilot_latest.md)](./autopilot_latest.md) ｜ [實戰戰績與 CLV (results.md)](./results.md) ｜ [5 組盲測資料包 (daily_raw_packet.md)](./daily_raw_packet.md)",
         "",
         "![Argon v4.0 雙向閉環自學進度看板](./learning_chart.svg)",
         "",
-        "## 一、8 大聯賽獨立 Walk-Forward 自學參數表（`config/league_params.json`）",
+        "## 一、10 大聯賽獨立 Walk-Forward 自學參數表（`config/league_params.json`）",
         "> 嚴格時序樣本外進化（硬底線 `temperature >= 0.80` 防過擬合；逢星期二自動重訓，僅樣本外 RPS 嚴格下降 `>= 0.0005` 才晉升）。",
         "",
         "| 聯賽 | 進化代數 | Half-Life | xG 權重 | 主場修正 | Rho | Temp | 入球修正 | 26/27 OOS RPS | 26/27 O/U Brier | 最新審核結論 |",
         "| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |",
     ]
-    for lg in ["EPL", "LALIGA", "SERIEA", "BUNDESLIGA", "LIGUE1", "CHAMPIONSHIP", "EREDIVISIE", "LIGA_PORTUGAL"]:
+    for lg in ORDERED_CORE_LEAGUES:
         zh = LEAGUE_ZH_MAP.get(lg, lg)
         e = lgs_store.get(lg) or {}
         p = e.get("params") or {}
@@ -298,7 +308,7 @@ def generate_learning_artifacts(
             f"- 整體表現：Model RPS {mr_s} vs 馬會收盤價 RPS {kr_s} → **RPS Edge {ed_s}** ｜ O/U 2.5 Brier {ou_s} ｜ 實際減預測入球偏差 {gb_s}"
         )
     else:
-        md_lines.append("- 全量學習帳本已正式啟動，正自動鎖定未來 24 小時全部 8 大聯賽預測與 Power-Devig 收盤價，待今輪完場即自動核銷打分。")
+        md_lines.append("- 全量學習帳本已正式啟動，正自動鎖定未來 24 小時全部 10 大聯賽預測與 Power-Devig 收盤價，待今輪完場即自動核銷打分。")
 
     md_lines.extend(
         [
@@ -328,10 +338,10 @@ def generate_learning_artifacts(
         [
             "",
             "## 🧠 給 Gemini 嘅《本週雙向錯題本與走寶清單》",
-            "### 1. 8 大聯賽核心盲點備忘（開波前分析必讀）",
+            "### 1. 10 大聯賽核心盲點備忘（開波前分析必讀）",
         ]
     )
-    for lg in ["EPL", "LALIGA", "SERIEA", "BUNDESLIGA", "LIGUE1", "CHAMPIONSHIP", "EREDIVISIE", "LIGA_PORTUGAL"]:
+    for lg in ORDERED_CORE_LEAGUES:
         md_lines.append(f"- **【{LEAGUE_ZH_MAP[lg]}】**：{LEAGUE_BLIND_SPOTS[lg]}")
 
     md_lines.extend(["", "### 2. 最近嚴重預測失誤（Type I 錯題：高 RPS 偏差）"])

@@ -958,17 +958,27 @@ def _run_t45m_guard_for_item(
                 notes.append(_fmt_side_ok("主", h_rep))
                 notes.append(_fmt_side_ok("客", a_rep))
         else:
-            # 主客和／讓球：針對支持一方核查龍門、缺陣火力 >= 30%、Top2 後衛全缺或大輪換 >= 4 人
+            # 主客和／讓球：針對支持一方核查龍門、Top2 後衛全缺、大輪換 >= 4 人及進攻火力缺損：
+            # - >= 40%（例如頭兩號核心齊缺）：無條件硬紅線取消
+            # - 30%–39%（單一進攻核心輪休，如畢爾包 12-22 僅休 Berenguer 29% 照贏 2-1）：
+            #   需伴隨第二重異常訊號（逆向走水 >= +0.04、同缺 Top2 後衛、缺常規 >= 3 人、或屬臨場突發）才取消；
+            #   若防線／龍門齊整且盤口企穩（或順勢跌水），則保留 GO 並附上黃旗備註。
             for side_code, pfx, rep in [("H", "主隊", h_rep), ("A", "客隊", a_rep)]:
                 if backed not in (side_code, "BOTH"):
                     continue
                 fp = float(rep.get("missing_firepower_pct") or 0.0)
                 d_miss = rep.get("missing_top2_defenders") or []
+                t3m = ", ".join(rep.get("missing_top3_attackers") or rep["missing_regulars"][:3])
                 if rep["regular_gk_missing"]:
                     cancel_reasons.append(f"{pfx}換後備龍門（正選 {rep['regular_gk']} 缺陣）")
-                if fp >= (20.0 if late_discovery else 30.0):
-                    t3m = ", ".join(rep.get("missing_top3_attackers") or rep["missing_regulars"][:3])
+                if fp >= (25.0 if late_discovery else 40.0):
                     cancel_reasons.append(f"{pfx}缺陣進攻火力達 {fp:.0f}%（{t3m}）")
+                elif fp >= 30.0:
+                    second_risk = (drift >= 0.04) or (len(d_miss) >= 1) or (rep["missing_count"] >= 3)
+                    if second_risk:
+                        cancel_reasons.append(f"{pfx}缺陣進攻火力達 {fp:.0f}% 且伴隨額外風險（{t3m}）")
+                    else:
+                        notes.append(f"🟡 {pfx}留意缺火力 {fp:.0f}%（{t3m}），但龍門／防線與盤口均企穩")
                 if len(d_miss) >= 2:
                     cancel_reasons.append(f"{pfx}頭2名主力後衛齊缺（{', '.join(d_miss)}）")
                 if rep["missing_count"] >= (2 if late_discovery else 4):
@@ -1564,7 +1574,7 @@ def run_multistage_pipeline(
 
             lines = [
                 f"🌅 <b>Argon v4.0 Whole Picture 雙分區與自學巡邏快報（{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>",
-                f"未來 24 小時共有 <b>{len(upcoming_24h)}</b> 場 <b>8 大真實 HxG 主戰場</b>賽事（已載入各聯賽獨立自學參數，全量寫入雙向學習帳本）！",
+                f"未來 24 小時共有 <b>{len(upcoming_24h)}</b> 場 <b>10 大 HxG 主戰場（8 歐洲夜波＋☀️2 亞太晏晝波）</b>賽事（已載入各聯賽獨立自學參數，全量寫入雙向學習帳本）！",
                 "",
             ]
             if hb_preview[:4]:
@@ -1577,7 +1587,7 @@ def run_multistage_pipeline(
                         + (f"\n  {sim_line}" if sim_line else "")
                     )
             else:
-                lines.append("🛑 <b>暫時未來 24 小時 8 大主戰場未見合規候選（盃賽及無真實 HxG 聯賽已隔離至純觀察區）。</b>")
+                lines.append("🛑 <b>暫時未來 24 小時 10 大主戰場未見合規候選（盃賽及無真實 HxG 聯賽已隔離至純觀察區）。</b>")
 
             if hb_xg_radar[:4]:
                 lines.append("")
@@ -2016,9 +2026,9 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
         "> 💡 **一鍵即測用法（免識 GitHub）**：撳上面綠色 **「TEST v4.0｜RUN SCAN + PUSH TELEGRAM & MUSE」** 掣 → 跳去預填好嘅頁面直接撳綠色 **Create** 掣（唔使改任何字）→ 約 15 秒內雲端會重跑 v4.0、推送測試快報去 **Telegram 同 Muse**、刷新看板並自動關閉測試單。",
         "> 🛑 **鐵律**：`[CANCEL]` 永遠只代表 **0 注空倉觀望，嚴禁反手買對家**！",
         "",
-        f"- 最後巡邏：`{now_hkt}`（鎖定 **8 大真實 HxG 主戰場**獨立自學參數｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV + 雙向學習`）",
+        f"- 最後巡邏：`{now_hkt}`（鎖定 **10 大 HxG 主戰場：8 歐洲夜波＋☀️2 亞太晏晝波**獨立自學參數｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV + 雙向學習`）",
         "- 🧠 雙向閉環自學與錯題本：[learning_report.md](./learning_report.md) ｜ 📊 實戰戰績與 CLV：[results.md](./results.md) ｜ 📦 42h 盲測原始包：[daily_raw_packet.md](./daily_raw_packet.md)",
-        f"- 未來 24 小時 8 大主戰場賽程：**{len(radar)} 場**（無真實 xG 聯賽與英甲／英乙已降級純觀察，載於 `daily_raw_packet.md`）",
+        f"- 未來 24 小時 10 大主戰場賽程：**{len(radar)} 場**（無真實 xG 聯賽與英甲／英乙已降級純觀察，載於 `daily_raw_packet.md`）",
         "",
         "## 🎯 主區：高勝率穩健盤追蹤（1.65–2.25｜已進入 T-6h / T-2h / T-45m / FT）",
     ]
@@ -2039,7 +2049,7 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
                 lines.append(f"  - {sim_line}")
 
     if previews:
-        lines.extend(["", "## 👀 主區早盤重點候選（8 大聯賽自動倒數中）"])
+        lines.extend(["", "## 👀 主區早盤重點候選（10 大聯賽自動倒數中）"])
         for p in sorted(previews, key=lambda x: x.get("kickOffTime", "")):
             pk = p["pick"]
             sim_line = _format_sim_line(p.get("sim_summary"))
@@ -2065,7 +2075,7 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
         for x in sorted(overfavs, key=lambda r: r.get("kickOffTime", "")):
             lines.append(f"- ⚠️ **[靠運假熱門]** `{x['ko_hkt']}` 【{x['league_zh']}】{x['match_zh']} — {x['summary']}")
     else:
-        lines.append("- 未來 24 小時 8 大主戰場暫無顯著近 6 場真實 HxG 運氣背離信號。")
+        lines.append("- 未來 24 小時 10 大主戰場暫無顯著近 6 場真實／射門 HxG 運氣背離信號。")
 
     lines.extend(["", "## 🛡️ 未來 24 小時焦點熱門自動排雷區（抽水過重／歐戰疲勞）"])
     if traps:
@@ -2078,7 +2088,7 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
         lines.extend(
             [
                 "",
-                "## 📅 未來 24 小時 8 大主戰場已掃描賽程表",
+                "## 📅 未來 24 小時 10 大主戰場已掃描賽程表",
                 "| 開波 (HKT) | 聯賽 | 對賽 | 馬會主客和 | 自動重算進度 |",
                 "| --- | --- | --- | --- | --- |",
             ]

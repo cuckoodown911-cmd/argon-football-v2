@@ -47,7 +47,8 @@ AMBIGUOUS_TEAM_TOKENS: frozenset[str] = frozenset({
     "club", "town", "rovers", "albion", "wanderers", "county", "olympique", "saint",
     "inter", "union", "deportivo", "racing", "vitoria", "santa", "fortuna", "borussia",
     "eintracht", "sparta", "bristol", "forest", "palace", "villa", "park", "rangers",
-    "royal", "central", "red", "star", "sport", "calcio", "hotspur", "albion", "wednesday",
+    "royal", "central", "red", "star", "sport", "calcio", "hotspur", "wednesday",
+    "melbourne", "sydney", "western", "tokyo", "osaka", "yokohama", "newcastle",
 })
 
 

@@ -440,13 +440,17 @@ class TestAutopilotV28(unittest.TestCase):
         from football_v2.raw_packet import CORE_XG_LEAGUES
         from football_v2.results_chart import compute_stage_stats
 
-        # 1) 主戰場必須嚴格鎖死 8 大真實 HxG 聯賽
+        # 1) 主戰場必須嚴格鎖死 10 大高透明 HxG 聯賽（8 歐洲夜波＋2 亞太晏晝波：日職 J1／澳職）
         self.assertEqual(
             CORE_XG_LEAGUES,
-            {"EPL", "LALIGA", "SERIEA", "BUNDESLIGA", "LIGUE1", "CHAMPIONSHIP", "EREDIVISIE", "LIGA_PORTUGAL"},
+            {
+                "EPL", "LALIGA", "SERIEA", "BUNDESLIGA", "LIGUE1",
+                "CHAMPIONSHIP", "EREDIVISIE", "LIGA_PORTUGAL",
+                "JLEAGUE", "ALEAGUE",
+            },
         )
         self.assertNotIn("LEAGUE1", CORE_XG_LEAGUES)
-        self.assertNotIn("JLEAGUE", CORE_XG_LEAGUES)
+        self.assertNotIn("LEAGUE2", CORE_XG_LEAGUES)
         self.assertNotIn("SAUDI", CORE_XG_LEAGUES)
 
         # 2) CLV 計算與統計表加總

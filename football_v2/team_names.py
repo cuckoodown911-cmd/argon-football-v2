@@ -304,7 +304,22 @@ TEAM_REGISTRY: dict[str, tuple[str, list[str]]] = {
     "machida_zelvia": ("町田澤維亞", ["Machida Zelvia", "FC Machida Zelvia", "Machida"]),
     "gamba_osaka": ("大阪飛腳", ["Gamba Osaka"]),
     "cerezo_osaka": ("大阪櫻花", ["Cerezo Osaka"]),
-    "tokyo_verdy": ("東京綠茵", ["Tokyo Verdy"]),
+    "tokyo_verdy": ("東京綠茵", ["Verdy", "Tokyo Verdy", "Tokyo Verdy 1969"]),
+    "mito_hollyhock": ("水戶蜀葵", ["Mito", "Mito Hollyhock", "Mito HollyHock"]),
+    "nagoya_grampus": ("名古屋鯨魚", ["Nagoya", "Nagoya Grampus", "Nagoya Grampus Eight"]),
+    # === 澳洲職業聯賽 (A-League) 跨源對齊 (HKJC ↔ ESPN) ===
+    "adelaide_united": ("阿德萊德聯", ["Adelaide United", "Adelaide United FC", "Adelaide Utd"]),
+    "auckland_fc": ("奧克蘭FC", ["Auckland", "Auckland FC"]),
+    "brisbane_roar": ("布里斯班獅吼", ["Brisbane Roar", "Brisbane Roar FC"]),
+    "central_coast_mariners": ("中岸水手", ["Central Coast Mariners", "Central Coast Mariners FC", "CC Mariners"]),
+    "macarthur_fc": ("FC麥克阿瑟", ["Macarthur", "Macarthur FC"]),
+    "melbourne_city": ("墨爾本城", ["Melbourne City", "Melbourne City FC"]),
+    "melbourne_victory": ("墨爾本勝利", ["Melbourne Victory", "Melbourne Victory FC"]),
+    "newcastle_jets": ("紐卡素噴射機", ["Newcastle Jets", "Newcastle Jets FC", "Newcastle United Jets"]),
+    "perth_glory": ("珀斯光輝", ["Perth Glory", "Perth Glory FC"]),
+    "sydney_fc": ("悉尼FC", ["Sydney", "Sydney FC"]),
+    "wellington_phoenix": ("威靈頓鳳凰", ["Wellington Phoenix", "Wellington Phoenix FC"]),
+    "western_sydney_wanderers": ("西悉尼流浪者", ["Western Sydney Wanderers", "Western Sydney Wanderers FC", "WS Wanderers"]),
     "guadalajara": ("瓜達拉哈拉", ["Guadalajara", "CD Guadalajara", "Chivas", "Guadalajara Chivas", "Chivas Guadalajara"]),
 }
 

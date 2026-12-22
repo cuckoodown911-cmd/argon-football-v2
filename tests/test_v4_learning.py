@@ -244,6 +244,68 @@ class TestArgonV4Learning(unittest.TestCase):
             self.assertIn("BAN_UNDERDOG_HDC", md_txt)
             self.assertIn("嚴禁反手買對家", md_txt)
 
+    def test_apac_afternoon_leagues_and_bilbao_t45m_fix(self) -> None:
+        from football_v2.ingestion import _shot_based_xg
+        from football_v2.lineup_guard import _teams_match
+        from football_v2.raw_packet import APAC_AFTERNOON_LEAGUES, CORE_XG_LEAGUES
+        from football_v2.team_names import canonical_team_id
+
+        # 1. 日職 J1 & 澳職正式列入 10 大主戰場且隊名跨源零碰撞
+        self.assertTrue({"JLEAGUE", "ALEAGUE"}.issubset(CORE_XG_LEAGUES))
+        self.assertEqual(APAC_AFTERNOON_LEAGUES, frozenset({"JLEAGUE", "ALEAGUE"}))
+        self.assertEqual(canonical_team_id("Tokyo Verdy 1969"), canonical_team_id("Tokyo Verdy"))
+        self.assertEqual(canonical_team_id("Mito Hollyhock"), canonical_team_id("Mito"))
+        self.assertEqual(canonical_team_id("Adelaide United FC"), canonical_team_id("Adelaide United"))
+        self.assertFalse(_teams_match("Melbourne City FC", "Melbourne Victory"))
+        self.assertFalse(_teams_match("FC Tokyo", "Tokyo Verdy 1969"))
+        self.assertAlmostEqual(_shot_based_xg(14, 6, 5), 1.926, places=3)
+
+        # 2. 畢爾包 T-45m 修復：33% 單核輪休（龍門/後衛齊整＋盤口順勢跌水 1.86→1.83）不應誤斬；
+        #    但若同時逆向走水 (+0.05) 或火力缺 >= 40% 仍嚴格取消！
+        now_pre = datetime(2026, 12, 21, 19, 15, tzinfo=timezone.utc)
+        m_ok = {
+            "fid": "FB0806",
+            "kickOffTime": "2026-12-21T20:00:00Z",
+            "league": "LALIGA",
+            "league_zh": "西甲",
+            "espn_slug": "esp.1",
+            "home_en": "Athletic Club",
+            "away_en": "Real Betis",
+            "home_ch": "畢爾包",
+            "away_ch": "貝迪斯",
+            "pools": {"HAD": [{"combs": {"H": 1.83, "D": 3.40, "A": 3.30}}]},
+        }
+        item = {
+            "fid": "FB0806", "kickOffTime": "2026-12-21T20:00:00Z", "ko_hkt": "12-22 04:00",
+            "league": "LALIGA", "league_zh": "西甲", "espn_slug": "esp.1",
+            "home_en": "Athletic Club", "away_en": "Real Betis", "home_ch": "畢爾包", "away_ch": "貝迪斯",
+            "initial_odds": 1.86, "odds_history": [],
+            "pick": {"market": "HAD", "side": "H", "cond": "0.0", "line": 0.0, "odds": 1.86, "eff_p": 0.58, "ev_pct": 7.3, "backed_side": "H", "label": "畢爾包主勝", "rationale": "測試"},
+        }
+        guard_33 = {
+            "lineups_ready": True,
+            "home": {"regular_gk_missing": False, "regular_gk": "Unai Simón", "today_gk": "Unai Simón", "missing_count": 2, "missing_regulars": ["Álex Berenguer", "X"], "missing_firepower_pct": 33.0, "missing_top3_attackers": ["Álex Berenguer(29%)"], "missing_top2_defenders": []},
+            "away": {"regular_gk_missing": False, "regular_gk": "Álvaro Vallés", "today_gk": "Álvaro Vallés", "missing_count": 3, "missing_regulars": ["A", "B", "C"], "missing_firepower_pct": 20.0, "missing_top3_attackers": [], "missing_top2_defenders": []},
+        }
+        with patch.object(ap, "inspect_prematch_lineups", return_value=guard_33):
+            dec_go = ap._run_t45m_guard_for_item(dict(item), {"FB0806": m_ok}, 45.0, now_pre, dry_run=True)
+            self.assertEqual(dec_go["verdict"], "GO")
+            self.assertIn("留意缺火力 33%", dec_go["message"])
+
+            # 若逆向走水 +0.05（1.86 → 1.91）配合 33% 缺火力 -> 必須 CANCEL
+            m_drift = dict(m_ok, pools={"HAD": [{"combs": {"H": 1.91, "D": 3.40, "A": 3.10}}]})
+            dec_cancel_drift = ap._run_t45m_guard_for_item(dict(item), {"FB0806": m_drift}, 45.0, now_pre, dry_run=True)
+            self.assertEqual(dec_cancel_drift["verdict"], "CANCEL")
+
+        guard_42 = {
+            "lineups_ready": True,
+            "home": dict(guard_33["home"], missing_firepower_pct=42.0),
+            "away": guard_33["away"],
+        }
+        with patch.object(ap, "inspect_prematch_lineups", return_value=guard_42):
+            dec_cancel_42 = ap._run_t45m_guard_for_item(dict(item), {"FB0806": m_ok}, 45.0, now_pre, dry_run=True)
+            self.assertEqual(dec_cancel_42["verdict"], "CANCEL")
+
 
 if __name__ == "__main__":
     unittest.main()

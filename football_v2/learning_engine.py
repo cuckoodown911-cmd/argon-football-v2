@@ -212,11 +212,14 @@ def evolve_single_league(
         cur_p["rho"] = float(base_params["simulator"].get("dixon_coles_rho", -0.08))
         cur_p["temperature"] = max(TEMPERATURE_HARD_FLOOR, float(base_params["simulator"].get("temperature", 1.0)))
 
-    # 1) 計算目前基準表現
+    # 1) 計算目前基準表現（季初小樣本聯賽如澳職自動調降熱身門檻以產出真實 OOS 診斷，仍維持 >=60 場才晉升）
     base_rcfg = dict(base_params["ratings"])
     base_rcfg["half_life_days"] = cur_p["half_life_days"]
     base_rcfg["xg_weight"] = cur_p["xg_weight"]
-    base_samples = _collect_walk_forward_lambdas(clean_history, league, base_rcfg, eval_season=eval_season)
+    prior_req = 18 if len(clean_history) < 120 else 80
+    base_samples = _collect_walk_forward_lambdas(
+        clean_history, league, base_rcfg, eval_season=eval_season, min_prior_matches=prior_req
+    )
     base_metrics = evaluate_sim_params_on_samples(
         base_samples,
         home_adv_scale=cur_p["home_adv_scale"],

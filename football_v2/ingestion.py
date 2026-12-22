@@ -20,10 +20,12 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from football_v2 import CACHE_DIR, load_leagues_config
+from football_v2 import CACHE_DIR, ROOT_DIR, load_leagues_config
 from football_v2.team_names import canonical_team_id
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) ArgonFootballV2/2.0"
+ESPN_STATS_LEAGUES = frozenset({"JLEAGUE", "ALEAGUE"})
+ESPN_BOXSCORE_CACHE_PATH = ROOT_DIR / "data" / "espn_boxscore_cache.json"
 
 # 嚴格白名單：絕對不允許讀取任何莊家賠率欄位（B365/PS/BW/IW/WH/Avg/Max/AHh 等一律丟棄）
 ALLOWED_FD_COLUMNS = frozenset({
@@ -519,13 +521,208 @@ def fetch_espn_recent_completed_matches(
     return records
 
 
+def _shot_based_xg(shots: int | None, sot: int | None, corners: int | None) -> float | None:
+    """由 ESPN 官方單場射門／射正／角球計算與 ratings.py 一致之射門合成 HxG/AxG。"""
+    if shots is None or sot is None:
+        return None
+    off_target = max(0, shots - sot)
+    c = float(corners) if corners is not None else 4.5
+    val = 0.14 + 0.215 * float(sot) + 0.042 * float(off_target) + 0.032 * c
+    return round(max(0.05, min(5.5, val)), 3)
+
+
+def _load_boxscore_cache(path: Path = ESPN_BOXSCORE_CACHE_PATH) -> dict[str, dict[str, Any]]:
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_boxscore_cache(cache: dict[str, dict[str, Any]], path: Path = ESPN_BOXSCORE_CACHE_PATH) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def sync_espn_season_boxscores(
+    league: str,
+    min_date: str = "2026-02-01",
+    cache_path: Path = ESPN_BOXSCORE_CACHE_PATH,
+    refresh_remote: bool = True,
+    max_workers: int = 10,
+) -> list[MatchRecord]:
+    """增量抓取日職／澳職等聯賽之 ESPN 單場射門、射正、角球與紅黃牌統計，生成射門合成 xG 並永久快取。
+
+    每次執行僅對「尚未快取」之新完場 event_id 呼叫 ESPN summary API，確保 GitHub Actions 1–3 秒內完成。
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    cfg = load_leagues_config()["leagues"].get(league) or {}
+    slug = cfg.get("espn_slug")
+    if not slug:
+        return []
+
+    cache = _load_boxscore_cache(cache_path)
+    prefix = f"{league}:"
+
+    if refresh_remote:
+        try:
+            teams_data = json.loads(
+                _http_get_text(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams", timeout=8)
+            )
+            team_items = teams_data.get("sports", [{}])[0].get("leagues", [{}])[0].get("teams", [])
+            tids = [str(t.get("team", {}).get("id", "")) for t in team_items if t.get("team", {}).get("id")]
+
+            def _fetch_sch(tid: str) -> list[dict[str, Any]]:
+                try:
+                    sch = json.loads(
+                        _http_get_text(
+                            f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams/{tid}/schedule",
+                            timeout=6,
+                        )
+                    )
+                    return sch.get("events") or []
+                except Exception:
+                    return []
+
+            discovered: dict[str, dict[str, Any]] = {}
+            with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                for evs in pool.map(_fetch_sch, tids):
+                    for ev in evs:
+                        eid = str(ev.get("id", ""))
+                        if not eid or eid in discovered:
+                            continue
+                        comp = (ev.get("competitions") or [{}])[0]
+                        if comp.get("status", {}).get("type", {}).get("state") != "post":
+                            continue
+                        m_date = str(ev.get("date", ""))[:10]
+                        if not m_date or m_date < min_date:
+                            continue
+                        comps = comp.get("competitors", [])
+                        home_c = next((c for c in comps if c.get("homeAway") == "home"), None)
+                        away_c = next((c for c in comps if c.get("homeAway") == "away"), None)
+                        if not home_c or not away_c:
+                            continue
+                        h_sc = home_c.get("score")
+                        a_sc = away_c.get("score")
+                        hg = _parse_int(h_sc.get("value") if isinstance(h_sc, dict) else h_sc)
+                        ag = _parse_int(a_sc.get("value") if isinstance(a_sc, dict) else a_sc)
+                        if hg is None or ag is None:
+                            continue
+                        discovered[eid] = {
+                            "eid": eid,
+                            "match_date": m_date,
+                            "home_team": canonical_team_id(home_c["team"]["displayName"]),
+                            "away_team": canonical_team_id(away_c["team"]["displayName"]),
+                            "home_goals": hg,
+                            "away_goals": ag,
+                        }
+
+            missing_eids = [eid for eid in discovered if (prefix + eid) not in cache]
+
+            def _fetch_box(eid: str) -> tuple[str, dict[str, Any] | None]:
+                meta = discovered[eid]
+                h_stats: dict[str, Any] = {}
+                a_stats: dict[str, Any] = {}
+                try:
+                    sm = json.loads(
+                        _http_get_text(
+                            f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary?event={eid}",
+                            timeout=8,
+                        )
+                    )
+                    for bt in sm.get("boxscore", {}).get("teams", []):
+                        ha = bt.get("homeAway")
+                        smap = {s["name"]: s.get("displayValue") for s in bt.get("statistics", [])}
+                        if ha == "home":
+                            h_stats = smap
+                        elif ha == "away":
+                            a_stats = smap
+                        else:
+                            tid_match = canonical_team_id(bt.get("team", {}).get("displayName", ""))
+                            if tid_match == meta["home_team"]:
+                                h_stats = smap
+                            elif tid_match == meta["away_team"]:
+                                a_stats = smap
+                except Exception:
+                    return eid, None
+
+                hs = _parse_int(h_stats.get("totalShots"))
+                as_ = _parse_int(a_stats.get("totalShots"))
+                hst = _parse_int(h_stats.get("shotsOnTarget"))
+                ast = _parse_int(a_stats.get("shotsOnTarget"))
+                hc = _parse_int(h_stats.get("wonCorners"))
+                ac = _parse_int(a_stats.get("wonCorners"))
+                m_date = meta["match_date"]
+                season = "2627" if m_date >= "2026-07-01" else "2526"
+                rec = MatchRecord(
+                    match_id=f"{league}|{m_date}|{meta['home_team']}|{meta['away_team']}",
+                    league=league,
+                    season=season,
+                    match_date=m_date,
+                    home_team=meta["home_team"],
+                    away_team=meta["away_team"],
+                    home_goals=meta["home_goals"],
+                    away_goals=meta["away_goals"],
+                    home_xg=_shot_based_xg(hs, hst, hc),
+                    away_xg=_shot_based_xg(as_, ast, ac),
+                    home_shots=hs,
+                    away_shots=as_,
+                    home_sot=hst,
+                    away_sot=ast,
+                    home_corners=hc,
+                    away_corners=ac,
+                    home_fouls=_parse_int(h_stats.get("foulsCommitted")),
+                    away_fouls=_parse_int(a_stats.get("foulsCommitted")),
+                    home_yellow=_parse_int(h_stats.get("yellowCards")),
+                    away_yellow=_parse_int(a_stats.get("yellowCards")),
+                    home_red=_parse_int(h_stats.get("redCards")),
+                    away_red=_parse_int(a_stats.get("redCards")),
+                    home_possession=_parse_float(h_stats.get("possessionPct")),
+                    away_possession=_parse_float(a_stats.get("possessionPct")),
+                    source="espn-stats",
+                )
+                return eid, asdict(rec)
+
+            changed = False
+            if missing_eids:
+                with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                    for eid, payload in pool.map(_fetch_box, missing_eids):
+                        if payload is not None:
+                            cache[prefix + eid] = payload
+                            changed = True
+            if changed:
+                _save_boxscore_cache(cache, cache_path)
+        except Exception:
+            pass
+
+    out: list[MatchRecord] = []
+    for k, v in cache.items():
+        if not k.startswith(prefix):
+            continue
+        try:
+            # 強制重新正規化隊名（若 team_names 字典更新過，歷史快取立即自動對齊）
+            h_id = canonical_team_id(str(v.get("home_team", "")))
+            a_id = canonical_team_id(str(v.get("away_team", "")))
+            item = dict(v)
+            item["home_team"] = h_id
+            item["away_team"] = a_id
+            item["match_id"] = f"{league}|{item['match_date']}|{h_id}|{a_id}"
+            out.append(MatchRecord(**item))
+        except Exception:
+            continue
+    return sorted(out, key=lambda x: (x.match_date, x.home_team, x.away_team))
+
+
 def load_merged_league_history(
     league: str,
     cache_dir: Path = CACHE_DIR,
     include_espn_recent: bool = True,
     force_refresh: bool = False,
 ) -> list[MatchRecord]:
-    """合併 football-data 主庫／全球額外庫及 ESPN 賽季／最新剛完場賽果，按日期排序並去重。"""
+    """合併 football-data 主庫／全球額外庫、ESPN 完整射門統計庫及最新剛完場賽果，按日期排序並去重。"""
     cfg = load_leagues_config()["leagues"][league]
     if cfg.get("fd_code"):
         base_recs = sync_football_data_league(league, cache_dir=cache_dir, force_refresh=force_refresh)
@@ -536,9 +733,35 @@ def load_merged_league_history(
 
     by_key: dict[tuple[str, str, str], MatchRecord] = {}
     for r in base_recs:
+        h_id = canonical_team_id(r.home_team)
+        a_id = canonical_team_id(r.away_team)
+        if h_id != r.home_team or a_id != r.away_team:
+            r = MatchRecord(**{**asdict(r), "home_team": h_id, "away_team": a_id, "match_id": f"{league}|{r.match_date}|{h_id}|{a_id}"})
         by_key[(r.match_date, r.home_team, r.away_team)] = r
 
-    if include_espn_recent and cfg.get("espn_slug"):
+    # 亞太晏晝主戰場（日職 J1 / 澳職 A-League）：以 ESPN 單場射門／射正／角球合成 xG 覆寫純入球紀錄
+    if league in ESPN_STATS_LEAGUES and cfg.get("espn_slug"):
+        try:
+            box_recs = sync_espn_season_boxscores(
+                league,
+                refresh_remote=bool(include_espn_recent or force_refresh),
+            )
+            for br in box_recs:
+                d_obj = date.fromisoformat(br.match_date)
+                matched_key = None
+                for delta in (0, -1, 1):
+                    chk = ((d_obj + timedelta(days=delta)).isoformat(), br.home_team, br.away_team)
+                    if chk in by_key:
+                        matched_key = chk
+                        break
+                if matched_key is not None:
+                    # 保留更高精度（具射門與合成 xG）之 ESPN 單場統計紀錄
+                    del by_key[matched_key]
+                by_key[(br.match_date, br.home_team, br.away_team)] = br
+        except Exception:
+            pass
+
+    if include_espn_recent and cfg.get("espn_slug") and league not in ESPN_STATS_LEAGUES:
         try:
             espn_recs = fetch_espn_recent_completed_matches(
                 league,

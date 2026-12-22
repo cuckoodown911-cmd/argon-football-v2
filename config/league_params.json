@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0.0",
-  "updated_utc": "2026-12-22T01:59:12.294016+00:00",
+  "updated_utc": "2026-12-22T09:08:32.001219+00:00",
   "leagues": {
     "BUNDESLIGA": {
       "generation": 1,
@@ -161,6 +161,46 @@
       },
       "last_checked_utc": "2026-12-22T01:59:12.294016+00:00",
       "last_verdict": "維持原參數（最佳候選 RPS 差 -0.0000 未達 0.0005 晉升門檻）"
+    },
+    "ALEAGUE": {
+      "generation": 0,
+      "params": {
+        "half_life_days": 260.0,
+        "xg_weight": 0.65,
+        "home_adv_scale": 1.0,
+        "rho": -0.08,
+        "temperature": 1.0,
+        "goal_bias_scale": 1.0
+      },
+      "metrics": {
+        "n": 28,
+        "rps": 0.23368,
+        "ou25_brier": 0.29191,
+        "goals_mae": 1.6749,
+        "goals_bias": -0.4571
+      },
+      "last_checked_utc": "2026-12-22T09:08:32.001219+00:00",
+      "last_verdict": "樣本外場數不足 (28 < 60)"
+    },
+    "JLEAGUE": {
+      "generation": 1,
+      "params": {
+        "half_life_days": 180.0,
+        "xg_weight": 0.7,
+        "home_adv_scale": 1.04,
+        "rho": -0.12,
+        "temperature": 0.85,
+        "goal_bias_scale": 1.0
+      },
+      "metrics": {
+        "n": 199,
+        "rps": 0.21089,
+        "ou25_brier": 0.2489,
+        "goals_mae": 1.3878,
+        "goals_bias": -0.1523
+      },
+      "last_checked_utc": "2026-12-22T09:08:32.001219+00:00",
+      "last_verdict": "晉升成功：OOS RPS 0.2123 → 0.2109 (-0.0014), O/U Brier -0.0009"
     }
   },
   "evolution_history": [
@@ -281,6 +321,28 @@
           "rps": 0.19639,
           "ou25_brier": 0.23153,
           "promoted": false
+        }
+      }
+    },
+    {
+      "run_utc": "2026-12-22T09:08:32.001219+00:00",
+      "eval_season": "2627",
+      "leagues_checked": 2,
+      "promoted_leagues": [
+        "JLEAGUE"
+      ],
+      "summary": {
+        "ALEAGUE": {
+          "gen": 0,
+          "rps": 0.23368,
+          "ou25_brier": 0.29191,
+          "promoted": false
+        },
+        "JLEAGUE": {
+          "gen": 1,
+          "rps": 0.21089,
+          "ou25_brier": 0.2489,
+          "promoted": true
         }
       }
     }
