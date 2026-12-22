@@ -3,7 +3,73 @@
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
-  "active_picks": {},
+  "active_picks": {
+    "FB0894": {
+      "fid": "FB0894",
+      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
+      "ko_hkt": "12-23 02:45",
+      "league": "LIGA_PORTUGAL",
+      "league_zh": "葡超",
+      "espn_slug": "por.1",
+      "home_en": "Braga",
+      "away_en": "Viseu",
+      "home_ch": "布拉加",
+      "away_ch": "維塞烏",
+      "hid": "braga",
+      "aid": "academico_viseu",
+      "xg_h": 1.7,
+      "xg_a": 1.17,
+      "xg_tot": 2.87,
+      "p_h": 0.5276,
+      "p_d": 0.2451,
+      "p_a": 0.2273,
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.0/3.5",
+        "line": 3.25,
+        "label": "入球細 3.0/3.5 球",
+        "odds": 1.7,
+        "eff_p": 0.6208,
+        "ev_pct": 7.2,
+        "score": 22.849599999999995,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.87｜主近5場均3.2球、客近5場均2.6球｜歐戰疲勞:主(歐協聯 12-17)"
+      },
+      "initial_odds": 1.7,
+      "odds_history": [
+        {
+          "stage": "T-2h",
+          "odds": 1.7,
+          "ev": 7.2,
+          "hkt": "23:33"
+        }
+      ],
+      "h_fatigue": "歐協聯 12-17",
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 41.3,
+        "ht_00_pct": 28.6,
+        "late_76_90_xg": 0.61,
+        "red_risk_pct": 15.7,
+        "if_ht_00_u25_pct": 78.3,
+        "phase_xg": {
+          "0-15'": 0.356,
+          "16-30'": 0.416,
+          "31-45'": 0.471,
+          "46-60'": 0.467,
+          "61-75'": 0.525,
+          "76-90+'": 0.606
+        },
+        "top3_scores": "1:1(12%) / 2:1(10%) / 1:0(9%)"
+      },
+      "status": "PENDING",
+      "t6h_done": false,
+      "t2h_done": true,
+      "created_utc": "2026-12-22T15:33:48.931732+00:00"
+    }
+  },
   "recent_traps": [
     {
       "fid": "FB0894",
@@ -24,7 +90,7 @@
       "reason": "抽水過重(EV -13.6%)"
     }
   ],
-  "last_run_utc": "2026-12-22T14:51:50.402987+00:00",
+  "last_run_utc": "2026-12-22T15:33:59.116305+00:00",
   "last_heartbeat_date": "2026-12-22",
   "radar_sig": "FB0894,FB0895",
   "upcoming_radar": [
@@ -65,34 +131,6 @@
         "3.5": 1.55,
         "3.0/3.5": 1.7,
         "4.5": 1.2
-      }
-    },
-    "FB0869": {
-      "kickOffTime": "2026-12-22T23:00:00.000+08:00",
-      "first_seen_hkt": "12-21 11:55",
-      "had": {
-        "H": 3.6,
-        "A": 1.97,
-        "D": 2.88
-      },
-      "hil_u": {
-        "1.5": 2.43,
-        "2.0/2.5": 1.62,
-        "2.5": 1.46
-      }
-    },
-    "FB0871": {
-      "kickOffTime": "2026-12-22T23:00:00.000+08:00",
-      "first_seen_hkt": "12-21 11:55",
-      "had": {
-        "H": 4.35,
-        "A": 1.76,
-        "D": 2.98
-      },
-      "hil_u": {
-        "1.5": 2.43,
-        "2.0/2.5": 1.62,
-        "2.5": 1.46
       }
     },
     "FB0873": {
@@ -404,48 +442,6 @@
     }
   },
   "stage_tracker": {
-    "FB1003": {
-      "fid": "FB1003",
-      "kickOffTime": "2026-12-19T23:00:00.000+08:00",
-      "ko_hkt": "12-19 23:00",
-      "league": "EPL",
-      "league_zh": "英超",
-      "espn_slug": "eng.1",
-      "home_en": "Leeds",
-      "away_en": "Fulham",
-      "home_ch": "列斯聯",
-      "away_ch": "富咸",
-      "settled": true,
-      "final_status": "TRACKING",
-      "final_reason": "",
-      "stages": {
-        "EARLY": {
-          "action": "BUY",
-          "hkt": "12-18 23:17",
-          "pick_label": "入球細 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.67,
-          "model_p": 0.6277,
-          "ev_pct": 6.5,
-          "closing_odds": 1.45
-        },
-        "T6H": {
-          "action": "SKIP",
-          "hkt": "12-19 15:16",
-          "reason": "T-6h 重算未達閘口"
-        },
-        "T2H": {
-          "action": "SKIP",
-          "hkt": "12-19 19:35",
-          "reason": "T-2h 重算未達閘口"
-        }
-      },
-      "settlement_score": "3-0"
-    },
     "FB0727": {
       "fid": "FB0727",
       "kickOffTime": "2026-12-20T01:30:00.000+08:00",
@@ -849,6 +845,36 @@
         }
       },
       "settlement_score": "2-1"
+    },
+    "FB0894": {
+      "fid": "FB0894",
+      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
+      "ko_hkt": "12-23 02:45",
+      "league": "LIGA_PORTUGAL",
+      "league_zh": "葡超",
+      "espn_slug": "por.1",
+      "home_en": "Braga",
+      "away_en": "Viseu",
+      "home_ch": "布拉加",
+      "away_ch": "維塞烏",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-22 23:33",
+          "pick_label": "入球細 3.0/3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.25,
+          "cond": "3.0/3.5",
+          "backed_side": "BOTH",
+          "odds": 1.7,
+          "model_p": 0.6208,
+          "ev_pct": 7.2
+        }
+      }
     }
   },
   "xg_radar": []
