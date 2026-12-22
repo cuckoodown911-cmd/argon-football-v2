@@ -3,77 +3,9 @@
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
-  "active_picks": {
-    "FB0894": {
-      "fid": "FB0894",
-      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
-      "ko_hkt": "12-23 02:45",
-      "league": "LIGA_PORTUGAL",
-      "league_zh": "葡超",
-      "espn_slug": "por.1",
-      "home_en": "Braga",
-      "away_en": "Viseu",
-      "home_ch": "布拉加",
-      "away_ch": "維塞烏",
-      "hid": "braga",
-      "aid": "academico_viseu",
-      "xg_h": 1.7,
-      "xg_a": 1.17,
-      "xg_tot": 2.87,
-      "p_h": 0.5276,
-      "p_d": 0.2451,
-      "p_a": 0.2273,
-      "pick": {
-        "market": "HIL",
-        "side": "Under",
-        "cond": "3.0/3.5",
-        "line": 3.25,
-        "label": "入球細 3.0/3.5 球",
-        "odds": 1.7,
-        "eff_p": 0.6208,
-        "ev_pct": 7.2,
-        "score": 22.849599999999995,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 2.87｜主近5場均3.2球、客近5場均2.6球｜歐戰疲勞:主(歐協聯 12-17)"
-      },
-      "initial_odds": 1.7,
-      "odds_history": [
-        {
-          "stage": "T-2h",
-          "odds": 1.7,
-          "ev": 7.2,
-          "hkt": "23:33"
-        }
-      ],
-      "h_fatigue": "歐協聯 12-17",
-      "a_fatigue": null,
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 41.3,
-        "ht_00_pct": 28.6,
-        "late_76_90_xg": 0.61,
-        "red_risk_pct": 15.7,
-        "if_ht_00_u25_pct": 78.3,
-        "phase_xg": {
-          "0-15'": 0.356,
-          "16-30'": 0.416,
-          "31-45'": 0.471,
-          "46-60'": 0.467,
-          "61-75'": 0.525,
-          "76-90+'": 0.606
-        },
-        "top3_scores": "1:1(12%) / 2:1(10%) / 1:0(9%)"
-      },
-      "status": "MISSED",
-      "t6h_done": false,
-      "t2h_done": true,
-      "created_utc": "2026-12-22T15:33:48.931732+00:00",
-      "closing_odds": 1.75,
-      "final_reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）"
-    }
-  },
+  "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-22T21:14:15.006833+00:00",
+  "last_run_utc": "2026-12-22T21:56:09.136820+00:00",
   "last_heartbeat_date": "2026-12-22",
   "radar_sig": "",
   "upcoming_radar": [],
@@ -342,6 +274,20 @@
         "2.5": 1.39,
         "2.0/2.5": 1.52,
         "3.5": 1.11
+      }
+    },
+    "FB0906": {
+      "kickOffTime": "2026-12-24T23:35:00.000+08:00",
+      "first_seen_hkt": "12-23 05:56",
+      "had": {
+        "H": 4.25,
+        "A": 1.61,
+        "D": 3.6
+      },
+      "hil_u": {
+        "2.5": 2.0,
+        "2.5/3.0": 1.78,
+        "3.5": 1.36
       }
     }
   },
