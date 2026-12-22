@@ -64,23 +64,15 @@
         },
         "top3_scores": "1:1(12%) / 2:1(10%) / 1:0(9%)"
       },
-      "status": "PENDING",
+      "status": "MISSED",
       "t6h_done": false,
       "t2h_done": true,
       "created_utc": "2026-12-22T15:33:48.931732+00:00",
-      "closing_odds": 1.75
+      "closing_odds": 1.75,
+      "final_reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）"
     }
   },
   "recent_traps": [
-    {
-      "fid": "FB0894",
-      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
-      "ko_hkt": "12-23 02:45",
-      "league_zh": "葡超",
-      "match_zh": "布拉加 v 維塞烏",
-      "fav_zh": "布拉加 @ 1.34",
-      "reason": "抽水過重(EV -29.3%)＋周中歐協聯 12-17疲勞"
-    },
     {
       "fid": "FB0895",
       "kickOffTime": "2026-12-23T04:45:00.000+08:00",
@@ -91,29 +83,18 @@
       "reason": "抽水過重(EV -13.6%)"
     }
   ],
-  "last_run_utc": "2026-12-22T18:00:43.734254+00:00",
+  "last_run_utc": "2026-12-22T18:51:30.071768+00:00",
   "last_heartbeat_date": "2026-12-22",
-  "radar_sig": "FB0894,FB0895",
+  "radar_sig": "FB0895",
   "upcoming_radar": [
-    {
-      "fid": "FB0894",
-      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
-      "ko_hkt": "12-23 02:45",
-      "league_zh": "葡超",
-      "match_zh": "布拉加 v 維塞烏",
-      "had": "1.34 / 4.35 / 6.2",
-      "stage_note": "將於 12-22 18:45 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": true
-    },
     {
       "fid": "FB0895",
       "kickOffTime": "2026-12-23T04:45:00.000+08:00",
       "ko_hkt": "12-23 04:45",
       "league_zh": "葡超",
       "match_zh": "士砵亭 v 艾斯杜尼",
-      "had": "1.09 / 7.0 / 15.0",
-      "stage_note": "將於 12-22 20:45 HKT 起啟動 T-6h",
+      "had": "1.09 / 7.25 / 14.0",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     }
@@ -174,20 +155,6 @@
         "2.5": 2.0,
         "3.0/3.5": 1.48,
         "3.5": 1.38
-      }
-    },
-    "FB0894": {
-      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
-      "first_seen_hkt": "12-21 20:18",
-      "had": {
-        "H": 1.34,
-        "A": 6.2,
-        "D": 4.35
-      },
-      "hil_u": {
-        "2.5": 2.19,
-        "2.5/3.0": 1.94,
-        "3.5": 1.45
       }
     },
     "FB0895": {
@@ -439,6 +406,20 @@
         "2.5": 2.29,
         "2.5/3.0": 2.02,
         "3.5": 1.47
+      }
+    },
+    "FB0905": {
+      "kickOffTime": "2026-12-24T20:50:00.000+08:00",
+      "first_seen_hkt": "12-23 02:51",
+      "had": {
+        "H": 1.51,
+        "A": 4.55,
+        "D": 4.0
+      },
+      "hil_u": {
+        "3.5": 1.53,
+        "2.5": 2.38,
+        "3.0/3.5": 1.64
       }
     }
   },
@@ -799,8 +780,8 @@
       "home_ch": "布拉加",
       "away_ch": "維塞烏",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "MISSED",
+      "final_reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）",
       "stages": {
         "T2H": {
           "action": "BUY",
@@ -815,6 +796,20 @@
           "model_p": 0.6208,
           "ev_pct": 7.2,
           "closing_odds": 1.75
+        },
+        "T45M": {
+          "action": "MISSED",
+          "hkt": "12-23 02:51",
+          "pick_label": "入球細 3.0/3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.25,
+          "cond": "3.0/3.5",
+          "backed_side": "BOTH",
+          "odds": 1.7,
+          "model_p": 0.6208,
+          "ev_pct": 7.2,
+          "reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）"
         }
       }
     }
