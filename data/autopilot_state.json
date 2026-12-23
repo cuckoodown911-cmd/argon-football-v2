@@ -5,7 +5,7 @@
   "last_scan_sig": "",
   "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-23T10:26:07.049601+00:00",
+  "last_run_utc": "2026-12-23T11:16:28.765824+00:00",
   "last_heartbeat_date": "2026-12-23",
   "radar_sig": "",
   "upcoming_radar": [],
@@ -93,20 +93,6 @@
         "2.5": 1.4,
         "1.5/2.0": 2.05,
         "3.5": 1.11
-      }
-    },
-    "FB0900": {
-      "kickOffTime": "2026-12-23T19:00:00.000+08:00",
-      "first_seen_hkt": "12-22 09:31",
-      "had": {
-        "H": 6.4,
-        "A": 1.33,
-        "D": 4.4
-      },
-      "hil_u": {
-        "2.5": 2.2,
-        "2.5/3.0": 1.95,
-        "3.5": 1.43
       }
     },
     "FB0901": {
@@ -251,81 +237,6 @@
     }
   },
   "stage_tracker": {
-    "FB0791": {
-      "fid": "FB0791",
-      "kickOffTime": "2026-12-20T19:15:00.000+08:00",
-      "ko_hkt": "12-20 19:15",
-      "league": "EREDIVISIE",
-      "league_zh": "荷甲",
-      "espn_slug": "ned.1",
-      "home_en": "NEC Nijmegen",
-      "away_en": "Den Haag",
-      "home_ch": "奈梅亨",
-      "away_ch": "海牙",
-      "settled": true,
-      "final_status": "GO",
-      "final_reason": "主正選核實（缺火力 21%｜缺Top2後衛(Tobias Storm)｜龍門 Gonzalo Crettaz）；客正選核實（缺火力 17%｜Top2後衛齊整｜龍門 Kilian Nikiema）",
-      "stages": {
-        "EARLY": {
-          "action": "BUY",
-          "hkt": "12-19 19:35",
-          "pick_label": "入球細 3.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 3.5,
-          "cond": "3.5",
-          "backed_side": "BOTH",
-          "odds": 1.81,
-          "model_p": 0.6318,
-          "ev_pct": 14.4,
-          "closing_odds": 1.81
-        },
-        "T6H": {
-          "action": "BUY",
-          "hkt": "12-20 11:58",
-          "pick_label": "入球細 3.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 3.5,
-          "cond": "3.5",
-          "backed_side": "BOTH",
-          "odds": 1.81,
-          "model_p": 0.6318,
-          "ev_pct": 14.4,
-          "closing_odds": 1.81
-        },
-        "T2H": {
-          "action": "BUY",
-          "hkt": "12-20 16:27",
-          "pick_label": "入球細 3.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 3.5,
-          "cond": "3.5",
-          "backed_side": "BOTH",
-          "odds": 1.81,
-          "model_p": 0.6318,
-          "ev_pct": 14.4,
-          "closing_odds": 1.81
-        },
-        "T45M": {
-          "action": "BUY",
-          "hkt": "12-20 18:34",
-          "pick_label": "入球細 3.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 3.5,
-          "cond": "3.5",
-          "backed_side": "BOTH",
-          "odds": 1.81,
-          "model_p": 0.6318,
-          "ev_pct": 14.4,
-          "reason": "主正選核實（缺火力 21%｜缺Top2後衛(Tobias Storm)｜龍門 Gonzalo Crettaz）；客正選核實（缺火力 17%｜Top2後衛齊整｜龍門 Kilian Nikiema）",
-          "closing_odds": 1.81
-        }
-      },
-      "settlement_score": "3-0"
-    },
     "FB0750": {
       "fid": "FB0750",
       "kickOffTime": "2026-12-21T04:30:00.000+08:00",
