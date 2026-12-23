@@ -1,8 +1,8 @@
 {
   "meta": {
     "engine_name": "Argon 純足球情報與賽果預測引擎 v2（歐洲五大聯賽・100% 獨立於莊家賠率）",
-    "updated_at_hkt": "2026-12-23 09:53 HKT",
-    "updated_at_utc": "2026-12-23T01:53:08+00:00",
+    "updated_at_hkt": "2026-12-23 20:41 HKT",
+    "updated_at_utc": "2026-12-23T12:41:55+00:00",
     "strict_odds_blind": true,
     "repo": "cuckoodown911-cmd/argon-football-v2",
     "repo_url": "https://github.com/cuckoodown911-cmd/argon-football-v2",
@@ -121,6 +121,20 @@
     }
   },
   "posts": [
+    {
+      "id": "post-20261223124155",
+      "published_at_hkt": "2026-12-23 20:41 HKT",
+      "published_at_utc": "2026-12-23T12:41:55+00:00",
+      "category": "全面刷新",
+      "title": "五大聯賽全線情報刷新（11 場最新預測）",
+      "summary_zh": "已更新未來 5 日共 11 場歐洲五大聯賽純足球預測與 100 隊對手修正戰力榜。",
+      "body_markdown": "### 五大聯賽純足球情報已全面刷新\n\n- 已補齊最新完場賽果（新核銷 `0` 場），並更新未來 5 日共 **`11`** 場五大聯賽預測。\n\n#### 焦點場次速覽\n- **[希超] 奧林比亞高斯 vs AEK雅典**（`2026-12-23`）：預期 `1.44:0.93`｜主 `47.5%` / 和 `29.3%` / 客 `23.2%`\n- **[英超] 阿士東維拉 vs 列斯聯**（`2026-12-26`）：預期 `1.38:1.33`｜主 `37.0%` / 和 `28.2%` / 客 `34.8%`\n- **[英超] 愛華頓 vs 新特蘭**（`2026-12-26`）：預期 `1.49:1.17`｜主 `43.4%` / 和 `28.1%` / 客 `28.5%`\n- **[英超] 富咸 vs 白禮頓**（`2026-12-26`）：預期 `1.23:1.62`｜主 `27.9%` / 和 `26.8%` / 客 `45.4%`\n- **[英超] 葉士域治 vs 賓福特**（`2026-12-26`）：預期 `1.22:1.96`｜主 `22.5%` / 和 `23.8%` / 客 `53.6%`\n- **[英超] 熱刺 vs 般尼茅夫**（`2026-12-26`）：預期 `1.48:1.42`｜主 `37.8%` / 和 `27.1%` / 客 `35.1%`\n- **[英超] 侯城 vs 利物浦**（`2026-12-26`）：預期 `1.14:1.53`｜主 `27.0%` / 和 `27.8%` / 客 `45.2%`\n- **[英超] 紐卡素 vs 曼城**（`2026-12-26`）：預期 `1.31:1.83`｜主 `26.5%` / 和 `24.9%` / 客 `48.6%`",
+      "tags": [
+        "五大聯賽",
+        "情報更新"
+      ],
+      "source_issue_number": null
+    },
     {
       "id": "post-20261223015308",
       "published_at_hkt": "2026-12-23 09:53 HKT",
@@ -1263,9 +1277,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.32/場）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -1588,9 +1602,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.33/場）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -1914,9 +1928,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.45/場）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -2237,9 +2251,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -2562,9 +2576,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.61/場）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -2889,9 +2903,9 @@
         "死球相剋：客隊場均角球 8.0 次具死球威脅（主場均失 6.7 角）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -3214,9 +3228,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.42/場）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -3539,9 +3553,9 @@
         "死球相剋：客隊場均角球 5.8 次具死球威脅（主場均失 6.2 角）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -3865,9 +3879,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.40/場）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -4190,9 +4204,9 @@
         "死球相剋：客隊場均角球 5.3 次具死球威脅（主場均失 8.8 角）"
       ],
       "news_headlines": [
-        "Leboeuf believes Palmer needs to 'wake up' after Chelsea's defeat vs. Aston Villa",
-        "Are Arsenal's attacking options worst than last season?",
-        "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson"
+        "Maresca admits Man City need to rest Haaland",
+        "Piero Hincapié signs new long-term Arsenal contract",
+        "Nico O'Reilly deal proves Man City attractive despite charges - Enzo Maresca"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -6504,7 +6518,7 @@
   "ledger": [
     {
       "prediction_id": "EPL|2026-12-27|man_united|nottm_forest",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -6568,7 +6582,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-27|crystal_palace|arsenal",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -6631,7 +6645,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-27|coventry|chelsea",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -6694,7 +6708,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|tottenham|bournemouth",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -6757,7 +6771,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|newcastle|man_city",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -6820,7 +6834,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|ipswich|brentford",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -6881,7 +6895,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|hull|liverpool",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -6946,7 +6960,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|fulham|brighton",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -7010,7 +7024,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|everton|sunderland",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -7073,7 +7087,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|aston_villa|leeds",
-      "logged_at_utc": "2026-12-23T01:53:00+00:00",
+      "logged_at_utc": "2026-12-23T12:41:48+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -7137,7 +7151,7 @@
     },
     {
       "prediction_id": "GREECE|2026-12-23|olympiacos|aek_athens",
-      "logged_at_utc": "2026-12-23T01:53:08+00:00",
+      "logged_at_utc": "2026-12-23T12:41:55+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "GREECE",
