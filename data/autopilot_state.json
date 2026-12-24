@@ -5,8 +5,8 @@
   "last_scan_sig": "",
   "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-23T23:38:50.919786+00:00",
-  "last_heartbeat_date": "2026-12-23",
+  "last_run_utc": "2026-12-24T00:21:33.455672+00:00",
+  "last_heartbeat_date": "2026-12-24",
   "radar_sig": "",
   "upcoming_radar": [],
   "upcoming_preview": [],
@@ -260,5 +260,6 @@
       "settlement_score": "3-2"
     }
   },
-  "xg_radar": []
+  "xg_radar": [],
+  "hkjc_consecutive_failures": 0
 }
