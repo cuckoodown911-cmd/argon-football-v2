@@ -1,5 +1,5 @@
 # 📊 Argon Football v3.0 實戰勝率、CLV 與盈虧全紀錄
-- 最後更新：`2026-12-24 15:44 HKT`（每次完場自動核銷、計算 CLV 收盤價優勢並重新繪製圖表，零隱瞞輸單）
+- 最後更新：`2026-12-24 16:40 HKT`（每次完場自動核銷、計算 CLV 收盤價優勢並重新繪製圖表，零隱瞞輸單）
 - 👉 返回查看今日雙分區看板：[autopilot_latest.md](./autopilot_latest.md) ｜ Whole Picture 原始數據：[daily_raw_packet.md](./daily_raw_packet.md)
 
 ## ⏱️ 四時間段入市策略多線對比（早盤 >6h → T-6h → T-2h → T-45m）
