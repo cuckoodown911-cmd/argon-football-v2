@@ -5,26 +5,12 @@
   "last_scan_sig": "",
   "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-24T12:03:36.011320+00:00",
+  "last_run_utc": "2026-12-24T12:56:44.899736+00:00",
   "last_heartbeat_date": "2026-12-24",
   "radar_sig": "",
   "upcoming_radar": [],
   "upcoming_preview": [],
   "raw_odds_open": {
-    "FB0905": {
-      "kickOffTime": "2026-12-24T20:50:00.000+08:00",
-      "first_seen_hkt": "12-23 02:51",
-      "had": {
-        "H": 1.51,
-        "A": 4.55,
-        "D": 4.0
-      },
-      "hil_u": {
-        "3.5": 1.53,
-        "2.5": 2.38,
-        "3.0/3.5": 1.64
-      }
-    },
     "FB0876": {
       "kickOffTime": "2026-12-24T23:00:00.000+08:00",
       "first_seen_hkt": "12-23 05:14",
