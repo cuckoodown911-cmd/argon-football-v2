@@ -306,6 +306,55 @@ class TestArgonV4Learning(unittest.TestCase):
             dec_cancel_42 = ap._run_t45m_guard_for_item(dict(item), {"FB0806": m_ok}, 45.0, now_pre, dry_run=True)
             self.assertEqual(dec_cancel_42["verdict"], "CANCEL")
 
+    def test_hkjc_transient_403_retry_and_soft_skip_guard(self) -> None:
+        import io
+        import json
+        import urllib.error
+        from football_v2 import hkjc_live
+
+        # 1. HKJC 403 短暫拒絕應自動重試並在第二次成功
+        ok_body = json.dumps({"data": {"matches": []}}).encode("utf-8")
+
+        class _FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return ok_body
+
+        calls = {"n": 0}
+
+        def _flaky_urlopen(req, timeout=20):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b""))
+            return _FakeResp()
+
+        with patch.object(hkjc_live.urllib.request, "urlopen", side_effect=_flaky_urlopen):
+            res = hkjc_live.fetch_hkjc_live_matches(max_retries=3, retry_delays=(0.0, 0.0))
+            self.assertEqual(res, [])
+            self.assertEqual(calls["n"], 2)
+
+        # 2. Autopilot 連續 1–2 次 HKJC 失聯應軟降級返回（exit 0、保留舊狀態）；第 3 次起拋錯報警
+        st: dict = {"active_picks": {"FB1": {"status": "PENDING"}}}
+        err_403 = urllib.error.HTTPError("https://info.cld.hkjc.com/graphql/base/", 403, "Forbidden", {}, io.BytesIO(b""))
+        with patch.object(ap, "fetch_hkjc_live_matches", side_effect=err_403), patch.object(ap, "_save_state"):
+            r1 = ap.run_multistage_pipeline(st, dry_run=True)
+            self.assertTrue(r1["skipped_transient"])
+            self.assertEqual(st["hkjc_consecutive_failures"], 1)
+            self.assertIn("FB1", st["active_picks"])
+
+            r2 = ap.run_multistage_pipeline(st, dry_run=True)
+            self.assertTrue(r2["skipped_transient"])
+            self.assertEqual(st["hkjc_consecutive_failures"], 2)
+
+            with self.assertRaises(urllib.error.HTTPError):
+                ap.run_multistage_pipeline(st, dry_run=True)
+            self.assertEqual(st["hkjc_consecutive_failures"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()

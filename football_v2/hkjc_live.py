@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import gzip
 import json
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -73,8 +75,10 @@ def parse_hkjc_line(cond: str | None) -> float | None:
 def fetch_hkjc_live_matches(
     odds_types: tuple[str, ...] = ("HAD", "HDC", "HIL"),
     timeout: int = 20,
+    max_retries: int = 3,
+    retry_delays: tuple[float, ...] = (2.0, 5.0),
 ) -> list[dict[str, Any]]:
-    """拉取全部當前開盤的馬會足球賽事及實時賠率（HAD / HDC / HIL）。"""
+    """拉取全部當前開盤的馬會足球賽事及實時賠率（HAD / HDC / HIL），內置短暫 403/429/5xx 退避重試。"""
     query_str = HKJC_QUERY_PATH.read_text(encoding="utf-8").strip()
     payload = json.dumps(
         {
@@ -106,14 +110,40 @@ def fetch_hkjc_live_matches(
         data=payload,
         headers={
             "Content-Type": "application/json",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-US,en;q=0.9,zh-HK;q=0.8",
             "Accept-Encoding": "gzip",
             "Origin": "https://bet.hkjc.com",
             "Referer": "https://bet.hkjc.com/",
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) ArgonFootballV2/2.7",
+            "User-Agent": (
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read()
+    retryable_codes = {403, 408, 429, 500, 502, 503, 504}
+    raw: bytes | None = None
+    last_exc: Exception | None = None
+    attempts = max(1, int(max_retries))
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+            break
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code not in retryable_codes or attempt >= attempts - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt >= attempts - 1:
+                raise
+        delay = retry_delays[min(attempt, len(retry_delays) - 1)] if retry_delays else 0.0
+        if delay > 0:
+            time.sleep(delay)
+
+    if raw is None:
+        raise last_exc or RuntimeError("HKJC GraphQL empty response")
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     data = json.loads(raw.decode("utf-8"))

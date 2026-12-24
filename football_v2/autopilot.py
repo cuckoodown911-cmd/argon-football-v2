@@ -1105,7 +1105,32 @@ def run_multistage_pipeline(
 
     leagues_cfg = load_leagues_config()["leagues"]
     params = load_model_params()
-    all_hkjc = fetch_hkjc_live_matches()
+    try:
+        all_hkjc = fetch_hkjc_live_matches()
+        state["hkjc_consecutive_failures"] = 0
+        state.pop("hkjc_last_error", None)
+    except Exception as exc:
+        fails = int(state.get("hkjc_consecutive_failures", 0)) + 1
+        state["hkjc_consecutive_failures"] = fails
+        state["hkjc_last_error"] = f"{now_hkt.strftime('%Y-%m-%d %H:%M HKT')} {type(exc).__name__}: {exc}"
+        if fails >= 3:
+            _save_state(state)
+            raise
+        print(
+            f"[WARN] HKJC live fetch transiently failed ({fails}/3): {type(exc).__name__}: {exc} "
+            "— skipping scan this cycle, keeping existing dashboard/state intact."
+        )
+        return {
+            "upcoming_24h": 0,
+            "in_window": 0,
+            "t6h_new": 0,
+            "t2h_confirmed": 0,
+            "t2h_cancelled": 0,
+            "t45m_decisions": 0,
+            "notifications": [],
+            "skipped_transient": True,
+            "error": str(exc),
+        }
     hkjc_by_fid = {m["fid"]: m for m in all_hkjc}
     active = state.setdefault("active_picks", {})
     learning_rows = load_learning_ledger(LEARNING_LEDGER_PATH)
@@ -2123,23 +2148,27 @@ def main() -> None:
     settled = run_settle(state, dry_run=args.dry_run)
     print(f"[SETTLE] settled={len(settled)}")
 
+    skipped_transient = False
     if args.mode in ("auto", "scan", "precheck"):
         res = run_multistage_pipeline(
             state,
             dry_run=args.dry_run,
             force_heartbeat=bool(args.force_notify or args.mode == "scan"),
         )
+        skipped_transient = bool(res.get("skipped_transient"))
         print(
             f"[PIPELINE] upcoming_24h={res['upcoming_24h']} in_window={res['in_window']} "
             f"t6h_new={res['t6h_new']} t2h_ok={res['t2h_confirmed']} t2h_cancel={res['t2h_cancelled']} "
-            f"t45m={res['t45m_decisions']} alerts={[(n['stage'], n['res'].get('sent')) for n in res['notifications']]}"
+            f"t45m={res['t45m_decisions']} skipped_transient={skipped_transient} "
+            f"alerts={[(n['stage'], n['res'].get('sent')) for n in res['notifications']]}"
         )
         if args.dry_run:
             for n in res["notifications"]:
                 print(f"\n--- DRY RUN [{n['stage']}] ---\n{n['message']}")
 
     _save_state(state)
-    _write_latest_markdown(state)
+    if not skipped_transient:
+        _write_latest_markdown(state)
     chart_info = generate_results_artifacts()
     learn_info = generate_learning_artifacts()
     ld = learn_info["diagnostics"]
