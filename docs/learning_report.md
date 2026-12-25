@@ -1,5 +1,5 @@
 # 🧠 Argon Football v4.0 雙向閉環自學報告與《給 Gemini 錯題本》
-- 最後更新：`2026-12-26 01:14 HKT`（全量追蹤 **10 大 HxG 主戰場聯賽（8 歐洲夜波＋2 亞太晏晝波）** 預測精度 vs 馬會 Power-Devig 收盤價，同時審計 12 個閘口）
+- 最後更新：`2026-12-26 01:53 HKT`（全量追蹤 **10 大 HxG 主戰場聯賽（8 歐洲夜波＋2 亞太晏晝波）** 預測精度 vs 馬會 Power-Devig 收盤價，同時審計 12 個閘口）
 - 👉 返回：[雙分區主看板 (autopilot_latest.md)](./autopilot_latest.md) ｜ [實戰戰績與 CLV (results.md)](./results.md) ｜ [5 組盲測資料包 (daily_raw_packet.md)](./daily_raw_packet.md)
 
 ![Argon v4.0 雙向閉環自學進度看板](./learning_chart.svg)
@@ -21,7 +21,7 @@
 | **☀️澳職** (`ALEAGUE`) | Gen 0 | 260d | 0.65 | 1.00 | -0.08 | 1.00 | 1.00 | `0.23368` | `0.29191` | 樣本外場數不足 (28 < 60) |
 
 ## 二、全量實盤預測誤差對比（Argon Model RPS vs 馬會 Power-Devig 收盤價）
-- 已核銷全量場數：**31 場**（追蹤中待完場：17 場）
+- 已核銷全量場數：**31 場**（追蹤中待完場：18 場）
 - 整體表現：Model RPS `0.1528` vs 馬會收盤價 RPS `0.1513` → **RPS Edge **`-0.0014`**** ｜ O/U 2.5 Brier `0.2065` ｜ 實際減預測入球偏差 `+0.21` 球（MAE `1.26`）
 
 ## 三、12 個標準化閘口雙向反事實審計（嚴格分拆 `sole_blocker` vs `co_blocker`）
