@@ -60,7 +60,7 @@
       "reason": "抽水過重(EV -40.4%)"
     }
   ],
-  "last_run_utc": "2026-12-25T17:53:41.696004+00:00",
+  "last_run_utc": "2026-12-25T18:47:01.366773+00:00",
   "last_heartbeat_date": "2026-12-25",
   "radar_sig": "FB0898,FB0909,FB0933,FB0934,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
   "upcoming_radar": [
@@ -1073,55 +1073,51 @@
         "2.5/3.0": 1.94,
         "3.5": 1.43
       }
+    },
+    "FB0963": {
+      "kickOffTime": "2026-12-27T20:00:00.000+08:00",
+      "first_seen_hkt": "12-26 02:46",
+      "had": {
+        "H": 1.6,
+        "A": 4.35,
+        "D": 3.6
+      },
+      "hil_u": {
+        "2.5": 2.01,
+        "2.5/3.0": 1.8,
+        "3.5": 1.36
+      }
+    },
+    "FB0931": {
+      "kickOffTime": "2026-12-27T20:00:00.000+08:00",
+      "first_seen_hkt": "12-26 02:46",
+      "had": {
+        "H": 1.47,
+        "A": 4.9,
+        "D": 4.0
+      },
+      "hil_u": {
+        "3.5": 1.52,
+        "3.0/3.5": 1.65,
+        "4.5": 1.19
+      }
+    },
+    "FB0966": {
+      "kickOffTime": "2026-12-27T20:30:00.000+08:00",
+      "first_seen_hkt": "12-26 02:46",
+      "had": {
+        "H": 1.79,
+        "A": 3.35,
+        "D": 3.6
+      },
+      "hil_u": {
+        "3.5": 1.52,
+        "3.0/3.5": 1.68,
+        "4.5": 1.21
+      }
     }
   },
   "stage_tracker": {
-    "FB0894": {
-      "fid": "FB0894",
-      "kickOffTime": "2026-12-23T02:45:00.000+08:00",
-      "ko_hkt": "12-23 02:45",
-      "league": "LIGA_PORTUGAL",
-      "league_zh": "葡超",
-      "espn_slug": "por.1",
-      "home_en": "Braga",
-      "away_en": "Viseu",
-      "home_ch": "布拉加",
-      "away_ch": "維塞烏",
-      "settled": true,
-      "final_status": "MISSED",
-      "final_reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）",
-      "stages": {
-        "T2H": {
-          "action": "BUY",
-          "hkt": "12-22 23:33",
-          "pick_label": "入球細 3.0/3.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 3.25,
-          "cond": "3.0/3.5",
-          "backed_side": "BOTH",
-          "odds": 1.7,
-          "model_p": 0.6208,
-          "ev_pct": 7.2,
-          "closing_odds": 1.75
-        },
-        "T45M": {
-          "action": "MISSED",
-          "hkt": "12-23 02:51",
-          "pick_label": "入球細 3.0/3.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 3.25,
-          "cond": "3.0/3.5",
-          "backed_side": "BOTH",
-          "odds": 1.7,
-          "model_p": 0.6208,
-          "ev_pct": 7.2,
-          "reason": "GitHub 排程延遲錯過開波前 T-45m 安檢窗口（未發出 GO 確認，亦不冒充臨場避雷）"
-        }
-      },
-      "settlement_score": "3-2"
-    },
     "FB0943": {
       "fid": "FB0943",
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
