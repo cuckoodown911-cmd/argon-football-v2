@@ -5,26 +5,46 @@
   "last_scan_sig": "",
   "active_picks": {},
   "recent_traps": [],
-  "last_run_utc": "2026-12-25T12:24:36.090427+00:00",
+  "last_run_utc": "2026-12-25T13:29:40.547087+00:00",
   "last_heartbeat_date": "2026-12-25",
-  "radar_sig": "",
-  "upcoming_radar": [],
+  "radar_sig": "FB0909,FB0933,FB0934",
+  "upcoming_radar": [
+    {
+      "fid": "FB0909",
+      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
+      "ko_hkt": "12-26 20:30",
+      "league_zh": "英超",
+      "match_zh": "阿士東維拉 v 列斯聯",
+      "had": "1.97 / 3.2 / 3.25",
+      "stage_note": "將於 12-26 12:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0933",
+      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
+      "ko_hkt": "12-26 20:30",
+      "league_zh": "英冠",
+      "match_zh": "保頓 v 般尼",
+      "had": "2.21 / 3.25 / 2.68",
+      "stage_note": "將於 12-26 12:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0934",
+      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
+      "ko_hkt": "12-26 20:30",
+      "league_zh": "英冠",
+      "match_zh": "錫菲聯 v 米杜士堡",
+      "had": "3.05 / 3.35 / 1.97",
+      "stage_note": "將於 12-26 12:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    }
+  ],
   "upcoming_preview": [],
   "raw_odds_open": {
-    "FB1100": {
-      "kickOffTime": "2026-12-25T20:50:00.000+08:00",
-      "first_seen_hkt": "12-24 03:15",
-      "had": {
-        "H": 1.09,
-        "A": 13.0,
-        "D": 7.0
-      },
-      "hil_u": {
-        "3.5": 1.82,
-        "3.5/4.0": 1.64,
-        "4.5": 1.33
-      }
-    },
     "FB0907": {
       "kickOffTime": "2026-12-25T23:35:00.000+08:00",
       "first_seen_hkt": "12-24 06:14",
@@ -738,6 +758,20 @@
         "2.5/3.0": 1.78,
         "3.5": 1.35
       }
+    },
+    "FB0911": {
+      "kickOffTime": "2026-12-27T15:00:00.000+08:00",
+      "first_seen_hkt": "12-25 21:29",
+      "had": {
+        "H": 1.72,
+        "A": 3.75,
+        "D": 3.5
+      },
+      "hil_u": {
+        "2.5": 1.97,
+        "2.5/3.0": 1.75,
+        "3.5": 1.35
+      }
     }
   },
   "stage_tracker": {
@@ -788,6 +822,21 @@
       "settlement_score": "3-2"
     }
   },
-  "xg_radar": [],
+  "xg_radar": [
+    {
+      "kind": "OVERPERFORM_FAV",
+      "fid": "FB0909",
+      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
+      "ko_hkt": "12-26 20:30",
+      "league_zh": "英超",
+      "match_zh": "阿士東維拉 v 列斯聯",
+      "team_zh": "阿士東維拉",
+      "odds": 1.97,
+      "luck_delta": 3.04,
+      "xgd": 5.96,
+      "gd": 9,
+      "summary": "勿盲追 阿士東維拉 @ 1.97（近6場實際 +9 球遠超真實HxG +5.96｜運氣超額 +3.04）"
+    }
+  ],
   "hkjc_consecutive_failures": 0
 }
