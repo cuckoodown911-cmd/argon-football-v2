@@ -1,8 +1,8 @@
 {
   "meta": {
     "engine_name": "Argon 純足球情報與賽果預測引擎 v2（歐洲五大聯賽・100% 獨立於莊家賠率）",
-    "updated_at_hkt": "2026-12-25 09:53 HKT",
-    "updated_at_utc": "2026-12-25T01:53:39+00:00",
+    "updated_at_hkt": "2026-12-25 20:35 HKT",
+    "updated_at_utc": "2026-12-25T12:35:19+00:00",
     "strict_odds_blind": true,
     "repo": "cuckoodown911-cmd/argon-football-v2",
     "repo_url": "https://github.com/cuckoodown911-cmd/argon-football-v2",
@@ -121,6 +121,20 @@
     }
   },
   "posts": [
+    {
+      "id": "post-20261225123519",
+      "published_at_hkt": "2026-12-25 20:35 HKT",
+      "published_at_utc": "2026-12-25T12:35:19+00:00",
+      "category": "全面刷新",
+      "title": "五大聯賽全線情報刷新（83 場最新預測）",
+      "summary_zh": "已更新未來 5 日共 83 場歐洲五大聯賽純足球預測與 100 隊對手修正戰力榜。",
+      "body_markdown": "### 五大聯賽純足球情報已全面刷新\n\n- 已補齊最新完場賽果（新核銷 `0` 場），並更新未來 5 日共 **`83`** 場五大聯賽預測。\n\n#### 焦點場次速覽\n- **[澳職] 西悉尼流浪者 vs 紐卡素噴射機**（`2026-12-26`）：預期 `2.42:1.52`｜主 `56.8%` / 和 `20.5%` / 客 `22.7%`\n- **[比甲] 布魯日 vs royal_charleroi_sc**（`2026-12-26`）：預期 `2.77:0.97`｜主 `74.1%` / 和 `15.9%` / 客 `10.0%`\n- **[英冠] 保頓 vs 般尼**（`2026-12-26`）：預期 `1.89:1.57`｜主 `44.5%` / 和 `24.0%` / 客 `31.5%`\n- **[英冠] 錫菲聯 vs 米杜士堡**（`2026-12-26`）：預期 `1.21:1.50`｜主 `29.4%` / 和 `27.9%` / 客 `42.7%`\n- **[英超] 阿士東維拉 vs 列斯聯**（`2026-12-26`）：預期 `1.38:1.33`｜主 `37.0%` / 和 `28.2%` / 客 `34.8%`\n- **[英冠] 布力般流浪 vs 伯明翰**（`2026-12-26`）：預期 `1.31:1.43`｜主 `33.1%` / 和 `28.0%` / 客 `38.9%`\n- **[英冠] 卡迪夫城 vs 米禾爾**（`2026-12-26`）：預期 `2.15:1.77`｜主 `46.2%` / 和 `22.1%` / 客 `31.7%`\n- **[英冠] 查爾頓 vs 修咸頓**（`2026-12-26`）：預期 `1.28:1.65`｜主 `28.7%` / 和 `26.4%` / 客 `44.9%`",
+      "tags": [
+        "五大聯賽",
+        "情報更新"
+      ],
+      "source_issue_number": null
+    },
     {
       "id": "post-20261225015339",
       "published_at_hkt": "2026-12-25 09:53 HKT",
@@ -2294,9 +2308,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.32/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -5862,9 +5876,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.33/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -6188,9 +6202,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.45/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -6511,9 +6525,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -6836,9 +6850,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.61/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -16582,9 +16596,9 @@
         "死球相剋：客隊場均角球 8.0 次具死球威脅（主場均失 6.7 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -17881,9 +17895,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.42/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -19831,9 +19845,9 @@
         "死球相剋：客隊場均角球 5.8 次具死球威脅（主場均失 6.2 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -23401,9 +23415,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.40/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -24377,9 +24391,9 @@
         "死球相剋：客隊場均角球 5.3 次具死球威脅（主場均失 8.8 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -24703,9 +24717,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.32/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -25029,9 +25043,9 @@
         "死球相剋：主隊場均角球 7.1 次壓制客隊防守（客場均失 4.1 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -25355,9 +25369,9 @@
         "死球相剋：客隊場均角球 6.2 次具死球威脅（主場均失 5.9 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -25678,9 +25692,9 @@
       ],
       "tactical_notes_zh": [],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -26004,9 +26018,9 @@
         "死球相剋：客隊場均角球 6.2 次具死球威脅（主場均失 8.8 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -26329,9 +26343,9 @@
         "主隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.30/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -26656,9 +26670,9 @@
         "死球相剋：主隊場均角球 5.6 次壓制客隊防守（客場均失 5.8 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -26981,9 +26995,9 @@
         "客隊把握力雷達：近期創造大量 xG 但欠運未轉化（存在反彈空間）（差值 -0.40/場）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -27308,9 +27322,9 @@
         "死球相剋：客隊場均角球 8.0 次具死球威脅（主場均失 5.0 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -27633,9 +27647,9 @@
         "死球相剋：客隊場均角球 5.8 次具死球威脅（主場均失 5.8 角）"
       ],
       "news_headlines": [
-        "Enzo Maresca: Man City need to recover early-season form to challenge for trophies",
-        "Transfer rumors, news: Arsenal eye move for Brentford's Kevin Schade",
-        "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?"
+        "Transfer rumors, news: Arsenal eye loan move for Real Madrid's Vinícius Júnior",
+        "ESPN FC's favorite home, away and third kits from Premier League clubs",
+        "Which Premier League players are banned for Boxing Day?"
       ],
       "minute_sim_summary": {},
       "league_zh": "英超",
@@ -29947,7 +29961,7 @@
   "ledger": [
     {
       "prediction_id": "EPL|2026-12-30|newcastle|nottm_forest",
-      "logged_at_utc": "2026-12-25T01:52:45+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30010,7 +30024,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-30|man_united|sunderland",
-      "logged_at_utc": "2026-12-25T01:52:45+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30075,7 +30089,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-30|ipswich|chelsea",
-      "logged_at_utc": "2026-12-25T01:52:45+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30138,7 +30152,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-30|fulham|arsenal",
-      "logged_at_utc": "2026-12-25T01:52:45+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30201,7 +30215,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-30|crystal_palace|bournemouth",
-      "logged_at_utc": "2026-12-25T01:52:45+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30265,7 +30279,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-30|coventry|brentford",
-      "logged_at_utc": "2026-12-25T01:52:45+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30326,7 +30340,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-30|aston_villa|liverpool",
-      "logged_at_utc": "2026-12-25T01:52:45+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30391,7 +30405,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-29|tottenham|brighton",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30455,7 +30469,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-29|hull|leeds",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30519,7 +30533,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-29|everton|man_city",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -30583,7 +30597,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|virtus_entella|benevento",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:58+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -30646,7 +30660,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|sudtirol|carrarese",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:58+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -30709,7 +30723,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|sampdoria|verona",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:58+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -30773,7 +30787,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|modena|palermo",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:57+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -30836,7 +30850,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|mantova|padova",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:58+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -30899,7 +30913,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|cremonese|ascoli",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:58+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -30960,7 +30974,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|cesena|pisa",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:58+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -31024,7 +31038,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|catanzaro|empoli",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:58+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -31088,7 +31102,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-27|arezzo|vicenza",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:58+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -31151,7 +31165,7 @@
     },
     {
       "prediction_id": "SCOTLAND|2026-12-27|hearts|hibernian",
-      "logged_at_utc": "2026-12-25T01:53:21+00:00",
+      "logged_at_utc": "2026-12-25T12:35:03+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SCOTLAND",
@@ -31214,7 +31228,7 @@
     },
     {
       "prediction_id": "LIGA_PORTUGAL|2026-12-27|santa_clara|estrela",
-      "logged_at_utc": "2026-12-25T01:53:17+00:00",
+      "logged_at_utc": "2026-12-25T12:35:01+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LIGA_PORTUGAL",
@@ -31275,7 +31289,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-27|man_united|nottm_forest",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -31339,7 +31353,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-27|crystal_palace|arsenal",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -31402,7 +31416,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-27|coventry|chelsea",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -31465,7 +31479,7 @@
     },
     {
       "prediction_id": "BELGIUM|2026-12-27|racing_genk|lommel_sk",
-      "logged_at_utc": "2026-12-25T01:53:24+00:00",
+      "logged_at_utc": "2026-12-25T12:35:06+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BELGIUM",
@@ -31526,7 +31540,7 @@
     },
     {
       "prediction_id": "BELGIUM|2026-12-27|gent|antwerp",
-      "logged_at_utc": "2026-12-25T01:53:24+00:00",
+      "logged_at_utc": "2026-12-25T12:35:06+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BELGIUM",
@@ -31589,7 +31603,7 @@
     },
     {
       "prediction_id": "BELGIUM|2026-12-27|anderlecht|sint_truiden",
-      "logged_at_utc": "2026-12-25T01:53:24+00:00",
+      "logged_at_utc": "2026-12-25T12:35:06+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BELGIUM",
@@ -31650,7 +31664,7 @@
     },
     {
       "prediction_id": "ALEAGUE|2026-12-27|melbourne_city|auckland_fc",
-      "logged_at_utc": "2026-12-25T01:53:31+00:00",
+      "logged_at_utc": "2026-12-25T12:35:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "ALEAGUE",
@@ -31713,7 +31727,7 @@
     },
     {
       "prediction_id": "ALEAGUE|2026-12-27|adelaide_united|central_coast_mariners",
-      "logged_at_utc": "2026-12-25T01:53:31+00:00",
+      "logged_at_utc": "2026-12-25T12:35:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "ALEAGUE",
@@ -31778,7 +31792,7 @@
     },
     {
       "prediction_id": "ACL|2026-12-27|al_nassr|al_wasl",
-      "logged_at_utc": "2026-12-25T01:53:29+00:00",
+      "logged_at_utc": "2026-12-25T12:35:10+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "ACL",
@@ -31839,7 +31853,7 @@
     },
     {
       "prediction_id": "SERIEB|2026-12-26|us_avellino|juve_stabia",
-      "logged_at_utc": "2026-12-25T01:53:14+00:00",
+      "logged_at_utc": "2026-12-25T12:34:57+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SERIEB",
@@ -31900,7 +31914,7 @@
     },
     {
       "prediction_id": "SCOTLAND|2026-12-26|st_johnstone|aberdeen",
-      "logged_at_utc": "2026-12-25T01:53:21+00:00",
+      "logged_at_utc": "2026-12-25T12:35:03+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SCOTLAND",
@@ -31964,7 +31978,7 @@
     },
     {
       "prediction_id": "SCOTLAND|2026-12-26|kilmarnock|rangers",
-      "logged_at_utc": "2026-12-25T01:53:21+00:00",
+      "logged_at_utc": "2026-12-25T12:35:03+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SCOTLAND",
@@ -32027,7 +32041,7 @@
     },
     {
       "prediction_id": "SCOTLAND|2026-12-26|falkirk|dundee_united",
-      "logged_at_utc": "2026-12-25T01:53:21+00:00",
+      "logged_at_utc": "2026-12-25T12:35:03+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SCOTLAND",
@@ -32090,7 +32104,7 @@
     },
     {
       "prediction_id": "SCOTLAND|2026-12-26|dundee|st_mirren",
-      "logged_at_utc": "2026-12-25T01:53:21+00:00",
+      "logged_at_utc": "2026-12-25T12:35:03+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SCOTLAND",
@@ -32151,7 +32165,7 @@
     },
     {
       "prediction_id": "SCOTLAND|2026-12-26|celtic|motherwell",
-      "logged_at_utc": "2026-12-25T01:53:21+00:00",
+      "logged_at_utc": "2026-12-25T12:35:03+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "SCOTLAND",
@@ -32215,7 +32229,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|tranmere_rovers|accrington_stanley",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32279,7 +32293,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|shrewsbury_town|swindon_town",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32342,7 +32356,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|salford_city|grimsby_town",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32406,7 +32420,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|rotherham_united|rochdale",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32467,7 +32481,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|oldham_athletic|york_city",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32528,7 +32542,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|fleetwood_town|crewe_alexandra",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32591,7 +32605,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|exeter_city|newport_county",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32654,7 +32668,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|crawley_town|gillingham",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32717,7 +32731,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|chesterfield|northampton_town",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32781,7 +32795,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|cheltenham_town|port_vale",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32844,7 +32858,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|bristol_rovers|walsall",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32908,7 +32922,7 @@
     },
     {
       "prediction_id": "LEAGUE2|2026-12-26|barnet|colchester_united",
-      "logged_at_utc": "2026-12-25T01:53:39+00:00",
+      "logged_at_utc": "2026-12-25T12:35:19+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE2",
@@ -32971,7 +32985,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|stevenage|reading",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33034,7 +33048,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|peterborough_united|wycombe_wanderers",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33097,7 +33111,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|oxford_united|plymouth_argyle",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33160,7 +33174,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|notts_county|cambridge_united",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33223,7 +33237,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|milton_keynes_dons|leyton_orient",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33286,7 +33300,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|mansfield_town|barnsley",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:16+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33347,7 +33361,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|luton|bromley",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:15+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33410,7 +33424,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|leicester|afc_wimbledon",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:15+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33473,7 +33487,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|huddersfield_town|blackpool",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:15+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33536,7 +33550,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|doncaster_rovers|wigan_athletic",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:15+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33599,7 +33613,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|burton_albion|sheffield_wednesday",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:15+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33662,7 +33676,7 @@
     },
     {
       "prediction_id": "LEAGUE1|2026-12-26|bradford_city|stockport_county",
-      "logged_at_utc": "2026-12-25T01:53:35+00:00",
+      "logged_at_utc": "2026-12-25T12:35:15+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "LEAGUE1",
@@ -33723,7 +33737,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|tottenham|bournemouth",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -33786,7 +33800,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|newcastle|man_city",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -33849,7 +33863,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|ipswich|brentford",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -33910,7 +33924,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|hull|liverpool",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -33975,7 +33989,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|fulham|brighton",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -34039,7 +34053,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|everton|sunderland",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -34102,7 +34116,7 @@
     },
     {
       "prediction_id": "EPL|2026-12-26|aston_villa|leeds",
-      "logged_at_utc": "2026-12-25T01:52:44+00:00",
+      "logged_at_utc": "2026-12-25T12:34:44+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "EPL",
@@ -34166,7 +34180,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|wolves|swansea",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:55+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34227,7 +34241,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|west_ham|norwich",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:55+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34291,7 +34305,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|stoke|wrexham",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:55+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34352,7 +34366,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|sheffield_utd|middlesbrough",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:54+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34415,7 +34429,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|qpr|bristol_city",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:55+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34478,7 +34492,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|preston|derby",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:54+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34539,7 +34553,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|portsmouth|watford",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:54+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34600,7 +34614,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|lincoln|west_brom",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:54+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34664,7 +34678,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|charlton|southampton",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:54+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34727,7 +34741,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|cardiff|millwall",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:54+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34791,7 +34805,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|bolton|burnley",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:54+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34854,7 +34868,7 @@
     },
     {
       "prediction_id": "CHAMPIONSHIP|2026-12-26|blackburn|birmingham",
-      "logged_at_utc": "2026-12-25T01:53:10+00:00",
+      "logged_at_utc": "2026-12-25T12:34:54+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "CHAMPIONSHIP",
@@ -34915,7 +34929,7 @@
     },
     {
       "prediction_id": "BELGIUM|2026-12-26|standard_liege|union_sg",
-      "logged_at_utc": "2026-12-25T01:53:24+00:00",
+      "logged_at_utc": "2026-12-25T12:35:06+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BELGIUM",
@@ -34979,7 +34993,7 @@
     },
     {
       "prediction_id": "BELGIUM|2026-12-26|raal_la_louviere|waasland_beveren",
-      "logged_at_utc": "2026-12-25T01:53:24+00:00",
+      "logged_at_utc": "2026-12-25T12:35:06+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BELGIUM",
@@ -35040,7 +35054,7 @@
     },
     {
       "prediction_id": "BELGIUM|2026-12-26|club_brugge|royal_charleroi_sc",
-      "logged_at_utc": "2026-12-25T01:53:24+00:00",
+      "logged_at_utc": "2026-12-25T12:35:06+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "BELGIUM",
@@ -35104,7 +35118,7 @@
     },
     {
       "prediction_id": "ALEAGUE|2026-12-26|western_sydney_wanderers|newcastle_jets",
-      "logged_at_utc": "2026-12-25T01:53:31+00:00",
+      "logged_at_utc": "2026-12-25T12:35:12+00:00",
       "pre_kickoff_verified": true,
       "audit_status_zh": "賽前時間戳鎖定（防污染驗證通過，計入準確度榜）",
       "league": "ALEAGUE",
