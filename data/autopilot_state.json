@@ -194,6 +194,12 @@
           "odds": 1.81,
           "ev": 18.2,
           "hkt": "19:50"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.75,
+          "ev": 11.7,
+          "hkt": "22:35"
         }
       ],
       "h_fatigue": null,
@@ -215,11 +221,68 @@
         },
         "top3_scores": "2:1(8%) / 2:2(8%) / 1:1(7%)"
       },
-      "status": "PENDING",
+      "status": "CANCEL",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-26T07:55:00.314256+00:00",
-      "closing_odds": 1.75
+      "closing_odds": 1.75,
+      "final_odds": 1.75,
+      "final_ev": 11.7,
+      "checked_utc": "2026-12-26T14:35:24.914083+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401880074",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Nathan Trott",
+          "regular_gk": "Nathan Trott",
+          "regular_gk_missing": false,
+          "missing_regulars": [],
+          "missing_count": 0,
+          "missing_firepower_pct": 11.6,
+          "missing_top3_attackers": [
+            "Ollie Tanner(12%)"
+          ],
+          "top2_defenders": [
+            "Joel Bagan",
+            "Krystian Bielik"
+          ],
+          "missing_top2_defenders": [],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Lukas Jensen",
+          "regular_gk": "Lukas Jensen",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Caleb Taylor",
+            "Luke Cundle",
+            "Zak Sturge",
+            "Josh Coburn",
+            "Daniel Kelly"
+          ],
+          "missing_count": 5,
+          "missing_firepower_pct": 40.8,
+          "missing_top3_attackers": [
+            "Lyndon Dykes(12%)"
+          ],
+          "top2_defenders": [
+            "Jake Cooper",
+            "Caleb Taylor"
+          ],
+          "missing_top2_defenders": [
+            "Caleb Taylor"
+          ],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "客隊缺陣進攻火力達 41%（Lyndon Dykes(12%)）"
     },
     "FB0943": {
       "fid": "FB0943",
@@ -266,6 +329,12 @@
           "odds": 1.71,
           "ev": 4.9,
           "hkt": "19:50"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.71,
+          "ev": 4.9,
+          "hkt": "22:35"
         }
       ],
       "h_fatigue": null,
@@ -287,11 +356,64 @@
         },
         "top3_scores": "1:1(15%) / 0:0(14%) / 1:0(14%)"
       },
-      "status": "PENDING",
+      "status": "GO",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-26T07:55:00.314256+00:00",
-      "closing_odds": 1.71
+      "closing_odds": 1.71,
+      "final_odds": 1.71,
+      "final_ev": 4.9,
+      "checked_utc": "2026-12-26T14:35:24.914083+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401879680",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Viktor Johansson",
+          "regular_gk": "Viktor Johansson",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Bae Jun-Ho"
+          ],
+          "missing_count": 1,
+          "missing_firepower_pct": 0.0,
+          "missing_top3_attackers": [],
+          "top2_defenders": [
+            "Ben Wilmot",
+            "Ben Johnson"
+          ],
+          "missing_top2_defenders": [],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Anthony Patterson",
+          "regular_gk": "Anthony Patterson",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Danny Imray",
+            "Lewis O'Brien"
+          ],
+          "missing_count": 2,
+          "missing_firepower_pct": 18.6,
+          "missing_top3_attackers": [
+            "Lewis O'Brien(9%)",
+            "Danny Imray(9%)"
+          ],
+          "top2_defenders": [
+            "Callum Doyle",
+            "Jacques Ekomie"
+          ],
+          "missing_top2_defenders": [],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Viktor Johansson）；客正選核實（缺火力 19%｜Top2後衛齊整｜龍門 Anthony Patterson）"
     },
     "FB0897": {
       "fid": "FB0897",
@@ -366,8 +488,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "富咸 v 白禮頓",
-      "fav_zh": "白禮頓 @ 1.65",
-      "reason": "抽水過重(EV -22.0%)"
+      "fav_zh": "白禮頓 @ 1.57",
+      "reason": "抽水過重(EV -25.8%)"
     },
     {
       "fid": "FB1102",
@@ -375,8 +497,17 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "愛華頓 v 新特蘭",
-      "fav_zh": "愛華頓 @ 1.71",
-      "reason": "抽水過重(EV -26.2%)＋近4輪聯賽0勝"
+      "fav_zh": "愛華頓 @ 1.64",
+      "reason": "抽水過重(EV -29.3%)＋近4輪聯賽0勝"
+    },
+    {
+      "fid": "FB1101",
+      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
+      "ko_hkt": "12-26 23:00",
+      "league_zh": "英超",
+      "match_zh": "葉士域治 v 賓福特",
+      "fav_zh": "賓福特 @ 1.53",
+      "reason": "抽水過重(EV -14.1%)"
     },
     {
       "fid": "FB0935",
@@ -384,8 +515,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "韋斯咸 v 諾域治",
-      "fav_zh": "韋斯咸 @ 1.58",
-      "reason": "抽水過重(EV -13.9%)"
+      "fav_zh": "韋斯咸 @ 1.61",
+      "reason": "抽水過重(EV -12.3%)"
     },
     {
       "fid": "FB0940",
@@ -393,17 +524,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "查爾頓 v 修咸頓",
-      "fav_zh": "修咸頓 @ 1.69",
-      "reason": "抽水過重(EV -32.3%)"
-    },
-    {
-      "fid": "FB0941",
-      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
-      "ko_hkt": "12-26 23:00",
-      "league_zh": "英冠",
-      "match_zh": "樸茨茅夫 v 屈福特",
-      "fav_zh": "樸茨茅夫 @ 1.74",
-      "reason": "抽水過重(EV -14.6%)"
+      "fav_zh": "修咸頓 @ 1.75",
+      "reason": "抽水過重(EV -29.9%)"
     },
     {
       "fid": "FB0898",
@@ -411,13 +533,13 @@
       "ko_hkt": "12-27 01:30",
       "league_zh": "英超",
       "match_zh": "侯城 v 利物浦",
-      "fav_zh": "利物浦 @ 1.37",
-      "reason": "抽水過重(EV -42.5%)"
+      "fav_zh": "利物浦 @ 1.38",
+      "reason": "抽水過重(EV -42.1%)"
     }
   ],
-  "last_run_utc": "2026-12-26T13:57:18.873620+00:00",
+  "last_run_utc": "2026-12-26T14:36:02.346868+00:00",
   "last_heartbeat_date": "2026-12-26",
-  "radar_sig": "FB0897,FB0898,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
+  "radar_sig": "FB0897,FB0898,FB0910,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
   "upcoming_radar": [
     {
       "fid": "FB1104",
@@ -425,8 +547,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "富咸 v 白禮頓",
-      "had": "4.2 / 3.5 / 1.65",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "4.6 / 3.65 / 1.57",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -437,7 +559,7 @@
       "league_zh": "英超",
       "match_zh": "熱刺 v 般尼茅夫",
       "had": "1.94 / 3.45 / 3.1",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -447,8 +569,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "愛華頓 v 新特蘭",
-      "had": "1.71 / 3.25 / 4.25",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.64 / 3.35 / 4.55",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -458,10 +580,10 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "葉士域治 v 賓福特",
-      "had": "4.3 / 3.85 / 1.58",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "4.55 / 3.9 / 1.53",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
-      "has_trap": false
+      "has_trap": true
     },
     {
       "fid": "FB0942",
@@ -469,8 +591,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "布力般流浪 v 伯明翰",
-      "had": "3.3 / 3.3 / 1.9",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "3.2 / 3.3 / 1.93",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -480,8 +602,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "韋斯咸 v 諾域治",
-      "had": "1.58 / 3.75 / 4.25",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.61 / 3.7 / 4.1",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -491,8 +613,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "狼隊 v 史雲斯",
-      "had": "1.42 / 4.05 / 5.5",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.47 / 4.05 / 4.85",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -502,8 +624,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "卡迪夫城 v 米禾爾",
-      "had": "1.87 / 3.75 / 3.0",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.76 / 3.9 / 3.25",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -513,8 +635,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "查爾頓 v 修咸頓",
-      "had": "3.75 / 3.65 / 1.69",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "3.5 / 3.6 / 1.75",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -524,8 +646,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "林肯城 v 西布朗",
-      "had": "3.55 / 3.05 / 1.9",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "3.7 / 3.1 / 1.85",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -535,10 +657,10 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "樸茨茅夫 v 屈福特",
-      "had": "1.74 / 3.35 / 3.85",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.81 / 3.25 / 3.65",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
-      "has_trap": true
+      "has_trap": false
     },
     {
       "fid": "FB0939",
@@ -546,8 +668,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "普雷斯頓 v 打比郡",
-      "had": "2.41 / 2.96 / 2.63",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "2.35 / 2.9 / 2.76",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -557,8 +679,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "昆士柏流浪 v 布里斯托城",
-      "had": "1.62 / 3.6 / 4.2",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.58 / 3.65 / 4.4",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -569,7 +691,7 @@
       "league_zh": "英冠",
       "match_zh": "史篤城 v 域斯咸",
       "had": "2.0 / 2.95 / 3.4",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -579,8 +701,8 @@
       "ko_hkt": "12-27 01:30",
       "league_zh": "英超",
       "match_zh": "侯城 v 利物浦",
-      "had": "5.5 / 4.6 / 1.37",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "5.4 / 4.55 / 1.38",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -590,10 +712,21 @@
       "ko_hkt": "12-27 04:00",
       "league_zh": "英超",
       "match_zh": "紐卡素 v 曼城",
-      "had": "3.25 / 3.7 / 1.82",
+      "had": "3.2 / 3.75 / 1.82",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": true,
       "has_trap": false
+    },
+    {
+      "fid": "FB0910",
+      "kickOffTime": "2026-12-27T22:00:00.000+08:00",
+      "ko_hkt": "12-27 22:00",
+      "league_zh": "英超",
+      "match_zh": "高雲地利 v 車路士",
+      "had": "4.5 / 4.0 / 1.52",
+      "stage_note": "將於 12-27 14:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [
@@ -610,10 +743,10 @@
         "cond": "3.0/3.5",
         "line": 3.25,
         "label": "入球大 3.0/3.5 球",
-        "odds": 1.81,
+        "odds": 1.75,
         "eff_p": 0.6492,
-        "ev_pct": 18.4,
-        "score": 34.662800000000004,
+        "ev_pct": 14.8,
+        "score": 31.0424,
         "backed_side": "BOTH",
         "rationale": "模型總xG 4.17｜主近5場均4.0球、客近5場均2.4球"
       },
@@ -648,10 +781,10 @@
         "cond": "3.0/3.5",
         "line": 3.25,
         "label": "入球細 3.0/3.5 球",
-        "odds": 1.76,
+        "odds": 1.79,
         "eff_p": 0.6008,
-        "ev_pct": 7.1,
-        "score": 22.281800000000004,
+        "ev_pct": 8.7,
+        "score": 23.918150000000008,
         "backed_side": "BOTH",
         "rationale": "模型總xG 2.95｜主近5場均2.6球、客近5場均3.4球"
       },
@@ -1566,6 +1699,20 @@
         "2.5/3.0": 1.72,
         "3.5": 1.32
       }
+    },
+    "FB0914": {
+      "kickOffTime": "2026-12-28T16:00:00.000+08:00",
+      "first_seen_hkt": "12-26 22:35",
+      "had": {
+        "H": 1.69,
+        "A": 3.8,
+        "D": 3.6
+      },
+      "hil_u": {
+        "2.5": 2.1,
+        "2.5/3.0": 1.87,
+        "3.5": 1.42
+      }
     }
   },
   "stage_tracker": {
@@ -1581,8 +1728,8 @@
       "home_ch": "史篤城",
       "away_ch": "域斯咸",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "GO",
+      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Viktor Johansson）；客正選核實（缺火力 19%｜Top2後衛齊整｜龍門 Anthony Patterson）",
       "stages": {
         "EARLY": {
           "action": "BUY",
@@ -1625,6 +1772,20 @@
           "model_p": 0.6013,
           "ev_pct": 4.9,
           "closing_odds": 1.71
+        },
+        "T45M": {
+          "action": "BUY",
+          "hkt": "12-26 22:35",
+          "pick_label": "入球細 2.0/2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.25,
+          "cond": "2.0/2.5",
+          "backed_side": "BOTH",
+          "odds": 1.71,
+          "model_p": 0.6013,
+          "ev_pct": 4.9,
+          "reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Viktor Johansson）；客正選核實（缺火力 19%｜Top2後衛齊整｜龍門 Anthony Patterson）"
         }
       }
     },
@@ -1682,7 +1843,7 @@
       "away_en": "Burnley",
       "home_ch": "保頓",
       "away_ch": "般尼",
-      "settled": false,
+      "settled": true,
       "final_status": "CANCEL",
       "final_reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）",
       "stages": {
@@ -1729,7 +1890,8 @@
           "reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）",
           "closing_odds": 1.72
         }
-      }
+      },
+      "settlement_score": "2-1"
     },
     "FB0938": {
       "fid": "FB0938",
@@ -1743,8 +1905,8 @@
       "home_ch": "卡迪夫城",
       "away_ch": "米禾爾",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "CANCEL",
+      "final_reason": "客隊缺陣進攻火力達 41%（Lyndon Dykes(12%)）",
       "stages": {
         "T6H": {
           "action": "BUY",
@@ -1773,6 +1935,20 @@
           "model_p": 0.6492,
           "ev_pct": 18.2,
           "closing_odds": 1.75
+        },
+        "T45M": {
+          "action": "CANCEL",
+          "hkt": "12-26 22:35",
+          "pick_label": "入球大 3.0/3.5 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 3.25,
+          "cond": "3.0/3.5",
+          "backed_side": "BOTH",
+          "odds": 1.75,
+          "model_p": 0.6492,
+          "ev_pct": 11.7,
+          "reason": "客隊缺陣進攻火力達 41%（Lyndon Dykes(12%)）"
         }
       }
     }
@@ -1786,11 +1962,11 @@
       "league_zh": "英超",
       "match_zh": "葉士域治 v 賓福特",
       "team_zh": "賓福特",
-      "odds": 1.58,
+      "odds": 1.53,
       "luck_delta": 6.4,
       "xgd": 0.6,
       "gd": 7,
-      "summary": "勿盲追 賓福特 @ 1.58（近6場實際 +7 球遠超真實HxG +0.60｜運氣超額 +6.40）"
+      "summary": "勿盲追 賓福特 @ 1.53（近6場實際 +7 球遠超真實HxG +0.60｜運氣超額 +6.40）"
     }
   ],
   "hkjc_consecutive_failures": 0
