@@ -211,7 +211,7 @@
         },
         "top3_scores": "1:1(15%) / 0:0(14%) / 1:0(14%)"
       },
-      "status": "GO",
+      "status": "SETTLED",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-26T07:55:00.314256+00:00",
@@ -268,7 +268,29 @@
           "away": []
         }
       },
-      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Viktor Johansson）；客正選核實（缺火力 19%｜Top2後衛齊整｜龍門 Anthony Patterson）"
+      "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Viktor Johansson）；客正選核實（缺火力 19%｜Top2後衛齊整｜龍門 Anthony Patterson）",
+      "settlement": {
+        "score": "1-2",
+        "result": "❌ 全輸",
+        "pnl_u": -1.0,
+        "closing_odds": 1.71,
+        "clv_pct": 0.0,
+        "process_audit": "❌ 節奏失控／攻門開放（控球 69.1%–30.9%｜射門 21(6中) vs 10(4中)）",
+        "boxscore": {
+          "event_id": "401879680",
+          "home_goals": 1,
+          "away_goals": 2,
+          "home_poss": "69.1",
+          "away_poss": "30.9",
+          "home_shots": "21",
+          "home_sot": "6",
+          "away_shots": "10",
+          "away_sot": "4",
+          "home_corners": "7",
+          "away_corners": "1"
+        },
+        "settled_utc": "2026-12-26T16:56:54.510221+00:00"
+      }
     },
     "FB0897": {
       "fid": "FB0897",
@@ -295,9 +317,9 @@
         "cond": "3.0/3.5",
         "line": 3.25,
         "label": "入球細 3.0/3.5 球",
-        "odds": 1.76,
+        "odds": 1.8,
         "eff_p": 0.6008,
-        "ev_pct": 7.1,
+        "ev_pct": 9.5,
         "score": 22.281800000000004,
         "backed_side": "BOTH",
         "rationale": "模型總xG 2.95｜主近5場均2.6球、客近5場均3.4球"
@@ -309,6 +331,12 @@
           "odds": 1.76,
           "ev": 7.1,
           "hkt": "20:21"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.8,
+          "ev": 9.5,
+          "hkt": "00:56"
         }
       ],
       "h_fatigue": null,
@@ -332,7 +360,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-26T12:21:39.581238+00:00"
     }
   },
@@ -343,8 +371,17 @@
       "ko_hkt": "12-27 01:30",
       "league_zh": "英超",
       "match_zh": "侯城 v 利物浦",
-      "fav_zh": "利物浦 @ 1.43",
-      "reason": "抽水過重(EV -40.0%)"
+      "fav_zh": "利物浦 @ 1.49",
+      "reason": "抽水過重(EV -37.6%)"
+    },
+    {
+      "fid": "FB0897",
+      "kickOffTime": "2026-12-27T04:00:00.000+08:00",
+      "ko_hkt": "12-27 04:00",
+      "league_zh": "英超",
+      "match_zh": "紐卡素 v 曼城",
+      "fav_zh": "曼城 @ 1.74",
+      "reason": "抽水過重(EV -15.3%)"
     },
     {
       "fid": "FB0910",
@@ -353,12 +390,12 @@
       "league_zh": "英超",
       "match_zh": "高雲地利 v 車路士",
       "fav_zh": "車路士 @ 1.52",
-      "reason": "抽水過重(EV -22.8%)"
+      "reason": "抽水過重(EV -23.0%)"
     }
   ],
-  "last_run_utc": "2026-12-26T16:20:53.338842+00:00",
+  "last_run_utc": "2026-12-26T16:57:08.866220+00:00",
   "last_heartbeat_date": "2026-12-26",
-  "radar_sig": "FB0897,FB0898,FB0910,FB0956",
+  "radar_sig": "FB0897,FB0898,FB0910,FB0956,FB1105",
   "upcoming_radar": [
     {
       "fid": "FB0898",
@@ -366,9 +403,9 @@
       "ko_hkt": "12-27 01:30",
       "league_zh": "英超",
       "match_zh": "侯城 v 利物浦",
-      "had": "5.0 / 4.35 / 1.43",
-      "stage_note": "正在 T2H 覆核窗口",
-      "has_preview": false,
+      "had": "4.7 / 4.1 / 1.49",
+      "stage_note": "正在 T45M 覆核窗口",
+      "has_preview": true,
       "has_trap": true
     },
     {
@@ -377,10 +414,10 @@
       "ko_hkt": "12-27 04:00",
       "league_zh": "英超",
       "match_zh": "紐卡素 v 曼城",
-      "had": "3.3 / 3.75 / 1.79",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "3.45 / 3.8 / 1.74",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
-      "has_trap": false
+      "has_trap": true
     },
     {
       "fid": "FB0910",
@@ -403,14 +440,104 @@
       "stage_note": "將於 12-27 15:30 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB1105",
+      "kickOffTime": "2026-12-28T00:30:00.000+08:00",
+      "ko_hkt": "12-28 00:30",
+      "league_zh": "英超",
+      "match_zh": "曼聯 v 諾定咸森林",
+      "had": "1.85 / 3.5 / 3.3",
+      "stage_note": "將於 12-27 16:30 HKT 起啟動 T-6h",
+      "has_preview": true,
+      "has_trap": false
     }
   ],
   "upcoming_preview": [
+    {
+      "fid": "FB0898",
+      "kickOffTime": "2026-12-27T01:30:00.000+08:00",
+      "ko_hkt": "12-27 01:30",
+      "t6_hkt": "12-26 17:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "match_zh": "侯城 v 利物浦",
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.0/3.5",
+        "line": 3.25,
+        "label": "入球細 3.0/3.5 球",
+        "odds": 1.71,
+        "eff_p": 0.7001,
+        "ev_pct": 21.2,
+        "score": 38.649849999999994,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.52｜主近5場均2.8球、客近5場均2.2球"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 44.9,
+        "ht_00_pct": 33.3,
+        "late_76_90_xg": 0.54,
+        "red_risk_pct": 11.8,
+        "if_ht_00_u25_pct": 82.8,
+        "phase_xg": {
+          "0-15'": 0.313,
+          "16-30'": 0.367,
+          "31-45'": 0.416,
+          "46-60'": 0.414,
+          "61-75'": 0.468,
+          "76-90+'": 0.543
+        },
+        "top3_scores": "1:1(14%) / 0:1(10%) / 0:0(9%)"
+      }
+    },
+    {
+      "fid": "FB1105",
+      "kickOffTime": "2026-12-28T00:30:00.000+08:00",
+      "ko_hkt": "12-28 00:30",
+      "t6_hkt": "12-27 16:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "match_zh": "曼聯 v 諾定咸森林",
+      "pick": {
+        "market": "HIL",
+        "side": "Over",
+        "cond": "2.5/3.0",
+        "line": 2.75,
+        "label": "入球大 2.5/3.0 球",
+        "odds": 1.78,
+        "eff_p": 0.627,
+        "ev_pct": 12.8,
+        "score": 28.5721,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 3.51｜主近5場均3.8球、客近5場均2.8球"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 37.4,
+        "ht_00_pct": 21.4,
+        "late_76_90_xg": 0.76,
+        "red_risk_pct": 12.0,
+        "if_ht_00_u25_pct": 67.9,
+        "phase_xg": {
+          "0-15'": 0.438,
+          "16-30'": 0.512,
+          "31-45'": 0.58,
+          "46-60'": 0.577,
+          "61-75'": 0.652,
+          "76-90+'": 0.758
+        },
+        "top3_scores": "1:1(10%) / 2:1(8%) / 2:2(8%)"
+      }
+    },
     {
       "fid": "FB0897",
       "kickOffTime": "2026-12-27T04:00:00.000+08:00",
       "ko_hkt": "12-27 04:00",
       "t6_hkt": "12-26 20:00",
+      "league": "EPL",
       "league_zh": "英超",
       "match_zh": "紐卡素 v 曼城",
       "pick": {
@@ -419,29 +546,29 @@
         "cond": "3.0/3.5",
         "line": 3.25,
         "label": "入球細 3.0/3.5 球",
-        "odds": 1.79,
-        "eff_p": 0.6008,
-        "ev_pct": 8.7,
-        "score": 23.918150000000008,
+        "odds": 1.8,
+        "eff_p": 0.5991,
+        "ev_pct": 9.0,
+        "score": 24.138199999999998,
         "backed_side": "BOTH",
-        "rationale": "模型總xG 2.95｜主近5場均2.6球、客近5場均3.4球"
+        "rationale": "模型總xG 2.96｜主近5場均2.6球、客近5場均3.4球"
       },
       "sim_summary": {
         "minute_weight": 0.5,
-        "ht_draw_pct": 40.8,
-        "ht_00_pct": 27.4,
+        "ht_draw_pct": 40.7,
+        "ht_00_pct": 27.3,
         "late_76_90_xg": 0.64,
         "red_risk_pct": 10.3,
-        "if_ht_00_u25_pct": 76.4,
+        "if_ht_00_u25_pct": 76.3,
         "phase_xg": {
-          "0-15'": 0.368,
-          "16-30'": 0.431,
-          "31-45'": 0.488,
-          "46-60'": 0.486,
-          "61-75'": 0.549,
-          "76-90+'": 0.637
+          "0-15'": 0.369,
+          "16-30'": 0.432,
+          "31-45'": 0.489,
+          "46-60'": 0.487,
+          "61-75'": 0.55,
+          "76-90+'": 0.639
         },
-        "top3_scores": "1:1(13%) / 1:2(10%) / 0:1(8%)"
+        "top3_scores": "1:1(12%) / 1:2(10%) / 0:1(8%)"
       }
     }
   ],
@@ -1166,7 +1293,7 @@
       "away_en": "Wrexham",
       "home_ch": "史篤城",
       "away_ch": "域斯咸",
-      "settled": false,
+      "settled": true,
       "final_status": "GO",
       "final_reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Viktor Johansson）；客正選核實（缺火力 19%｜Top2後衛齊整｜龍門 Anthony Patterson）",
       "stages": {
@@ -1226,7 +1353,8 @@
           "ev_pct": 4.9,
           "reason": "主正選核實（缺火力 0%｜Top2後衛齊整｜龍門 Viktor Johansson）；客正選核實（缺火力 19%｜Top2後衛齊整｜龍門 Anthony Patterson）"
         }
-      }
+      },
+      "settlement_score": "1-2"
     },
     "FB0897": {
       "fid": "FB0897",
@@ -1268,6 +1396,19 @@
           "odds": 1.76,
           "model_p": 0.6008,
           "ev_pct": 7.1
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-27 00:56",
+          "pick_label": "入球細 3.0/3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.25,
+          "cond": "3.0/3.5",
+          "backed_side": "BOTH",
+          "odds": 1.8,
+          "model_p": 0.6008,
+          "ev_pct": 9.5
         }
       }
     },
@@ -1343,7 +1484,7 @@
       "away_en": "Millwall",
       "home_ch": "卡迪夫城",
       "away_ch": "米禾爾",
-      "settled": false,
+      "settled": true,
       "final_status": "CANCEL",
       "final_reason": "客隊缺陣進攻火力達 41%（Lyndon Dykes(12%)）",
       "stages": {
@@ -1388,6 +1529,37 @@
           "model_p": 0.6492,
           "ev_pct": 11.7,
           "reason": "客隊缺陣進攻火力達 41%（Lyndon Dykes(12%)）"
+        }
+      },
+      "settlement_score": "0-1"
+    },
+    "FB1105": {
+      "fid": "FB1105",
+      "kickOffTime": "2026-12-28T00:30:00.000+08:00",
+      "ko_hkt": "12-28 00:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Manchester Utd",
+      "away_en": "Nottingham Forest",
+      "home_ch": "曼聯",
+      "away_ch": "諾定咸森林",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "EARLY": {
+          "action": "BUY",
+          "hkt": "12-27 00:56",
+          "pick_label": "入球大 2.5/3.0 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 2.75,
+          "cond": "2.5/3.0",
+          "backed_side": "BOTH",
+          "odds": 1.78,
+          "model_p": 0.627,
+          "ev_pct": 12.8
         }
       }
     }
