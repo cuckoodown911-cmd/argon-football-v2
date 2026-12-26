@@ -4,151 +4,6 @@
   "last_scan_slot": null,
   "last_scan_sig": "",
   "active_picks": {
-    "FB0933": {
-      "fid": "FB0933",
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "ko_hkt": "12-26 20:30",
-      "league": "CHAMPIONSHIP",
-      "league_zh": "英冠",
-      "espn_slug": "eng.2",
-      "home_en": "Bolton",
-      "away_en": "Burnley",
-      "home_ch": "保頓",
-      "away_ch": "般尼",
-      "hid": "bolton",
-      "aid": "burnley",
-      "xg_h": 2.22,
-      "xg_a": 1.54,
-      "xg_tot": 3.75,
-      "p_h": 0.5239,
-      "p_d": 0.2281,
-      "p_a": 0.248,
-      "pick": {
-        "market": "HIL",
-        "side": "Over",
-        "cond": "2.5/3.0",
-        "line": 2.75,
-        "label": "入球大 2.5/3.0 球",
-        "odds": 1.75,
-        "eff_p": 0.6727,
-        "ev_pct": 19.0,
-        "score": 35.7944,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 3.75｜主近5場均3.8球、客近5場均2.8球"
-      },
-      "initial_odds": 1.75,
-      "odds_history": [
-        {
-          "stage": "T-6h",
-          "odds": 1.75,
-          "ev": 19.0,
-          "hkt": "14:53"
-        },
-        {
-          "stage": "T-2h",
-          "odds": 1.75,
-          "ev": 19.0,
-          "hkt": "17:21"
-        },
-        {
-          "stage": "T-45m",
-          "odds": 1.72,
-          "ev": 17.0,
-          "hkt": "19:50"
-        }
-      ],
-      "h_fatigue": null,
-      "a_fatigue": null,
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 35.2,
-        "ht_00_pct": 19.1,
-        "late_76_90_xg": 0.81,
-        "red_risk_pct": 14.9,
-        "if_ht_00_u25_pct": 64.0,
-        "phase_xg": {
-          "0-15'": 0.471,
-          "16-30'": 0.549,
-          "31-45'": 0.621,
-          "46-60'": 0.618,
-          "61-75'": 0.696,
-          "76-90+'": 0.809
-        },
-        "top3_scores": "1:1(9%) / 2:1(9%) / 2:2(7%)"
-      },
-      "status": "CANCEL",
-      "t6h_done": true,
-      "t2h_done": true,
-      "created_utc": "2026-12-26T06:53:47.366941+00:00",
-      "closing_odds": 1.72,
-      "final_odds": 1.72,
-      "final_ev": 17.0,
-      "checked_utc": "2026-12-26T11:50:47.603337+00:00",
-      "lineup_report": {
-        "status": "lineups_confirmed",
-        "lineups_ready": true,
-        "event_id": "401880075",
-        "home": {
-          "games_checked": 5,
-          "today_gk": "Gavin Bazunu",
-          "regular_gk": "Gavin Bazunu",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Gaizka Larrazabal",
-            "Thelonius Bair",
-            "Akin Famewo"
-          ],
-          "missing_count": 3,
-          "missing_firepower_pct": 37.5,
-          "missing_top3_attackers": [
-            "Gaizka Larrazabal(16%)",
-            "Sam Dalby(12%)"
-          ],
-          "top2_defenders": [
-            "Gaizka Larrazabal",
-            "Max Conway"
-          ],
-          "missing_top2_defenders": [
-            "Gaizka Larrazabal"
-          ],
-          "starters_count": 11
-        },
-        "away": {
-          "games_checked": 5,
-          "today_gk": "Max Weiß",
-          "regular_gk": "Max Weiß",
-          "regular_gk_missing": false,
-          "missing_regulars": [
-            "Lucas Pires",
-            "Josh Laurent",
-            "Reo Hatate",
-            "Andreas Hountondji",
-            "Bashir Humphreys",
-            "Kyle Walker"
-          ],
-          "missing_count": 6,
-          "missing_firepower_pct": 46.9,
-          "missing_top3_attackers": [
-            "Lucas Pires(14%)",
-            "Zeki Amdouni(10%)"
-          ],
-          "top2_defenders": [
-            "Kyle Walker",
-            "Lucas Pires"
-          ],
-          "missing_top2_defenders": [
-            "Kyle Walker",
-            "Lucas Pires"
-          ],
-          "starters_count": 11
-        },
-        "espn_injuries": {
-          "home": [],
-          "away": []
-        }
-      },
-      "final_reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）"
-    },
     "FB0938": {
       "fid": "FB0938",
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
@@ -488,8 +343,8 @@
       "ko_hkt": "12-27 01:30",
       "league_zh": "英超",
       "match_zh": "侯城 v 利物浦",
-      "fav_zh": "利物浦 @ 1.38",
-      "reason": "抽水過重(EV -42.1%)"
+      "fav_zh": "利物浦 @ 1.43",
+      "reason": "抽水過重(EV -40.0%)"
     },
     {
       "fid": "FB0910",
@@ -501,9 +356,9 @@
       "reason": "抽水過重(EV -22.8%)"
     }
   ],
-  "last_run_utc": "2026-12-26T15:08:49.713041+00:00",
+  "last_run_utc": "2026-12-26T15:52:13.563348+00:00",
   "last_heartbeat_date": "2026-12-26",
-  "radar_sig": "FB0897,FB0898,FB0910",
+  "radar_sig": "FB0897,FB0898,FB0910,FB0956",
   "upcoming_radar": [
     {
       "fid": "FB0898",
@@ -511,7 +366,7 @@
       "ko_hkt": "12-27 01:30",
       "league_zh": "英超",
       "match_zh": "侯城 v 利物浦",
-      "had": "5.4 / 4.55 / 1.38",
+      "had": "5.0 / 4.35 / 1.43",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -537,6 +392,17 @@
       "stage_note": "將於 12-27 14:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
+    },
+    {
+      "fid": "FB0956",
+      "kickOffTime": "2026-12-27T23:30:00.000+08:00",
+      "ko_hkt": "12-27 23:30",
+      "league_zh": "葡超",
+      "match_zh": "辛達卡拉 v 艾馬多拉",
+      "had": "1.76 / 3.3 / 3.8",
+      "stage_note": "將於 12-27 15:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
     }
   ],
   "upcoming_preview": [
@@ -972,20 +838,6 @@
         "3.5": 1.5
       }
     },
-    "FB0978": {
-      "kickOffTime": "2026-12-26T23:30:00.000+08:00",
-      "first_seen_hkt": "12-26 12:29",
-      "had": {
-        "H": 2.78,
-        "A": 1.93,
-        "D": 3.75
-      },
-      "hil_u": {
-        "3.5": 1.65,
-        "3.0/3.5": 1.83,
-        "4.5": 1.25
-      }
-    },
     "FB0952": {
       "kickOffTime": "2026-12-28T14:00:00.000+08:00",
       "first_seen_hkt": "12-26 20:21",
@@ -1253,6 +1105,21 @@
       }
     }
   },
-  "xg_radar": [],
+  "xg_radar": [
+    {
+      "kind": "OVERPERFORM_FAV",
+      "fid": "FB0956",
+      "kickOffTime": "2026-12-27T23:30:00.000+08:00",
+      "ko_hkt": "12-27 23:30",
+      "league_zh": "葡超",
+      "match_zh": "辛達卡拉 v 艾馬多拉",
+      "team_zh": "辛達卡拉",
+      "odds": 1.76,
+      "luck_delta": 4.12,
+      "xgd": -3.12,
+      "gd": 1,
+      "summary": "勿盲追 辛達卡拉 @ 1.76（近6場實際 +1 球遠超真實HxG -3.12｜運氣超額 +4.12）"
+    }
+  ],
   "hkjc_consecutive_failures": 0
 }
