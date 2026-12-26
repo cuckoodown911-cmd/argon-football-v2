@@ -43,6 +43,12 @@
           "odds": 1.75,
           "ev": 19.0,
           "hkt": "14:53"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.75,
+          "ev": 19.0,
+          "hkt": "17:21"
         }
       ],
       "h_fatigue": null,
@@ -66,7 +72,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-26T06:53:47.366941+00:00"
     },
     "FB0938": {
@@ -202,15 +208,6 @@
   },
   "recent_traps": [
     {
-      "fid": "FB1104",
-      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
-      "ko_hkt": "12-26 23:00",
-      "league_zh": "英超",
-      "match_zh": "富咸 v 白禮頓",
-      "fav_zh": "白禮頓 @ 1.70",
-      "reason": "抽水過重(EV -19.6%)"
-    },
-    {
       "fid": "FB1102",
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
       "ko_hkt": "12-26 23:00",
@@ -254,9 +251,18 @@
       "match_zh": "侯城 v 利物浦",
       "fav_zh": "利物浦 @ 1.42",
       "reason": "抽水過重(EV -40.4%)"
+    },
+    {
+      "fid": "FB0935",
+      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
+      "ko_hkt": "12-26 23:00",
+      "league_zh": "英冠",
+      "match_zh": "韋斯咸 v 諾域治",
+      "fav_zh": "韋斯咸 @ 1.60",
+      "reason": "抽水過重(EV -12.8%)"
     }
   ],
-  "last_run_utc": "2026-12-26T08:44:55.520480+00:00",
+  "last_run_utc": "2026-12-26T09:22:06.162675+00:00",
   "last_heartbeat_date": "2026-12-26",
   "radar_sig": "FB0897,FB0898,FB0909,FB0933,FB0934,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
   "upcoming_radar": [
@@ -1622,6 +1628,19 @@
         "T6H": {
           "action": "BUY",
           "hkt": "12-26 14:53",
+          "pick_label": "入球大 2.5/3.0 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 2.75,
+          "cond": "2.5/3.0",
+          "backed_side": "BOTH",
+          "odds": 1.75,
+          "model_p": 0.6727,
+          "ev_pct": 19.0
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-26 17:21",
           "pick_label": "入球大 2.5/3.0 球",
           "market": "HIL",
           "side": "Over",
