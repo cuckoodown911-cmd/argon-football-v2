@@ -218,7 +218,8 @@
       "status": "PENDING",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-26T07:55:00.314256+00:00"
+      "created_utc": "2026-12-26T07:55:00.314256+00:00",
+      "closing_odds": 1.75
     },
     "FB0943": {
       "fid": "FB0943",
@@ -289,7 +290,8 @@
       "status": "PENDING",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-26T07:55:00.314256+00:00"
+      "created_utc": "2026-12-26T07:55:00.314256+00:00",
+      "closing_odds": 1.71
     },
     "FB0897": {
       "fid": "FB0897",
@@ -413,7 +415,7 @@
       "reason": "抽水過重(EV -42.5%)"
     }
   ],
-  "last_run_utc": "2026-12-26T13:15:28.623729+00:00",
+  "last_run_utc": "2026-12-26T13:57:18.873620+00:00",
   "last_heartbeat_date": "2026-12-26",
   "radar_sig": "FB0897,FB0898,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
   "upcoming_radar": [
@@ -1593,7 +1595,8 @@
           "backed_side": "BOTH",
           "odds": 1.71,
           "model_p": 0.6014,
-          "ev_pct": 4.9
+          "ev_pct": 4.9,
+          "closing_odds": 1.71
         },
         "T6H": {
           "action": "BUY",
@@ -1606,7 +1609,8 @@
           "backed_side": "BOTH",
           "odds": 1.71,
           "model_p": 0.6013,
-          "ev_pct": 4.9
+          "ev_pct": 4.9,
+          "closing_odds": 1.71
         },
         "T2H": {
           "action": "BUY",
@@ -1619,7 +1623,8 @@
           "backed_side": "BOTH",
           "odds": 1.71,
           "model_p": 0.6013,
-          "ev_pct": 4.9
+          "ev_pct": 4.9,
+          "closing_odds": 1.71
         }
       }
     },
@@ -1752,7 +1757,8 @@
           "backed_side": "BOTH",
           "odds": 1.85,
           "model_p": 0.6492,
-          "ev_pct": 20.8
+          "ev_pct": 20.8,
+          "closing_odds": 1.75
         },
         "T2H": {
           "action": "BUY",
@@ -1765,7 +1771,8 @@
           "backed_side": "BOTH",
           "odds": 1.81,
           "model_p": 0.6492,
-          "ev_pct": 18.2
+          "ev_pct": 18.2,
+          "closing_odds": 1.75
         }
       }
     }
