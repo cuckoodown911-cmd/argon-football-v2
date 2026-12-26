@@ -73,7 +73,8 @@
       "status": "PENDING",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-26T12:21:39.581238+00:00"
+      "created_utc": "2026-12-26T12:21:39.581238+00:00",
+      "closing_odds": 1.8
     }
   },
   "recent_traps": [
@@ -96,7 +97,7 @@
       "reason": "抽水過重(EV -23.0%)"
     }
   ],
-  "last_run_utc": "2026-12-26T18:02:15.225943+00:00",
+  "last_run_utc": "2026-12-26T18:42:03.448125+00:00",
   "last_heartbeat_date": "2026-12-26",
   "radar_sig": "FB0897,FB0910,FB0956,FB1105",
   "upcoming_radar": [
@@ -963,7 +964,8 @@
           "backed_side": "BOTH",
           "odds": 1.77,
           "model_p": 0.6008,
-          "ev_pct": 7.6
+          "ev_pct": 7.6,
+          "closing_odds": 1.8
         },
         "T6H": {
           "action": "BUY",
@@ -976,7 +978,8 @@
           "backed_side": "BOTH",
           "odds": 1.76,
           "model_p": 0.6008,
-          "ev_pct": 7.1
+          "ev_pct": 7.1,
+          "closing_odds": 1.8
         },
         "T2H": {
           "action": "BUY",
@@ -989,7 +992,8 @@
           "backed_side": "BOTH",
           "odds": 1.8,
           "model_p": 0.6008,
-          "ev_pct": 9.5
+          "ev_pct": 9.5,
+          "closing_odds": 1.8
         }
       }
     },
