@@ -520,14 +520,26 @@ class TestAutopilotV28(unittest.TestCase):
             res_u_go = ap._run_t45m_guard_for_item(item_u_go, hkjc_map, 40.0, now, dry_run=True)
             self.assertEqual(res_u_go["verdict"], "GO")
 
-            # 同樣缺 38% 火力，換成支持主勝 HAD 則必須 CANCEL！
+            # v4.2 盤口確認：缺 38% 火力但盤口完全企穩（1.85→1.85）→ 降級 0.5u 黃旗輕注 GO；若逆向走水（1.85→1.89）則必須 CANCEL！
+            item_had_yellow = dict(
+                base_item_u,
+                initial_odds=1.85,
+                odds_history=[],
+                pick={"market": "HAD", "side": "H", "cond": "0.0", "line": 0.0, "odds": 1.85, "eff_p": 0.61, "ev_pct": 12.8, "backed_side": "H", "label": "阿仙奴主勝", "rationale": "測試理由"},
+            )
+            res_had_y = ap._run_t45m_guard_for_item(item_had_yellow, hkjc_map, 40.0, now, dry_run=True)
+            self.assertEqual(res_had_y["verdict"], "GO")
+            self.assertEqual(item_had_yellow["stake_u"], 0.5)
+            self.assertIn("C級輕注 0.5u", res_had_y["message"])
+
+            hkjc_drift = {"FB9002": {"fid": "FB9002", "pools": {"HAD": [{"combs": {"H": 1.89, "D": 3.40, "A": 3.80}}]}}}
             item_had_cancel = dict(
                 base_item_u,
                 initial_odds=1.85,
                 odds_history=[],
                 pick={"market": "HAD", "side": "H", "cond": "0.0", "line": 0.0, "odds": 1.85, "eff_p": 0.61, "ev_pct": 12.8, "backed_side": "H", "label": "阿仙奴主勝", "rationale": "測試理由"},
             )
-            res_had = ap._run_t45m_guard_for_item(item_had_cancel, hkjc_map, 40.0, now, dry_run=True)
+            res_had = ap._run_t45m_guard_for_item(item_had_cancel, hkjc_drift, 40.0, now, dry_run=True)
             self.assertEqual(res_had["verdict"], "CANCEL")
             self.assertIn("進攻火力", item_had_cancel["final_reason"])
 

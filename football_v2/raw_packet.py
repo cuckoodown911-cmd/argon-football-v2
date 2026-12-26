@@ -40,6 +40,15 @@ CORE_XG_LEAGUES = frozenset(
         "ALEAGUE",
     }
 )
+# 擴容測試區（純影子實盤驗證 Model RPS vs 馬會收盤價與模擬盈虧，絕不觸發主區 GO 或推送落注！）
+STAGING_TEST_LEAGUES = frozenset(
+    {
+        "BELGIUM",
+        "BUNDESLIGA2",
+        "SCOTLAND",
+        "TURKEY",
+    }
+)
 
 
 def _parse_iso(ts: str) -> datetime | None:
@@ -356,13 +365,29 @@ def build_and_write_raw_packet(
             for ln in (pools.get("HIL") or [])
             if ln.get("cond") and (ln.get("combs") or {}).get("L") is not None
         }
+        hil_o = {
+            ln.get("cond", ""): (ln.get("combs") or {}).get("H")
+            for ln in (pools.get("HIL") or [])
+            if ln.get("cond") and (ln.get("combs") or {}).get("H") is not None
+        }
+        hdc_o = {
+            f"{ln.get('cond', '')}:{side}": val
+            for ln in (pools.get("HDC") or [])
+            for side, val in (ln.get("combs") or {}).items()
+            if ln.get("cond") and val is not None
+        }
         if fid not in raw_open:
             raw_open[fid] = {
                 "kickOffTime": m["kickOffTime"],
                 "first_seen_hkt": now_hkt.strftime("%m-%d %H:%M"),
                 "had": dict(had_c),
                 "hil_u": hil_u,
+                "hil_o": hil_o,
+                "hdc": hdc_o,
             }
+        else:
+            raw_open[fid].setdefault("hil_o", hil_o)
+            raw_open[fid].setdefault("hdc", hdc_o)
 
         lg = m.get("league")
         if lg and lg in CORE_XG_LEAGUES and lg in leagues_cfg:

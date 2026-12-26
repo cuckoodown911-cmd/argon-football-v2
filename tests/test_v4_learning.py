@@ -303,8 +303,19 @@ class TestArgonV4Learning(unittest.TestCase):
             "away": guard_33["away"],
         }
         with patch.object(ap, "inspect_prematch_lineups", return_value=guard_42):
-            dec_cancel_42 = ap._run_t45m_guard_for_item(dict(item), {"FB0806": m_ok}, 45.0, now_pre, dry_run=True)
-            self.assertEqual(dec_cancel_42["verdict"], "CANCEL")
+            item_42 = dict(item)
+            dec_42 = ap._run_t45m_guard_for_item(item_42, {"FB0806": m_ok}, 45.0, now_pre, dry_run=True)
+            self.assertEqual(dec_42["verdict"], "GO")
+            self.assertEqual(item_42["stake_u"], 0.5)
+
+        guard_52 = {
+            "lineups_ready": True,
+            "home": dict(guard_33["home"], missing_firepower_pct=52.0),
+            "away": guard_33["away"],
+        }
+        with patch.object(ap, "inspect_prematch_lineups", return_value=guard_52):
+            dec_cancel_52 = ap._run_t45m_guard_for_item(dict(item), {"FB0806": m_ok}, 45.0, now_pre, dry_run=True)
+            self.assertEqual(dec_cancel_52["verdict"], "CANCEL")
 
     def test_hkjc_transient_403_retry_and_soft_skip_guard(self) -> None:
         import io
@@ -354,6 +365,123 @@ class TestArgonV4Learning(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError):
                 ap.run_multistage_pipeline(st, dry_run=True)
             self.assertEqual(st["hkjc_consecutive_failures"], 3)
+
+    def test_v42_stake_tiers_t2h_falling_knife_over_gate_and_staging_isolation(self) -> None:
+        from football_v2.learning_chart import generate_learning_artifacts
+        from football_v2.raw_packet import CORE_XG_LEAGUES, STAGING_TEST_LEAGUES
+
+        # 1. 分級注碼：A 級共振 1.5u / B 級標準 1.0u / C 級輕注 0.5u（黃旗或澳職）
+        t_a = ap.compute_stake_tier({"ev_pct": 13.0, "eff_p": 0.64}, "EPL", drift=-0.02)
+        self.assertEqual((t_a["tier"], t_a["stake_u"]), ("A", 1.5))
+        t_b = ap.compute_stake_tier({"ev_pct": 7.5, "eff_p": 0.58}, "EPL", drift=0.0)
+        self.assertEqual((t_b["tier"], t_b["stake_u"]), ("B", 1.0))
+        t_c_au = ap.compute_stake_tier({"ev_pct": 14.0, "eff_p": 0.65}, "ALEAGUE", drift=-0.02)
+        self.assertEqual((t_c_au["tier"], t_c_au["stake_u"]), ("C", 0.5))
+        t_c_yf = ap.compute_stake_tier({"ev_pct": 14.0, "eff_p": 0.65}, "EPL", drift=0.0, t45_yellow_flag=True)
+        self.assertEqual((t_c_yf["tier"], t_c_yf["stake_u"]), ("C", 0.5))
+
+        # 2. T-2h 接飛刀攔截：初盤逆向走水 >= +0.03 或遲到 EV < 9% 必須攔截；高 EV + 企穩/順勢放行
+        st_fk = {
+            "raw_odds_open": {
+                "FB701": {"had": {"H": 1.80}, "hil_u": {"3.5": 1.68}, "hil_o": {"2.5": 1.90}, "hdc": {"-0.5:H": 1.85}}
+            }
+        }
+        blk1, rsn1, d1 = ap.evaluate_t2h_late_discovery_guard(
+            st_fk, "FB701", {"market": "HIL", "side": "Under", "cond": "3.5", "odds": 1.73, "ev_pct": 10.5}
+        )
+        self.assertTrue(blk1)
+        self.assertAlmostEqual(d1, 0.05, places=2)
+        self.assertIn("逆向走水", rsn1)
+
+        blk2, rsn2, _ = ap.evaluate_t2h_late_discovery_guard(
+            st_fk, "FB701", {"market": "HAD", "side": "H", "cond": "0.0", "odds": 1.80, "ev_pct": 6.5}
+        )
+        self.assertTrue(blk2)
+        self.assertIn("安全邊際", rsn2)
+
+        blk3, _, d3 = ap.evaluate_t2h_late_discovery_guard(
+            st_fk, "FB701", {"market": "HAD", "side": "H", "cond": "0.0", "odds": 1.78, "ev_pct": 10.2}
+        )
+        self.assertFalse(blk3)
+        self.assertAlmostEqual(d3, -0.02, places=2)
+
+        # 3. 方向 B：HIL 大球 L5 放寬（主客場均 2.6 球允許過閘）＋ 客勝 HAD 收緊至 53%
+        pred_b = SimpleNamespace(
+            prob_home_win=0.26, prob_draw=0.22, prob_away_win=0.52,
+            lambda_home=1.45, lambda_away=1.65, expected_total_goals=3.10,
+            prob_over_25=0.61,
+            ou_fair_table={
+                "2.5": {"p_over": 0.61, "p_half_over": 0.0, "p_half_under": 0.0, "p_under": 0.39, "effective_over_prob": 0.61, "effective_under_prob": 0.39},
+            },
+            ah_home_fair_table={},
+        )
+        m_b = {
+            "fid": "FB_DIRB", "kickOffTime": "2026-12-26T15:00:00Z", "league": "EPL", "league_zh": "英超",
+            "espn_slug": "eng.1", "home_en": "Team A", "away_en": "Team B", "home_ch": "主隊", "away_ch": "客隊",
+            "pools": {
+                "HAD": [{"combs": {"H": 3.40, "D": 3.50, "A": 2.08}}],  # Away p=0.52 < 0.53 -> blocked!
+                "HIL": [{"cond": "2.5", "combs": {"H": 1.82, "L": 1.95}}],  # Over 2.5 p=0.61, EV=+11% -> allowed!
+            },
+        }
+        sp_ok = {
+            "all": {"gp": 10, "ga_avg": 1.3},
+            "home": {"gp": 5, "ga_avg": 1.2, "blowout_gf3": 0},
+            "away": {"gp": 5, "ga_avg": 1.2, "blowout_gf3": 0},
+            "l5_gp": 5, "l4_wins": 2, "l5_tot_avg": 2.6, "l5_u25_cnt": 2, "l5_ga_avg": 1.2,
+        }
+        best_b, _, blocked_b = ap.evaluate_candidates_with_gate_audit(m_b, pred_b, sp_ok, sp_ok, None, None)
+        self.assertIsNotNone(best_b)
+        self.assertEqual((best_b["market"], best_b["side"]), ("HIL", "Over"))
+        # Away HAD 52% 應被 53% 門檻攔截
+        self.assertTrue(any(bc["market"] == "HAD" and bc["side"] == "A" for bc in blocked_b))
+
+        # 4. 擴容測試區聯賽與 10 大主戰場零重疊，且學習帳本統計完全隔離不污染主區！
+        self.assertEqual(STAGING_TEST_LEAGUES, frozenset({"BELGIUM", "BUNDESLIGA2", "SCOTLAND", "TURKEY"}))
+        self.assertTrue(STAGING_TEST_LEAGUES.isdisjoint(CORE_XG_LEAGUES))
+
+        pred_s = SimpleNamespace(
+            prob_home_win=0.60, prob_draw=0.22, prob_away_win=0.18,
+            lambda_home=1.9, lambda_away=0.9, expected_total_goals=2.8, prob_over_25=0.55,
+        )
+        now_t = datetime(2026, 12, 26, 12, 0, tzinfo=timezone.utc)
+        rows_map: dict = {}
+        m_core = {
+            "fid": "FB_CORE_1", "kickOffTime": "2026-12-26T15:00:00Z", "league": "EPL", "league_zh": "英超",
+            "espn_slug": "eng.1", "home_en": "Arsenal", "away_en": "Everton", "home_ch": "阿仙奴", "away_ch": "愛華頓",
+            "pools": {"HAD": [{"combs": {"H": 1.75, "D": 3.50, "A": 4.20}}]},
+        }
+        m_stage = {
+            "fid": "FB_STG_1", "kickOffTime": "2026-12-26T15:00:00Z", "league": "BELGIUM", "league_zh": "比甲",
+            "espn_slug": "bel.1", "home_en": "Club Brugge", "away_en": "Genk", "home_ch": "布魯日", "away_ch": "亨克",
+            "pools": {"HAD": [{"combs": {"H": 1.80, "D": 3.50, "A": 3.90}}]},
+        }
+        pick_pass = {"market": "HAD", "side": "H", "cond": "0.0", "line": 0.0, "odds": 1.80, "eff_p": 0.60, "ev_pct": 8.0, "label": "布魯日主勝"}
+        record_learning_snapshot(rows_map, m_core, pred_s, None, [], now_t, "EPL:Gen0", staging_test=False)
+        record_learning_snapshot(rows_map, m_stage, pred_s, pick_pass, [], now_t, "BELGIUM:Gen0", staging_test=True)
+
+        with tempfile.TemporaryDirectory() as td:
+            lp = Path(td) / "learning.jsonl"
+            svg_p = Path(td) / "learning.svg"
+            md_p = Path(td) / "learning.md"
+            save_learning_ledger(list(rows_map.values()), lp)
+            settle_learning_ledger(
+                now_utc=datetime(2026, 12, 26, 18, 0, tzinfo=timezone.utc),
+                ledger_path=lp,
+                fetch_box_fn=lambda slug, h, a, ko: {"home_goals": 2, "away_goals": 0},
+            )
+            art = generate_learning_artifacts(ledger_path=lp, svg_path=svg_p, md_path=md_p)
+            diag = art["diagnostics"]
+            # 核心主區只計 FB_CORE_1（1 場），絕不混入比甲！
+            self.assertEqual(diag["total_logged"], 1)
+            self.assertEqual(diag["settled_n"], 1)
+            self.assertEqual(diag["staging_logged"], 1)
+            self.assertIn("BELGIUM", diag["staging_per_league"])
+            self.assertEqual(diag["staging_per_league"]["BELGIUM"]["settled_n"], 1)
+            self.assertEqual(diag["staging_per_league"]["BELGIUM"]["pick_wins"], 1)
+            self.assertAlmostEqual(diag["staging_per_league"]["BELGIUM"]["pick_pnl_u"], 0.80, places=2)
+            md_txt = md_p.read_text(encoding="utf-8")
+            self.assertIn("四、擴容測試區（Staging Shadow Test", md_txt)
+            self.assertIn("比甲", md_txt)
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ from football_v2.lineup_guard import (
 )
 from football_v2.predictor import predict_match_pure_football
 from football_v2.ratings import fit_league_ratings
-from football_v2.raw_packet import CORE_XG_LEAGUES, build_and_write_raw_packet, compute_team_whole_picture
+from football_v2.raw_packet import CORE_XG_LEAGUES, STAGING_TEST_LEAGUES, build_and_write_raw_packet, compute_team_whole_picture
 from football_v2.results_chart import generate_results_artifacts
 from football_v2.email_notify import send_muse_email
 from football_v2.team_names import canonical_team_id
@@ -476,7 +476,8 @@ def evaluate_candidates_with_gate_audit(
         codes: list[str] = []
         if o < MAIN_ODDS_MIN_HAD or o > MAIN_ODDS_MAX_HAD or (lg in EFL_NO_SHORT_FAV and o < 1.80):
             codes.append("ODDS_OUT_OF_RANGE")
-        if prob < 0.50:
+        min_had_p = 0.53 if side == "A" else 0.50
+        if prob < min_had_p:
             codes.append("PROB_BELOW_FLOOR")
         if ev_pct < 5.0:
             codes.append("PROB_BELOW_FLOOR")
@@ -545,8 +546,10 @@ def evaluate_candidates_with_gate_audit(
                 codes.append("BAN_AWAY_DEEP_HDC")
             if o < MAIN_ODDS_MIN_HAD or o > MAIN_ODDS_MAX_HAD or (lg in EFL_NO_SHORT_FAV and o < 1.80):
                 codes.append("ODDS_OUT_OF_RANGE")
-            # 受讓盤只檢查有效贏盤率 ep >= 0.56，讓球強隊同時檢查勝率 p_win >= 0.48
-            if ep < 0.56 or (own_line <= 0.0 and p_win < 0.48) or ev_pct < 5.0:
+            # v4.2：作客讓球收緊勝率門檻（實盤主讓明顯優於客讓）
+            min_ep = 0.58 if side == "A" else 0.56
+            min_pw = 0.51 if side == "A" else 0.48
+            if ep < min_ep or (own_line <= 0.0 and p_win < min_pw) or ev_pct < 5.0:
                 codes.append("PROB_BELOW_FLOOR")
             if ev_pct > max_ev:
                 codes.append("EV_CAP_EXCEEDED")
@@ -579,7 +582,7 @@ def evaluate_candidates_with_gate_audit(
                 }
             )
 
-    # C. 入球大細 HIL（主區 1.65–2.20｜新增 UNDER_LINE_FLOOR：2.5 球細波需 λ <= 2.40 或雙低節奏 L5 <= 2.0）
+    # C. 入球大細 HIL（主區 1.65–2.20｜v4.2 細波維持最嚴防線紅線、大波解綁過度誤殺 L5 節奏閘口）
     for ln in pools.get("HIL") or []:
         cond = ln.get("cond") or ""
         lv = parse_hkjc_line(cond)
@@ -627,11 +630,22 @@ def evaluate_candidates_with_gate_audit(
                 ):
                     codes.append("HIL_L5_TEMPO_MISMATCH")
             else:
-                if (
-                    (h_split["l5_gp"] >= 4 and h_split["l5_u25_cnt"] >= 4)
-                    or (a_split["l5_gp"] >= 4 and a_split["l5_u25_cnt"] >= 4)
-                    or (h_split["l5_gp"] >= 4 and a_split["l5_gp"] >= 4 and (h_split["l5_tot_avg"] + a_split["l5_tot_avg"]) / 2.0 < lv - 0.15)
-                ):
+                # v4.2 大波專屬節奏閘口：僅當雙方同屬悶戰（各 >=4/5 細）、單邊極端 5/5 細、
+                # 或 L5 均球大幅低於盤口 (-0.45) 且模型總 xG 未達顯著超線 (+0.45) 時才攔截（減少誤殺高勝率大波）
+                both_dead = (
+                    h_split["l5_gp"] >= 4 and a_split["l5_gp"] >= 4
+                    and h_split["l5_u25_cnt"] >= 4 and a_split["l5_u25_cnt"] >= 4
+                )
+                extreme_one = (
+                    (h_split["l5_gp"] >= 5 and h_split["l5_u25_cnt"] >= 5)
+                    or (a_split["l5_gp"] >= 5 and a_split["l5_u25_cnt"] >= 5)
+                )
+                low_avg_and_weak_xg = (
+                    h_split["l5_gp"] >= 4 and a_split["l5_gp"] >= 4
+                    and (h_split["l5_tot_avg"] + a_split["l5_tot_avg"]) / 2.0 < lv - 0.45
+                    and float(pred.expected_total_goals) < lv + 0.45
+                )
+                if both_dead or extreme_one or low_avg_and_weak_xg:
                     codes.append("HIL_L5_TEMPO_MISMATCH")
                 if h_fatigue and a_fatigue:
                     codes.append("FATIGUE_CONTINENTAL")
@@ -794,6 +808,85 @@ def _fit_needed_leagues(
     return models, histories
 
 
+def compute_stake_tier(
+    pk: dict[str, Any],
+    league: str,
+    drift: float = 0.0,
+    t45_yellow_flag: bool = False,
+    xg_resonance: bool = False,
+) -> dict[str, Any]:
+    """Argon v4.2 分級注碼與分批入市建議（0.5u / 1.0u / 1.5u）。"""
+    ev = float(pk.get("ev_pct") or 0.0)
+    ep = float(pk.get("eff_p") or 0.0)
+    if t45_yellow_flag or league == "ALEAGUE":
+        reason = "T-45m 輪換黃旗（盤口企穩／順勢）" if t45_yellow_flag else "澳職高方差／樣本累積期"
+        return {
+            "stake_u": 0.5,
+            "tier": "C",
+            "badge": "🟡 C級輕注 0.5u",
+            "split_hint": f"{reason}，嚴控 0.5u 輕注",
+        }
+    if (xg_resonance or (ev >= 12.0 and ep >= 0.62)) and drift <= 0.0:
+        return {
+            "stake_u": 1.5,
+            "tier": "A",
+            "badge": "⭐⭐ A級共振 1.5u",
+            "split_hint": "建議分批：T-6h 先鎖 0.75u 底倉 → T-45m 綠燈補 0.75u",
+        }
+    return {
+        "stake_u": 1.0,
+        "tier": "B",
+        "badge": "⭐ B級標準 1.0u",
+        "split_hint": "建議分批：T-6h 先鎖 0.5u 底倉 → T-45m 綠燈補 0.5u",
+    }
+
+
+def _lookup_open_odds(state: dict[str, Any], fid: str, pk: dict[str, Any]) -> float | None:
+    """從 state['raw_odds_open'] 讀取該場該盤口嘅初盤水位，供 T-2h 接飛刀檢測。"""
+    ro = (state.get("raw_odds_open") or {}).get(str(fid))
+    if not isinstance(ro, dict):
+        return None
+    mkt = pk.get("market")
+    side = pk.get("side")
+    cond = str(pk.get("cond") or "")
+    val = None
+    if mkt == "HAD":
+        val = (ro.get("had") or {}).get(side)
+    elif mkt == "HIL":
+        val = (ro.get("hil_u") or {}).get(cond) if side == "Under" else (ro.get("hil_o") or {}).get(cond)
+    elif mkt == "HDC":
+        val = (ro.get("hdc") or {}).get(f"{cond}:{side}")
+    try:
+        return float(val) if val is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def evaluate_t2h_late_discovery_guard(
+    state: dict[str, Any],
+    fid: str,
+    pk: dict[str, Any],
+) -> tuple[bool, str, float | None]:
+    """方向 A2：攔截 T-2h 先突然浮現嘅「接飛刀」盤口（初盤逆向走水 >= +0.03 或 EV < +9.0%）。"""
+    live_odds = float(pk.get("odds") or 0.0)
+    ev_pct = float(pk.get("ev_pct") or 0.0)
+    open_odds = _lookup_open_odds(state, fid, pk)
+    open_drift = round(live_odds - open_odds, 2) if (open_odds is not None and live_odds > 0) else None
+    if open_drift is not None and open_drift >= 0.03:
+        return (
+            True,
+            f"T-2h 接飛刀攔截：初盤→T-2h 逆向走水 {open_odds:.2f}→{live_odds:.2f} ({open_drift:+.2f})",
+            open_drift,
+        )
+    if ev_pct < 9.0:
+        return (
+            True,
+            f"T-2h 遲到新浮現未達安全邊際（EV {ev_pct:+.1f}% < +9.0%，防邊緣反彈走水盤）",
+            open_drift,
+        )
+    return False, "", open_drift
+
+
 def _build_item_record(
     m: dict[str, Any],
     hid: str,
@@ -804,7 +897,9 @@ def _build_item_record(
     a_fat: str | None,
     stage_label: str,
     now_utc: datetime,
+    xg_resonance: bool = False,
 ) -> dict[str, Any]:
+    stake_info = compute_stake_tier(best_opt, m["league"], drift=0.0, t45_yellow_flag=False, xg_resonance=xg_resonance)
     return {
         "fid": m["fid"],
         "kickOffTime": m["kickOffTime"],
@@ -825,6 +920,11 @@ def _build_item_record(
         "p_d": round(pred.prob_draw, 4),
         "p_a": round(pred.prob_away_win, 4),
         "pick": best_opt,
+        "stake_u": stake_info["stake_u"],
+        "stake_tier": stake_info["tier"],
+        "stake_badge": stake_info["badge"],
+        "split_hint": stake_info["split_hint"],
+        "xg_resonance": bool(xg_resonance),
         "initial_odds": best_opt["odds"],
         "odds_history": [{"stage": stage_label, "odds": best_opt["odds"], "ev": best_opt["ev_pct"], "hkt": now_utc.astimezone(HKT).strftime("%H:%M")}],
         "h_fatigue": h_fat,
@@ -898,6 +998,8 @@ def _run_t45m_guard_for_item(
     cancel_reasons: list[str] = []
     runtime_gate_codes: list[str] = []
     notes: list[str] = []
+    t45_yellow_flag = False
+    adverse_drift = bool(live_odds is not None and drift >= 0.03)
 
     if live_odds is None:
         cancel_reasons.append("馬會已封盤／取消該盤口")
@@ -926,7 +1028,8 @@ def _run_t45m_guard_for_item(
             return f"{prefix}正選核實（缺火力 {fp:.0f}%｜{def_s}｜龍門 {rep['today_gk']}）"
 
         if mkt == "HIL" and side_pk == "Under":
-            # 入球細：少前鋒反利細，但換後備龍門或正選後防中堅穿窿則極危！
+            # 入球細：換後備龍門或同隊雙中堅齊缺仍無條件硬斬；
+            # 若僅輪換／各缺 1 後衛但馬會盤口企穩或順勢跌水（drift <= +0.02），改降 0.5u 黃旗唔盲斬！
             h_def_miss = h_rep.get("missing_top2_defenders") or []
             a_def_miss = a_rep.get("missing_top2_defenders") or []
             for pfx, rep, d_miss in [("主隊", h_rep, h_def_miss), ("客隊", a_rep, a_def_miss)]:
@@ -935,34 +1038,54 @@ def _run_t45m_guard_for_item(
                 if len(d_miss) >= 2:
                     cancel_reasons.append(f"{pfx}頭2名主力後衛齊缺（{', '.join(d_miss)}）")
                 elif rep["missing_count"] >= (2 if late_discovery else 4):
-                    cancel_reasons.append(f"{pfx}大輪換缺 {rep['missing_count']} 常規主力（{', '.join(rep['missing_regulars'][:4])}）")
+                    if late_discovery or adverse_drift:
+                        cancel_reasons.append(f"{pfx}大輪換缺 {rep['missing_count']} 常規主力（{', '.join(rep['missing_regulars'][:4])}）")
+                    else:
+                        t45_yellow_flag = True
+                        notes.append(f"🟡 {pfx}輪換缺 {rep['missing_count']} 人，但盤口企穩／順勢（{init_odds:.2f}→{live_odds:.2f}），降 0.5u 輕注")
             if len(h_def_miss) >= 1 and len(a_def_miss) >= 1:
-                cancel_reasons.append(f"雙方均缺頭2主力後衛（主:{','.join(h_def_miss)}／客:{','.join(a_def_miss)}）")
+                if late_discovery or adverse_drift:
+                    cancel_reasons.append(f"雙方均缺頭2主力後衛（主:{','.join(h_def_miss)}／客:{','.join(a_def_miss)}）")
+                else:
+                    t45_yellow_flag = True
+                    notes.append(f"🟡 雙方各缺1名Top2後衛（主:{','.join(h_def_miss)}／客:{','.join(a_def_miss)}），但盤口認同細波，降 0.5u 輕注")
             if len(cancel_reasons) > lineup_fail_before:
                 runtime_gate_codes.append("T45M_LINEUP_CANCEL")
             if not cancel_reasons:
                 notes.append(_fmt_side_ok("主", h_rep))
                 notes.append(_fmt_side_ok("客", a_rep))
         elif mkt == "HIL" and side_pk == "Over":
-            # 入球大：最怕核心進攻火力大缺損！
+            # 入球大（v4.2 修復聖誕快車誤斬）：
+            # - 單邊缺陣火力 >= 55%：無條件硬斬
+            # - 35%–54% 或輪換 >= 4 人：若逆向升水（drift >= +0.03）或臨場突發才硬斬；
+            #   若盤口企穩／順勢跌水（如保頓 1.75→1.72、卡迪夫城 1.85→1.75），保留 GO 並降 0.5u 輕注！
             for pfx, rep in [("主隊", h_rep), ("客隊", a_rep)]:
                 fp = float(rep.get("missing_firepower_pct") or 0.0)
-                if fp >= (25.0 if late_discovery else 35.0):
-                    t3m = ", ".join(rep.get("missing_top3_attackers") or rep["missing_regulars"][:3])
+                t3m = ", ".join(rep.get("missing_top3_attackers") or rep["missing_regulars"][:3])
+                if fp >= (30.0 if late_discovery else 55.0):
                     cancel_reasons.append(f"{pfx}缺陣進攻火力達 {fp:.0f}%（{t3m}）")
+                elif fp >= 35.0:
+                    if adverse_drift:
+                        cancel_reasons.append(f"{pfx}缺陣進攻火力達 {fp:.0f}% 且逆向走水（{t3m}）")
+                    else:
+                        t45_yellow_flag = True
+                        notes.append(f"🟡 {pfx}輪換缺火力 {fp:.0f}%（{t3m}），但盤口企穩／順勢（{init_odds:.2f}→{live_odds:.2f}），降 0.5u 輕注")
                 elif rep["missing_count"] >= (2 if late_discovery else 4):
-                    cancel_reasons.append(f"{pfx}大輪換缺 {rep['missing_count']} 常規主力")
+                    if late_discovery or adverse_drift:
+                        cancel_reasons.append(f"{pfx}大輪換缺 {rep['missing_count']} 常規主力")
+                    else:
+                        t45_yellow_flag = True
+                        notes.append(f"🟡 {pfx}輪換缺 {rep['missing_count']} 人，但盤口企穩／順勢，降 0.5u 輕注")
             if len(cancel_reasons) > lineup_fail_before:
                 runtime_gate_codes.append("T45M_LINEUP_CANCEL")
             if not cancel_reasons:
                 notes.append(_fmt_side_ok("主", h_rep))
                 notes.append(_fmt_side_ok("客", a_rep))
         else:
-            # 主客和／讓球：針對支持一方核查龍門、Top2 後衛全缺、大輪換 >= 4 人及進攻火力缺損：
-            # - >= 40%（例如頭兩號核心齊缺）：無條件硬紅線取消
-            # - 30%–39%（單一進攻核心輪休，如畢爾包 12-22 僅休 Berenguer 29% 照贏 2-1）：
-            #   需伴隨第二重異常訊號（逆向走水 >= +0.04、同缺 Top2 後衛、缺常規 >= 3 人、或屬臨場突發）才取消；
-            #   若防線／龍門齊整且盤口企穩（或順勢跌水），則保留 GO 並附上黃旗備註。
+            # 主客和／讓球（v4.2 市場＋陣容雙重確認）：
+            # - 換後備龍門、頭2名後衛齊缺、或火力缺 >= 50%：無條件硬取消
+            # - 30%–49% 或輪換 >= 4 人：若逆向升水（>= +0.03）、同缺 Top2 後衛（>=35%）或臨場突發才取消；
+            #   若盤口企穩／順勢跌水，保留 GO 並自動降 0.5u 輕注！
             for side_code, pfx, rep in [("H", "主隊", h_rep), ("A", "客隊", a_rep)]:
                 if backed not in (side_code, "BOTH"):
                     continue
@@ -971,18 +1094,23 @@ def _run_t45m_guard_for_item(
                 t3m = ", ".join(rep.get("missing_top3_attackers") or rep["missing_regulars"][:3])
                 if rep["regular_gk_missing"]:
                     cancel_reasons.append(f"{pfx}換後備龍門（正選 {rep['regular_gk']} 缺陣）")
-                if fp >= (25.0 if late_discovery else 40.0):
+                if fp >= (25.0 if late_discovery else 50.0):
                     cancel_reasons.append(f"{pfx}缺陣進攻火力達 {fp:.0f}%（{t3m}）")
                 elif fp >= 30.0:
-                    second_risk = (drift >= 0.04) or (len(d_miss) >= 1) or (rep["missing_count"] >= 3)
+                    second_risk = adverse_drift or (fp >= 35.0 and len(d_miss) >= 1)
                     if second_risk:
                         cancel_reasons.append(f"{pfx}缺陣進攻火力達 {fp:.0f}% 且伴隨額外風險（{t3m}）")
                     else:
-                        notes.append(f"🟡 {pfx}留意缺火力 {fp:.0f}%（{t3m}），但龍門／防線與盤口均企穩")
+                        t45_yellow_flag = True
+                        notes.append(f"🟡 {pfx}留意缺火力 {fp:.0f}%（{t3m}），但龍門／防線與盤口均企穩（{init_odds:.2f}→{live_odds:.2f}），降 0.5u 輕注")
                 if len(d_miss) >= 2:
                     cancel_reasons.append(f"{pfx}頭2名主力後衛齊缺（{', '.join(d_miss)}）")
                 if rep["missing_count"] >= (2 if late_discovery else 4):
-                    cancel_reasons.append(f"{pfx}大輪換缺 {rep['missing_count']} 常規主力（{', '.join(rep['missing_regulars'][:4])}）")
+                    if late_discovery or adverse_drift:
+                        cancel_reasons.append(f"{pfx}大輪換缺 {rep['missing_count']} 常規主力（{', '.join(rep['missing_regulars'][:4])}）")
+                    else:
+                        t45_yellow_flag = True
+                        notes.append(f"🟡 {pfx}輪換缺 {rep['missing_count']} 人，但盤口企穩／順勢，降 0.5u 輕注")
                 if len(cancel_reasons) > lineup_fail_before:
                     runtime_gate_codes.append("T45M_LINEUP_CANCEL")
                 if not cancel_reasons:
@@ -1005,7 +1133,19 @@ def _run_t45m_guard_for_item(
         return None
 
     verdict = "CANCEL" if cancel_reasons else "GO"
+    stake_info = compute_stake_tier(
+        pk,
+        item.get("league", ""),
+        drift=drift,
+        t45_yellow_flag=t45_yellow_flag,
+        xg_resonance=bool(item.get("xg_resonance")),
+    )
     item["status"] = verdict
+    item["stake_u"] = stake_info["stake_u"] if verdict == "GO" else 0.0
+    item["stake_tier"] = stake_info["tier"] if verdict == "GO" else "-"
+    item["stake_badge"] = stake_info["badge"] if verdict == "GO" else "🛑 0 注空倉"
+    item["split_hint"] = stake_info["split_hint"]
+    item["t45_yellow_flag"] = bool(t45_yellow_flag)
     item["final_odds"] = live_odds or init_odds
     item["closing_odds"] = live_odds or init_odds
     item["final_ev"] = live_ev
@@ -1032,13 +1172,19 @@ def _run_t45m_guard_for_item(
 
     traj = format_odds_trajectory(item.get("odds_history") or [])
     if verdict == "GO":
-        hdr = "⚡ <b>臨場新發現＋官方正選通過｜GO 照買確認</b>" if late_discovery else "✅ <b>T-45m 臨場安檢通過｜GO 照買確認</b>"
+        if late_discovery:
+            hdr = "⚡ <b>臨場新發現＋官方正選通過｜GO 照買確認</b>"
+        elif t45_yellow_flag:
+            hdr = "🟡 <b>T-45m 輪換黃旗（盤口企穩／順勢）｜GO 輕注 0.5u</b>"
+        else:
+            hdr = "✅ <b>T-45m 臨場安檢通過｜GO 照買確認</b>"
         sim_line = _format_sim_line(item.get("sim_summary"))
         msg = (
             f"{hdr}\n"
             f"⏰ <code>{item['ko_hkt']} HKT</code>（尚餘 {int(mins)} 分鐘開波）\n"
             f"⚽ 【{item['league_zh']}】<b>{item['home_ch']} v {item['away_ch']}</b>\n"
             f"👉 <b>{pk['label']} @ {item['final_odds']:.2f}</b>（實時 EV {live_ev:+.1f}%）\n"
+            f"💰 建議注碼：<b>{item['stake_badge']}</b>（{item['split_hint']}）\n"
             f"📈 水位走勢：<code>{traj}</code>\n"
             f"🛡️ 官方正選核實：{'；'.join(notes)}\n"
             f"📌 {pk['rationale']}"
@@ -1139,12 +1285,17 @@ def run_multistage_pipeline(
     # 持續更新開波前 3–90 分鐘追蹤場次嘅 Closing Odds（供完場計算 CLV%）
     _update_closing_odds_for_clv(state, hkjc_by_fid, now_utc)
 
-    # 1. 主戰場鎖死「8 大 100% 真實 HxG＋高透明聯賽」（五大聯賽＋英冠＋荷甲＋葡超）；其餘聯賽降級純觀察！
+    # 1. 主戰場鎖死「10 大 100% 真實 HxG＋高透明聯賽」（8 歐洲夜波＋2 亞太晏晝波）；4 個冬歇候選聯賽僅入靜默擴容測試區（絕不落注／絕不推主區 GO！）
     in_window: list[tuple[str, float, dict[str, Any]]] = []
     upcoming_24h: list[dict[str, Any]] = []
+    staging_24h: list[dict[str, Any]] = []
     for m in all_hkjc:
         lg = m.get("league")
-        if not lg or lg not in CORE_XG_LEAGUES or lg not in leagues_cfg:
+        if not lg or lg not in leagues_cfg:
+            continue
+        is_core = lg in CORE_XG_LEAGUES
+        is_staging = lg in STAGING_TEST_LEAGUES
+        if not is_core and not is_staging:
             continue
         ko = _parse_iso(m.get("kickOffTime", ""))
         if not ko:
@@ -1154,6 +1305,9 @@ def run_multistage_pipeline(
             continue
         m["league_zh"] = leagues_cfg[lg].get("name_zh") or m["tourn_ch"] or lg
         m["espn_slug"] = leagues_cfg[lg].get("espn_slug") or ""
+        if is_staging:
+            staging_24h.append(m)
+            continue
         upcoming_24h.append(m)
         stage = classify_stage_window(mins)
         if stage:
@@ -1169,7 +1323,7 @@ def run_multistage_pipeline(
     do_scheduled_heartbeat = in_morning_window and (state.get("last_heartbeat_date") != today_str)
     do_heartbeat = force_heartbeat or do_scheduled_heartbeat
 
-    # 當未來 24 小時賽程名單有變（舊波完場／新波上架）、早報觸發、或有未入學習帳本嘅 8 大聯賽場次時自動全掃
+    # 當未來 24 小時賽程名單有變（舊波完場／新波上架）、早報觸發、或有未入學習帳本嘅場次時自動全掃
     radar_sig = ",".join(sorted(m["fid"] for m in upcoming_24h))
     has_unlogged_learning = any(str(m["fid"]) not in learning_by_fid for m in upcoming_24h)
     refresh_radar = (
@@ -1179,14 +1333,26 @@ def run_multistage_pipeline(
         or has_unlogged_learning
     )
 
-    # 只為當前窗口（或需要更新 24h 雷達／全量學習帳本）內真正有比賽的聯賽跑純足球評分 -> 極速省資源！
-    target_matches_for_model = upcoming_24h if refresh_radar else [m for _, _, m in in_window]
+    # 擴容測試區場次只在「未建檔」或「臨場前 90 分鐘內更新收盤價」時靜默評估
+    staging_to_eval: list[dict[str, Any]] = []
+    for sm in staging_24h:
+        sko = _parse_iso(sm.get("kickOffTime", ""))
+        smins = (sko - now_utc).total_seconds() / 60.0 if sko else 999.0
+        if str(sm["fid"]) not in learning_by_fid or smins <= 90.0:
+            staging_to_eval.append(sm)
+
+    # 只為當前窗口（或需要更新 24h 雷達／全量學習帳本／擴容測試區）內真正有比賽的聯賽跑純足球評分 -> 極速省資源！
+    target_matches_for_model = (upcoming_24h if refresh_radar else [m for _, _, m in in_window]) + staging_to_eval
     needed_leagues = sorted({m["league"] for m in target_matches_for_model})
     models, histories = _fit_needed_leagues(needed_leagues, as_of_str, params)
     fatigue_map = detect_midweek_continental_fatigue(now_utc) if needed_leagues else {}
     eval_cache: dict[str, tuple[str | None, str | None, Any, dict[str, Any] | None, dict[str, Any] | None, str | None, str | None]] = {}
 
-    def _model_eval(m: dict[str, Any]) -> tuple[str | None, str | None, Any, dict[str, Any] | None, dict[str, Any] | None, str | None, str | None]:
+    def _model_eval(
+        m: dict[str, Any],
+        *,
+        staging_test: bool = False,
+    ) -> tuple[str | None, str | None, Any, dict[str, Any] | None, dict[str, Any] | None, str | None, str | None]:
         fid_k = str(m["fid"])
         if fid_k in eval_cache:
             return eval_cache[fid_k]
@@ -1205,7 +1371,7 @@ def run_multistage_pipeline(
         rr_h = _team_red_card_rate(histories[lg], hid, is_home=True)
         rr_a = _team_red_card_rate(histories[lg], aid, is_home=False)
         lg_params = get_effective_league_params(lg, params)
-        # v4.0：聯賽獨立自學參數（config/league_params.json）＋ 50/50 Dixon-Coles 與分鐘級馬爾可夫融合引擎
+        # v4.2：聯賽獨立自學參數（config/league_params.json）＋ 50/50 Dixon-Coles 與分鐘級馬爾可夫融合引擎
         pred = predict_match_pure_football(
             rating_model=rm,
             home_team=hid,
@@ -1227,7 +1393,7 @@ def run_multistage_pipeline(
         best_opt, trap_note, blocked_cands = evaluate_candidates_with_gate_audit(
             m, pred, h_split, a_split, h_fat, a_fat, h_rest_days=h_rest, a_rest_days=a_rest
         )
-        # 雙向閉環學習：全量記錄每一場 8 大聯賽預測＋Power-Devig 收盤基準＋所有被攔截正 EV 影子候選
+        # 雙向閉環學習：全量記錄每一場預測＋Power-Devig 收盤基準＋所有被攔截正 EV 影子候選（擴容測試區獨立標記 staging_test=True）
         record_learning_snapshot(
             rows_by_fid=learning_by_fid,
             m=m,
@@ -1236,10 +1402,15 @@ def run_multistage_pipeline(
             blocked_candidates=blocked_cands,
             now_utc=now_utc,
             league_params_tag=f"{lg}:Gen{lg_params.get('_league_gen', 0)}",
+            staging_test=staging_test,
         )
         res_t = (hid, aid, pred, best_opt, trap_note, h_fat, a_fat)
         eval_cache[fid_k] = res_t
         return res_t
+
+    # 靜默執行擴容測試區紙面追蹤（嚴禁進入 active_picks / stage_tracker / Telegram 主區通知！）
+    for sm in staging_to_eval:
+        _model_eval(sm, staging_test=True)
 
     t6h_new: list[dict[str, Any]] = []
     t2h_confirmed: list[dict[str, Any]] = []
@@ -1344,22 +1515,40 @@ def run_multistage_pipeline(
                         now_utc=now_utc,
                     )
             elif not existing and best_opt and hid and aid and pred is not None:
-                # 臨近 T-2h 先浮現的新正 EV 機會！
-                rec = _build_item_record(m, hid, aid, pred, best_opt, h_fat, a_fat, "T-2h", now_utc)
-                rec["t2h_done"] = True
-                active[fid] = rec
-                t2h_confirmed.append(rec)
-                record_stage_snapshot(
-                    state=state,
-                    meta=rec,
-                    stage_key="T2H",
-                    action="BUY",
-                    pick=best_opt,
-                    odds=best_opt["odds"],
-                    model_p=best_opt.get("eff_p"),
-                    ev_pct=best_opt.get("ev_pct"),
-                    now_utc=now_utc,
-                )
+                # 方向 A2：T-2h 遲到新浮現嚴防「接飛刀」（初盤逆向走水 >= +0.03 或 EV < +9.0% 一律攔截）
+                fk_blocked, fk_reason, _ = evaluate_t2h_late_discovery_guard(state, fid, best_opt)
+                if fk_blocked:
+                    tmp_rec = _build_item_record(m, hid, aid, pred, best_opt, h_fat, a_fat, "T-2h", now_utc)
+                    append_runtime_gate_block(learning_by_fid, tmp_rec, ["LINE_DRIFT_AGAINST"], closing_odds=best_opt["odds"])
+                    if fid in (state.get("stage_tracker") or {}):
+                        record_stage_snapshot(
+                            state=state,
+                            meta=m,
+                            stage_key="T2H",
+                            action="SKIP",
+                            pick=None,
+                            odds=None,
+                            model_p=None,
+                            ev_pct=None,
+                            now_utc=now_utc,
+                            reason=fk_reason,
+                        )
+                else:
+                    rec = _build_item_record(m, hid, aid, pred, best_opt, h_fat, a_fat, "T-2h", now_utc)
+                    rec["t2h_done"] = True
+                    active[fid] = rec
+                    t2h_confirmed.append(rec)
+                    record_stage_snapshot(
+                        state=state,
+                        meta=rec,
+                        stage_key="T2H",
+                        action="BUY",
+                        pick=best_opt,
+                        odds=best_opt["odds"],
+                        model_p=best_opt.get("eff_p"),
+                        ev_pct=best_opt.get("ev_pct"),
+                        now_utc=now_utc,
+                    )
             elif not existing and fid in (state.get("stage_tracker") or {}):
                 record_stage_snapshot(
                     state=state,
@@ -1463,30 +1652,34 @@ def run_multistage_pipeline(
         notifications.append({"stage": "MISSED_T45M", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
 
     if t6h_new:
-        lines = [f"📋 <b>T-6h 早盤初選預告（v2.9｜{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>"]
+        lines = [f"📋 <b>T-6h 早盤初選預告（v4.2｜{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>"]
         for item in t6h_new[:3]:
             pk = item["pick"]
             sim_line = _format_sim_line(item.get("sim_summary"))
+            s_badge = item.get("stake_badge") or "⭐ B級標準 1.0u"
+            s_hint = item.get("split_hint") or "建議分批：T-6h 先鎖 0.5u 底倉 → T-45m 綠燈補 0.5u"
             lines.append(
                 f"• <code>{item['ko_hkt']}</code> 【{item['league_zh']}】<b>{item['home_ch']} v {item['away_ch']}</b>\n"
                 f"  👉 <b>{pk['label']} @ {pk['odds']:.2f}</b>（勝率 {pk['eff_p']*100:.0f}%｜EV {pk['ev_pct']:+.1f}%）\n"
+                f"  💰 建議注碼：<b>{s_badge}</b>（{s_hint}）\n"
                 f"  📌 {pk['rationale']}"
                 + (f"\n  {sim_line}" if sim_line else "")
             )
-        lines.append("⏱ 系統會於開波前 <b>2 小時</b>重算賠率，並於開波前 <b>45 分鐘</b>核對官方正選再叮你 GO/CANCEL！")
+        lines.append("⏱ 系統會於開波前 <b>2 小時</b>重算賠率，並於開波前 <b>45 分鐘</b>核對官方正選＋盤口確認再叮你 GO/黃旗輕注/CANCEL！")
         msg = "\n".join(lines)
-        subj = f"[Argon][T-6h初選] {len(t6h_new)} 場精選候選（{now_hkt.strftime('%m/%d %H:%M')} HKT）"
+        subj = f"[Argon v4.2][T-6h初選] {len(t6h_new)} 場精選候選（{now_hkt.strftime('%m/%d %H:%M')} HKT）"
         notifications.append({"stage": "T6H", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
 
     if t2h_confirmed or t2h_cancelled:
-        lines = [f"🔔 <b>T-2h 賽前二次覆核（v2.9｜{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>"]
+        lines = [f"🔔 <b>T-2h 賽前二次覆核（v4.2｜{now_hkt.strftime('%m/%d %H:%M')} HKT）</b>"]
         for item in t2h_confirmed[:3]:
             pk = item["pick"]
             traj = format_odds_trajectory(item.get("odds_history") or [])
             sim_line = _format_sim_line(item.get("sim_summary"))
+            s_badge = item.get("stake_badge") or "⭐ B級標準 1.0u"
             lines.append(
                 f"✅ <b>續留／新發現</b>：<code>{item['ko_hkt']}</code> 【{item['league_zh']}】<b>{item['home_ch']} v {item['away_ch']}</b>\n"
-                f"  👉 <b>{pk['label']} @ {pk['odds']:.2f}</b>（EV {pk['ev_pct']:+.1f}%）｜走勢：<code>{traj}</code>\n"
+                f"  👉 <b>{pk['label']} @ {pk['odds']:.2f}</b>（EV {pk['ev_pct']:+.1f}%）｜<b>{s_badge}</b>｜走勢：<code>{traj}</code>\n"
                 f"  📌 {pk['rationale']}"
                 + (f"\n  {sim_line}" if sim_line else "")
             )
@@ -1498,9 +1691,9 @@ def run_multistage_pipeline(
                 f"  🛑 [CANCEL] = 0 注空倉觀望，嚴禁反手買對家！"
             )
         if t2h_confirmed:
-            lines.append("⏱ 下一步：約 1 小時後出官方 11 人正選即自動叮你最終 <b>GO / CANCEL</b>！")
+            lines.append("⏱ 下一步：約 1 小時後出官方 11 人正選即自動叮你最終 <b>GO / 黃旗輕注 / CANCEL</b>！")
         msg = "\n".join(lines)
-        subj = f"[Argon][T-2h覆核] {len(t2h_confirmed)} 留 / {len(t2h_cancelled)} 撤（{now_hkt.strftime('%m/%d %H:%M')} HKT）"
+        subj = f"[Argon v4.2][T-2h覆核] {len(t2h_confirmed)} 留 / {len(t2h_cancelled)} 撤（{now_hkt.strftime('%m/%d %H:%M')} HKT）"
         notifications.append({"stage": "T2H", "res": _notify_all(subj, msg, dry_run=dry_run), "message": msg})
 
     # 5. 自動刷新未來 24h 賽程雷達與雙分區副雷達（當賽程變動或每日早報觸發時）
@@ -1562,6 +1755,7 @@ def run_multistage_pipeline(
                         "kickOffTime": m["kickOffTime"],
                         "ko_hkt": _fmt_hkt(m["kickOffTime"]),
                         "t6_hkt": t6_hkt,
+                        "league": m["league"],
                         "league_zh": m["league_zh"],
                         "match_zh": f"{m['home_ch']} v {m['away_ch']}",
                         "pick": best_opt,
@@ -2038,22 +2232,22 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
     actions_url = "https://github.com/cuckoodown911-cmd/argon-football-v2/actions/workflows/autopilot_247.yml"
 
     lines = [
-        "# Argon v4.0 Whole Picture 雙分區與雙向自學看板",
+        "# Argon v4.2 Whole Picture 雙分區與雙向自學看板",
         "",
         (
-            f"[![TEST v4.0 一鍵掃描＋推送 Telegram & Muse](https://img.shields.io/badge/TEST_v4.0-Run_Scan_%2B_Push_Telegram_%26_Muse-16a34a?style=for-the-badge)]({test_issue_url}) "
-            "[![雙向自學與錯題本](https://img.shields.io/badge/Learning_%26_Error_Book-v4.0_Dual_Loop-9333ea?style=for-the-badge)](./learning_report.md) "
+            f"[![TEST v4.2 一鍵掃描＋推送 Telegram & Muse](https://img.shields.io/badge/TEST_v4.2-Run_Scan_%2B_Push_Telegram_%26_Muse-16a34a?style=for-the-badge)]({test_issue_url}) "
+            "[![雙向自學與錯題本](https://img.shields.io/badge/Learning_%26_Error_Book-v4.2_Dual_Loop-9333ea?style=for-the-badge)](./learning_report.md) "
             "[![戰績與 CLV 圖表](https://img.shields.io/badge/Results_%26_CLV-Charts-0284c7?style=for-the-badge)](./results.md) "
             "[![盲測原始資料包](https://img.shields.io/badge/Blind_Raw_Packet-42h_5_Groups-4f46e5?style=for-the-badge)](./daily_raw_packet.md) "
             f"[![GitHub Actions 手動跑](https://img.shields.io/badge/GitHub_Actions-Workflow-334155?style=for-the-badge)]({actions_url})"
         ),
         "",
-        "> 💡 **一鍵即測用法（免識 GitHub）**：撳上面綠色 **「TEST v4.0｜RUN SCAN + PUSH TELEGRAM & MUSE」** 掣 → 跳去預填好嘅頁面直接撳綠色 **Create** 掣（唔使改任何字）→ 約 15 秒內雲端會重跑 v4.0、推送測試快報去 **Telegram 同 Muse**、刷新看板並自動關閉測試單。",
+        "> 💡 **一鍵即測用法（免識 GitHub）**：撳上面綠色 **「TEST v4.2｜RUN SCAN + PUSH TELEGRAM & MUSE」** 掣 → 跳去預填好嘅頁面直接撳綠色 **Create** 掣（唔使改任何字）→ 約 15 秒內雲端會重跑 v4.2、推送測試快報去 **Telegram 同 Muse**、刷新看板並自動關閉測試單。",
         "> 🛑 **鐵律**：`[CANCEL]` 永遠只代表 **0 注空倉觀望，嚴禁反手買對家**！",
         "",
-        f"- 最後巡邏：`{now_hkt}`（鎖定 **10 大 HxG 主戰場：8 歐洲夜波＋☀️2 亞太晏晝波**獨立自學參數｜`T-6h → T-2h → T-45m 核心火力＆Top2後衛安檢 → FT + CLV + 雙向學習`）",
-        "- 🧠 雙向閉環自學與錯題本：[learning_report.md](./learning_report.md) ｜ 📊 實戰戰績與 CLV：[results.md](./results.md) ｜ 📦 42h 盲測原始包：[daily_raw_packet.md](./daily_raw_packet.md)",
-        f"- 未來 24 小時 10 大主戰場賽程：**{len(radar)} 場**（無真實 xG 聯賽與英甲／英乙已降級純觀察，載於 `daily_raw_packet.md`）",
+        f"- 最後巡邏：`{now_hkt}`（鎖定 **10 大 HxG 主戰場：8 歐洲夜波＋☀️2 亞太晏晝波**｜`T-6h → T-2h 接飛刀攔截 → T-45m 盤口確認安檢（綠燈/黃旗0.5u/取消） → FT + CLV`）",
+        "- 🧠 雙向閉環自學與錯題本（含 4 聯賽擴容測試區）：[learning_report.md](./learning_report.md) ｜ 📊 實戰戰績與 CLV：[results.md](./results.md) ｜ 📦 42h 盲測原始包：[daily_raw_packet.md](./daily_raw_packet.md)",
+        f"- 未來 24 小時 10 大主戰場賽程：**{len(radar)} 場**（比甲／德乙／蘇超／土超正於 🧪 擴容測試區靜默紙面追蹤，絕不進入主區落注；其餘聯賽降級純觀察）",
         "",
         "## 🎯 主區：高勝率穩健盤追蹤（1.65–2.25｜已進入 T-6h / T-2h / T-45m / FT）",
     ]
@@ -2065,9 +2259,10 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
             st = item.get("status", "PENDING")
             traj = format_odds_trajectory(item.get("odds_history") or [])
             sim_line = _format_sim_line(item.get("sim_summary"))
+            s_badge = item.get("stake_badge") or "⭐ B級標準 1.0u"
             lines.append(
                 f"- **[{st}]** `{item['ko_hkt']}` 【{item['league_zh']}】{item['home_ch']} v {item['away_ch']} — "
-                f"**{pk['label']}**（`{traj}`｜EV {pk['ev_pct']:+.1f}%）"
+                f"**{pk['label']}**（`{traj}`｜EV {pk['ev_pct']:+.1f}%｜{s_badge}）"
                 + (f" ｜ {item.get('final_reason','')}" if item.get("final_reason") else "")
             )
             if sim_line:
@@ -2078,9 +2273,10 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
         for p in sorted(previews, key=lambda x: x.get("kickOffTime", "")):
             pk = p["pick"]
             sim_line = _format_sim_line(p.get("sim_summary"))
+            s_info = compute_stake_tier(pk, str(p.get("league") or ""), drift=0.0)
             lines.append(
                 f"- 🔎 `{p['ko_hkt']}` 【{p['league_zh']}】**{p['match_zh']}** — "
-                f"**{pk['label']} @ {pk['odds']:.2f}**（勝率 {pk['eff_p']*100:.0f}%｜EV {pk['ev_pct']:+.1f}%｜"
+                f"**{pk['label']} @ {pk['odds']:.2f}**（勝率 {pk['eff_p']*100:.0f}%｜EV {pk['ev_pct']:+.1f}%｜{s_info['badge']}｜"
                 f"預計 `{p.get('t6_hkt', '-')}` 起進入 T-6h 自動覆核）"
             )
             if sim_line:

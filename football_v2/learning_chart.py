@@ -367,6 +367,41 @@ def generate_learning_artifacts(
     else:
         md_lines.append("- 暫未累積被攔截贏單紀錄（待今輪完場自動結算）。")
 
+    # Section 4: 擴容測試區（Staging Shadow Test — 純追蹤、絕不落注／絕不推主區 GO！）
+    staging_meta = [
+        ("BELGIUM", "比甲", "0.1979 (n=113, Gen 1)"),
+        ("TURKEY", "土超", "0.2103 (n=113)"),
+        ("BUNDESLIGA2", "德乙", "0.2120 (n=134, Gen 1)"),
+        ("SCOTLAND", "蘇超", "0.2127 (n=95)"),
+    ]
+    st_map = diag.get("staging_per_league") or {}
+    md_lines.extend(
+        [
+            "",
+            "## 🧪 四、擴容測試區（Staging Shadow Test — 純追蹤、絕不推主區 GO！）",
+            "> 本區 4 個冬歇期候選聯賽（均為 100% 真實 HxG＋ESPN 完整名單）僅作靜默紙面追蹤，**完全隔離於 10 大主戰場 RPS 與閘口統計之外，絕不發送實戰落注通知**；須累積實盤完場 ≥20 場且 `RPS ≤ 市場`、模擬命中率達標先考慮轉正。",
+            "",
+            "| 測試聯賽 | 季前 Walk-Forward 盲測 RPS | 實盤已結算 / 待完場 | 實盤 Model RPS | 實盤 Market RPS | 模擬過閘命中 | 模擬平注盈虧 | 狀態 |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        ]
+    )
+    for st_lg, st_zh, wf_txt in staging_meta:
+        sr = st_map.get(st_lg) or {}
+        sn = int(sr.get("settled_n") or 0)
+        pn_pend = int(sr.get("pending_n") or 0)
+        mr_s = f"`{sr['model_rps']:.4f}`" if sr.get("model_rps") is not None else "—"
+        kr_s = f"`{sr['market_rps']:.4f}`" if sr.get("market_rps") is not None else "—"
+        pick_n = int(sr.get("pick_n") or 0)
+        pick_w = int(sr.get("pick_wins") or 0)
+        pick_wr = float(sr.get("pick_wr") or 0.0)
+        pick_pnl = float(sr.get("pick_pnl_u") or 0.0)
+        pick_s = f"{pick_w}/{pick_n} ({pick_wr:.0f}%)" if pick_n > 0 else "—"
+        pnl_s = f"`{pick_pnl:+.2f}u`" if pick_n > 0 else "—"
+        status_s = "🟢 達轉正評估門檻" if (sn >= 20 and sr.get("rps_edge") is not None and sr["rps_edge"] >= 0 and pick_pnl > 0) else "🧪 累積樣本中"
+        md_lines.append(
+            f"| **{st_zh}** (`{st_lg}`) | `{wf_txt}` | `{sn}` / `{pn_pend}` | {mr_s} | {kr_s} | {pick_s} | {pnl_s} | {status_s} |"
+        )
+
     md_path.parent.mkdir(parents=True, exist_ok=True)
     md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 

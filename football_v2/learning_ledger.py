@@ -154,8 +154,9 @@ def record_learning_snapshot(
     blocked_candidates: list[dict[str, Any]],
     now_utc: datetime,
     league_params_tag: str = "default",
+    staging_test: bool = False,
 ) -> None:
-    """鎖定單場 8 大聯賽全量賽前預測＋馬會 Power-Devig 基準＋被攔截影子候選（含 sole_blocker / co_blocker）。"""
+    """鎖定單場 10 大聯賽（或擴容測試區影子場次）全量賽前預測＋馬會 Power-Devig 基準＋被攔截影子候選。"""
     fid = str(m.get("fid") or "")
     if not fid:
         return
@@ -189,6 +190,7 @@ def record_learning_snapshot(
             "away_en": m.get("away_en", ""),
             "home_ch": m.get("home_ch", ""),
             "away_ch": m.get("away_ch", ""),
+            "staging_test": bool(staging_test),
             "locked_utc": now_utc.isoformat(),
             "params_tag": league_params_tag,
             "model_p_h": round(float(pred.prob_home_win), 4),
@@ -436,9 +438,11 @@ def _grade_gate_bucket(items: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def compute_learning_diagnostics(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """統計雙向閉環學習總覽：全量 RPS vs Market RPS、聯賽分佈、校準曲線、12 閘口 sole vs co 審計。"""
-    settled = [r for r in rows if r.get("settled")]
-    pending = [r for r in rows if not r.get("settled")]
+    """統計雙向閉環學習總覽：全量 RPS vs Market RPS、聯賽分佈、校準曲線、12 閘口審計＋擴容測試區隔離統計。"""
+    core_rows = [r for r in rows if not r.get("staging_test")]
+    staging_rows = [r for r in rows if r.get("staging_test")]
+    settled = [r for r in core_rows if r.get("settled")]
+    pending = [r for r in core_rows if not r.get("settled")]
 
     m_rps_list = [float(r["model_rps"]) for r in settled if r.get("model_rps") is not None]
     mkt_rps_list = [float(r["market_rps"]) for r in settled if r.get("market_rps") is not None]
@@ -450,7 +454,7 @@ def compute_learning_diagnostics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     ou_list = [float(r["ou25_brier"]) for r in settled if r.get("ou25_brier") is not None]
     g_errs = [float(r["goals_error"]) for r in settled if r.get("goals_error") is not None]
 
-    # 按聯賽分組
+    # 按聯賽分組（僅主戰場 10 大聯賽）
     per_league: dict[str, dict[str, Any]] = {}
     for r in settled:
         lg = str(r.get("league") or "OTHER")
@@ -481,6 +485,47 @@ def compute_learning_diagnostics(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "rps_edge": round(kr - mr, 4) if (mr is not None and kr is not None) else None,
             "ou25_brier": round(sum(g["ou"]) / len(g["ou"]), 4) if g["ou"] else None,
             "goals_bias": round(sum(g["g_err"]) / len(g["g_err"]), 2) if g["g_err"] else None,
+        }
+
+    # 擴容測試區（Staging Shadow Test）完全獨立統計
+    st_acc: dict[str, dict[str, Any]] = {}
+    for r in staging_rows:
+        lg = str(r.get("league") or "OTHER")
+        g = st_acc.setdefault(
+            lg,
+            {"settled_n": 0, "pending_n": 0, "m_rps": [], "mkt_rps": [], "pick_n": 0, "pick_wins": 0, "pick_pnl": 0.0},
+        )
+        if r.get("settled"):
+            g["settled_n"] += 1
+            if r.get("model_rps") is not None:
+                g["m_rps"].append(float(r["model_rps"]))
+            if r.get("market_rps") is not None:
+                g["mkt_rps"].append(float(r["market_rps"]))
+            pp = r.get("passed_pick")
+            if isinstance(pp, dict) and pp.get("pnl_u") is not None:
+                g["pick_n"] += 1
+                pnl_v = float(pp["pnl_u"])
+                if pnl_v > 0:
+                    g["pick_wins"] += 1
+                g["pick_pnl"] += pnl_v
+        else:
+            g["pending_n"] += 1
+
+    staging_per_league: dict[str, dict[str, Any]] = {}
+    for lg, g in st_acc.items():
+        mr = round(sum(g["m_rps"]) / len(g["m_rps"]), 4) if g["m_rps"] else None
+        kr = round(sum(g["mkt_rps"]) / len(g["mkt_rps"]), 4) if g["mkt_rps"] else None
+        pn = g["pick_n"]
+        staging_per_league[lg] = {
+            "settled_n": g["settled_n"],
+            "pending_n": g["pending_n"],
+            "model_rps": mr,
+            "market_rps": kr,
+            "rps_edge": round(kr - mr, 4) if (mr is not None and kr is not None) else None,
+            "pick_n": pn,
+            "pick_wins": g["pick_wins"],
+            "pick_wr": round(g["pick_wins"] / pn * 100.0, 1) if pn > 0 else 0.0,
+            "pick_pnl_u": round(g["pick_pnl"], 2),
         }
 
     # 概率校準分桶（最高預測結果命中率）
@@ -568,9 +613,11 @@ def compute_learning_diagnostics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     missed_winners.sort(key=lambda x: (x["blocker_type"] == "sole_blocker", float(x["pnl_u"])), reverse=True)
 
     return {
-        "total_logged": len(rows),
+        "total_logged": len(core_rows),
         "settled_n": len(settled),
         "pending_n": len(pending),
+        "staging_logged": len(staging_rows),
+        "staging_per_league": staging_per_league,
         "avg_model_rps": round(sum(m_rps_list) / len(m_rps_list), 4) if m_rps_list else None,
         "avg_market_rps": round(sum(mkt_rps_list) / len(mkt_rps_list), 4) if mkt_rps_list else None,
         "avg_rps_edge": round(sum(paired_edge) / len(paired_edge), 4) if paired_edge else None,
