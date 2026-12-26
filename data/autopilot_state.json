@@ -290,18 +290,74 @@
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-26T07:55:00.314256+00:00"
+    },
+    "FB0897": {
+      "fid": "FB0897",
+      "kickOffTime": "2026-12-27T04:00:00.000+08:00",
+      "ko_hkt": "12-27 04:00",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Newcastle",
+      "away_en": "Manchester City",
+      "home_ch": "紐卡素",
+      "away_ch": "曼城",
+      "hid": "newcastle",
+      "aid": "man_city",
+      "xg_h": 1.25,
+      "xg_a": 1.71,
+      "xg_tot": 2.95,
+      "p_h": 0.2539,
+      "p_d": 0.26,
+      "p_a": 0.4862,
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.0/3.5",
+        "line": 3.25,
+        "label": "入球細 3.0/3.5 球",
+        "odds": 1.76,
+        "eff_p": 0.6008,
+        "ev_pct": 7.1,
+        "score": 22.281800000000004,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.95｜主近5場均2.6球、客近5場均3.4球"
+      },
+      "initial_odds": 1.76,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 1.76,
+          "ev": 7.1,
+          "hkt": "20:21"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 40.8,
+        "ht_00_pct": 27.4,
+        "late_76_90_xg": 0.64,
+        "red_risk_pct": 10.3,
+        "if_ht_00_u25_pct": 76.4,
+        "phase_xg": {
+          "0-15'": 0.368,
+          "16-30'": 0.431,
+          "31-45'": 0.488,
+          "46-60'": 0.486,
+          "61-75'": 0.549,
+          "76-90+'": 0.637
+        },
+        "top3_scores": "1:1(13%) / 1:2(10%) / 0:1(8%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-26T12:21:39.581238+00:00"
     }
   },
   "recent_traps": [
-    {
-      "fid": "FB0941",
-      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
-      "ko_hkt": "12-26 23:00",
-      "league_zh": "英冠",
-      "match_zh": "樸茨茅夫 v 屈福特",
-      "fav_zh": "樸茨茅夫 @ 1.74",
-      "reason": "抽水過重(EV -14.6%)"
-    },
     {
       "fid": "FB0898",
       "kickOffTime": "2026-12-27T01:30:00.000+08:00",
@@ -346,9 +402,18 @@
       "match_zh": "葉士域治 v 賓福特",
       "fav_zh": "賓福特 @ 1.55",
       "reason": "抽水過重(EV -13.0%)"
+    },
+    {
+      "fid": "FB0940",
+      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
+      "ko_hkt": "12-26 23:00",
+      "league_zh": "英冠",
+      "match_zh": "查爾頓 v 修咸頓",
+      "fav_zh": "修咸頓 @ 1.69",
+      "reason": "抽水過重(EV -32.3%)"
     }
   ],
-  "last_run_utc": "2026-12-26T11:51:12.841643+00:00",
+  "last_run_utc": "2026-12-26T12:21:54.606251+00:00",
   "last_heartbeat_date": "2026-12-26",
   "radar_sig": "FB0897,FB0898,FB0909,FB0933,FB0934,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
   "upcoming_radar": [
@@ -641,20 +706,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0947": {
-      "kickOffTime": "2026-12-26T20:00:00.000+08:00",
-      "first_seen_hkt": "12-25 02:46",
-      "had": {
-        "H": 1.21,
-        "A": 8.5,
-        "D": 5.2
-      },
-      "hil_u": {
-        "3.5": 1.52,
-        "3.0/3.5": 1.66,
-        "4.5": 1.19
-      }
-    },
     "FB0909": {
       "kickOffTime": "2026-12-26T20:30:00.000+08:00",
       "first_seen_hkt": "12-25 02:46",
@@ -1592,6 +1643,20 @@
         "3.0/3.5": 1.83,
         "4.5": 1.25
       }
+    },
+    "FB0952": {
+      "kickOffTime": "2026-12-28T14:00:00.000+08:00",
+      "first_seen_hkt": "12-26 20:21",
+      "had": {
+        "H": 3.8,
+        "A": 1.68,
+        "D": 3.5
+      },
+      "hil_u": {
+        "2.5": 1.93,
+        "2.5/3.0": 1.72,
+        "3.5": 1.32
+      }
     }
   },
   "stage_tracker": {
@@ -1678,6 +1743,19 @@
           "odds": 1.77,
           "model_p": 0.6008,
           "ev_pct": 7.6
+        },
+        "T6H": {
+          "action": "BUY",
+          "hkt": "12-26 20:21",
+          "pick_label": "入球細 3.0/3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.25,
+          "cond": "3.0/3.5",
+          "backed_side": "BOTH",
+          "odds": 1.76,
+          "model_p": 0.6008,
+          "ev_pct": 7.1
         }
       }
     },
@@ -1736,7 +1814,8 @@
           "odds": 1.72,
           "model_p": 0.6727,
           "ev_pct": 17.0,
-          "reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）"
+          "reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）",
+          "closing_odds": 1.72
         }
       }
     },
