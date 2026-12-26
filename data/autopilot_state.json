@@ -76,7 +76,7 @@
         },
         "top3_scores": "1:1(13%) / 1:2(10%) / 0:1(8%)"
       },
-      "status": "GO",
+      "status": "SETTLED",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-26T12:21:39.581238+00:00",
@@ -141,7 +141,29 @@
           "away": []
         }
       },
-      "final_reason": "主正選核實（缺火力 21%｜缺Top2後衛(Amar Dedic)｜龍門 Lukás Hornícek）；客正選核實（缺火力 20%｜Top2後衛齊整｜龍門 Gianluigi Donnarumma）"
+      "final_reason": "主正選核實（缺火力 21%｜缺Top2後衛(Amar Dedic)｜龍門 Lukás Hornícek）；客正選核實（缺火力 20%｜Top2後衛齊整｜龍門 Gianluigi Donnarumma）",
+      "settlement": {
+        "score": "1-2",
+        "result": "✅ 贏半",
+        "pnl_u": 0.34,
+        "closing_odds": 1.69,
+        "clv_pct": 0.0,
+        "process_audit": "⚠️ 誠實評估：勝出但帶門將運氣（中目標偏多）（控球 50.3%–49.7%｜射門 12(5中) vs 12(6中)）",
+        "boxscore": {
+          "event_id": "401878732",
+          "home_goals": 1,
+          "away_goals": 2,
+          "home_poss": "50.3",
+          "away_poss": "49.7",
+          "home_shots": "12",
+          "home_sot": "5",
+          "away_shots": "12",
+          "away_sot": "6",
+          "home_corners": "6",
+          "away_corners": "4"
+        },
+        "settled_utc": "2026-12-26T22:34:40.466018+00:00"
+      }
     }
   },
   "recent_traps": [
@@ -164,7 +186,7 @@
       "reason": "抽水過重(EV -18.3%)"
     }
   ],
-  "last_run_utc": "2026-12-26T21:52:37.244229+00:00",
+  "last_run_utc": "2026-12-26T22:34:55.516288+00:00",
   "last_heartbeat_date": "2026-12-26",
   "radar_sig": "FB0896,FB0910,FB0956,FB1105",
   "upcoming_radar": [
@@ -950,7 +972,7 @@
       "away_en": "Manchester City",
       "home_ch": "紐卡素",
       "away_ch": "曼城",
-      "settled": false,
+      "settled": true,
       "final_status": "GO",
       "final_reason": "主正選核實（缺火力 21%｜缺Top2後衛(Amar Dedic)｜龍門 Lukás Hornícek）；客正選核實（缺火力 20%｜Top2後衛齊整｜龍門 Gianluigi Donnarumma）",
       "stages": {
@@ -1010,7 +1032,8 @@
           "ev_pct": 5.3,
           "reason": "主正選核實（缺火力 21%｜缺Top2後衛(Amar Dedic)｜龍門 Lukás Hornícek）；客正選核實（缺火力 20%｜Top2後衛齊整｜龍門 Gianluigi Donnarumma）"
         }
-      }
+      },
+      "settlement_score": "1-2"
     },
     "FB0933": {
       "fid": "FB0933",
