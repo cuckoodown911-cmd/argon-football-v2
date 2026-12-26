@@ -49,6 +49,12 @@
           "odds": 1.8,
           "ev": 9.5,
           "hkt": "00:56"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.69,
+          "ev": 5.3,
+          "hkt": "03:24"
         }
       ],
       "h_fatigue": null,
@@ -70,11 +76,72 @@
         },
         "top3_scores": "1:1(13%) / 1:2(10%) / 0:1(8%)"
       },
-      "status": "PENDING",
+      "status": "GO",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-26T12:21:39.581238+00:00",
-      "closing_odds": 1.8
+      "closing_odds": 1.69,
+      "stake_u": 1.0,
+      "stake_tier": "B",
+      "stake_badge": "⭐ B級標準 1.0u",
+      "split_hint": "建議分批：T-6h 先鎖 0.5u 底倉 → T-45m 綠燈補 0.5u",
+      "t45_yellow_flag": false,
+      "final_odds": 1.69,
+      "final_ev": 5.3,
+      "checked_utc": "2026-12-26T19:24:46.444538+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401878732",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Lukás Hornícek",
+          "regular_gk": "Lukás Hornícek",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Joe Willock",
+            "William Osula",
+            "Anthony Elanga"
+          ],
+          "missing_count": 3,
+          "missing_firepower_pct": 21.0,
+          "missing_top3_attackers": [],
+          "top2_defenders": [
+            "Malick Thiaw",
+            "Amar Dedic"
+          ],
+          "missing_top2_defenders": [
+            "Amar Dedic"
+          ],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Gianluigi Donnarumma",
+          "regular_gk": "Gianluigi Donnarumma",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Iliman Ndiaye",
+            "Matheus Nunes"
+          ],
+          "missing_count": 2,
+          "missing_firepower_pct": 20.0,
+          "missing_top3_attackers": [
+            "Rayan Cherki(13%)"
+          ],
+          "top2_defenders": [
+            "Marc Guéhi",
+            "Rúben Dias"
+          ],
+          "missing_top2_defenders": [],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "主正選核實（缺火力 21%｜缺Top2後衛(Amar Dedic)｜龍門 Lukás Hornícek）；客正選核實（缺火力 20%｜Top2後衛齊整｜龍門 Gianluigi Donnarumma）"
     }
   },
   "recent_traps": [
@@ -84,8 +151,8 @@
       "ko_hkt": "12-27 04:00",
       "league_zh": "英超",
       "match_zh": "紐卡素 v 曼城",
-      "fav_zh": "曼城 @ 1.75",
-      "reason": "抽水過重(EV -14.9%)"
+      "fav_zh": "曼城 @ 1.74",
+      "reason": "抽水過重(EV -15.3%)"
     },
     {
       "fid": "FB0910",
@@ -94,12 +161,21 @@
       "league_zh": "英超",
       "match_zh": "高雲地利 v 車路士",
       "fav_zh": "車路士 @ 1.52",
-      "reason": "抽水過重(EV -23.0%)"
+      "reason": "抽水過重(EV -22.8%)"
+    },
+    {
+      "fid": "FB0896",
+      "kickOffTime": "2026-12-28T03:00:00.000+08:00",
+      "ko_hkt": "12-28 03:00",
+      "league_zh": "英超",
+      "match_zh": "水晶宮 v 阿仙奴",
+      "fav_zh": "阿仙奴 @ 1.31",
+      "reason": "抽水過重(EV -18.3%)"
     }
   ],
-  "last_run_utc": "2026-12-26T18:42:03.448125+00:00",
+  "last_run_utc": "2026-12-26T19:25:00.435043+00:00",
   "last_heartbeat_date": "2026-12-26",
-  "radar_sig": "FB0897,FB0910,FB0956,FB1105",
+  "radar_sig": "FB0896,FB0897,FB0910,FB0956,FB1105",
   "upcoming_radar": [
     {
       "fid": "FB0897",
@@ -107,9 +183,9 @@
       "ko_hkt": "12-27 04:00",
       "league_zh": "英超",
       "match_zh": "紐卡素 v 曼城",
-      "had": "3.4 / 3.8 / 1.75",
-      "stage_note": "正在 T2H 覆核窗口",
-      "has_preview": true,
+      "had": "3.5 / 3.75 / 1.74",
+      "stage_note": "正在 T45M 覆核窗口",
+      "has_preview": false,
       "has_trap": true
     },
     {
@@ -144,6 +220,17 @@
       "stage_note": "將於 12-27 16:30 HKT 起啟動 T-6h",
       "has_preview": true,
       "has_trap": false
+    },
+    {
+      "fid": "FB0896",
+      "kickOffTime": "2026-12-28T03:00:00.000+08:00",
+      "ko_hkt": "12-28 03:00",
+      "league_zh": "英超",
+      "match_zh": "水晶宮 v 阿仙奴",
+      "had": "6.7 / 4.55 / 1.31",
+      "stage_note": "將於 12-27 19:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [
@@ -162,67 +249,28 @@
         "line": 2.75,
         "label": "入球大 2.5/3.0 球",
         "odds": 1.78,
-        "eff_p": 0.627,
-        "ev_pct": 12.8,
-        "score": 28.5721,
+        "eff_p": 0.6264,
+        "ev_pct": 12.7,
+        "score": 28.448200000000007,
         "backed_side": "BOTH",
-        "rationale": "模型總xG 3.51｜主近5場均3.8球、客近5場均2.8球"
+        "rationale": "模型總xG 3.50｜主近5場均3.8球、客近5場均2.8球"
       },
       "sim_summary": {
         "minute_weight": 0.5,
         "ht_draw_pct": 37.4,
-        "ht_00_pct": 21.4,
+        "ht_00_pct": 21.5,
         "late_76_90_xg": 0.76,
         "red_risk_pct": 12.0,
-        "if_ht_00_u25_pct": 67.9,
+        "if_ht_00_u25_pct": 68.0,
         "phase_xg": {
-          "0-15'": 0.438,
-          "16-30'": 0.512,
-          "31-45'": 0.58,
+          "0-15'": 0.437,
+          "16-30'": 0.511,
+          "31-45'": 0.579,
           "46-60'": 0.577,
-          "61-75'": 0.652,
-          "76-90+'": 0.758
+          "61-75'": 0.651,
+          "76-90+'": 0.757
         },
         "top3_scores": "1:1(10%) / 2:1(8%) / 2:2(8%)"
-      }
-    },
-    {
-      "fid": "FB0897",
-      "kickOffTime": "2026-12-27T04:00:00.000+08:00",
-      "ko_hkt": "12-27 04:00",
-      "t6_hkt": "12-26 20:00",
-      "league": "EPL",
-      "league_zh": "英超",
-      "match_zh": "紐卡素 v 曼城",
-      "pick": {
-        "market": "HIL",
-        "side": "Under",
-        "cond": "3.0/3.5",
-        "line": 3.25,
-        "label": "入球細 3.0/3.5 球",
-        "odds": 1.79,
-        "eff_p": 0.5991,
-        "ev_pct": 8.4,
-        "score": 23.594350000000002,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 2.96｜主近5場均2.6球、客近5場均3.4球"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 40.7,
-        "ht_00_pct": 27.3,
-        "late_76_90_xg": 0.64,
-        "red_risk_pct": 10.3,
-        "if_ht_00_u25_pct": 76.3,
-        "phase_xg": {
-          "0-15'": 0.369,
-          "16-30'": 0.432,
-          "31-45'": 0.489,
-          "46-60'": 0.487,
-          "61-75'": 0.55,
-          "76-90+'": 0.639
-        },
-        "top3_scores": "1:1(12%) / 1:2(10%) / 0:1(8%)"
       }
     }
   ],
@@ -950,8 +998,8 @@
       "home_ch": "紐卡素",
       "away_ch": "曼城",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "GO",
+      "final_reason": "主正選核實（缺火力 21%｜缺Top2後衛(Amar Dedic)｜龍門 Lukás Hornícek）；客正選核實（缺火力 20%｜Top2後衛齊整｜龍門 Gianluigi Donnarumma）",
       "stages": {
         "EARLY": {
           "action": "BUY",
@@ -965,7 +1013,7 @@
           "odds": 1.77,
           "model_p": 0.6008,
           "ev_pct": 7.6,
-          "closing_odds": 1.8
+          "closing_odds": 1.69
         },
         "T6H": {
           "action": "BUY",
@@ -979,7 +1027,7 @@
           "odds": 1.76,
           "model_p": 0.6008,
           "ev_pct": 7.1,
-          "closing_odds": 1.8
+          "closing_odds": 1.69
         },
         "T2H": {
           "action": "BUY",
@@ -993,7 +1041,21 @@
           "odds": 1.8,
           "model_p": 0.6008,
           "ev_pct": 9.5,
-          "closing_odds": 1.8
+          "closing_odds": 1.69
+        },
+        "T45M": {
+          "action": "BUY",
+          "hkt": "12-27 03:24",
+          "pick_label": "入球細 3.0/3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.25,
+          "cond": "3.0/3.5",
+          "backed_side": "BOTH",
+          "odds": 1.69,
+          "model_p": 0.6008,
+          "ev_pct": 5.3,
+          "reason": "主正選核實（缺火力 21%｜缺Top2後衛(Amar Dedic)｜龍門 Lukás Hornícek）；客正選核實（缺火力 20%｜Top2後衛齊整｜龍門 Gianluigi Donnarumma）"
         }
       }
     },
