@@ -73,7 +73,8 @@
       "status": "PENDING",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-26T06:53:47.366941+00:00"
+      "created_utc": "2026-12-26T06:53:47.366941+00:00",
+      "closing_odds": 1.71
     },
     "FB0938": {
       "fid": "FB0938",
@@ -262,7 +263,7 @@
       "reason": "抽水過重(EV -25.4%)＋近4輪聯賽0勝"
     }
   ],
-  "last_run_utc": "2026-12-26T10:35:32.688589+00:00",
+  "last_run_utc": "2026-12-26T11:08:13.960304+00:00",
   "last_heartbeat_date": "2026-12-26",
   "radar_sig": "FB0897,FB0898,FB0909,FB0933,FB0934,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
   "upcoming_radar": [
@@ -555,20 +556,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0945": {
-      "kickOffTime": "2026-12-26T19:00:00.000+08:00",
-      "first_seen_hkt": "12-25 01:08",
-      "had": {
-        "H": 1.49,
-        "A": 4.9,
-        "D": 3.85
-      },
-      "hil_u": {
-        "2.5": 2.12,
-        "2.5/3.0": 1.89,
-        "3.5": 1.4
-      }
-    },
     "FB0946": {
       "kickOffTime": "2026-12-26T19:30:00.000+08:00",
       "first_seen_hkt": "12-25 01:57",
@@ -1636,7 +1623,8 @@
           "backed_side": "BOTH",
           "odds": 1.75,
           "model_p": 0.6727,
-          "ev_pct": 19.0
+          "ev_pct": 19.0,
+          "closing_odds": 1.71
         },
         "T2H": {
           "action": "BUY",
@@ -1649,7 +1637,8 @@
           "backed_side": "BOTH",
           "odds": 1.75,
           "model_p": 0.6727,
-          "ev_pct": 19.0
+          "ev_pct": 19.0,
+          "closing_odds": 1.71
         }
       }
     },
