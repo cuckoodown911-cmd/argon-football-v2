@@ -359,24 +359,6 @@
   },
   "recent_traps": [
     {
-      "fid": "FB0898",
-      "kickOffTime": "2026-12-27T01:30:00.000+08:00",
-      "ko_hkt": "12-27 01:30",
-      "league_zh": "英超",
-      "match_zh": "侯城 v 利物浦",
-      "fav_zh": "利物浦 @ 1.42",
-      "reason": "抽水過重(EV -40.4%)"
-    },
-    {
-      "fid": "FB0935",
-      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
-      "ko_hkt": "12-26 23:00",
-      "league_zh": "英冠",
-      "match_zh": "韋斯咸 v 諾域治",
-      "fav_zh": "韋斯咸 @ 1.60",
-      "reason": "抽水過重(EV -12.8%)"
-    },
-    {
       "fid": "FB1104",
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
       "ko_hkt": "12-26 23:00",
@@ -391,17 +373,17 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "愛華頓 v 新特蘭",
-      "fav_zh": "愛華頓 @ 1.73",
-      "reason": "抽水過重(EV -25.4%)＋近4輪聯賽0勝"
+      "fav_zh": "愛華頓 @ 1.71",
+      "reason": "抽水過重(EV -26.2%)＋近4輪聯賽0勝"
     },
     {
-      "fid": "FB1101",
+      "fid": "FB0935",
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
       "ko_hkt": "12-26 23:00",
-      "league_zh": "英超",
-      "match_zh": "葉士域治 v 賓福特",
-      "fav_zh": "賓福特 @ 1.55",
-      "reason": "抽水過重(EV -13.0%)"
+      "league_zh": "英冠",
+      "match_zh": "韋斯咸 v 諾域治",
+      "fav_zh": "韋斯咸 @ 1.58",
+      "reason": "抽水過重(EV -13.9%)"
     },
     {
       "fid": "FB0940",
@@ -411,53 +393,38 @@
       "match_zh": "查爾頓 v 修咸頓",
       "fav_zh": "修咸頓 @ 1.69",
       "reason": "抽水過重(EV -32.3%)"
+    },
+    {
+      "fid": "FB0941",
+      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
+      "ko_hkt": "12-26 23:00",
+      "league_zh": "英冠",
+      "match_zh": "樸茨茅夫 v 屈福特",
+      "fav_zh": "樸茨茅夫 @ 1.74",
+      "reason": "抽水過重(EV -14.6%)"
+    },
+    {
+      "fid": "FB0898",
+      "kickOffTime": "2026-12-27T01:30:00.000+08:00",
+      "ko_hkt": "12-27 01:30",
+      "league_zh": "英超",
+      "match_zh": "侯城 v 利物浦",
+      "fav_zh": "利物浦 @ 1.37",
+      "reason": "抽水過重(EV -42.5%)"
     }
   ],
-  "last_run_utc": "2026-12-26T12:21:54.606251+00:00",
+  "last_run_utc": "2026-12-26T13:15:28.623729+00:00",
   "last_heartbeat_date": "2026-12-26",
-  "radar_sig": "FB0897,FB0898,FB0909,FB0933,FB0934,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
+  "radar_sig": "FB0897,FB0898,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
   "upcoming_radar": [
-    {
-      "fid": "FB0909",
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "ko_hkt": "12-26 20:30",
-      "league_zh": "英超",
-      "match_zh": "阿士東維拉 v 列斯聯",
-      "had": "1.93 / 3.25 / 3.3",
-      "stage_note": "將於 12-26 12:30 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0933",
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "ko_hkt": "12-26 20:30",
-      "league_zh": "英冠",
-      "match_zh": "保頓 v 般尼",
-      "had": "2.21 / 3.25 / 2.68",
-      "stage_note": "將於 12-26 12:30 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB0934",
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "ko_hkt": "12-26 20:30",
-      "league_zh": "英冠",
-      "match_zh": "錫菲聯 v 米杜士堡",
-      "had": "3.05 / 3.35 / 1.97",
-      "stage_note": "將於 12-26 12:30 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB1104",
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "富咸 v 白禮頓",
-      "had": "3.95 / 3.5 / 1.7",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "4.2 / 3.5 / 1.65",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -467,8 +434,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "熱刺 v 般尼茅夫",
-      "had": "2.0 / 3.4 / 3.0",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "1.94 / 3.45 / 3.1",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -478,8 +445,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "愛華頓 v 新特蘭",
-      "had": "1.69 / 3.3 / 4.25",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "1.71 / 3.25 / 4.25",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -489,10 +456,10 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英超",
       "match_zh": "葉士域治 v 賓福特",
-      "had": "4.55 / 4.0 / 1.52",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "4.3 / 3.85 / 1.58",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
-      "has_trap": true
+      "has_trap": false
     },
     {
       "fid": "FB0942",
@@ -500,8 +467,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "布力般流浪 v 伯明翰",
-      "had": "3.55 / 3.35 / 1.81",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "3.3 / 3.3 / 1.9",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -511,10 +478,10 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "韋斯咸 v 諾域治",
-      "had": "1.67 / 3.55 / 3.95",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "1.58 / 3.75 / 4.25",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
-      "has_trap": false
+      "has_trap": true
     },
     {
       "fid": "FB0937",
@@ -522,8 +489,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "狼隊 v 史雲斯",
-      "had": "1.39 / 4.0 / 6.1",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "1.42 / 4.05 / 5.5",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -533,9 +500,9 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "卡迪夫城 v 米禾爾",
-      "had": "1.88 / 3.65 / 3.05",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
-      "has_preview": false,
+      "had": "1.87 / 3.75 / 3.0",
+      "stage_note": "正在 T2H 覆核窗口",
+      "has_preview": true,
       "has_trap": false
     },
     {
@@ -545,7 +512,7 @@
       "league_zh": "英冠",
       "match_zh": "查爾頓 v 修咸頓",
       "had": "3.75 / 3.65 / 1.69",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -555,8 +522,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "林肯城 v 西布朗",
-      "had": "3.55 / 3.1 / 1.89",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "3.55 / 3.05 / 1.9",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -567,7 +534,7 @@
       "league_zh": "英冠",
       "match_zh": "樸茨茅夫 v 屈福特",
       "had": "1.74 / 3.35 / 3.85",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -577,8 +544,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "普雷斯頓 v 打比郡",
-      "had": "2.38 / 3.0 / 2.64",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "2.41 / 2.96 / 2.63",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -588,8 +555,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "昆士柏流浪 v 布里斯托城",
-      "had": "1.62 / 3.55 / 4.25",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "1.62 / 3.6 / 4.2",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -599,8 +566,8 @@
       "ko_hkt": "12-26 23:00",
       "league_zh": "英冠",
       "match_zh": "史篤城 v 域斯咸",
-      "had": "2.06 / 2.94 / 3.25",
-      "stage_note": "將於 12-26 15:00 HKT 起啟動 T-6h",
+      "had": "2.0 / 2.95 / 3.4",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -610,8 +577,8 @@
       "ko_hkt": "12-27 01:30",
       "league_zh": "英超",
       "match_zh": "侯城 v 利物浦",
-      "had": "5.3 / 4.2 / 1.42",
-      "stage_note": "將於 12-26 17:30 HKT 起啟動 T-6h",
+      "had": "5.5 / 4.6 / 1.37",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -621,13 +588,51 @@
       "ko_hkt": "12-27 04:00",
       "league_zh": "英超",
       "match_zh": "紐卡素 v 曼城",
-      "had": "3.55 / 3.8 / 1.71",
-      "stage_note": "將於 12-26 20:00 HKT 起啟動 T-6h",
+      "had": "3.25 / 3.7 / 1.82",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": true,
-      "has_trap": true
+      "has_trap": false
     }
   ],
   "upcoming_preview": [
+    {
+      "fid": "FB0938",
+      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
+      "ko_hkt": "12-26 23:00",
+      "t6_hkt": "12-26 15:00",
+      "league_zh": "英冠",
+      "match_zh": "卡迪夫城 v 米禾爾",
+      "pick": {
+        "market": "HIL",
+        "side": "Over",
+        "cond": "3.0/3.5",
+        "line": 3.25,
+        "label": "入球大 3.0/3.5 球",
+        "odds": 1.81,
+        "eff_p": 0.6492,
+        "ev_pct": 18.4,
+        "score": 34.662800000000004,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 4.17｜主近5場均4.0球、客近5場均2.4球"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 33.3,
+        "ht_00_pct": 15.9,
+        "late_76_90_xg": 0.9,
+        "red_risk_pct": 13.1,
+        "if_ht_00_u25_pct": 57.6,
+        "phase_xg": {
+          "0-15'": 0.524,
+          "16-30'": 0.611,
+          "31-45'": 0.69,
+          "46-60'": 0.687,
+          "61-75'": 0.774,
+          "76-90+'": 0.901
+        },
+        "top3_scores": "2:1(8%) / 2:2(8%) / 1:1(7%)"
+      }
+    },
     {
       "fid": "FB0897",
       "kickOffTime": "2026-12-27T04:00:00.000+08:00",
@@ -641,10 +646,10 @@
         "cond": "3.0/3.5",
         "line": 3.25,
         "label": "入球細 3.0/3.5 球",
-        "odds": 1.77,
+        "odds": 1.76,
         "eff_p": 0.6008,
-        "ev_pct": 7.6,
-        "score": 22.827250000000006,
+        "ev_pct": 7.1,
+        "score": 22.281800000000004,
         "backed_side": "BOTH",
         "rationale": "模型總xG 2.95｜主近5場均2.6球、客近5場均3.4球"
       },
@@ -706,62 +711,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0909": {
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "first_seen_hkt": "12-25 02:46",
-      "had": {
-        "H": 1.99,
-        "A": 3.2,
-        "D": 3.2
-      },
-      "hil_u": {
-        "2.5": 1.87,
-        "2.5/3.0": 1.68,
-        "3.5": 1.32
-      }
-    },
-    "FB0933": {
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "first_seen_hkt": "12-25 02:46",
-      "had": {
-        "H": 2.21,
-        "A": 2.68,
-        "D": 3.25
-      },
-      "hil_u": {
-        "2.5": 2.12,
-        "2.5/3.0": 1.89,
-        "3.5": 1.43
-      }
-    },
-    "FB0934": {
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "first_seen_hkt": "12-25 02:46",
-      "had": {
-        "H": 2.98,
-        "A": 2.02,
-        "D": 3.3
-      },
-      "hil_u": {
-        "2.5": 2.0,
-        "2.5/3.0": 1.78,
-        "3.5": 1.37
-      }
-    },
-    "FB0948": {
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "first_seen_hkt": "12-25 02:46",
-      "had": {
-        "H": 1.63,
-        "A": 4.1,
-        "D": 3.6
-      },
-      "hil_u": {
-        "2.5": 2.13,
-        "2.5/3.0": 1.9,
-        "3.5": 1.41
-      }
-    },
     "FB1104": {
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
       "first_seen_hkt": "12-25 05:38",
@@ -1252,20 +1201,6 @@
         "3.5": 1.51
       }
     },
-    "FB0964": {
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "first_seen_hkt": "12-25 19:42",
-      "had": {
-        "H": 1.26,
-        "A": 6.8,
-        "D": 5.1
-      },
-      "hil_u": {
-        "3.5": 1.73,
-        "3.5/4.0": 1.59,
-        "4.5": 1.31
-      }
-    },
     "FB0965": {
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
       "first_seen_hkt": "12-25 19:42",
@@ -1602,34 +1537,6 @@
         "3.5": 1.5
       }
     },
-    "FB0977": {
-      "kickOffTime": "2026-12-26T21:00:00.000+08:00",
-      "first_seen_hkt": "12-26 12:29",
-      "had": {
-        "H": 2.9,
-        "A": 1.86,
-        "D": 3.8
-      },
-      "hil_u": {
-        "3.5": 1.62,
-        "3.0/3.5": 1.79,
-        "4.5": 1.24
-      }
-    },
-    "FB0976": {
-      "kickOffTime": "2026-12-26T21:00:00.000+08:00",
-      "first_seen_hkt": "12-26 12:29",
-      "had": {
-        "H": 3.25,
-        "A": 1.8,
-        "D": 3.55
-      },
-      "hil_u": {
-        "2.5": 2.17,
-        "2.5/3.0": 1.93,
-        "3.5": 1.43
-      }
-    },
     "FB0978": {
       "kickOffTime": "2026-12-26T23:30:00.000+08:00",
       "first_seen_hkt": "12-26 12:29",
@@ -1872,25 +1779,11 @@
       "league_zh": "英超",
       "match_zh": "葉士域治 v 賓福特",
       "team_zh": "賓福特",
-      "odds": 1.52,
+      "odds": 1.58,
       "luck_delta": 6.4,
       "xgd": 0.6,
       "gd": 7,
-      "summary": "勿盲追 賓福特 @ 1.52（近6場實際 +7 球遠超真實HxG +0.60｜運氣超額 +6.40）"
-    },
-    {
-      "kind": "OVERPERFORM_FAV",
-      "fid": "FB0909",
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "ko_hkt": "12-26 20:30",
-      "league_zh": "英超",
-      "match_zh": "阿士東維拉 v 列斯聯",
-      "team_zh": "阿士東維拉",
-      "odds": 1.93,
-      "luck_delta": 3.04,
-      "xgd": 5.96,
-      "gd": 9,
-      "summary": "勿盲追 阿士東維拉 @ 1.93（近6場實際 +9 球遠超真實HxG +5.96｜運氣超額 +3.04）"
+      "summary": "勿盲追 賓福特 @ 1.58（近6場實際 +7 球遠超真實HxG +0.60｜運氣超額 +6.40）"
     }
   ],
   "hkjc_consecutive_failures": 0
