@@ -49,6 +49,12 @@
           "odds": 1.75,
           "ev": 19.0,
           "hkt": "17:21"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.72,
+          "ev": 17.0,
+          "hkt": "19:50"
         }
       ],
       "h_fatigue": null,
@@ -70,11 +76,78 @@
         },
         "top3_scores": "1:1(9%) / 2:1(9%) / 2:2(7%)"
       },
-      "status": "PENDING",
+      "status": "CANCEL",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-26T06:53:47.366941+00:00",
-      "closing_odds": 1.71
+      "closing_odds": 1.72,
+      "final_odds": 1.72,
+      "final_ev": 17.0,
+      "checked_utc": "2026-12-26T11:50:47.603337+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401880075",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Gavin Bazunu",
+          "regular_gk": "Gavin Bazunu",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Gaizka Larrazabal",
+            "Thelonius Bair",
+            "Akin Famewo"
+          ],
+          "missing_count": 3,
+          "missing_firepower_pct": 37.5,
+          "missing_top3_attackers": [
+            "Gaizka Larrazabal(16%)",
+            "Sam Dalby(12%)"
+          ],
+          "top2_defenders": [
+            "Gaizka Larrazabal",
+            "Max Conway"
+          ],
+          "missing_top2_defenders": [
+            "Gaizka Larrazabal"
+          ],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Max Weiß",
+          "regular_gk": "Max Weiß",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Lucas Pires",
+            "Josh Laurent",
+            "Reo Hatate",
+            "Andreas Hountondji",
+            "Bashir Humphreys",
+            "Kyle Walker"
+          ],
+          "missing_count": 6,
+          "missing_firepower_pct": 46.9,
+          "missing_top3_attackers": [
+            "Lucas Pires(14%)",
+            "Zeki Amdouni(10%)"
+          ],
+          "top2_defenders": [
+            "Kyle Walker",
+            "Lucas Pires"
+          ],
+          "missing_top2_defenders": [
+            "Kyle Walker",
+            "Lucas Pires"
+          ],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）"
     },
     "FB0938": {
       "fid": "FB0938",
@@ -101,9 +174,9 @@
         "cond": "3.0/3.5",
         "line": 3.25,
         "label": "入球大 3.0/3.5 球",
-        "odds": 1.85,
+        "odds": 1.81,
         "eff_p": 0.6492,
-        "ev_pct": 20.8,
+        "ev_pct": 18.2,
         "score": 37.07640000000001,
         "backed_side": "BOTH",
         "rationale": "模型總xG 4.17｜主近5場均4.0球、客近5場均2.4球"
@@ -115,6 +188,12 @@
           "odds": 1.85,
           "ev": 20.8,
           "hkt": "15:55"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.81,
+          "ev": 18.2,
+          "hkt": "19:50"
         }
       ],
       "h_fatigue": null,
@@ -138,7 +217,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-26T07:55:00.314256+00:00"
     },
     "FB0943": {
@@ -180,6 +259,12 @@
           "odds": 1.71,
           "ev": 4.9,
           "hkt": "15:55"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.71,
+          "ev": 4.9,
+          "hkt": "19:50"
         }
       ],
       "h_fatigue": null,
@@ -203,20 +288,11 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-26T07:55:00.314256+00:00"
     }
   },
   "recent_traps": [
-    {
-      "fid": "FB0940",
-      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
-      "ko_hkt": "12-26 23:00",
-      "league_zh": "英冠",
-      "match_zh": "查爾頓 v 修咸頓",
-      "fav_zh": "修咸頓 @ 1.69",
-      "reason": "抽水過重(EV -32.3%)"
-    },
     {
       "fid": "FB0941",
       "kickOffTime": "2026-12-26T23:00:00.000+08:00",
@@ -261,9 +337,18 @@
       "match_zh": "愛華頓 v 新特蘭",
       "fav_zh": "愛華頓 @ 1.73",
       "reason": "抽水過重(EV -25.4%)＋近4輪聯賽0勝"
+    },
+    {
+      "fid": "FB1101",
+      "kickOffTime": "2026-12-26T23:00:00.000+08:00",
+      "ko_hkt": "12-26 23:00",
+      "league_zh": "英超",
+      "match_zh": "葉士域治 v 賓福特",
+      "fav_zh": "賓福特 @ 1.55",
+      "reason": "抽水過重(EV -13.0%)"
     }
   ],
-  "last_run_utc": "2026-12-26T11:08:13.960304+00:00",
+  "last_run_utc": "2026-12-26T11:51:12.841643+00:00",
   "last_heartbeat_date": "2026-12-26",
   "radar_sig": "FB0897,FB0898,FB0909,FB0933,FB0934,FB0935,FB0936,FB0937,FB0938,FB0939,FB0940,FB0941,FB0942,FB0943,FB0944,FB1101,FB1102,FB1103,FB1104",
   "upcoming_radar": [
@@ -556,20 +641,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0946": {
-      "kickOffTime": "2026-12-26T19:30:00.000+08:00",
-      "first_seen_hkt": "12-25 01:57",
-      "had": {
-        "H": 1.56,
-        "A": 4.6,
-        "D": 3.65
-      },
-      "hil_u": {
-        "2.5": 2.0,
-        "2.5/3.0": 1.79,
-        "3.5": 1.36
-      }
-    },
     "FB0947": {
       "kickOffTime": "2026-12-26T20:00:00.000+08:00",
       "first_seen_hkt": "12-25 02:46",
@@ -1564,6 +1635,19 @@
           "odds": 1.71,
           "model_p": 0.6013,
           "ev_pct": 4.9
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-26 19:50",
+          "pick_label": "入球細 2.0/2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.25,
+          "cond": "2.0/2.5",
+          "backed_side": "BOTH",
+          "odds": 1.71,
+          "model_p": 0.6013,
+          "ev_pct": 4.9
         }
       }
     },
@@ -1609,8 +1693,8 @@
       "home_ch": "保頓",
       "away_ch": "般尼",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "CANCEL",
+      "final_reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）",
       "stages": {
         "T6H": {
           "action": "BUY",
@@ -1624,7 +1708,7 @@
           "odds": 1.75,
           "model_p": 0.6727,
           "ev_pct": 19.0,
-          "closing_odds": 1.71
+          "closing_odds": 1.72
         },
         "T2H": {
           "action": "BUY",
@@ -1638,7 +1722,21 @@
           "odds": 1.75,
           "model_p": 0.6727,
           "ev_pct": 19.0,
-          "closing_odds": 1.71
+          "closing_odds": 1.72
+        },
+        "T45M": {
+          "action": "CANCEL",
+          "hkt": "12-26 19:50",
+          "pick_label": "入球大 2.5/3.0 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 2.75,
+          "cond": "2.5/3.0",
+          "backed_side": "BOTH",
+          "odds": 1.72,
+          "model_p": 0.6727,
+          "ev_pct": 17.0,
+          "reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）"
         }
       }
     },
@@ -1669,6 +1767,19 @@
           "odds": 1.85,
           "model_p": 0.6492,
           "ev_pct": 20.8
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-26 19:50",
+          "pick_label": "入球大 3.0/3.5 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 3.25,
+          "cond": "3.0/3.5",
+          "backed_side": "BOTH",
+          "odds": 1.81,
+          "model_p": 0.6492,
+          "ev_pct": 18.2
         }
       }
     }
