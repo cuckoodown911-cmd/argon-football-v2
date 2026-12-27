@@ -156,102 +156,28 @@
       "ko_hkt": "12-28 03:00",
       "league_zh": "英超",
       "match_zh": "水晶宮 v 阿仙奴",
-      "fav_zh": "阿仙奴 @ 1.27",
-      "reason": "抽水過重(EV -20.8%)"
+      "fav_zh": "阿仙奴 @ 1.24",
+      "reason": "抽水過重(EV -22.6%)"
     }
   ],
-  "last_run_utc": "2026-12-27T16:09:13.174925+00:00",
+  "last_run_utc": "2026-12-27T16:55:16.650276+00:00",
   "last_heartbeat_date": "2026-12-27",
-  "radar_sig": "FB0896,FB1105",
+  "radar_sig": "FB0896",
   "upcoming_radar": [
-    {
-      "fid": "FB1105",
-      "kickOffTime": "2026-12-28T00:30:00.000+08:00",
-      "ko_hkt": "12-28 00:30",
-      "league_zh": "英超",
-      "match_zh": "曼聯 v 諾定咸森林",
-      "had": "1.86 / 3.55 / 3.25",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": true,
-      "has_trap": false
-    },
     {
       "fid": "FB0896",
       "kickOffTime": "2026-12-28T03:00:00.000+08:00",
       "ko_hkt": "12-28 03:00",
       "league_zh": "英超",
       "match_zh": "水晶宮 v 阿仙奴",
-      "had": "7.5 / 4.75 / 1.27",
+      "had": "8.0 / 5.0 / 1.24",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     }
   ],
-  "upcoming_preview": [
-    {
-      "fid": "FB1105",
-      "kickOffTime": "2026-12-28T00:30:00.000+08:00",
-      "ko_hkt": "12-28 00:30",
-      "t6_hkt": "12-27 16:30",
-      "league": "EPL",
-      "league_zh": "英超",
-      "match_zh": "曼聯 v 諾定咸森林",
-      "pick": {
-        "market": "HIL",
-        "side": "Over",
-        "cond": "2.5/3.0",
-        "line": 2.75,
-        "label": "入球大 2.5/3.0 球",
-        "odds": 1.69,
-        "eff_p": 0.6261,
-        "ev_pct": 7.5,
-        "score": 23.2312,
-        "backed_side": "BOTH",
-        "rationale": "模型總xG 3.50｜主近5場均3.8球、客近5場均2.8球"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 37.4,
-        "ht_00_pct": 21.5,
-        "late_76_90_xg": 0.76,
-        "red_risk_pct": 12.0,
-        "if_ht_00_u25_pct": 68.0,
-        "phase_xg": {
-          "0-15'": 0.437,
-          "16-30'": 0.511,
-          "31-45'": 0.579,
-          "46-60'": 0.577,
-          "61-75'": 0.651,
-          "76-90+'": 0.757
-        },
-        "top3_scores": "1:1(10%) / 2:1(8%) / 2:2(8%)"
-      }
-    }
-  ],
+  "upcoming_preview": [],
   "raw_odds_open": {
-    "FB1105": {
-      "kickOffTime": "2026-12-28T00:30:00.000+08:00",
-      "first_seen_hkt": "12-26 07:08",
-      "had": {
-        "H": 1.85,
-        "A": 3.3,
-        "D": 3.5
-      },
-      "hil_u": {
-        "2.5": 2.15,
-        "2.5/3.0": 1.92,
-        "3.5": 1.45
-      },
-      "hil_o": {
-        "2.5": 1.62,
-        "2.5/3.0": 1.78,
-        "3.5": 2.55
-      },
-      "hdc": {
-        "0.0/-0.5:H": 1.71,
-        "0.0/-0.5:A": 2.08
-      }
-    },
     "FB0969": {
       "kickOffTime": "2026-12-28T01:30:00.000+08:00",
       "first_seen_hkt": "12-26 07:50",
