@@ -83,47 +83,27 @@
   },
   "recent_traps": [
     {
-      "fid": "FB0910",
-      "kickOffTime": "2026-12-27T22:00:00.000+08:00",
-      "ko_hkt": "12-27 22:00",
-      "league_zh": "英超",
-      "match_zh": "高雲地利 v 車路士",
-      "fav_zh": "車路士 @ 1.50",
-      "reason": "抽水過重(EV -23.8%)"
-    },
-    {
       "fid": "FB0896",
       "kickOffTime": "2026-12-28T03:00:00.000+08:00",
       "ko_hkt": "12-28 03:00",
       "league_zh": "英超",
       "match_zh": "水晶宮 v 阿仙奴",
-      "fav_zh": "阿仙奴 @ 1.31",
-      "reason": "抽水過重(EV -18.3%)"
+      "fav_zh": "阿仙奴 @ 1.27",
+      "reason": "抽水過重(EV -20.8%)"
     }
   ],
-  "last_run_utc": "2026-12-27T13:35:04.338592+00:00",
+  "last_run_utc": "2026-12-27T14:14:33.866202+00:00",
   "last_heartbeat_date": "2026-12-27",
-  "radar_sig": "FB0896,FB0910,FB0956,FB1105",
+  "radar_sig": "FB0896,FB0956,FB1105",
   "upcoming_radar": [
-    {
-      "fid": "FB0910",
-      "kickOffTime": "2026-12-27T22:00:00.000+08:00",
-      "ko_hkt": "12-27 22:00",
-      "league_zh": "英超",
-      "match_zh": "高雲地利 v 車路士",
-      "had": "4.6 / 4.05 / 1.5",
-      "stage_note": "將於 12-27 14:00 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": true
-    },
     {
       "fid": "FB0956",
       "kickOffTime": "2026-12-27T23:30:00.000+08:00",
       "ko_hkt": "12-27 23:30",
       "league_zh": "葡超",
       "match_zh": "辛達卡拉 v 艾馬多拉",
-      "had": "1.76 / 3.3 / 3.8",
-      "stage_note": "將於 12-27 15:30 HKT 起啟動 T-6h",
+      "had": "1.76 / 3.25 / 3.9",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -133,8 +113,8 @@
       "ko_hkt": "12-28 00:30",
       "league_zh": "英超",
       "match_zh": "曼聯 v 諾定咸森林",
-      "had": "1.94 / 3.45 / 3.1",
-      "stage_note": "將於 12-27 16:30 HKT 起啟動 T-6h",
+      "had": "1.84 / 3.55 / 3.3",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": true,
       "has_trap": false
     },
@@ -144,8 +124,8 @@
       "ko_hkt": "12-28 03:00",
       "league_zh": "英超",
       "match_zh": "水晶宮 v 阿仙奴",
-      "had": "6.7 / 4.55 / 1.31",
-      "stage_note": "將於 12-27 19:00 HKT 起啟動 T-6h",
+      "had": "7.5 / 4.75 / 1.27",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": true
     }
@@ -165,10 +145,10 @@
         "cond": "2.5/3.0",
         "line": 2.75,
         "label": "入球大 2.5/3.0 球",
-        "odds": 1.78,
+        "odds": 1.69,
         "eff_p": 0.6261,
-        "ev_pct": 12.6,
-        "score": 28.388200000000005,
+        "ev_pct": 7.5,
+        "score": 23.2312,
         "backed_side": "BOTH",
         "rationale": "模型總xG 3.50｜主近5場均3.8球、客近5場均2.8球"
       },
@@ -192,29 +172,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0910": {
-      "kickOffTime": "2026-12-27T22:00:00.000+08:00",
-      "first_seen_hkt": "12-26 04:10",
-      "had": {
-        "H": 4.5,
-        "A": 1.52,
-        "D": 4.0
-      },
-      "hil_u": {
-        "3.5": 1.57,
-        "3.0/3.5": 1.73,
-        "4.5": 1.21
-      },
-      "hil_o": {
-        "3.5": 2.25,
-        "3.0/3.5": 1.98,
-        "4.5": 3.8
-      },
-      "hdc": {
-        "+0.5/+1.0:H": 2.02,
-        "+0.5/+1.0:A": 1.76
-      }
-    },
     "FB0970": {
       "kickOffTime": "2026-12-27T23:00:00.000+08:00",
       "first_seen_hkt": "12-26 05:37",
