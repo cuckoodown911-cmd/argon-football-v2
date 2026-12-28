@@ -60,21 +60,10 @@
       "reason": "抽水過重(EV -15.5%)"
     }
   ],
-  "last_run_utc": "2026-12-28T20:15:23.903081+00:00",
+  "last_run_utc": "2026-12-28T20:59:03.363551+00:00",
   "last_heartbeat_date": "2026-12-28",
-  "radar_sig": "FB0958,FB0979,FB0996,FB0997,FB0998,FB1025,FB1026,FB1027,FB1028,FB1029,FB1030,FB1031,FB1032,FB1033,FB1034,FB1035,FB1036",
+  "radar_sig": "FB0979,FB0980,FB0996,FB0997,FB0998,FB1025,FB1026,FB1027,FB1028,FB1029,FB1030,FB1031,FB1032,FB1033,FB1034,FB1035,FB1036",
   "upcoming_radar": [
-    {
-      "fid": "FB0958",
-      "kickOffTime": "2026-12-29T04:45:00.000+08:00",
-      "ko_hkt": "12-29 04:45",
-      "league_zh": "葡超",
-      "match_zh": "波圖 v 國民隊",
-      "had": "1.07 / 7.0 / 17.0",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB1036",
       "kickOffTime": "2026-12-30T02:00:00.000+08:00",
@@ -250,6 +239,17 @@
       "stage_note": "將於 12-29 20:15 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB0980",
+      "kickOffTime": "2026-12-30T04:45:00.000+08:00",
+      "ko_hkt": "12-30 04:45",
+      "league_zh": "葡超",
+      "match_zh": "賓菲加 v 士砵亭",
+      "had": "1.54 / 4.0 / 4.25",
+      "stage_note": "將於 12-29 20:45 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [
@@ -333,29 +333,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0958": {
-      "kickOffTime": "2026-12-29T04:45:00.000+08:00",
-      "first_seen_hkt": "12-27 10:49",
-      "had": {
-        "H": 1.06,
-        "A": 20.0,
-        "D": 7.5
-      },
-      "hil_u": {
-        "3.5": 1.75,
-        "3.5/4.0": 1.62,
-        "4.5": 1.32
-      },
-      "hil_o": {
-        "3.5": 1.95,
-        "3.5/4.0": 2.15,
-        "4.5": 3.05
-      },
-      "hdc": {
-        "-2.0/-2.5:H": 1.75,
-        "-2.0/-2.5:A": 2.03
-      }
-    },
     "FB0990": {
       "kickOffTime": "2026-12-29T16:45:00.000+08:00",
       "first_seen_hkt": "12-27 22:53",
