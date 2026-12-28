@@ -13,11 +13,20 @@
       "match_zh": "域斯咸 v 布力般流浪",
       "fav_zh": "域斯咸 @ 1.65",
       "reason": "抽水過重(EV -13.8%)"
+    },
+    {
+      "fid": "FB0997",
+      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
+      "ko_hkt": "12-30 03:30",
+      "league_zh": "英超",
+      "match_zh": "侯城 v 列斯聯",
+      "fav_zh": "列斯聯 @ 1.68",
+      "reason": "抽水過重(EV -36.4%)"
     }
   ],
-  "last_run_utc": "2026-12-28T18:50:22.742664+00:00",
+  "last_run_utc": "2026-12-28T19:34:45.955338+00:00",
   "last_heartbeat_date": "2026-12-28",
-  "radar_sig": "FB0958,FB0979,FB1036",
+  "radar_sig": "FB0958,FB0979,FB0997,FB0998,FB1036",
   "upcoming_radar": [
     {
       "fid": "FB0958",
@@ -26,7 +35,7 @@
       "league_zh": "葡超",
       "match_zh": "波圖 v 國民隊",
       "had": "1.07 / 7.0 / 17.0",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -51,9 +60,110 @@
       "stage_note": "將於 12-29 18:45 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB0998",
+      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
+      "ko_hkt": "12-30 03:30",
+      "league_zh": "英超",
+      "match_zh": "熱刺 v 白禮頓",
+      "had": "2.6 / 3.2 / 2.32",
+      "stage_note": "將於 12-29 19:30 HKT 起啟動 T-6h",
+      "has_preview": true,
+      "has_trap": false
+    },
+    {
+      "fid": "FB0997",
+      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
+      "ko_hkt": "12-30 03:30",
+      "league_zh": "英超",
+      "match_zh": "侯城 v 列斯聯",
+      "had": "4.3 / 3.35 / 1.68",
+      "stage_note": "將於 12-29 19:30 HKT 起啟動 T-6h",
+      "has_preview": true,
+      "has_trap": true
     }
   ],
-  "upcoming_preview": [],
+  "upcoming_preview": [
+    {
+      "fid": "FB0998",
+      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
+      "ko_hkt": "12-30 03:30",
+      "t6_hkt": "12-29 19:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "match_zh": "熱刺 v 白禮頓",
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "2.5/3.0",
+        "line": 2.75,
+        "label": "入球細 2.5/3.0 球",
+        "odds": 1.8,
+        "eff_p": 0.6081,
+        "ev_pct": 10.5,
+        "score": 25.874200000000002,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.46｜主近5場均2.0球、客近5場均2.2球"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 45.5,
+        "ht_00_pct": 34.1,
+        "late_76_90_xg": 0.53,
+        "red_risk_pct": 11.0,
+        "if_ht_00_u25_pct": 83.6,
+        "phase_xg": {
+          "0-15'": 0.305,
+          "16-30'": 0.359,
+          "31-45'": 0.406,
+          "46-60'": 0.405,
+          "61-75'": 0.458,
+          "76-90+'": 0.531
+        },
+        "top3_scores": "1:1(14%) / 0:1(10%) / 0:0(9%)"
+      }
+    },
+    {
+      "fid": "FB0997",
+      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
+      "ko_hkt": "12-30 03:30",
+      "t6_hkt": "12-29 19:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "match_zh": "侯城 v 列斯聯",
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "2.5",
+        "line": 2.5,
+        "label": "入球細 2.5 球",
+        "odds": 1.72,
+        "eff_p": 0.6209,
+        "ev_pct": 6.8,
+        "score": 20.4546,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 2.21｜主近5場均2.2球、客近5場均2.0球"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 48.2,
+        "ht_00_pct": 38.0,
+        "late_76_90_xg": 0.48,
+        "red_risk_pct": 8.9,
+        "if_ht_00_u25_pct": 86.8,
+        "phase_xg": {
+          "0-15'": 0.274,
+          "16-30'": 0.322,
+          "31-45'": 0.366,
+          "46-60'": 0.364,
+          "61-75'": 0.412,
+          "76-90+'": 0.477
+        },
+        "top3_scores": "1:1(15%) / 0:0(12%) / 0:1(12%)"
+      }
+    }
+  ],
   "raw_odds_open": {
     "FB0958": {
       "kickOffTime": "2026-12-29T04:45:00.000+08:00",
@@ -963,6 +1073,52 @@
         "0.0/+0.5:H": 1.99,
         "0.0/+0.5:A": 1.78
       }
+    },
+    "FB1012": {
+      "kickOffTime": "2026-12-30T20:55:00.000+08:00",
+      "first_seen_hkt": "12-29 03:34",
+      "had": {
+        "H": 1.38,
+        "A": 5.8,
+        "D": 4.25
+      },
+      "hil_u": {
+        "2.5": 2.27,
+        "3.0/3.5": 1.59,
+        "3.5": 1.48
+      },
+      "hil_o": {
+        "2.5": 1.56,
+        "3.0/3.5": 2.2,
+        "3.5": 2.45
+      },
+      "hdc": {
+        "-1.0:H": 1.77,
+        "-1.0:A": 2.0
+      }
+    },
+    "FB1014": {
+      "kickOffTime": "2026-12-30T20:55:00.000+08:00",
+      "first_seen_hkt": "12-29 03:34",
+      "had": {
+        "H": 1.25,
+        "A": 7.5,
+        "D": 5.0
+      },
+      "hil_u": {
+        "3.5": 1.59,
+        "3.0/3.5": 1.72,
+        "4.5": 1.23
+      },
+      "hil_o": {
+        "3.5": 2.2,
+        "3.0/3.5": 2.0,
+        "4.5": 3.65
+      },
+      "hdc": {
+        "-1.0/-1.5:H": 1.73,
+        "-1.0/-1.5:A": 2.06
+      }
     }
   },
   "stage_tracker": {
@@ -1309,6 +1465,66 @@
         }
       },
       "settlement_score": "2-0"
+    },
+    "FB0998": {
+      "fid": "FB0998",
+      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
+      "ko_hkt": "12-30 03:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Tottenham",
+      "away_en": "Brighton",
+      "home_ch": "熱刺",
+      "away_ch": "白禮頓",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "EARLY": {
+          "action": "BUY",
+          "hkt": "12-29 03:34",
+          "pick_label": "入球細 2.5/3.0 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.75,
+          "cond": "2.5/3.0",
+          "backed_side": "BOTH",
+          "odds": 1.8,
+          "model_p": 0.6081,
+          "ev_pct": 10.5
+        }
+      }
+    },
+    "FB0997": {
+      "fid": "FB0997",
+      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
+      "ko_hkt": "12-30 03:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Hull City",
+      "away_en": "Leeds",
+      "home_ch": "侯城",
+      "away_ch": "列斯聯",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "EARLY": {
+          "action": "BUY",
+          "hkt": "12-29 03:34",
+          "pick_label": "入球細 2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.72,
+          "model_p": 0.6209,
+          "ev_pct": 6.8
+        }
+      }
     }
   },
   "xg_radar": [],
