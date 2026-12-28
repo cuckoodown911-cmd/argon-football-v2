@@ -4,49 +4,19 @@
   "last_scan_slot": null,
   "last_scan_sig": "",
   "active_picks": {},
-  "recent_traps": [
-    {
-      "fid": "FB0958",
-      "kickOffTime": "2026-12-29T04:45:00.000+08:00",
-      "ko_hkt": "12-29 04:45",
-      "league_zh": "葡超",
-      "match_zh": "波圖 v 國民隊",
-      "fav_zh": "波圖 @ 1.06",
-      "reason": "抽水過重(EV -12.4%)"
-    },
-    {
-      "fid": "FB0957",
-      "kickOffTime": "2026-12-29T02:00:00.000+08:00",
-      "ko_hkt": "12-29 02:00",
-      "league_zh": "葡超",
-      "match_zh": "馬里迪莫 v 布拉加",
-      "fav_zh": "布拉加 @ 1.48",
-      "reason": "抽水過重(EV -13.5%)"
-    }
-  ],
-  "last_run_utc": "2026-12-28T17:11:07.682821+00:00",
+  "recent_traps": [],
+  "last_run_utc": "2026-12-28T17:59:55.094241+00:00",
   "last_heartbeat_date": "2026-12-28",
-  "radar_sig": "FB0955,FB0957,FB0958",
+  "radar_sig": "FB0955,FB0958",
   "upcoming_radar": [
-    {
-      "fid": "FB0957",
-      "kickOffTime": "2026-12-29T02:00:00.000+08:00",
-      "ko_hkt": "12-29 02:00",
-      "league_zh": "葡超",
-      "match_zh": "馬里迪莫 v 布拉加",
-      "had": "4.85 / 3.6 / 1.54",
-      "stage_note": "將於 12-28 18:00 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0955",
       "kickOffTime": "2026-12-29T02:45:00.000+08:00",
       "ko_hkt": "12-29 02:45",
       "league_zh": "葡超",
       "match_zh": "基維辛迪 v 阿洛卡",
-      "had": "1.86 / 3.15 / 3.6",
-      "stage_note": "將於 12-28 18:45 HKT 起啟動 T-6h",
+      "had": "1.96 / 3.0 / 3.45",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -56,10 +26,10 @@
       "ko_hkt": "12-29 04:45",
       "league_zh": "葡超",
       "match_zh": "波圖 v 國民隊",
-      "had": "1.06 / 7.5 / 20.0",
-      "stage_note": "將於 12-28 20:45 HKT 起啟動 T-6h",
+      "had": "1.07 / 7.0 / 17.0",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
-      "has_trap": true
+      "has_trap": false
     }
   ],
   "upcoming_preview": [],
