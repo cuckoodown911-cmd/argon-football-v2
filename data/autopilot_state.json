@@ -13,9 +13,18 @@
       "match_zh": "波圖 v 國民隊",
       "fav_zh": "波圖 @ 1.06",
       "reason": "抽水過重(EV -12.4%)"
+    },
+    {
+      "fid": "FB0957",
+      "kickOffTime": "2026-12-29T02:00:00.000+08:00",
+      "ko_hkt": "12-29 02:00",
+      "league_zh": "葡超",
+      "match_zh": "馬里迪莫 v 布拉加",
+      "fav_zh": "布拉加 @ 1.48",
+      "reason": "抽水過重(EV -13.5%)"
     }
   ],
-  "last_run_utc": "2026-12-28T09:26:12.918750+00:00",
+  "last_run_utc": "2026-12-28T10:27:13.539125+00:00",
   "last_heartbeat_date": "2026-12-28",
   "radar_sig": "FB0955,FB0957,FB0958",
   "upcoming_radar": [
