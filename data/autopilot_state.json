@@ -147,15 +147,6 @@
   },
   "recent_traps": [
     {
-      "fid": "FB1029",
-      "kickOffTime": "2026-12-30T03:45:00.000+08:00",
-      "ko_hkt": "12-30 03:45",
-      "league_zh": "英冠",
-      "match_zh": "屈福特 v 狼隊",
-      "fav_zh": "狼隊 @ 1.42",
-      "reason": "抽水過重(EV -22.7%)"
-    },
-    {
       "fid": "FB1032",
       "kickOffTime": "2026-12-30T03:45:00.000+08:00",
       "ko_hkt": "12-30 03:45",
@@ -199,9 +190,18 @@
       "match_zh": "侯城 v 列斯聯",
       "fav_zh": "列斯聯 @ 1.73",
       "reason": "抽水過重(EV -34.6%)"
+    },
+    {
+      "fid": "FB1028",
+      "kickOffTime": "2026-12-30T03:45:00.000+08:00",
+      "ko_hkt": "12-30 03:45",
+      "league_zh": "英冠",
+      "match_zh": "米杜士堡 v 保頓",
+      "fav_zh": "米杜士堡 @ 1.28",
+      "reason": "抽水過重(EV -13.5%)"
     }
   ],
-  "last_run_utc": "2026-12-29T12:00:16.013733+00:00",
+  "last_run_utc": "2026-12-29T12:55:25.465339+00:00",
   "last_heartbeat_date": "2026-12-29",
   "radar_sig": "FB0979,FB0980,FB0996,FB0997,FB0998,FB1025,FB1026,FB1027,FB1028,FB1029,FB1030,FB1031,FB1032,FB1033,FB1034,FB1035,FB1036",
   "upcoming_radar": [
@@ -474,52 +474,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB0989": {
-      "kickOffTime": "2026-12-29T20:55:00.000+08:00",
-      "first_seen_hkt": "12-28 03:24",
-      "had": {
-        "H": 2.01,
-        "A": 3.05,
-        "D": 3.25
-      },
-      "hil_u": {
-        "2.5": 1.92,
-        "2.5/3.0": 1.73,
-        "3.5": 1.35
-      },
-      "hil_o": {
-        "2.5": 1.78,
-        "2.5/3.0": 1.98,
-        "3.5": 2.88
-      },
-      "hdc": {
-        "0.0/-0.5:H": 1.85,
-        "0.0/-0.5:A": 1.91
-      }
-    },
-    "FB0987": {
-      "kickOffTime": "2026-12-29T20:55:00.000+08:00",
-      "first_seen_hkt": "12-28 03:24",
-      "had": {
-        "H": 2.38,
-        "A": 2.38,
-        "D": 3.4
-      },
-      "hil_u": {
-        "2.5": 2.25,
-        "3.0/3.5": 1.6,
-        "3.5": 1.48
-      },
-      "hil_o": {
-        "2.5": 1.57,
-        "3.0/3.5": 2.19,
-        "3.5": 2.45
-      },
-      "hdc": {
-        "0.0:H": 1.88,
-        "0.0:A": 1.88
-      }
-    },
     "FB0985": {
       "kickOffTime": "2026-12-29T23:00:00.000+08:00",
       "first_seen_hkt": "12-28 05:17",
@@ -1885,67 +1839,6 @@
         }
       },
       "settlement_score": "1-2"
-    },
-    "FB0933": {
-      "fid": "FB0933",
-      "kickOffTime": "2026-12-26T20:30:00.000+08:00",
-      "ko_hkt": "12-26 20:30",
-      "league": "CHAMPIONSHIP",
-      "league_zh": "英冠",
-      "espn_slug": "eng.2",
-      "home_en": "Bolton",
-      "away_en": "Burnley",
-      "home_ch": "保頓",
-      "away_ch": "般尼",
-      "settled": true,
-      "final_status": "CANCEL",
-      "final_reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）",
-      "stages": {
-        "T6H": {
-          "action": "BUY",
-          "hkt": "12-26 14:53",
-          "pick_label": "入球大 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Over",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.75,
-          "model_p": 0.6727,
-          "ev_pct": 19.0,
-          "closing_odds": 1.72
-        },
-        "T2H": {
-          "action": "BUY",
-          "hkt": "12-26 17:21",
-          "pick_label": "入球大 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Over",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.75,
-          "model_p": 0.6727,
-          "ev_pct": 19.0,
-          "closing_odds": 1.72
-        },
-        "T45M": {
-          "action": "CANCEL",
-          "hkt": "12-26 19:50",
-          "pick_label": "入球大 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Over",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.72,
-          "model_p": 0.6727,
-          "ev_pct": 17.0,
-          "reason": "主隊缺陣進攻火力達 38%（Gaizka Larrazabal(16%), Sam Dalby(12%)）；客隊缺陣進攻火力達 47%（Lucas Pires(14%), Zeki Amdouni(10%)）",
-          "closing_odds": 1.72
-        }
-      },
-      "settlement_score": "2-1"
     },
     "FB0938": {
       "fid": "FB0938",
