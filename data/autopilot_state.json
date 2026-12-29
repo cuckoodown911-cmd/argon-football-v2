@@ -29,9 +29,9 @@
         "cond": "2.5/3.0",
         "line": 2.75,
         "label": "入球細 2.5/3.0 球",
-        "odds": 1.82,
+        "odds": 1.86,
         "eff_p": 0.6118,
-        "ev_pct": 12.3,
+        "ev_pct": 14.7,
         "score": 27.7418,
         "backed_side": "BOTH",
         "rationale": "模型總xG 2.45｜主近5場均2.0球、客近5場均2.2球"
@@ -48,6 +48,12 @@
           "odds": 1.82,
           "ev": 12.3,
           "hkt": "19:59"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.86,
+          "ev": 14.7,
+          "hkt": "00:25"
         }
       ],
       "h_fatigue": null,
@@ -71,7 +77,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-29T11:59:59.339570+00:00"
     },
     "FB0997": {
@@ -118,6 +124,12 @@
           "odds": 1.71,
           "ev": 6.0,
           "hkt": "19:59"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.71,
+          "ev": 6.0,
+          "hkt": "00:25"
         }
       ],
       "h_fatigue": null,
@@ -141,7 +153,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-29T11:59:59.339570+00:00"
     }
   },
@@ -192,7 +204,7 @@
       "reason": "抽水過重(EV -15.9%)"
     }
   ],
-  "last_run_utc": "2026-12-29T15:55:15.680161+00:00",
+  "last_run_utc": "2026-12-29T16:25:48.138397+00:00",
   "last_heartbeat_date": "2026-12-29",
   "radar_sig": "FB0979,FB0980,FB0996,FB0997,FB0998,FB1025,FB1026,FB1027,FB1028,FB1029,FB1030,FB1031,FB1032,FB1033,FB1034,FB1035,FB1036",
   "upcoming_radar": [
@@ -1826,6 +1838,19 @@
           "odds": 1.82,
           "model_p": 0.6118,
           "ev_pct": 12.3
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-30 00:25",
+          "pick_label": "入球細 2.5/3.0 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.75,
+          "cond": "2.5/3.0",
+          "backed_side": "BOTH",
+          "odds": 1.86,
+          "model_p": 0.6118,
+          "ev_pct": 14.7
         }
       }
     },
@@ -1860,6 +1885,19 @@
         "T6H": {
           "action": "BUY",
           "hkt": "12-29 19:59",
+          "pick_label": "入球細 2.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.71,
+          "model_p": 0.6197,
+          "ev_pct": 6.0
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-30 00:25",
           "pick_label": "入球細 2.5 球",
           "market": "HIL",
           "side": "Under",
