@@ -81,7 +81,7 @@
         },
         "top3_scores": "1:1(14%) / 0:1(11%) / 0:0(10%)"
       },
-      "status": "GO",
+      "status": "SETTLED",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-29T11:59:59.339570+00:00",
@@ -142,7 +142,29 @@
           "away": []
         }
       },
-      "final_reason": "🟡 主隊輪換缺 5 人，但盤口企穩／順勢（1.82→1.78），降 0.5u 輕注；主正選核實（缺火力 52%｜Top2後衛齊整｜龍門 Antonín Kinsky）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Bart Verbruggen）"
+      "final_reason": "🟡 主隊輪換缺 5 人，但盤口企穩／順勢（1.82→1.78），降 0.5u 輕注；主正選核實（缺火力 52%｜Top2後衛齊整｜龍門 Antonín Kinsky）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Bart Verbruggen）",
+      "settlement": {
+        "score": "1-1",
+        "result": "✅ 全贏",
+        "pnl_u": 0.78,
+        "closing_odds": 1.78,
+        "clv_pct": 0.0,
+        "process_audit": "✅ 過程高度吻合（控球 53.5%–46.5%｜射門 11(3中) vs 15(5中)）",
+        "boxscore": {
+          "event_id": "401879186",
+          "home_goals": 1,
+          "away_goals": 1,
+          "home_poss": "53.5",
+          "away_poss": "46.5",
+          "home_shots": "11",
+          "home_sot": "3",
+          "away_shots": "15",
+          "away_sot": "5",
+          "home_corners": "3",
+          "away_corners": "4"
+        },
+        "settled_utc": "2026-12-29T21:26:04.381469+00:00"
+      }
     },
     "FB0997": {
       "fid": "FB0997",
@@ -322,7 +344,7 @@
       "reason": "抽水過重(EV -21.0%)"
     }
   ],
-  "last_run_utc": "2026-12-29T20:48:53.761262+00:00",
+  "last_run_utc": "2026-12-29T21:26:12.865019+00:00",
   "last_heartbeat_date": "2026-12-29",
   "radar_sig": "FB0995,FB0999,FB1037,FB1038,FB1039,FB1040,FB1041,FB1042",
   "upcoming_radar": [
@@ -1039,6 +1061,29 @@
         "-0.5/-1.0:H": 2.02,
         "-0.5/-1.0:A": 1.76
       }
+    },
+    "FB1022": {
+      "kickOffTime": "2026-12-31T23:10:00.000+08:00",
+      "first_seen_hkt": "12-30 05:26",
+      "had": {
+        "H": 1.86,
+        "A": 3.15,
+        "D": 3.6
+      },
+      "hil_u": {
+        "2.5": 2.35,
+        "3.0/3.5": 1.65,
+        "3.5": 1.51
+      },
+      "hil_o": {
+        "2.5": 1.52,
+        "3.0/3.5": 2.1,
+        "3.5": 2.38
+      },
+      "hdc": {
+        "0.0/-0.5:H": 1.74,
+        "0.0/-0.5:A": 2.05
+      }
     }
   },
   "stage_tracker": {
@@ -1128,7 +1173,7 @@
       "away_en": "Brighton",
       "home_ch": "熱刺",
       "away_ch": "白禮頓",
-      "settled": false,
+      "settled": true,
       "final_status": "GO",
       "final_reason": "🟡 主隊輪換缺 5 人，但盤口企穩／順勢（1.82→1.78），降 0.5u 輕注；主正選核實（缺火力 52%｜Top2後衛齊整｜龍門 Antonín Kinsky）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Bart Verbruggen）",
       "stages": {
@@ -1188,7 +1233,8 @@
           "ev_pct": 12.3,
           "reason": "🟡 主隊輪換缺 5 人，但盤口企穩／順勢（1.82→1.78），降 0.5u 輕注；主正選核實（缺火力 52%｜Top2後衛齊整｜龍門 Antonín Kinsky）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Bart Verbruggen）"
         }
-      }
+      },
+      "settlement_score": "1-1"
     },
     "FB0997": {
       "fid": "FB0997",
@@ -1201,7 +1247,7 @@
       "away_en": "Leeds",
       "home_ch": "侯城",
       "away_ch": "列斯聯",
-      "settled": false,
+      "settled": true,
       "final_status": "CANCEL",
       "final_reason": "主隊大輪換缺 4 常規主力（Nobel Mendy, Lucas Gourna-Douath, Brooke Norton-Cuffy, Lewie Coyle）",
       "stages": {
@@ -1261,7 +1307,8 @@
           "ev_pct": 8.5,
           "reason": "主隊大輪換缺 4 常規主力（Nobel Mendy, Lucas Gourna-Douath, Brooke Norton-Cuffy, Lewie Coyle）"
         }
-      }
+      },
+      "settlement_score": "0-5"
     },
     "FB1040": {
       "fid": "FB1040",
