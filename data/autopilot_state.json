@@ -12,7 +12,7 @@
       "league_zh": "英超",
       "match_zh": "曼聯 v 新特蘭",
       "fav_zh": "曼聯 @ 1.43",
-      "reason": "抽水過重(EV -26.2%)"
+      "reason": "抽水過重(EV -26.4%)"
     },
     {
       "fid": "FB1042",
@@ -21,7 +21,7 @@
       "league_zh": "英超",
       "match_zh": "高雲地利 v 賓福特",
       "fav_zh": "賓福特 @ 1.56",
-      "reason": "抽水過重(EV -16.5%)"
+      "reason": "抽水過重(EV -16.3%)"
     },
     {
       "fid": "FB1041",
@@ -30,7 +30,7 @@
       "league_zh": "英超",
       "match_zh": "富咸 v 阿仙奴",
       "fav_zh": "阿仙奴 @ 1.37",
-      "reason": "抽水過重(EV -22.6%)"
+      "reason": "抽水過重(EV -22.4%)"
     },
     {
       "fid": "FB1037",
@@ -39,11 +39,11 @@
       "league_zh": "英超",
       "match_zh": "葉士域治 v 車路士",
       "fav_zh": "車路士 @ 1.51",
-      "reason": "抽水過重(EV -21.0%)"
+      "reason": "抽水過重(EV -20.8%)"
     }
   ],
-  "last_run_utc": "2026-12-29T23:37:20.693636+00:00",
-  "last_heartbeat_date": "2026-12-29",
+  "last_run_utc": "2026-12-30T00:12:02.229347+00:00",
+  "last_heartbeat_date": "2026-12-30",
   "radar_sig": "FB0995,FB0999,FB1037,FB1038,FB1039,FB1040,FB1041,FB1042",
   "upcoming_radar": [
     {
@@ -151,21 +151,21 @@
         "line": 2.5,
         "label": "入球大 2.5 球",
         "odds": 1.68,
-        "eff_p": 0.6251,
-        "ev_pct": 5.0,
-        "score": 18.768999999999995,
+        "eff_p": 0.6253,
+        "ev_pct": 5.1,
+        "score": 18.80699999999999,
         "backed_side": "BOTH",
         "rationale": "模型總xG 3.23｜主近5場均3.6球、客近5場均2.0球"
       },
       "sim_summary": {
         "minute_weight": 0.5,
         "ht_draw_pct": 38.9,
-        "ht_00_pct": 24.3,
+        "ht_00_pct": 24.2,
         "late_76_90_xg": 0.7,
         "red_risk_pct": 14.2,
         "if_ht_00_u25_pct": 72.2,
         "phase_xg": {
-          "0-15'": 0.402,
+          "0-15'": 0.403,
           "16-30'": 0.471,
           "31-45'": 0.533,
           "46-60'": 0.531,
