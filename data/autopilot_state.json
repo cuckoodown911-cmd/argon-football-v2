@@ -182,10 +182,10 @@
         "backed_side": "BOTH",
         "rationale": "模型總xG 3.05｜主近5場均3.8球、客近5場均2.2球"
       },
-      "stake_u": 1.0,
-      "stake_tier": "B",
-      "stake_badge": "⭐ B級標準 1.0u",
-      "split_hint": "建議分批：T-6h 先鎖 0.5u 底倉 → T-45m 綠燈補 0.5u",
+      "stake_u": 0.5,
+      "stake_tier": "C",
+      "stake_badge": "🟡 C級輕注 0.5u",
+      "split_hint": "T-45m 輪換黃旗（盤口企穩／順勢），嚴控 0.5u 輕注",
       "xg_resonance": false,
       "initial_odds": 1.76,
       "odds_history": [
@@ -200,6 +200,12 @@
           "odds": 1.74,
           "ev": 10.3,
           "hkt": "01:19"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.74,
+          "ev": 9.0,
+          "hkt": "03:37"
         }
       ],
       "h_fatigue": null,
@@ -221,119 +227,97 @@
         },
         "top3_scores": "1:1(12%) / 1:2(8%) / 2:1(8%)"
       },
-      "status": "PENDING",
+      "status": "GO",
       "t6h_done": true,
       "t2h_done": true,
       "created_utc": "2026-12-30T12:53:53.898155+00:00",
-      "closing_odds": 1.74
+      "closing_odds": 1.74,
+      "t45_yellow_flag": true,
+      "final_odds": 1.74,
+      "final_ev": 9.0,
+      "checked_utc": "2026-12-30T19:37:46.793989+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401879194",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Zion Suzuki",
+          "regular_gk": "Zion Suzuki",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "João Gomes",
+            "Victor Lindelöf"
+          ],
+          "missing_count": 2,
+          "missing_firepower_pct": 21.6,
+          "missing_top3_attackers": [
+            "Alysson(16%)"
+          ],
+          "top2_defenders": [
+            "Victor Lindelöf",
+            "Ian Maatsen"
+          ],
+          "missing_top2_defenders": [
+            "Victor Lindelöf"
+          ],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Alisson Becker",
+          "regular_gk": "Alisson Becker",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Milos Kerkez",
+            "Víctor Muñoz"
+          ],
+          "missing_count": 2,
+          "missing_firepower_pct": 23.8,
+          "missing_top3_attackers": [
+            "Cody Gakpo(14%)"
+          ],
+          "top2_defenders": [
+            "Jérémy Jacquet",
+            "Milos Kerkez"
+          ],
+          "missing_top2_defenders": [
+            "Milos Kerkez"
+          ],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "🟡 雙方各缺1名Top2後衛（主:Victor Lindelöf／客:Milos Kerkez），但盤口認同細波，降 0.5u 輕注；主正選核實（缺火力 22%｜缺Top2後衛(Victor Lindelöf)｜龍門 Zion Suzuki）；客正選核實（缺火力 24%｜缺Top2後衛(Milos Kerkez)｜龍門 Alisson Becker）"
     }
   },
   "recent_traps": [
-    {
-      "fid": "FB1039",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "曼聯 v 新特蘭",
-      "fav_zh": "曼聯 @ 1.43",
-      "reason": "抽水過重(EV -26.4%)"
-    },
-    {
-      "fid": "FB1042",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "高雲地利 v 賓福特",
-      "fav_zh": "賓福特 @ 1.56",
-      "reason": "抽水過重(EV -16.3%)"
-    },
-    {
-      "fid": "FB1041",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "富咸 v 阿仙奴",
-      "fav_zh": "阿仙奴 @ 1.37",
-      "reason": "抽水過重(EV -22.4%)"
-    },
     {
       "fid": "FB1037",
       "kickOffTime": "2026-12-31T04:15:00.000+08:00",
       "ko_hkt": "12-31 04:15",
       "league_zh": "英超",
       "match_zh": "葉士域治 v 車路士",
-      "fav_zh": "車路士 @ 1.51",
-      "reason": "抽水過重(EV -20.8%)"
+      "fav_zh": "車路士 @ 1.53",
+      "reason": "抽水過重(EV -19.7%)"
     }
   ],
-  "last_run_utc": "2026-12-30T18:50:10.299163+00:00",
+  "last_run_utc": "2026-12-30T19:37:57.487351+00:00",
   "last_heartbeat_date": "2026-12-30",
-  "radar_sig": "FB0995,FB0999,FB1037,FB1038,FB1039,FB1040,FB1041,FB1042",
+  "radar_sig": "FB0995,FB0999,FB1037",
   "upcoming_radar": [
-    {
-      "fid": "FB1039",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "曼聯 v 新特蘭",
-      "had": "1.43 / 4.05 / 5.5",
-      "stage_note": "將於 12-30 19:30 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": true
-    },
-    {
-      "fid": "FB1042",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "高雲地利 v 賓福特",
-      "had": "4.3 / 3.9 / 1.56",
-      "stage_note": "將於 12-30 19:30 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": true
-    },
-    {
-      "fid": "FB1040",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "水晶宮 v 般尼茅夫",
-      "had": "3.2 / 3.4 / 1.92",
-      "stage_note": "將於 12-30 19:30 HKT 起啟動 T-6h",
-      "has_preview": true,
-      "has_trap": false
-    },
-    {
-      "fid": "FB1041",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "富咸 v 阿仙奴",
-      "had": "6.2 / 4.2 / 1.37",
-      "stage_note": "將於 12-30 19:30 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": true
-    },
-    {
-      "fid": "FB1038",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "紐卡素 v 諾定咸森林",
-      "had": "1.9 / 3.4 / 3.25",
-      "stage_note": "將於 12-30 19:30 HKT 起啟動 T-6h",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB0999",
       "kickOffTime": "2026-12-31T04:15:00.000+08:00",
       "ko_hkt": "12-31 04:15",
       "league_zh": "英超",
       "match_zh": "阿士東維拉 v 利物浦",
-      "had": "2.37 / 3.5 / 2.37",
-      "stage_note": "將於 12-30 20:15 HKT 起啟動 T-6h",
-      "has_preview": false,
+      "had": "2.39 / 3.35 / 2.44",
+      "stage_note": "正在 T45M 覆核窗口",
+      "has_preview": true,
       "has_trap": false
     },
     {
@@ -342,8 +326,8 @@
       "ko_hkt": "12-31 04:15",
       "league_zh": "英超",
       "match_zh": "葉士域治 v 車路士",
-      "had": "4.65 / 4.0 / 1.51",
-      "stage_note": "將於 12-30 20:15 HKT 起啟動 T-6h",
+      "had": "4.65 / 3.85 / 1.53",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -353,169 +337,54 @@
       "ko_hkt": "12-31 04:15",
       "league_zh": "葡超",
       "match_zh": "艾斯杜尼 v 艾華卡",
-      "had": "2.45 / 3.15 / 2.45",
-      "stage_note": "將於 12-30 20:15 HKT 起啟動 T-6h",
+      "had": "2.58 / 3.0 / 2.42",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     }
   ],
   "upcoming_preview": [
     {
-      "fid": "FB1040",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "t6_hkt": "12-30 19:30",
+      "fid": "FB0999",
+      "kickOffTime": "2026-12-31T04:15:00.000+08:00",
+      "ko_hkt": "12-31 04:15",
+      "t6_hkt": "12-30 20:15",
       "league": "EPL",
       "league_zh": "英超",
-      "match_zh": "水晶宮 v 般尼茅夫",
+      "match_zh": "阿士東維拉 v 利物浦",
       "pick": {
         "market": "HIL",
-        "side": "Over",
-        "cond": "2.5",
-        "line": 2.5,
-        "label": "入球大 2.5 球",
-        "odds": 1.68,
-        "eff_p": 0.6253,
-        "ev_pct": 5.1,
-        "score": 18.80699999999999,
+        "side": "Under",
+        "cond": "3.5",
+        "line": 3.5,
+        "label": "入球細 3.5 球",
+        "odds": 1.74,
+        "eff_p": 0.6339,
+        "ev_pct": 10.3,
+        "score": 24.244400000000002,
         "backed_side": "BOTH",
-        "rationale": "模型總xG 3.23｜主近5場均3.6球、客近5場均2.0球"
+        "rationale": "模型總xG 3.05｜主近5場均3.8球、客近5場均2.2球"
       },
       "sim_summary": {
         "minute_weight": 0.5,
-        "ht_draw_pct": 38.9,
-        "ht_00_pct": 24.2,
-        "late_76_90_xg": 0.7,
+        "ht_draw_pct": 40.5,
+        "ht_00_pct": 26.3,
+        "late_76_90_xg": 0.66,
         "red_risk_pct": 14.2,
-        "if_ht_00_u25_pct": 72.2,
+        "if_ht_00_u25_pct": 75.0,
         "phase_xg": {
-          "0-15'": 0.403,
-          "16-30'": 0.471,
-          "31-45'": 0.533,
-          "46-60'": 0.531,
-          "61-75'": 0.6,
-          "76-90+'": 0.697
+          "0-15'": 0.38,
+          "16-30'": 0.445,
+          "31-45'": 0.504,
+          "46-60'": 0.502,
+          "61-75'": 0.568,
+          "76-90+'": 0.659
         },
-        "top3_scores": "1:1(11%) / 1:2(9%) / 2:2(7%)"
+        "top3_scores": "1:1(12%) / 1:2(8%) / 2:1(8%)"
       }
     }
   ],
   "raw_odds_open": {
-    "FB1039": {
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "first_seen_hkt": "12-29 09:46",
-      "had": {
-        "H": 1.43,
-        "A": 5.5,
-        "D": 4.05
-      },
-      "hil_u": {
-        "2.5": 2.15,
-        "2.5/3.0": 1.9,
-        "3.5": 1.42
-      },
-      "hil_o": {
-        "2.5": 1.62,
-        "2.5/3.0": 1.8,
-        "3.5": 2.62
-      },
-      "hdc": {
-        "-1.0:H": 1.87,
-        "-1.0:A": 1.89
-      }
-    },
-    "FB1042": {
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "first_seen_hkt": "12-29 09:46",
-      "had": {
-        "H": 4.3,
-        "A": 1.56,
-        "D": 3.9
-      },
-      "hil_u": {
-        "3.5": 1.52,
-        "3.0/3.5": 1.66,
-        "4.5": 1.19
-      },
-      "hil_o": {
-        "3.5": 2.35,
-        "3.0/3.5": 2.08,
-        "4.5": 3.95
-      },
-      "hdc": {
-        "+0.5/+1.0:H": 1.95,
-        "+0.5/+1.0:A": 1.82
-      }
-    },
-    "FB1040": {
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "first_seen_hkt": "12-29 09:46",
-      "had": {
-        "H": 3.05,
-        "A": 1.98,
-        "D": 3.4
-      },
-      "hil_u": {
-        "2.5": 2.05,
-        "2.5/3.0": 1.83,
-        "3.5": 1.39
-      },
-      "hil_o": {
-        "2.5": 1.68,
-        "2.5/3.0": 1.87,
-        "3.5": 2.7
-      },
-      "hdc": {
-        "0.0/+0.5:H": 1.97,
-        "0.0/+0.5:A": 1.8
-      }
-    },
-    "FB1041": {
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "first_seen_hkt": "12-29 09:46",
-      "had": {
-        "H": 6.1,
-        "A": 1.37,
-        "D": 4.2
-      },
-      "hil_u": {
-        "2.5": 2.17,
-        "2.5/3.0": 1.92,
-        "3.5": 1.43
-      },
-      "hil_o": {
-        "2.5": 1.61,
-        "2.5/3.0": 1.78,
-        "3.5": 2.6
-      },
-      "hdc": {
-        "+1.0/+1.5:H": 1.75,
-        "+1.0/+1.5:A": 2.03
-      }
-    },
-    "FB1038": {
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "first_seen_hkt": "12-29 09:46",
-      "had": {
-        "H": 1.9,
-        "A": 3.25,
-        "D": 3.4
-      },
-      "hil_u": {
-        "2.5": 2.02,
-        "2.5/3.0": 1.8,
-        "3.5": 1.38
-      },
-      "hil_o": {
-        "2.5": 1.7,
-        "2.5/3.0": 1.9,
-        "3.5": 2.75
-      },
-      "hdc": {
-        "0.0/-0.5:H": 1.75,
-        "0.0/-0.5:A": 2.03
-      }
-    },
     "FB1043": {
       "kickOffTime": "2026-12-31T03:45:00.000+08:00",
       "first_seen_hkt": "12-29 09:46",
@@ -1004,6 +873,29 @@
         "-1.0:H": 1.9,
         "-1.0:A": 1.86
       }
+    },
+    "FB1051": {
+      "kickOffTime": "2027-01-01T20:50:00.000+08:00",
+      "first_seen_hkt": "12-31 03:37",
+      "had": {
+        "H": 2.19,
+        "A": 2.87,
+        "D": 3.05
+      },
+      "hil_u": {
+        "2.5": 1.79,
+        "2.5/3.0": 1.6,
+        "3.5": 1.28
+      },
+      "hil_o": {
+        "2.5": 1.91,
+        "2.5/3.0": 2.19,
+        "3.5": 3.25
+      },
+      "hdc": {
+        "0.0/-0.5:H": 1.99,
+        "0.0/-0.5:A": 1.78
+      }
     }
   },
   "stage_tracker": {
@@ -1240,8 +1132,8 @@
       "home_ch": "阿士東維拉",
       "away_ch": "利物浦",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "GO",
+      "final_reason": "🟡 雙方各缺1名Top2後衛（主:Victor Lindelöf／客:Milos Kerkez），但盤口認同細波，降 0.5u 輕注；主正選核實（缺火力 22%｜缺Top2後衛(Victor Lindelöf)｜龍門 Zion Suzuki）；客正選核實（缺火力 24%｜缺Top2後衛(Milos Kerkez)｜龍門 Alisson Becker）",
       "stages": {
         "T6H": {
           "action": "BUY",
@@ -1270,39 +1162,25 @@
           "model_p": 0.6339,
           "ev_pct": 10.3,
           "closing_odds": 1.74
+        },
+        "T45M": {
+          "action": "BUY",
+          "hkt": "12-31 03:37",
+          "pick_label": "入球細 3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.5,
+          "cond": "3.5",
+          "backed_side": "BOTH",
+          "odds": 1.74,
+          "model_p": 0.6339,
+          "ev_pct": 9.0,
+          "reason": "🟡 雙方各缺1名Top2後衛（主:Victor Lindelöf／客:Milos Kerkez），但盤口認同細波，降 0.5u 輕注；主正選核實（缺火力 22%｜缺Top2後衛(Victor Lindelöf)｜龍門 Zion Suzuki）；客正選核實（缺火力 24%｜缺Top2後衛(Milos Kerkez)｜龍門 Alisson Becker）"
         }
       }
     }
   },
   "xg_radar": [
-    {
-      "kind": "OVERPERFORM_FAV",
-      "fid": "FB1038",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "紐卡素 v 諾定咸森林",
-      "team_zh": "紐卡素",
-      "odds": 1.9,
-      "luck_delta": 6.64,
-      "xgd": -0.64,
-      "gd": 6,
-      "summary": "勿盲追 紐卡素 @ 1.90（近6場實際 +6 球遠超真實HxG -0.64｜運氣超額 +6.64）"
-    },
-    {
-      "kind": "OVERPERFORM_FAV",
-      "fid": "FB1042",
-      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
-      "ko_hkt": "12-31 03:30",
-      "league_zh": "英超",
-      "match_zh": "高雲地利 v 賓福特",
-      "team_zh": "賓福特",
-      "odds": 1.56,
-      "luck_delta": 5.15,
-      "xgd": -2.15,
-      "gd": 3,
-      "summary": "勿盲追 賓福特 @ 1.56（近6場實際 +3 球遠超真實HxG -2.15｜運氣超額 +5.15）"
-    },
     {
       "kind": "REBOUND",
       "fid": "FB0999",
@@ -1311,11 +1189,11 @@
       "league_zh": "英超",
       "match_zh": "阿士東維拉 v 利物浦",
       "team_zh": "利物浦",
-      "odds": 2.37,
+      "odds": 2.44,
       "luck_delta": -4.63,
       "xgd": 3.63,
       "gd": -1,
-      "summary": "利物浦 @ 2.37（近6場真實HxG淨勝 +3.63 但實際僅 -1 球｜運氣背離 -4.63）"
+      "summary": "利物浦 @ 2.44（近6場真實HxG淨勝 +3.63 但實際僅 -1 球｜運氣背離 -4.63）"
     }
   ],
   "hkjc_consecutive_failures": 0
