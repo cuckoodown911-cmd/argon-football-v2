@@ -105,9 +105,9 @@
         "cond": "3.5",
         "line": 3.5,
         "label": "入球細 3.5 球",
-        "odds": 1.76,
+        "odds": 1.74,
         "eff_p": 0.6339,
-        "ev_pct": 11.6,
+        "ev_pct": 10.3,
         "score": 25.512200000000007,
         "backed_side": "BOTH",
         "rationale": "模型總xG 3.05｜主近5場均3.8球、客近5場均2.2球"
@@ -124,6 +124,12 @@
           "odds": 1.76,
           "ev": 11.6,
           "hkt": "20:53"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.74,
+          "ev": 10.3,
+          "hkt": "01:19"
         }
       ],
       "h_fatigue": null,
@@ -147,7 +153,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-30T12:53:53.898155+00:00"
     }
   },
@@ -189,7 +195,7 @@
       "reason": "抽水過重(EV -20.8%)"
     }
   ],
-  "last_run_utc": "2026-12-30T16:30:22.782482+00:00",
+  "last_run_utc": "2026-12-30T17:20:08.744951+00:00",
   "last_heartbeat_date": "2026-12-30",
   "radar_sig": "FB0995,FB0999,FB1037,FB1038,FB1039,FB1040,FB1041,FB1042",
   "upcoming_radar": [
@@ -1161,6 +1167,19 @@
           "odds": 1.76,
           "model_p": 0.6339,
           "ev_pct": 11.6
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-31 01:19",
+          "pick_label": "入球細 3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.5,
+          "cond": "3.5",
+          "backed_side": "BOTH",
+          "odds": 1.74,
+          "model_p": 0.6339,
+          "ev_pct": 10.3
         }
       }
     }
