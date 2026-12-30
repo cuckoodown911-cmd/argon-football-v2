@@ -36,9 +36,9 @@
         "backed_side": "BOTH",
         "rationale": "模型總xG 3.23｜主近5場均3.6球、客近5場均2.0球"
       },
-      "stake_u": 1.0,
-      "stake_tier": "B",
-      "stake_badge": "⭐ B級標準 1.0u",
+      "stake_u": 0.0,
+      "stake_tier": "-",
+      "stake_badge": "🛑 0 注空倉",
       "split_hint": "建議分批：T-6h 先鎖 0.5u 底倉 → T-45m 綠燈補 0.5u",
       "xg_resonance": false,
       "initial_odds": 1.67,
@@ -54,6 +54,12 @@
           "odds": 1.67,
           "ev": 4.4,
           "hkt": "00:30"
+        },
+        {
+          "stage": "T-45m",
+          "odds": 1.73,
+          "ev": 8.2,
+          "hkt": "02:49"
         }
       ],
       "h_fatigue": null,
@@ -75,10 +81,74 @@
         },
         "top3_scores": "1:1(11%) / 1:2(9%) / 2:2(7%)"
       },
-      "status": "PENDING",
+      "status": "CANCEL",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-30T11:57:31.890709+00:00"
+      "created_utc": "2026-12-30T11:57:31.890709+00:00",
+      "closing_odds": 1.73,
+      "t45_yellow_flag": false,
+      "final_odds": 1.73,
+      "final_ev": 8.2,
+      "checked_utc": "2026-12-30T18:49:46.159326+00:00",
+      "lineup_report": {
+        "status": "lineups_confirmed",
+        "lineups_ready": true,
+        "event_id": "401879193",
+        "home": {
+          "games_checked": 5,
+          "today_gk": "Dean Henderson",
+          "regular_gk": "Dean Henderson",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Jean-Philippe Mateta",
+            "Ben Chilwell",
+            "Óscar Mingueza"
+          ],
+          "missing_count": 3,
+          "missing_firepower_pct": 15.4,
+          "missing_top3_attackers": [
+            "Jean-Philippe Mateta(13%)"
+          ],
+          "top2_defenders": [
+            "Chris Richards",
+            "Tyrick Mitchell"
+          ],
+          "missing_top2_defenders": [
+            "Tyrick Mitchell"
+          ],
+          "starters_count": 11
+        },
+        "away": {
+          "games_checked": 5,
+          "today_gk": "Djordje Petrovic",
+          "regular_gk": "Djordje Petrovic",
+          "regular_gk_missing": false,
+          "missing_regulars": [
+            "Adrien Truffert",
+            "Adam Smith",
+            "Alex Scott",
+            "Marcus Tavernier"
+          ],
+          "missing_count": 4,
+          "missing_firepower_pct": 28.6,
+          "missing_top3_attackers": [
+            "Marcus Tavernier(20%)"
+          ],
+          "top2_defenders": [
+            "Adam Smith",
+            "James Hill"
+          ],
+          "missing_top2_defenders": [
+            "Adam Smith"
+          ],
+          "starters_count": 11
+        },
+        "espn_injuries": {
+          "home": [],
+          "away": []
+        }
+      },
+      "final_reason": "客隊大輪換缺 4 常規主力"
     },
     "FB0999": {
       "fid": "FB0999",
@@ -154,7 +224,8 @@
       "status": "PENDING",
       "t6h_done": true,
       "t2h_done": true,
-      "created_utc": "2026-12-30T12:53:53.898155+00:00"
+      "created_utc": "2026-12-30T12:53:53.898155+00:00",
+      "closing_odds": 1.74
     }
   },
   "recent_traps": [
@@ -195,7 +266,7 @@
       "reason": "抽水過重(EV -20.8%)"
     }
   ],
-  "last_run_utc": "2026-12-30T18:00:06.486479+00:00",
+  "last_run_utc": "2026-12-30T18:50:10.299163+00:00",
   "last_heartbeat_date": "2026-12-30",
   "radar_sig": "FB0995,FB0999,FB1037,FB1038,FB1039,FB1040,FB1041,FB1042",
   "upcoming_radar": [
@@ -1096,8 +1167,8 @@
       "home_ch": "水晶宮",
       "away_ch": "般尼茅夫",
       "settled": false,
-      "final_status": "TRACKING",
-      "final_reason": "",
+      "final_status": "CANCEL",
+      "final_reason": "客隊大輪換缺 4 常規主力",
       "stages": {
         "EARLY": {
           "action": "BUY",
@@ -1110,7 +1181,8 @@
           "backed_side": "BOTH",
           "odds": 1.68,
           "model_p": 0.6251,
-          "ev_pct": 5.0
+          "ev_pct": 5.0,
+          "closing_odds": 1.73
         },
         "T6H": {
           "action": "BUY",
@@ -1123,7 +1195,8 @@
           "backed_side": "BOTH",
           "odds": 1.67,
           "model_p": 0.6253,
-          "ev_pct": 4.4
+          "ev_pct": 4.4,
+          "closing_odds": 1.73
         },
         "T2H": {
           "action": "BUY",
@@ -1136,7 +1209,22 @@
           "backed_side": "BOTH",
           "odds": 1.67,
           "model_p": 0.6253,
-          "ev_pct": 4.4
+          "ev_pct": 4.4,
+          "closing_odds": 1.73
+        },
+        "T45M": {
+          "action": "CANCEL",
+          "hkt": "12-31 02:49",
+          "pick_label": "入球大 2.5 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.73,
+          "model_p": 0.6253,
+          "ev_pct": 8.2,
+          "reason": "客隊大輪換缺 4 常規主力"
         }
       }
     },
@@ -1166,7 +1254,8 @@
           "backed_side": "BOTH",
           "odds": 1.76,
           "model_p": 0.6339,
-          "ev_pct": 11.6
+          "ev_pct": 11.6,
+          "closing_odds": 1.74
         },
         "T2H": {
           "action": "BUY",
@@ -1179,7 +1268,8 @@
           "backed_side": "BOTH",
           "odds": 1.74,
           "model_p": 0.6339,
-          "ev_pct": 10.3
+          "ev_pct": 10.3,
+          "closing_odds": 1.74
         }
       }
     }
