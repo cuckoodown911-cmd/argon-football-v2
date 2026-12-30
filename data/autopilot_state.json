@@ -73,6 +73,76 @@
       "t6h_done": true,
       "t2h_done": false,
       "created_utc": "2026-12-30T11:57:31.890709+00:00"
+    },
+    "FB0999": {
+      "fid": "FB0999",
+      "kickOffTime": "2026-12-31T04:15:00.000+08:00",
+      "ko_hkt": "12-31 04:15",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Aston Villa",
+      "away_en": "Liverpool",
+      "home_ch": "阿士東維拉",
+      "away_ch": "利物浦",
+      "hid": "aston_villa",
+      "aid": "liverpool",
+      "xg_h": 1.52,
+      "xg_a": 1.53,
+      "xg_tot": 3.05,
+      "p_h": 0.3666,
+      "p_d": 0.2647,
+      "p_a": 0.3687,
+      "pick": {
+        "market": "HIL",
+        "side": "Under",
+        "cond": "3.5",
+        "line": 3.5,
+        "label": "入球細 3.5 球",
+        "odds": 1.76,
+        "eff_p": 0.6339,
+        "ev_pct": 11.6,
+        "score": 25.512200000000007,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 3.05｜主近5場均3.8球、客近5場均2.2球"
+      },
+      "stake_u": 1.0,
+      "stake_tier": "B",
+      "stake_badge": "⭐ B級標準 1.0u",
+      "split_hint": "建議分批：T-6h 先鎖 0.5u 底倉 → T-45m 綠燈補 0.5u",
+      "xg_resonance": false,
+      "initial_odds": 1.76,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 1.76,
+          "ev": 11.6,
+          "hkt": "20:53"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 40.5,
+        "ht_00_pct": 26.3,
+        "late_76_90_xg": 0.66,
+        "red_risk_pct": 14.2,
+        "if_ht_00_u25_pct": 75.0,
+        "phase_xg": {
+          "0-15'": 0.38,
+          "16-30'": 0.445,
+          "31-45'": 0.504,
+          "46-60'": 0.502,
+          "61-75'": 0.568,
+          "76-90+'": 0.659
+        },
+        "top3_scores": "1:1(12%) / 1:2(8%) / 2:1(8%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-30T12:53:53.898155+00:00"
     }
   },
   "recent_traps": [
@@ -113,7 +183,7 @@
       "reason": "抽水過重(EV -20.8%)"
     }
   ],
-  "last_run_utc": "2026-12-30T11:57:49.742877+00:00",
+  "last_run_utc": "2026-12-30T12:54:04.552514+00:00",
   "last_heartbeat_date": "2026-12-30",
   "radar_sig": "FB0995,FB0999,FB1037,FB1038,FB1039,FB1040,FB1041,FB1042",
   "upcoming_radar": [
@@ -874,6 +944,29 @@
         "0.0/+0.5:H": 1.89,
         "0.0/+0.5:A": 1.87
       }
+    },
+    "FB1061": {
+      "kickOffTime": "2027-01-01T14:00:00.000+08:00",
+      "first_seen_hkt": "12-30 20:53",
+      "had": {
+        "H": 4.7,
+        "A": 1.46,
+        "D": 4.05
+      },
+      "hil_u": {
+        "2.5": 2.27,
+        "3.0/3.5": 1.57,
+        "3.5": 1.46
+      },
+      "hil_o": {
+        "2.5": 1.56,
+        "3.0/3.5": 2.25,
+        "3.5": 2.5
+      },
+      "hdc": {
+        "+1.0:H": 1.76,
+        "+1.0:A": 1.94
+      }
     }
   },
   "stage_tracker": {
@@ -1140,6 +1233,36 @@
           "odds": 1.67,
           "model_p": 0.6253,
           "ev_pct": 4.4
+        }
+      }
+    },
+    "FB0999": {
+      "fid": "FB0999",
+      "kickOffTime": "2026-12-31T04:15:00.000+08:00",
+      "ko_hkt": "12-31 04:15",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Aston Villa",
+      "away_en": "Liverpool",
+      "home_ch": "阿士東維拉",
+      "away_ch": "利物浦",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "T6H": {
+          "action": "BUY",
+          "hkt": "12-30 20:53",
+          "pick_label": "入球細 3.5 球",
+          "market": "HIL",
+          "side": "Under",
+          "line": 3.5,
+          "cond": "3.5",
+          "backed_side": "BOTH",
+          "odds": 1.76,
+          "model_p": 0.6339,
+          "ev_pct": 11.6
         }
       }
     }
