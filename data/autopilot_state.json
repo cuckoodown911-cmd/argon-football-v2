@@ -3,7 +3,78 @@
   "last_scan_utc": "2026-12-13T15:55:32.997720+00:00",
   "last_scan_slot": null,
   "last_scan_sig": "",
-  "active_picks": {},
+  "active_picks": {
+    "FB1040": {
+      "fid": "FB1040",
+      "kickOffTime": "2026-12-31T03:30:00.000+08:00",
+      "ko_hkt": "12-31 03:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Crystal Palace",
+      "away_en": "Bournemouth",
+      "home_ch": "水晶宮",
+      "away_ch": "般尼茅夫",
+      "hid": "crystal_palace",
+      "aid": "bournemouth",
+      "xg_h": 1.41,
+      "xg_a": 1.82,
+      "xg_tot": 3.23,
+      "p_h": 0.274,
+      "p_d": 0.248,
+      "p_a": 0.478,
+      "pick": {
+        "market": "HIL",
+        "side": "Over",
+        "cond": "2.5",
+        "line": 2.5,
+        "label": "入球大 2.5 球",
+        "odds": 1.67,
+        "eff_p": 0.6253,
+        "ev_pct": 4.4,
+        "score": 18.181699999999992,
+        "backed_side": "BOTH",
+        "rationale": "模型總xG 3.23｜主近5場均3.6球、客近5場均2.0球"
+      },
+      "stake_u": 1.0,
+      "stake_tier": "B",
+      "stake_badge": "⭐ B級標準 1.0u",
+      "split_hint": "建議分批：T-6h 先鎖 0.5u 底倉 → T-45m 綠燈補 0.5u",
+      "xg_resonance": false,
+      "initial_odds": 1.67,
+      "odds_history": [
+        {
+          "stage": "T-6h",
+          "odds": 1.67,
+          "ev": 4.4,
+          "hkt": "19:57"
+        }
+      ],
+      "h_fatigue": null,
+      "a_fatigue": null,
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 38.9,
+        "ht_00_pct": 24.2,
+        "late_76_90_xg": 0.7,
+        "red_risk_pct": 14.2,
+        "if_ht_00_u25_pct": 72.2,
+        "phase_xg": {
+          "0-15'": 0.403,
+          "16-30'": 0.471,
+          "31-45'": 0.533,
+          "46-60'": 0.531,
+          "61-75'": 0.6,
+          "76-90+'": 0.697
+        },
+        "top3_scores": "1:1(11%) / 1:2(9%) / 2:2(7%)"
+      },
+      "status": "PENDING",
+      "t6h_done": true,
+      "t2h_done": false,
+      "created_utc": "2026-12-30T11:57:31.890709+00:00"
+    }
+  },
   "recent_traps": [
     {
       "fid": "FB1039",
@@ -42,7 +113,7 @@
       "reason": "抽水過重(EV -20.8%)"
     }
   ],
-  "last_run_utc": "2026-12-30T11:16:08.019471+00:00",
+  "last_run_utc": "2026-12-30T11:57:49.742877+00:00",
   "last_heartbeat_date": "2026-12-30",
   "radar_sig": "FB0995,FB0999,FB1037,FB1038,FB1039,FB1040,FB1041,FB1042",
   "upcoming_radar": [
@@ -780,6 +851,29 @@
         "0.0/-0.5:H": 1.88,
         "0.0/-0.5:A": 1.88
       }
+    },
+    "FB1062": {
+      "kickOffTime": "2026-12-31T19:00:00.000+08:00",
+      "first_seen_hkt": "12-30 19:57",
+      "had": {
+        "H": 3.15,
+        "A": 2.05,
+        "D": 3.05
+      },
+      "hil_u": {
+        "2.5": 1.67,
+        "2.0/2.5": 1.89,
+        "3.5": 1.24
+      },
+      "hil_o": {
+        "2.5": 2.07,
+        "2.0/2.5": 1.81,
+        "3.5": 3.55
+      },
+      "hdc": {
+        "0.0/+0.5:H": 1.89,
+        "0.0/+0.5:A": 1.87
+      }
     }
   },
   "stage_tracker": {
@@ -1033,6 +1127,19 @@
           "odds": 1.68,
           "model_p": 0.6251,
           "ev_pct": 5.0
+        },
+        "T6H": {
+          "action": "BUY",
+          "hkt": "12-30 19:57",
+          "pick_label": "入球大 2.5 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.67,
+          "model_p": 0.6253,
+          "ev_pct": 4.4
         }
       }
     }
