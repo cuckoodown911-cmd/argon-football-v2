@@ -48,6 +48,12 @@
           "odds": 1.67,
           "ev": 4.4,
           "hkt": "19:57"
+        },
+        {
+          "stage": "T-2h",
+          "odds": 1.67,
+          "ev": 4.4,
+          "hkt": "00:30"
         }
       ],
       "h_fatigue": null,
@@ -71,7 +77,7 @@
       },
       "status": "PENDING",
       "t6h_done": true,
-      "t2h_done": false,
+      "t2h_done": true,
       "created_utc": "2026-12-30T11:57:31.890709+00:00"
     },
     "FB0999": {
@@ -183,7 +189,7 @@
       "reason": "抽水過重(EV -20.8%)"
     }
   ],
-  "last_run_utc": "2026-12-30T15:50:02.275877+00:00",
+  "last_run_utc": "2026-12-30T16:30:22.782482+00:00",
   "last_heartbeat_date": "2026-12-30",
   "radar_sig": "FB0995,FB0999,FB1037,FB1038,FB1039,FB1040,FB1041,FB1042",
   "upcoming_radar": [
@@ -924,81 +930,6 @@
     }
   },
   "stage_tracker": {
-    "FB1105": {
-      "fid": "FB1105",
-      "kickOffTime": "2026-12-28T00:30:00.000+08:00",
-      "ko_hkt": "12-28 00:30",
-      "league": "EPL",
-      "league_zh": "英超",
-      "espn_slug": "eng.1",
-      "home_en": "Manchester Utd",
-      "away_en": "Nottingham Forest",
-      "home_ch": "曼聯",
-      "away_ch": "諾定咸森林",
-      "settled": true,
-      "final_status": "GO",
-      "final_reason": "🟡 主隊輪換缺 4 人，但盤口企穩／順勢，降 0.5u 輕注；主正選核實（缺火力 20%｜缺Top2後衛(Diogo Dalot)｜龍門 Senne Lammens）；客正選核實（缺火力 14%｜缺Top2後衛(Neco Williams)｜龍門 Matz Sels）",
-      "stages": {
-        "EARLY": {
-          "action": "BUY",
-          "hkt": "12-27 00:56",
-          "pick_label": "入球大 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Over",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.78,
-          "model_p": 0.627,
-          "ev_pct": 12.8,
-          "closing_odds": 1.69
-        },
-        "T6H": {
-          "action": "BUY",
-          "hkt": "12-27 16:43",
-          "pick_label": "入球大 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Over",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.69,
-          "model_p": 0.6261,
-          "ev_pct": 7.5,
-          "closing_odds": 1.69
-        },
-        "T2H": {
-          "action": "BUY",
-          "hkt": "12-27 21:34",
-          "pick_label": "入球大 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Over",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.69,
-          "model_p": 0.6261,
-          "ev_pct": 7.5,
-          "closing_odds": 1.69
-        },
-        "T45M": {
-          "action": "BUY",
-          "hkt": "12-27 23:34",
-          "pick_label": "入球大 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Over",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.69,
-          "model_p": 0.6261,
-          "ev_pct": 7.5,
-          "reason": "🟡 主隊輪換缺 4 人，但盤口企穩／順勢，降 0.5u 輕注；主正選核實（缺火力 20%｜缺Top2後衛(Diogo Dalot)｜龍門 Senne Lammens）；客正選核實（缺火力 14%｜缺Top2後衛(Neco Williams)｜龍門 Matz Sels）",
-          "closing_odds": 1.69
-        }
-      },
-      "settlement_score": "2-0"
-    },
     "FB0998": {
       "fid": "FB0998",
       "kickOffTime": "2026-12-30T03:30:00.000+08:00",
@@ -1178,6 +1109,19 @@
         "T6H": {
           "action": "BUY",
           "hkt": "12-30 19:57",
+          "pick_label": "入球大 2.5 球",
+          "market": "HIL",
+          "side": "Over",
+          "line": 2.5,
+          "cond": "2.5",
+          "backed_side": "BOTH",
+          "odds": 1.67,
+          "model_p": 0.6253,
+          "ev_pct": 4.4
+        },
+        "T2H": {
+          "action": "BUY",
+          "hkt": "12-31 00:30",
           "pick_label": "入球大 2.5 球",
           "market": "HIL",
           "side": "Over",
