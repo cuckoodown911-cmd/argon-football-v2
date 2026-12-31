@@ -225,7 +225,7 @@ def render_learning_svg(
     </linearGradient>
   </defs>
   <rect width="{W}" height="{H}" rx="16" fill="url(#learnBg)"/>
-  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">🧠 Argon Football v4.0 雙向閉環自學進度看板</text>
+  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">🧠 Argon Football v5.0 雙向閉環自學進度看板</text>
   <text x="32" y="64" fill="#94a3b8" font-size="12.5">10 大聯賽（8 歐洲夜波＋2 亞太晏晝波）獨立 Walk-Forward 進化 ＋ Model RPS vs 馬會收盤價 ＋ 12 閘口反事實審計</text>
   <text x="{W - 32}" y="42" fill="#64748b" font-size="12" text-anchor="end">更新：{html.escape(updated_hkt)}</text>
 
@@ -266,11 +266,11 @@ def generate_learning_artifacts(
 
     lgs_store = league_store.get("leagues") or {}
     md_lines = [
-        "# 🧠 Argon Football v4.0 雙向閉環自學報告與《給 Gemini 錯題本》",
-        f"- 最後更新：`{now_hkt}`（全量追蹤 **10 大 HxG 主戰場聯賽（8 歐洲夜波＋2 亞太晏晝波）** 預測精度 vs 馬會 Power-Devig 收盤價，同時審計 12 個閘口）",
+        "# 🧠 Argon Football v5.0 雙向閉環自學報告與《給 Gemini 錯題本》",
+        f"- 最後更新：`{now_hkt}`（全量追蹤 **10 大 HxG 主戰場聯賽（8 歐洲夜波＋2 亞太晏晝波）** 預測精度 vs 馬會 Power-Devig 收盤價、全球尖端盤共振，同時審計 12 個閘口）",
         "- 👉 返回：[雙分區主看板 (autopilot_latest.md)](./autopilot_latest.md) ｜ [實戰戰績與 CLV (results.md)](./results.md) ｜ [5 組盲測資料包 (daily_raw_packet.md)](./daily_raw_packet.md)",
         "",
-        "![Argon v4.0 雙向閉環自學進度看板](./learning_chart.svg)",
+        "![Argon v5.0 雙向閉環自學進度看板](./learning_chart.svg)",
         "",
         "## 一、10 大聯賽獨立 Walk-Forward 自學參數表（`config/league_params.json`）",
         "> 嚴格時序樣本外進化（硬底線 `temperature >= 0.80` 防過擬合；逢星期二自動重訓，僅樣本外 RPS 嚴格下降 `>= 0.0005` 才晉升）。",

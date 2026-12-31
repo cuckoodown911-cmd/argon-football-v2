@@ -364,7 +364,7 @@ def render_results_svg(rows: list[dict[str, Any]], updated_hkt: str) -> str:
   <rect width="{W}" height="{H}" rx="16" fill="url(#bgGrad)"/>
 
   <!-- 頂部標題 -->
-  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">📊 Argon Football v3.0 實戰戰績與累積盈虧走勢圖</text>
+  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">📊 Argon Football v5.0 實戰戰績與累積盈虧走勢圖</text>
   <text x="32" y="64" fill="#94a3b8" font-size="12.5">100% 實事求是全紀錄（含全部輸單與射門過程驗屍｜完場自動刷新）</text>
   <text x="{W - 32}" y="42" fill="#64748b" font-size="12" text-anchor="end">更新：{html.escape(updated_hkt)}</text>
 
@@ -704,7 +704,7 @@ def render_stage_comparison_svg(stage_rows: list[dict[str, Any]], updated_hkt: s
   <rect width="{W}" height="{H}" rx="16" fill="url(#stageBgGrad)"/>
 
   <!-- 頂部標題 -->
-  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">⏱️ Argon v3.0 四時間段入市策略多線對比圖</text>
+  <text x="32" y="40" fill="#f8fafc" font-size="22" font-weight="700">⏱️ Argon v5.0 四時間段入市策略多線對比圖</text>
   <text x="32" y="64" fill="#94a3b8" font-size="12.5">早盤 &gt;6h → T-6h → T-2h → T-45m｜以各次自動運行鎖定水位與模型勝率獨立結算（含後期 CANCEL 場次）</text>
   <text x="{W - 32}" y="42" fill="#64748b" font-size="12" text-anchor="end">更新：{html.escape(updated_hkt)}</text>
 
@@ -786,7 +786,7 @@ def generate_results_artifacts(
     stage_svg_path.write_text(stage_svg_content, encoding="utf-8")
 
     md_lines = [
-        "# 📊 Argon Football v3.0 實戰勝率、CLV 與盈虧全紀錄",
+        "# 📊 Argon Football v5.0 實戰勝率、CLV 與盈虧全紀錄",
         f"- 最後更新：`{now_hkt}`（每次完場自動核銷、計算 CLV 收盤價優勢並重新繪製圖表，零隱瞞輸單）",
         "- 👉 返回查看今日雙分區看板：[autopilot_latest.md](./autopilot_latest.md) ｜ Whole Picture 原始數據：[daily_raw_packet.md](./daily_raw_packet.md)",
         "",

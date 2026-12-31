@@ -427,7 +427,7 @@ def build_and_write_raw_packet(
                 core_profiles[k] = prof
 
     lines: list[str] = [
-        "# Argon v4.0 全賽程純客觀 Whole Picture 原始資料包（雙盲專用・不含模型結論）",
+        "# Argon v5.0 全賽程純客觀 Whole Picture 原始資料包（雙盲專用・不含模型結論）",
         f"- 更新時間：`{now_hkt.strftime('%Y-%m-%d %H:%M HKT')}`（覆蓋未來 {int(horizon_hours)} 小時香港馬會全場開盤賽事）",
         f"- 賽程分層：**10 大高透明 HxG 主戰場聯賽 {len(core_rows)} 場**（8 歐洲夜波＋2 亞太晏晝波：日職 J1／澳職） ＋ **純觀察賽事 {len(watch_rows)} 場**（共 **{len(core_rows) + len(watch_rows)} 場**）",
         "- ⚠️ **盲測隔離聲明**：本檔案只提供客觀賠率、歷史真實／射門 HxG/AxG、近 6 場運氣背離、戰術節奏、ESPN 核心火力佔比與官方正選名單，**刻意隱藏所有模型預測勝率、預測總入球、EV 及推介標籤**，供獨立分析後再與 `docs/autopilot_latest.md` 對牌。",
