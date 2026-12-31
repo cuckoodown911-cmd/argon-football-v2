@@ -33,9 +33,9 @@
       "reason": "近4輪聯賽0勝"
     }
   ],
-  "last_run_utc": "2026-12-31T16:51:16.884359+00:00",
+  "last_run_utc": "2026-12-31T17:31:24.325322+00:00",
   "last_heartbeat_date": "2026-12-31",
-  "radar_sig": "FB1057,FB1058,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1078,FB1079,FB1080,FB1081,FB1082",
+  "radar_sig": "FB1057,FB1058,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082",
   "upcoming_radar": [
     {
       "fid": "FB1057",
@@ -43,9 +43,9 @@
       "ko_hkt": "01-01 12:00",
       "league_zh": "澳職",
       "match_zh": "奧克蘭FC v 阿德萊德聯",
-      "had": "2.05 / 3.5 / 2.77",
+      "had": "1.96 / 3.55 / 2.92",
       "stage_note": "將於 01-01 04:00 HKT 起啟動 T-6h",
-      "has_preview": true,
+      "has_preview": false,
       "has_trap": false
     },
     {
@@ -54,7 +54,7 @@
       "ko_hkt": "01-01 16:00",
       "league_zh": "澳職",
       "match_zh": "西悉尼流浪者 v FC麥克阿瑟",
-      "had": "1.46 / 4.3 / 4.65",
+      "had": "1.46 / 4.3 / 4.6",
       "stage_note": "將於 01-01 08:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
@@ -179,84 +179,21 @@
       "stage_note": "將於 01-01 15:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
-    }
-  ],
-  "upcoming_preview": [
-    {
-      "fid": "FB1057",
-      "kickOffTime": "2027-01-01T12:00:00.000+08:00",
-      "ko_hkt": "01-01 12:00",
-      "t6_hkt": "01-01 04:00",
-      "league": "ALEAGUE",
-      "league_zh": "澳職",
-      "match_zh": "奧克蘭FC v 阿德萊德聯",
-      "pick": {
-        "market": "HDC",
-        "side": "H",
-        "cond": "0.0/-0.5",
-        "line": -0.25,
-        "label": "奧克蘭FC 讓球 (-0.25)",
-        "odds": 1.91,
-        "eff_p": 0.5636,
-        "win_share": 0.572,
-        "push_weight": 0.1167,
-        "ev_pct": 8.2,
-        "post_p": 0.5413,
-        "post_ev_pct": 2.99,
-        "hkjc_vig_pct": 6.41,
-        "steam_confirmed": false,
-        "hkjc_lag_edge_pct": null,
-        "score": 21.871619999999997,
-        "backed_side": "H",
-        "rationale": "決勝負贏面 57%（後驗EV +3.0%），今季主場場均失 0.75 球（低抽水亞洲盤）"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 36.2,
-        "ht_00_pct": 20.5,
-        "late_76_90_xg": 0.78,
-        "red_risk_pct": 12.5,
-        "if_ht_00_u25_pct": 66.4,
-        "phase_xg": {
-          "0-15'": 0.45,
-          "16-30'": 0.526,
-          "31-45'": 0.595,
-          "46-60'": 0.592,
-          "61-75'": 0.668,
-          "76-90+'": 0.777
-        },
-        "top3_scores": "1:1(10%) / 2:1(9%) / 2:2(7%)"
-      }
-    }
-  ],
-  "raw_odds_open": {
-    "FB1024": {
-      "kickOffTime": "2027-01-01T01:00:00.000+08:00",
-      "first_seen_hkt": "12-30 07:37",
-      "had": {
-        "H": 1.41,
-        "A": 5.5,
-        "D": 4.1
-      },
-      "hil_u": {
-        "2.5": 2.19,
-        "2.5/3.0": 1.94,
-        "3.5": 1.43,
-        "3.0/3.5": 1.56
-      },
-      "hil_o": {
-        "2.5": 1.6,
-        "2.5/3.0": 1.76,
-        "3.5": 2.6,
-        "3.0/3.5": 2.27
-      },
-      "hdc": {
-        "-1.0:H": 1.84,
-        "-1.0:A": 1.92,
-        "-1.0/-1.5:H": 1.97,
-        "-1.0/-1.5:A": 1.8
-      }
     },
+    {
+      "fid": "FB1077",
+      "kickOffTime": "2027-01-02T01:30:00.000+08:00",
+      "ko_hkt": "01-02 01:30",
+      "league_zh": "英冠",
+      "match_zh": "般尼 v 錫菲聯",
+      "had": "2.82 / 3.05 / 2.22",
+      "stage_note": "將於 01-01 17:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    }
+  ],
+  "upcoming_preview": [],
+  "raw_odds_open": {
     "FB1060": {
       "kickOffTime": "2027-01-01T09:05:00.000+08:00",
       "first_seen_hkt": "12-30 15:44",
@@ -2818,11 +2755,11 @@
       "league_zh": "澳職",
       "match_zh": "奧克蘭FC v 阿德萊德聯",
       "team_zh": "奧克蘭FC",
-      "odds": 2.05,
+      "odds": 1.96,
       "luck_delta": -3.22,
       "xgd": 2.22,
       "gd": -1,
-      "summary": "奧克蘭FC @ 2.05（近6場真實HxG淨勝 +2.22 但實際僅 -1 球｜運氣背離 -3.22）"
+      "summary": "奧克蘭FC @ 1.96（近6場真實HxG淨勝 +2.22 但實際僅 -1 球｜運氣背離 -3.22）"
     }
   ],
   "hkjc_consecutive_failures": 0
