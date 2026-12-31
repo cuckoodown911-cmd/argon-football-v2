@@ -49,6 +49,8 @@ HKJC_TOURNAMENT_MAP: dict[str, str] = {
     "Swedish Division 1": "SWEDEN",
     "Swiss Super League": "SWITZERLAND",
     "Australian Division 1": "ALEAGUE",
+    "A-League Men": "ALEAGUE",
+    "Australian A-League": "ALEAGUE",
     "Saudi Pro League": "SAUDI",
     "UEFA Champions League": "UCL",
     "UEFA Europa League": "UEL",
