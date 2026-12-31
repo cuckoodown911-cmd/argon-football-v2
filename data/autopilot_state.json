@@ -33,9 +33,9 @@
       "reason": "近4輪聯賽0勝"
     }
   ],
-  "last_run_utc": "2026-12-31T19:48:17.162042+00:00",
+  "last_run_utc": "2026-12-31T20:25:04.585052+00:00",
   "last_heartbeat_date": "2026-12-31",
-  "radar_sig": "FB1057,FB1058,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082",
+  "radar_sig": "FB1057,FB1058,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082",
   "upcoming_radar": [
     {
       "fid": "FB1057",
@@ -44,7 +44,7 @@
       "league_zh": "澳職",
       "match_zh": "奧克蘭FC v 阿德萊德聯",
       "had": "1.96 / 3.55 / 2.92",
-      "stage_note": "將於 01-01 04:00 HKT 起啟動 T-6h",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -188,6 +188,17 @@
       "match_zh": "般尼 v 錫菲聯",
       "had": "2.82 / 3.05 / 2.22",
       "stage_note": "將於 01-01 17:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB1063",
+      "kickOffTime": "2027-01-02T04:00:00.000+08:00",
+      "ko_hkt": "01-02 04:00",
+      "league_zh": "英超",
+      "match_zh": "列斯聯 v 愛華頓",
+      "had": "1.71 / 3.3 / 4.15",
+      "stage_note": "將於 01-01 20:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
     }
@@ -2714,6 +2725,11 @@
           "odds": 1.91,
           "model_p": 0.5636,
           "ev_pct": 8.2
+        },
+        "T6H": {
+          "action": "SKIP",
+          "hkt": "01-01 04:24",
+          "reason": "T-6h 重算未達閘口"
         }
       }
     }
