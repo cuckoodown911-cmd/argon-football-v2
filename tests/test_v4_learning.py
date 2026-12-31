@@ -483,6 +483,278 @@ class TestArgonV4Learning(unittest.TestCase):
             self.assertIn("四、擴容測試區（Staging Shadow Test", md_txt)
             self.assertIn("比甲", md_txt)
 
+    def test_v50_pillar2_market_prior_devig_and_sharp_steam_shield(self) -> None:
+        from football_v2.market_prior import (
+            _parse_espn_odds_node,
+            american_to_decimal,
+            evaluate_posterior_market_edge,
+            power_devig_two_way,
+        )
+
+        # 1. 美式賠率轉十進制與雙邊 Power-Devig 數學恆等驗證
+        self.assertAlmostEqual(american_to_decimal("-125"), 1.80, places=3)
+        self.assertAlmostEqual(american_to_decimal("+150"), 2.50, places=3)
+        self.assertAlmostEqual(american_to_decimal("EVEN"), 2.00, places=3)
+        self.assertAlmostEqual(american_to_decimal(1.92), 1.92, places=3)
+
+        dev2 = power_devig_two_way(1.85, 1.95)
+        self.assertIsNotNone(dev2)
+        self.assertAlmostEqual(dev2[0] + dev2[1], 1.0, places=4)
+        self.assertGreater(dev2[0], dev2[1])
+        self.assertAlmostEqual(dev2[2], 5.34, places=1)
+
+        # 2. ESPN 全球盤節點解析（初盤→即市資金流向 Steam）
+        espn_od = {
+            "overUnder": 2.5,
+            "moneyline": {
+                "home": {"open": {"odds": "+105"}, "close": {"odds": "-120"}},
+                "draw": {"open": {"odds": "+240"}, "close": {"odds": "+255"}},
+                "away": {"open": {"odds": "+250"}, "close": {"odds": "+310"}},
+            },
+            "total": {
+                "over": {"open": {"odds": "-110"}, "close": {"odds": "+105"}},
+                "under": {"open": {"odds": "-110"}, "close": {"odds": "-125"}},
+            },
+            "pointSpread": {
+                "home": {"open": {"line": "-0.5", "odds": "+105"}, "close": {"line": "-0.5", "odds": "-118"}},
+                "away": {"open": {"line": "+0.5", "odds": "-125"}, "close": {"line": "+0.5", "odds": "-102"}},
+            },
+        }
+        parsed = _parse_espn_odds_node(espn_od)
+        self.assertGreater(parsed["1x2_steam"]["H"], 0.03)
+        self.assertLess(parsed["1x2_steam"]["A"], -0.02)
+        self.assertGreater(parsed["ou_steam"]["Under"], 0.03)
+        self.assertGreater(parsed["ah_steam"]["H"], 0.03)
+
+        # 3. 全球盤正向共振 vs 逆向聰明錢護盾（LINE_DRIFT_AGAINST）
+        m_lag = {
+            "fid": "FB_V5_MKT",
+            "kickOffTime": "2026-12-31T15:00:00Z",
+            "league": "EPL",
+            "league_zh": "英超",
+            "home_ch": "紐卡素",
+            "away_ch": "富咸",
+            "pools": {
+                "HAD": [{"combs": {"H": 1.98, "D": 3.45, "A": 3.30}}],
+            },
+        }
+        post_res = evaluate_posterior_market_edge(
+            m=m_lag,
+            market="HAD",
+            side="H",
+            cond="0.0",
+            line=0.0,
+            odds=1.98,
+            win_share_model=0.56,
+            push_weight=0.0,
+            global_mkt=parsed,
+        )
+        self.assertTrue(post_res["steam_confirmed"])
+        self.assertFalse(post_res["steam_against"])
+        self.assertGreater(post_res["post_ev_pct"], 5.0)
+
+        # 逆向聰明錢測試：若全球盤主勝急跌 -4.5%，即使模型表面正 EV 亦必須被 LINE_DRIFT_AGAINST 攔截
+        split_ok = {
+            "all": {"gp": 14, "ga_avg": 1.1},
+            "home": {"gp": 7, "ga_avg": 1.0, "blowout_gf3": 0},
+            "away": {"gp": 7, "ga_avg": 1.2, "blowout_gf3": 0},
+            "l5_gp": 5, "l4_wins": 2, "l5_tot_avg": 2.4, "l5_u25_cnt": 3, "l5_ga_avg": 1.0,
+        }
+        pred_h = SimpleNamespace(
+            prob_home_win=0.55, prob_draw=0.25, prob_away_win=0.20,
+            expected_total_goals=2.45, ah_home_fair_table={}, ou_fair_table={},
+        )
+        gm_against = {"1x2_curr": {"H": 0.47, "D": 0.28, "A": 0.25}, "1x2_steam": {"H": -0.045, "D": 0.015, "A": 0.030}}
+        opt_blk, _, blocked = ap.evaluate_candidates_with_gate_audit(
+            m_lag, pred_h, split_ok, split_ok, None, None, global_mkt=gm_against
+        )
+        self.assertIsNone(opt_blk)
+        self.assertTrue(any("LINE_DRIFT_AGAINST" in b["gate_codes"] for b in blocked))
+
+    def test_v50_pillar3_asymmetric_pace_damping_and_strict_dual_pace_over_gates(self) -> None:
+        from football_v2.predictor import predict_match_pure_football
+        from football_v2.ratings import LeagueRatingModel, TeamRatingProfile
+
+        def _mk_team(tid: str, pace: float) -> TeamRatingProfile:
+            return TeamRatingProfile(
+                team_id=tid, attack=1.25, defense=1.10,
+                home_attack=1.28, away_attack=1.20, home_defense=1.08, away_defense=1.12,
+                power_index=0.12, effective_matches=16.0,
+                recent_xg_for=1.6, recent_xg_against=1.3, recent_goals_for=1.6, recent_goals_against=1.3,
+                finishing_luck_delta=0.0, corners_for_avg=5.2, corners_against_avg=4.8,
+                sot_ratio=0.52, pace_index=pace,
+            )
+
+        rm_open = LeagueRatingModel(
+            league="EPL", as_of_date="2026-12-31", base_away_rate=1.22, home_advantage=1.20,
+            league_avg_corners=5.0, teams={"open_h": _mk_team("open_h", 1.06), "open_a": _mk_team("open_a", 1.04)},
+            matches_used=180,
+        )
+        rm_bus = LeagueRatingModel(
+            league="EPL", as_of_date="2026-12-31", base_away_rate=1.22, home_advantage=1.20,
+            league_avg_corners=5.0, teams={"open_h": _mk_team("open_h", 1.06), "bus_a": _mk_team("bus_a", 0.78)},
+            matches_used=180,
+        )
+        sim_cfg = {"rho": -0.08, "temperature_1x2": 0.85, "max_goals": 10}
+        p_open = predict_match_pure_football(rm_open, "open_h", "open_a", "2026-12-31", sim_cfg)
+        p_bus = predict_match_pure_football(rm_bus, "open_h", "bus_a", "2026-12-31", sim_cfg)
+        # 單邊泊大巴（pace_index=0.78 < 0.90）必須壓抑總預期入球，避免誤推大波！
+        self.assertLess(p_bus.expected_total_goals, p_open.expected_total_goals - 0.15)
+
+        # 大波嚴格閘口：1) >3.0 深大盤必斬；2) <=3日短休快車必斬；3) 單邊近5場>=3細低節奏必斬
+        sp_fast = {
+            "all": {"gp": 14, "ga_avg": 1.4},
+            "home": {"gp": 7, "ga_avg": 1.3, "blowout_gf3": 1},
+            "away": {"gp": 7, "ga_avg": 1.4, "blowout_gf3": 1},
+            "l5_gp": 5, "l4_wins": 2, "l5_tot_avg": 3.1, "l5_u25_cnt": 1, "l5_ga_avg": 1.4,
+        }
+        sp_grinder = dict(sp_fast, l5_tot_avg=2.0, l5_u25_cnt=3)
+        pred_ov = SimpleNamespace(
+            prob_home_win=0.45, prob_draw=0.25, prob_away_win=0.30,
+            expected_total_goals=3.15, ah_home_fair_table={},
+            ou_fair_table={
+                "2.5": {"p_over": 0.63, "p_half_over": 0.0, "p_half_under": 0.0, "p_under": 0.37, "effective_over_prob": 0.63, "effective_under_prob": 0.37},
+                "3.5": {"p_over": 0.60, "p_half_over": 0.0, "p_half_under": 0.0, "p_under": 0.40, "effective_over_prob": 0.60, "effective_under_prob": 0.40},
+            },
+        )
+        m_ov35 = {
+            "fid": "FB_OV35", "kickOffTime": "2026-12-31T15:00:00Z", "league": "EPL", "league_zh": "英超",
+            "home_ch": "主隊", "away_ch": "客隊",
+            "pools": {"HIL": [{"cond": "3.5", "combs": {"H": 1.92, "L": 1.84}}]},
+        }
+        opt_35, _, blk_35 = ap.evaluate_candidates_with_gate_audit(m_ov35, pred_ov, sp_fast, sp_fast, None, None, 7, 7)
+        self.assertIsNone(opt_35)
+        self.assertIn("ODDS_OUT_OF_RANGE", blk_35[0]["gate_codes"])
+
+        m_ov25 = dict(m_ov35, pools={"HIL": [{"cond": "2.5", "combs": {"H": 1.86, "L": 1.90}}]})
+        # 雙邊開放節奏＋充足休息 7 日 -> 通過！
+        opt_ok, _, _ = ap.evaluate_candidates_with_gate_audit(m_ov25, pred_ov, sp_fast, sp_fast, None, None, 7, 7)
+        self.assertIsNotNone(opt_ok)
+        self.assertEqual((opt_ok["market"], opt_ok["side"]), ("HIL", "Over"))
+        # 客隊僅休 3 日快車 -> FATIGUE_CONTINENTAL 攔截！
+        opt_short, _, blk_short = ap.evaluate_candidates_with_gate_audit(m_ov25, pred_ov, sp_fast, sp_fast, None, None, 6, 3)
+        self.assertIsNone(opt_short)
+        self.assertIn("FATIGUE_CONTINENTAL", blk_short[0]["gate_codes"])
+        # 客隊屬近 5 場 3 細慢節奏隊 -> HIL_L5_TEMPO_MISMATCH 攔截！
+        opt_bus, _, blk_bus = ap.evaluate_candidates_with_gate_audit(m_ov25, pred_ov, sp_fast, sp_grinder, None, None, 7, 7)
+        self.assertIsNone(opt_bus)
+        self.assertIn("HIL_L5_TEMPO_MISMATCH", blk_bus[0]["gate_codes"])
+
+    def test_v50_pillar4_unlocked_quarter_ah_low_vig_priority_and_178_floor(self) -> None:
+        sp_solid = {
+            "all": {"gp": 15, "ga_avg": 0.95},
+            "home": {"gp": 8, "ga_avg": 0.85, "blowout_gf3": 0},
+            "away": {"gp": 7, "ga_avg": 1.05, "blowout_gf3": 0},
+            "l5_gp": 5, "l4_wins": 2, "l5_tot_avg": 2.3, "l5_u25_cnt": 3, "l5_ga_avg": 0.8,
+        }
+        # 1) <1.78 低水重抽水盤一律封殺
+        pred_low = SimpleNamespace(
+            prob_home_win=0.63, prob_draw=0.21, prob_away_win=0.16,
+            expected_total_goals=2.10, ah_home_fair_table={},
+            ou_fair_table={"2.5": {"p_over": 0.36, "p_half_over": 0.0, "p_half_under": 0.0, "p_under": 0.64, "effective_over_prob": 0.36, "effective_under_prob": 0.64}},
+        )
+        m_low = {
+            "fid": "FB_LOW", "kickOffTime": "2026-12-31T15:00:00Z", "league": "EPL", "league_zh": "英超",
+            "home_ch": "熱刺", "away_ch": "狼隊",
+            "pools": {
+                "HAD": [{"combs": {"H": 1.72, "D": 3.65, "A": 4.30}}],
+                "HIL": [{"cond": "2.5", "combs": {"H": 2.02, "L": 1.74}}],
+            },
+        }
+        opt_low, _, blk_low = ap.evaluate_candidates_with_gate_audit(m_low, pred_low, sp_solid, sp_solid, None, None, 7, 7)
+        self.assertIsNone(opt_low)
+        self.assertTrue(all("ODDS_OUT_OF_RANGE" in b["gate_codes"] for b in blk_low))
+
+        # 2) 解鎖主讓平半（-0.25 @ 1.94）：即使 1X2 直贏 p_win=0.47 (<0.48)，去走水決勝負贏面 win_share=0.5465 >= 0.53 且正後驗 EV 即放行！
+        pred_ah = SimpleNamespace(
+            prob_home_win=0.47, prob_draw=0.28, prob_away_win=0.25,
+            expected_total_goals=2.30,
+            ah_home_fair_table={
+                "-0.25": {
+                    "p_win": 0.47, "p_half_win": 0.0, "p_push": 0.0, "p_half_loss": 0.28, "p_loss": 0.25,
+                    "push_weight": 0.14, "effective_home_prob": 0.54, "effective_away_prob": 0.46,
+                    "ex_push_home_prob": 0.5465, "ex_push_away_prob": 0.4535,
+                }
+            },
+            ou_fair_table={},
+        )
+        m_ah = {
+            "fid": "FB_AH025", "kickOffTime": "2026-12-31T15:00:00Z", "league": "SERIEA", "league_zh": "意甲",
+            "home_ch": "博洛尼亞", "away_ch": "拖連奴",
+            "pools": {
+                "HAD": [{"combs": {"H": 2.12, "D": 3.10, "A": 3.30}}],
+                "HDC": [{"cond": "0.0/-0.5", "combs": {"H": 1.94, "A": 1.90}}],
+            },
+        }
+        opt_ah, _, _ = ap.evaluate_candidates_with_gate_audit(m_ah, pred_ah, sp_solid, sp_solid, None, None, 7, 7)
+        self.assertIsNotNone(opt_ah)
+        self.assertEqual((opt_ah["market"], opt_ah["side"], opt_ah["line"]), ("HDC", "H", -0.25))
+        self.assertGreater(opt_ah["post_ev_pct"], 0.3)
+
+    def test_v50_pillar1_t45m_bilateral_top2_defender_hard_cancel_and_live_22man_xi_resim(self) -> None:
+        now_pre = datetime(2026, 12, 31, 14, 20, tzinfo=timezone.utc)
+        hkjc_map = {
+            "FB_VILLA": {
+                "fid": "FB_VILLA",
+                "pools": {
+                    "HIL": [{"cond": "2.5/3.0", "combs": {"H": 1.92, "L": 1.84}}],
+                    "HDC": [{"cond": "0.0/-0.5", "combs": {"H": 1.90, "A": 1.94}}],
+                },
+            }
+        }
+        # 1) 維拉 2-5 利物浦修復驗證：即使細波盤口順勢跌水（1.88 → 1.84），只要主客各缺 1 名 Top2 後衛（合共 >=2 名），必須無條件硬斬 CANCEL！
+        item_under = {
+            "fid": "FB_VILLA", "kickOffTime": "2026-12-31T15:00:00Z", "ko_hkt": "12-31 23:00",
+            "league": "EPL", "league_zh": "英超", "espn_slug": "eng.1",
+            "home_en": "Aston Villa", "away_en": "Liverpool", "home_ch": "阿士東維拉", "away_ch": "利物浦",
+            "initial_odds": 1.88, "odds_history": [],
+            "pick": {"market": "HIL", "side": "Under", "cond": "2.5/3.0", "line": 2.75, "odds": 1.88, "eff_p": 0.60, "ev_pct": 11.5, "backed_side": "BOTH", "label": "入球細 2.5/3.0 球", "rationale": "測試"},
+        }
+        guard_bilateral_def = {
+            "lineups_ready": True,
+            "home": {"regular_gk_missing": False, "regular_gk": "Martínez", "today_gk": "Martínez", "missing_count": 1, "missing_regulars": ["Konsa"], "missing_firepower_pct": 0.0, "missing_top3_attackers": [], "missing_top2_defenders": ["Konsa"]},
+            "away": {"regular_gk_missing": False, "regular_gk": "Alisson", "today_gk": "Alisson", "missing_count": 1, "missing_regulars": ["Van Dijk"], "missing_firepower_pct": 0.0, "missing_top3_attackers": [], "missing_top2_defenders": ["Van Dijk"]},
+        }
+        rows_by_fid: dict = {
+            "FB_VILLA": {"fid": "FB_VILLA", "passed_pick": item_under["pick"], "blocked_candidates": []}
+        }
+        with patch.object(ap, "inspect_prematch_lineups", return_value=guard_bilateral_def):
+            dec_u = ap._run_t45m_guard_for_item(
+                item_under, hkjc_map, 40.0, now_pre, dry_run=True, learning_by_fid=rows_by_fid
+            )
+            self.assertEqual(dec_u["verdict"], "CANCEL")
+            self.assertEqual(item_under["stake_u"], 0.0)
+            self.assertIn("雙方防線合共缺 2 名Top2主力後衛", item_under["final_reason"])
+
+        # 2) T-45m 22 人官方正選動態重算：若重算後模型與後驗優勢消失（ev_pct < 1.5 或 post_ev_pct < -0.5），即使未觸發單一硬紅線亦自動 CANCEL！
+        item_hdc = {
+            "fid": "FB_VILLA", "kickOffTime": "2026-12-31T15:00:00Z", "ko_hkt": "12-31 23:00",
+            "league": "EPL", "league_zh": "英超", "espn_slug": "eng.1",
+            "home_en": "Aston Villa", "away_en": "Liverpool", "home_ch": "阿士東維拉", "away_ch": "利物浦",
+            "initial_odds": 1.90, "odds_history": [],
+            "pick": {"market": "HDC", "side": "H", "cond": "0.0/-0.5", "line": -0.25, "odds": 1.90, "eff_p": 0.56, "ev_pct": 6.8, "backed_side": "H", "label": "阿士東維拉 讓球 (-0.25)", "rationale": "測試"},
+        }
+        guard_rotated_clean = {
+            "lineups_ready": True,
+            "home": {"regular_gk_missing": False, "regular_gk": "Martínez", "today_gk": "Martínez", "missing_count": 2, "missing_regulars": ["MidA", "MidB"], "missing_firepower_pct": 22.0, "missing_top3_attackers": [], "missing_top2_defenders": []},
+            "away": {"regular_gk_missing": False, "regular_gk": "Alisson", "today_gk": "Alisson", "missing_count": 0, "missing_regulars": [], "missing_firepower_pct": 0.0, "missing_top3_attackers": [], "missing_top2_defenders": []},
+        }
+        with patch.object(ap, "inspect_prematch_lineups", return_value=guard_rotated_clean):
+            dec_xi_cancel = ap._run_t45m_guard_for_item(
+                item_hdc,
+                hkjc_map,
+                40.0,
+                now_pre,
+                dry_run=True,
+                recalc_xi_fn=lambda _g, _o: {
+                    "xg_h": 1.18, "xg_a": 1.32, "xg_tot": 2.50,
+                    "eff_p": 0.49, "ev_pct": -1.2, "post_ev_pct": -2.4, "sim_summary": {},
+                },
+            )
+            self.assertEqual(dec_xi_cancel["verdict"], "CANCEL")
+            self.assertIn("22人正選動態重算後優勢消失", item_hdc["final_reason"])
+            self.assertEqual(item_hdc["xg_h"], 1.18)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from football_v2.ingestion import PlayerSeasonStat
 from football_v2.team_names import canonical_team_id
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
@@ -340,6 +341,7 @@ def fetch_team_core_profile(
         "top2_defenders": [],
         "share_by_id": {},
         "share_by_name": {},
+        "player_stats": [],
     }
     if not espn_slug or not team_id_or_name:
         return empty
@@ -356,6 +358,7 @@ def fetch_team_core_profile(
 
     attackers: list[dict[str, Any]] = []
     defenders: list[dict[str, Any]] = []
+    player_stats: list[PlayerSeasonStat] = []
     total_ga = 0.0
 
     for ath in data.get("athletes") or []:
@@ -366,6 +369,7 @@ def fetch_team_core_profile(
         pos_obj = ath.get("position") or {}
         pos_abbr = str(pos_obj.get("abbreviation") or "").upper()
         pos_disp = str(pos_obj.get("displayName") or "").lower()
+        norm_pos = "G" if pos_abbr in ("G", "GK") else ("D" if (pos_abbr == "D" or "defen" in pos_disp) else ("F" if pos_abbr in ("F", "FW") else "M"))
 
         st_map: dict[str, float] = {}
         for cat in ((ath.get("statistics") or {}).get("splits") or {}).get("categories") or []:
@@ -379,12 +383,44 @@ def fetch_team_core_profile(
 
         goals = int(round(st_map.get("totalGoals", 0.0)))
         assists = int(round(st_map.get("goalAssists", 0.0)))
+        shots = int(round(st_map.get("totalShots", 0.0)))
         sot = int(round(st_map.get("shotsOnTarget", 0.0)))
         apps = int(round(st_map.get("appearances", 0.0)))
         sub_ins = int(round(st_map.get("subIns", 0.0)))
+        saves = int(round(st_map.get("saves", 0.0)))
+        gc = int(round(st_map.get("goalsConceded", 0.0)))
+        yc = int(round(st_map.get("yellowCards", 0.0)))
+        rc = int(round(st_map.get("redCards", 0.0)))
         starts = max(0, apps - sub_ins)
         ga = goals + assists
         total_ga += ga
+
+        injs = ath.get("injuries") or []
+        inj_status = ""
+        is_inj = False
+        if injs and isinstance(injs[0], dict):
+            inj_status = str(injs[0].get("status") or "")
+            is_inj = any(k in inj_status.lower() for k in ("out", "suspend", "injur"))
+
+        player_stats.append(
+            PlayerSeasonStat(
+                player_id=pid or name,
+                name=name,
+                position=norm_pos,
+                appearances=apps,
+                sub_ins=sub_ins,
+                goals=goals,
+                assists=assists,
+                shots=shots,
+                shots_on_target=sot,
+                saves=saves,
+                goals_conceded=gc,
+                yellow_cards=yc,
+                red_cards=rc,
+                injured=is_inj,
+                injury_status=inj_status,
+            )
+        )
 
         if ga > 0 or sot > 0:
             attackers.append(
@@ -445,6 +481,7 @@ def fetch_team_core_profile(
         ],
         "share_by_id": share_by_id,
         "share_by_name": share_by_name,
+        "player_stats": player_stats,
     }
     _ESPN_CORE_CACHE[cache_key] = profile
     return profile
@@ -470,6 +507,7 @@ def inspect_prematch_lineups(
 
     # 順手檢查 ESPN pre-match injuries（即使未出正選亦能早發現傷停潮）
     espn_injuries: dict[str, list[str]] = {"home": [], "away": []}
+    espn_injury_names: dict[str, list[str]] = {"home": [], "away": []}
     for inj_grp in sd.get("injuries") or []:
         tid = str((inj_grp.get("team") or {}).get("id") or "")
         side = "home" if tid == ev["home_team_id"] else ("away" if tid == ev["away_team_id"] else None)
@@ -481,6 +519,7 @@ def inspect_prematch_lineups(
                 aname = ((item.get("athlete") or {}).get("displayName") or "").strip()
                 if aname:
                     espn_injuries[side].append(f"{aname}({st})")
+                    espn_injury_names[side].append(aname)
 
     if len(h_xi) < 11 or len(a_xi) < 11:
         return {
@@ -488,6 +527,7 @@ def inspect_prematch_lineups(
             "lineups_ready": False,
             "event_id": ev["event_id"],
             "espn_injuries": espn_injuries,
+            "espn_injury_names": espn_injury_names,
         }
 
     # 兩隊官方 11 人正選已出 -> 並行計算過去 5 場常規主力 ＋ 本季 Top 3 火力核心＆Top 2 後衛！
@@ -563,6 +603,8 @@ def inspect_prematch_lineups(
             "top2_defenders": [d["name"] for d in top2_defs],
             "missing_top2_defenders": missing_top2_defs,
             "starters_count": len(xi),
+            "starter_names": [s["name"] for s in xi],
+            "player_stats": list(core.get("player_stats") or []),
         }
 
     return {
@@ -572,6 +614,7 @@ def inspect_prematch_lineups(
         "home": _diff(h_xi, h_gk, h_base, h_core),
         "away": _diff(a_xi, a_gk, a_base, a_core),
         "espn_injuries": espn_injuries,
+        "espn_injury_names": espn_injury_names,
     }
 
 

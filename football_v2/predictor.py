@@ -148,18 +148,21 @@ def _single_ah_outcomes(
             else:
                 p_loss += prob
 
-    # 有效勝率（走水不計勝負，即決勝負條件下之期望贏面）
+    # 有效勝率（走水不計勝負，即決勝負條件下之期望贏面；push_weight 精確兼容整盤／半盤／四分盤）
     eff_home = p_win + 0.75 * p_hwin + 0.5 * p_push + 0.25 * p_hloss
-    eff_no_push = (p_win + 0.5 * p_hwin) / max(1e-9, (1.0 - p_push))
+    push_w = p_push + 0.5 * (p_hwin + p_hloss)
+    eff_no_push = (p_win + 0.5 * p_hwin) / max(1e-9, (1.0 - push_w))
     return {
         "p_win": round(p_win, 4),
         "p_half_win": round(p_hwin, 4),
         "p_push": round(p_push, 4),
         "p_half_loss": round(p_hloss, 4),
         "p_loss": round(p_loss, 4),
+        "push_weight": round(push_w, 4),
         "effective_home_prob": round(eff_home, 4),
         "effective_away_prob": round(1.0 - eff_home, 4),
         "ex_push_home_prob": round(eff_no_push, 4),
+        "ex_push_away_prob": round(1.0 - eff_no_push, 4),
         "fair_home_odds": round(1.0 / max(0.02, eff_no_push), 3),
         "fair_away_odds": round(1.0 / max(0.02, 1.0 - eff_no_push), 3),
     }
@@ -199,15 +202,19 @@ def _single_ou_outcomes(
                 p_under += prob
 
     eff_over = p_over + 0.75 * p_hover + 0.5 * p_push + 0.25 * p_hunder
-    ex_push_over = (p_over + 0.5 * p_hover) / max(1e-9, (1.0 - p_push))
+    push_w = p_push + 0.5 * (p_hover + p_hunder)
+    ex_push_over = (p_over + 0.5 * p_hover) / max(1e-9, (1.0 - push_w))
     return {
         "p_over": round(p_over, 4),
         "p_half_over": round(p_hover, 4),
         "p_push": round(p_push, 4),
         "p_half_under": round(p_hunder, 4),
         "p_under": round(p_under, 4),
+        "push_weight": round(push_w, 4),
         "effective_over_prob": round(eff_over, 4),
         "effective_under_prob": round(1.0 - eff_over, 4),
+        "ex_push_over_prob": round(ex_push_over, 4),
+        "ex_push_under_prob": round(1.0 - ex_push_over, 4),
         "fair_over_odds": round(1.0 / max(0.02, ex_push_over), 3),
         "fair_under_odds": round(1.0 / max(0.02, 1.0 - ex_push_over), 3),
     }
@@ -231,7 +238,7 @@ def predict_match_pure_football(
     home_backup_gk: bool = False,
     away_backup_gk: bool = False,
 ) -> MatchPrediction:
-    """執行 100% 賠率盲測之純足球預測（v2.9 支援與分鐘級動態馬爾可夫模擬融合）。"""
+    """執行 100% 賠率盲測之純足球預測（v5.0 支援低位死守節奏下限阻尼與分鐘級馬爾可夫融合）。"""
     hp: TeamRatingProfile = rating_model.get_team(home_team)
     ap: TeamRatingProfile = rating_model.get_team(away_team)
 
@@ -241,6 +248,16 @@ def predict_match_pure_football(
     # 基礎對手修正預期入球（主客場分拆評分＋聯賽獨立自學偏差修正）
     base_lam_h = rating_model.base_away_rate * home_adv * hp.home_attack * ap.away_defense * goal_bias_scale
     base_lam_a = rating_model.base_away_rate * ap.away_attack * hp.home_defense * goal_bias_scale
+
+    # v5.0 對賽節奏下限阻尼（Pace Min-Damping）：當任一方屬低位死守慢節奏隊（pace_index < 0.90）
+    # 且原始乘數總球偏高（> 2.65）時，按比例壓抑雙邊節奏，保留主客強弱比與對稱性，防止大波幻覺！
+    h_pace = float(getattr(hp, "pace_index", 1.0))
+    a_pace = float(getattr(ap, "pace_index", 1.0))
+    min_pace = min(h_pace, a_pace)
+    if min_pace < 0.90 and (base_lam_h + base_lam_a) > 2.65:
+        pace_damp = max(0.86, 1.0 - 0.55 * (0.90 - min_pace))
+        base_lam_h *= pace_damp
+        base_lam_a *= pace_damp
 
     # 乘上第二層純足球臨場情報乘數
     h_mult = intel.home_lambda_mult if intel is not None else 1.0

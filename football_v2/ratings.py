@@ -47,6 +47,7 @@ class TeamRatingProfile:
     corners_for_avg: float
     corners_against_avg: float
     sot_ratio: float             # 射正佔比（壓制力指標）
+    pace_index: float = 1.0      # 比賽節奏指數（<0.90 代表低位死守／慢節奏，>1.08 代表大開大合）
 
 
 @dataclass
@@ -291,11 +292,23 @@ def fit_league_ratings(
             else compute_synthetic_xg(m.away_shots, m.away_sot, m.away_corners, m.away_goals, synth_cfg)
         )
         by_team_recent[m.home_team].append(
-            (m.match_date, h_xg, a_xg, m.home_goals, m.away_goals, m.home_corners, m.away_corners, m.home_sot, m.away_sot)
+            (m.match_date, h_xg, a_xg, m.home_goals, m.away_goals, m.home_corners, m.away_corners, m.home_sot, m.away_sot, m.home_shots, m.away_shots)
         )
         by_team_recent[m.away_team].append(
-            (m.match_date, a_xg, h_xg, m.away_goals, m.home_goals, m.away_corners, m.home_corners, m.away_sot, m.home_sot)
+            (m.match_date, a_xg, h_xg, m.away_goals, m.home_goals, m.away_corners, m.home_corners, m.away_sot, m.home_sot, m.away_shots, m.home_shots)
         )
+
+    shot_totals = [
+        (w, float(m.home_shots + m.away_shots))
+        for m, w, _, _ in usable
+        if m.home_shots is not None and m.away_shots is not None
+    ]
+    lg_tot_shots = (
+        sum(w * st for w, st in shot_totals) / sum(w for w, _ in shot_totals)
+        if shot_totals
+        else 24.5
+    )
+    lg_tot_xg = max(1.6, mean_h + mean_a)
 
     profiles: dict[str, TeamRatingProfile] = {}
     for t in teams:
@@ -326,6 +339,17 @@ def fit_league_ratings(
         sot_a = sum(x[8] for x in rec10 if x[8] is not None)
         sot_ratio = (sot_f + 1.0) / (sot_f + sot_a + 2.0)
 
+        # 計算收縮後比賽節奏指數 pace_index（綜合近10場雙方總xG與總射門量，先驗權重=5場防噪）
+        xg_pace = (n10 * (r_xgf + r_xga) + 5.0 * lg_tot_xg) / ((n10 + 5.0) * lg_tot_xg)
+        sh_pairs = [float(x[9] + x[10]) for x in rec10 if x[9] is not None and x[10] is not None]
+        if sh_pairs:
+            n_sh = len(sh_pairs)
+            sh_pace = (sum(sh_pairs) + 5.0 * lg_tot_shots) / ((n_sh + 5.0) * max(10.0, lg_tot_shots))
+            pace_idx = 0.60 * xg_pace + 0.40 * sh_pace
+        else:
+            pace_idx = xg_pace
+        pace_idx = max(0.72, min(1.30, pace_idx))
+
         profiles[t] = TeamRatingProfile(
             team_id=t,
             attack=round(att[t], 4),
@@ -344,6 +368,7 @@ def fit_league_ratings(
             corners_for_avg=round(cf_avg, 2),
             corners_against_avg=round(ca_avg, 2),
             sot_ratio=round(sot_ratio, 3),
+            pace_index=round(pace_idx, 3),
         )
 
     return LeagueRatingModel(
