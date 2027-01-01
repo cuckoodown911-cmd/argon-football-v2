@@ -42,9 +42,9 @@
       "reason": "近4輪聯賽0勝"
     }
   ],
-  "last_run_utc": "2027-01-01T08:23:11.580049+00:00",
+  "last_run_utc": "2027-01-01T09:24:51.822836+00:00",
   "last_heartbeat_date": "2027-01-01",
-  "radar_sig": "FB1059,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082",
+  "radar_sig": "FB1059,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082,FB1126",
   "upcoming_radar": [
     {
       "fid": "FB1076",
@@ -53,7 +53,7 @@
       "league_zh": "英冠",
       "match_zh": "米禾爾 v 狼隊",
       "had": "3.3 / 3.1 / 1.97",
-      "stage_note": "正在 T6H 覆核窗口",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -118,7 +118,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "打比郡 v 布力般流浪",
-      "had": "2.16 / 3.05 / 2.92",
+      "had": "2.19 / 2.96 / 2.94",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -140,7 +140,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "修咸頓 v 卡迪夫城",
-      "had": "1.73 / 3.95 / 3.3",
+      "had": "1.74 / 3.95 / 3.25",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -162,7 +162,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "屈福特 v 昆士柏流浪",
-      "had": "2.63 / 3.15 / 2.3",
+      "had": "2.6 / 3.2 / 2.29",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -197,6 +197,17 @@
       "match_zh": "威靈頓鳳凰 v 紐卡素噴射機",
       "had": "1.78 / 3.85 / 3.2",
       "stage_note": "將於 01-02 04:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB1126",
+      "kickOffTime": "2027-01-02T16:40:00.000+08:00",
+      "ko_hkt": "01-02 16:40",
+      "league_zh": "澳職",
+      "match_zh": "FC悉尼 v 布里斯班獅吼",
+      "had": "1.57 / 3.65 / 4.45",
+      "stage_note": "將於 01-02 08:40 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
     }
