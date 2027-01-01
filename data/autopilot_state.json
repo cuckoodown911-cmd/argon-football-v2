@@ -15,9 +15,9 @@
       "reason": "抽水過重(EV -12.9%)"
     }
   ],
-  "last_run_utc": "2027-01-01T15:36:29.582123+00:00",
+  "last_run_utc": "2027-01-01T16:26:58.770058+00:00",
   "last_heartbeat_date": "2027-01-01",
-  "radar_sig": "FB1059,FB1063,FB1077,FB1105,FB1106,FB1110,FB1113,FB1116,FB1122,FB1123,FB1124,FB1126,FB1141,FB1142,FB1144",
+  "radar_sig": "FB1059,FB1063,FB1077,FB1100,FB1105,FB1106,FB1110,FB1113,FB1116,FB1122,FB1123,FB1124,FB1126,FB1141,FB1142,FB1144",
   "upcoming_radar": [
     {
       "fid": "FB1077",
@@ -25,8 +25,8 @@
       "ko_hkt": "01-02 01:30",
       "league_zh": "英冠",
       "match_zh": "般尼 v 錫菲聯",
-      "had": "2.8 / 3.1 / 2.21",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "2.84 / 3.0 / 2.23",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -36,8 +36,8 @@
       "ko_hkt": "01-02 04:00",
       "league_zh": "英超",
       "match_zh": "列斯聯 v 愛華頓",
-      "had": "1.67 / 3.35 / 4.35",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "1.68 / 3.25 / 4.45",
+      "stage_note": "待 00:30 HKT 起進入 T-2h",
       "has_preview": false,
       "has_trap": false
     },
@@ -183,9 +183,67 @@
       "stage_note": "將於 01-02 15:15 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB1100",
+      "kickOffTime": "2027-01-03T00:00:00.000+08:00",
+      "ko_hkt": "01-03 00:00",
+      "league_zh": "法甲",
+      "match_zh": "比斯特 v 馬賽",
+      "had": "2.5 / 3.35 / 2.3",
+      "stage_note": "將於 01-02 16:00 HKT 起啟動 T-6h",
+      "has_preview": true,
+      "has_trap": false
     }
   ],
-  "upcoming_preview": [],
+  "upcoming_preview": [
+    {
+      "fid": "FB1100",
+      "kickOffTime": "2027-01-03T00:00:00.000+08:00",
+      "ko_hkt": "01-03 00:00",
+      "t6_hkt": "01-02 16:00",
+      "league": "LIGUE1",
+      "league_zh": "法甲",
+      "match_zh": "比斯特 v 馬賽",
+      "pick": {
+        "market": "HDC",
+        "side": "H",
+        "cond": "0.0",
+        "line": 0.0,
+        "label": "比斯特 讓球 (+0)",
+        "odds": 1.96,
+        "eff_p": 0.5342,
+        "win_share": 0.5457,
+        "push_weight": 0.252,
+        "ev_pct": 5.2,
+        "post_p": 0.5163,
+        "post_ev_pct": 0.89,
+        "hkjc_vig_pct": 6.27,
+        "steam_confirmed": false,
+        "hkjc_lag_edge_pct": null,
+        "score": 16.67402,
+        "backed_side": "H",
+        "rationale": "決勝負贏面 55%（後驗EV +0.9%），今季主場場均失 1.00 球（低抽水亞洲盤）"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 38.3,
+        "ht_00_pct": 23.0,
+        "late_76_90_xg": 0.73,
+        "red_risk_pct": 19.0,
+        "if_ht_00_u25_pct": 70.2,
+        "phase_xg": {
+          "0-15'": 0.418,
+          "16-30'": 0.489,
+          "31-45'": 0.554,
+          "46-60'": 0.552,
+          "61-75'": 0.624,
+          "76-90+'": 0.726
+        },
+        "top3_scores": "1:1(11%) / 2:1(9%) / 1:2(8%)"
+      }
+    }
+  ],
   "raw_odds_open": {
     "FB1052": {
       "kickOffTime": "2027-01-02T00:30:00.000+08:00",
@@ -231,31 +289,6 @@
       "hdc": {
         "-0.5/-1.0:H": 2.07,
         "-0.5/-1.0:A": 1.72
-      }
-    },
-    "FB1093": {
-      "kickOffTime": "2027-01-02T00:00:00.000+08:00",
-      "first_seen_hkt": "12-31 12:39",
-      "had": {
-        "H": 2.22,
-        "A": 2.74,
-        "D": 3.15
-      },
-      "hil_u": {
-        "2.5": 1.81,
-        "2.5/3.0": 1.62,
-        "3.5": 1.28
-      },
-      "hil_o": {
-        "2.5": 1.89,
-        "2.5/3.0": 2.15,
-        "3.5": 3.25
-      },
-      "hdc": {
-        "0.0/-0.5:H": 2.02,
-        "0.0/-0.5:A": 1.76,
-        "0.0:H": 1.78,
-        "0.0:A": 1.99
       }
     },
     "FB1077": {
@@ -2178,7 +2211,9 @@
       },
       "hdc": {
         "-1.0/-1.5:H": 2.05,
-        "-1.0/-1.5:A": 1.74
+        "-1.0/-1.5:A": 1.74,
+        "-1.0:H": 1.81,
+        "-1.0:A": 1.96
       }
     },
     "FB1180": {
@@ -2635,6 +2670,36 @@
         }
       },
       "settlement_score": "1-2"
+    },
+    "FB1100": {
+      "fid": "FB1100",
+      "kickOffTime": "2027-01-03T00:00:00.000+08:00",
+      "ko_hkt": "01-03 00:00",
+      "league": "LIGUE1",
+      "league_zh": "法甲",
+      "espn_slug": "fra.1",
+      "home_en": "Brest",
+      "away_en": "Marseille",
+      "home_ch": "比斯特",
+      "away_ch": "馬賽",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "EARLY": {
+          "action": "BUY",
+          "hkt": "01-02 00:26",
+          "pick_label": "比斯特 讓球 (+0)",
+          "market": "HDC",
+          "side": "H",
+          "line": 0.0,
+          "cond": "0.0",
+          "backed_side": "H",
+          "odds": 1.96,
+          "model_p": 0.5342,
+          "ev_pct": 5.2
+        }
+      }
     }
   },
   "xg_radar": [
