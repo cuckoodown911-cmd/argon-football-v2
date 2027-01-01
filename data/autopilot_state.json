@@ -24,6 +24,15 @@
       "reason": "抽水過重(EV -19.0%)"
     },
     {
+      "fid": "FB1075",
+      "kickOffTime": "2027-01-01T23:00:00.000+08:00",
+      "ko_hkt": "01-01 23:00",
+      "league_zh": "英冠",
+      "match_zh": "諾域治 v 林肯城",
+      "fav_zh": "諾域治 @ 1.53",
+      "reason": "抽水過重(EV -12.9%)"
+    },
+    {
       "fid": "FB1078",
       "kickOffTime": "2027-01-01T23:00:00.000+08:00",
       "ko_hkt": "01-01 23:00",
@@ -33,21 +42,10 @@
       "reason": "近4輪聯賽0勝"
     }
   ],
-  "last_run_utc": "2027-01-01T03:55:41.971307+00:00",
+  "last_run_utc": "2027-01-01T04:59:29.152222+00:00",
   "last_heartbeat_date": "2027-01-01",
-  "radar_sig": "FB1057,FB1058,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082",
+  "radar_sig": "FB1058,FB1059,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082",
   "upcoming_radar": [
-    {
-      "fid": "FB1057",
-      "kickOffTime": "2027-01-01T12:00:00.000+08:00",
-      "ko_hkt": "01-01 12:00",
-      "league_zh": "澳職",
-      "match_zh": "奧克蘭FC v 阿德萊德聯",
-      "had": "2.0 / 3.55 / 2.84",
-      "stage_note": "正在 T2H 覆核窗口",
-      "has_preview": true,
-      "has_trap": false
-    },
     {
       "fid": "FB1058",
       "kickOffTime": "2027-01-01T16:00:00.000+08:00",
@@ -55,7 +53,7 @@
       "league_zh": "澳職",
       "match_zh": "西悉尼流浪者 v FC麥克阿瑟",
       "had": "1.46 / 4.3 / 4.6",
-      "stage_note": "正在 T6H 覆核窗口",
+      "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -66,7 +64,7 @@
       "league_zh": "英冠",
       "match_zh": "米禾爾 v 狼隊",
       "had": "3.15 / 3.15 / 2.01",
-      "stage_note": "將於 01-01 12:30 HKT 起啟動 T-6h",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -142,10 +140,10 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "諾域治 v 林肯城",
-      "had": "1.56 / 3.65 / 4.55",
+      "had": "1.53 / 3.7 / 4.8",
       "stage_note": "將於 01-01 15:00 HKT 起啟動 T-6h",
       "has_preview": false,
-      "has_trap": false
+      "has_trap": true
     },
     {
       "fid": "FB1074",
@@ -197,107 +195,25 @@
       "ko_hkt": "01-02 04:00",
       "league_zh": "英超",
       "match_zh": "列斯聯 v 愛華頓",
-      "had": "1.71 / 3.3 / 4.15",
+      "had": "1.67 / 3.35 / 4.35",
       "stage_note": "將於 01-01 20:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB1059",
+      "kickOffTime": "2027-01-02T12:00:00.000+08:00",
+      "ko_hkt": "01-02 12:00",
+      "league_zh": "澳職",
+      "match_zh": "威靈頓鳳凰 v 紐卡素噴射機",
+      "had": "1.78 / 3.85 / 3.2",
+      "stage_note": "將於 01-02 04:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
     }
   ],
-  "upcoming_preview": [
-    {
-      "fid": "FB1057",
-      "kickOffTime": "2027-01-01T12:00:00.000+08:00",
-      "ko_hkt": "01-01 12:00",
-      "t6_hkt": "01-01 04:00",
-      "league": "ALEAGUE",
-      "league_zh": "澳職",
-      "match_zh": "奧克蘭FC v 阿德萊德聯",
-      "pick": {
-        "market": "HDC",
-        "side": "H",
-        "cond": "0.0/-0.5",
-        "line": -0.25,
-        "label": "奧克蘭FC 讓球 (-0.25)",
-        "odds": 1.87,
-        "eff_p": 0.5628,
-        "win_share": 0.5712,
-        "push_weight": 0.1178,
-        "ev_pct": 6.0,
-        "post_p": 0.5453,
-        "post_ev_pct": 1.73,
-        "hkjc_vig_pct": 6.39,
-        "steam_confirmed": false,
-        "hkjc_lag_edge_pct": null,
-        "score": 18.88828,
-        "backed_side": "H",
-        "rationale": "決勝負贏面 57%（後驗EV +1.7%），今季主場場均失 0.75 球（低抽水亞洲盤）"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 36.6,
-        "ht_00_pct": 21.1,
-        "late_76_90_xg": 0.76,
-        "red_risk_pct": 12.5,
-        "if_ht_00_u25_pct": 67.3,
-        "phase_xg": {
-          "0-15'": 0.443,
-          "16-30'": 0.517,
-          "31-45'": 0.585,
-          "46-60'": 0.583,
-          "61-75'": 0.657,
-          "76-90+'": 0.764
-        },
-        "top3_scores": "1:1(10%) / 2:1(9%) / 2:2(7%)"
-      }
-    }
-  ],
+  "upcoming_preview": [],
   "raw_odds_open": {
-    "FB1057": {
-      "kickOffTime": "2027-01-01T12:00:00.000+08:00",
-      "first_seen_hkt": "12-30 18:23",
-      "had": {
-        "H": 2.05,
-        "A": 2.77,
-        "D": 3.5
-      },
-      "hil_u": {
-        "3.5": 1.56,
-        "3.0/3.5": 1.7,
-        "4.5": 1.21
-      },
-      "hil_o": {
-        "3.5": 2.27,
-        "3.0/3.5": 2.02,
-        "4.5": 3.8
-      },
-      "hdc": {
-        "0.0/-0.5:H": 1.91,
-        "0.0/-0.5:A": 1.85
-      }
-    },
-    "FB1053": {
-      "kickOffTime": "2027-01-01T12:45:00.000+08:00",
-      "first_seen_hkt": "12-30 19:16",
-      "had": {
-        "H": 2.07,
-        "A": 3.1,
-        "D": 3.05
-      },
-      "hil_u": {
-        "2.5": 1.75,
-        "2.5/3.0": 1.57,
-        "3.5": 1.27
-      },
-      "hil_o": {
-        "2.5": 1.95,
-        "2.5/3.0": 2.25,
-        "3.5": 3.35
-      },
-      "hdc": {
-        "0.0/-0.5:H": 1.88,
-        "0.0/-0.5:A": 1.88
-      }
-    },
     "FB1061": {
       "kickOffTime": "2027-01-01T14:00:00.000+08:00",
       "first_seen_hkt": "12-30 20:53",
@@ -2791,25 +2707,11 @@
       "league_zh": "英冠",
       "match_zh": "諾域治 v 林肯城",
       "team_zh": "諾域治",
-      "odds": 1.56,
+      "odds": 1.53,
       "luck_delta": 5.15,
       "xgd": -2.15,
       "gd": 3,
-      "summary": "勿盲追 諾域治 @ 1.56（近6場實際 +3 球遠超真實HxG -2.15｜運氣超額 +5.15）"
-    },
-    {
-      "kind": "REBOUND",
-      "fid": "FB1057",
-      "kickOffTime": "2027-01-01T12:00:00.000+08:00",
-      "ko_hkt": "01-01 12:00",
-      "league_zh": "澳職",
-      "match_zh": "奧克蘭FC v 阿德萊德聯",
-      "team_zh": "奧克蘭FC",
-      "odds": 2.0,
-      "luck_delta": -3.22,
-      "xgd": 2.22,
-      "gd": -1,
-      "summary": "奧克蘭FC @ 2.00（近6場真實HxG淨勝 +2.22 但實際僅 -1 球｜運氣背離 -3.22）"
+      "summary": "勿盲追 諾域治 @ 1.53（近6場實際 +3 球遠超真實HxG -2.15｜運氣超額 +5.15）"
     }
   ],
   "hkjc_consecutive_failures": 0
