@@ -20,8 +20,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "伯明翰 v 樸茨茅夫",
-      "fav_zh": "伯明翰 @ 1.59",
-      "reason": "抽水過重(EV -19.0%)"
+      "fav_zh": "伯明翰 @ 1.56",
+      "reason": "抽水過重(EV -20.5%)"
     },
     {
       "fid": "FB1075",
@@ -42,7 +42,7 @@
       "reason": "近4輪聯賽0勝"
     }
   ],
-  "last_run_utc": "2027-01-01T09:24:51.822836+00:00",
+  "last_run_utc": "2027-01-01T10:25:23.391085+00:00",
   "last_heartbeat_date": "2027-01-01",
   "radar_sig": "FB1059,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082,FB1126",
   "upcoming_radar": [
@@ -52,7 +52,7 @@
       "ko_hkt": "01-01 20:30",
       "league_zh": "英冠",
       "match_zh": "米禾爾 v 狼隊",
-      "had": "3.3 / 3.1 / 1.97",
+      "had": "3.25 / 3.15 / 1.97",
       "stage_note": "正在 T2H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -74,7 +74,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "布里斯托城 v 韋斯咸",
-      "had": "4.8 / 3.7 / 1.53",
+      "had": "4.85 / 3.7 / 1.52",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -107,7 +107,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "伯明翰 v 樸茨茅夫",
-      "had": "1.59 / 3.5 / 4.6",
+      "had": "1.56 / 3.55 / 4.75",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -129,7 +129,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "諾域治 v 林肯城",
-      "had": "1.53 / 3.7 / 4.75",
+      "had": "1.53 / 3.75 / 4.7",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -162,7 +162,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "屈福特 v 昆士柏流浪",
-      "had": "2.6 / 3.2 / 2.29",
+      "had": "2.72 / 3.15 / 2.24",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -174,7 +174,7 @@
       "league_zh": "英冠",
       "match_zh": "般尼 v 錫菲聯",
       "had": "2.94 / 3.05 / 2.15",
-      "stage_note": "將於 01-01 17:30 HKT 起啟動 T-6h",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
