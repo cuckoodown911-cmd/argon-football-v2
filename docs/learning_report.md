@@ -1,5 +1,5 @@
 # 🧠 Argon Football v5.0 雙向閉環自學報告與《給 Gemini 錯題本》
-- 最後更新：`2027-01-01 19:20 HKT`（全量追蹤 **10 大 HxG 主戰場聯賽（8 歐洲夜波＋2 亞太晏晝波）** 預測精度 vs 馬會 Power-Devig 收盤價、全球尖端盤共振，同時審計 12 個閘口）
+- 最後更新：`2027-01-01 19:59 HKT`（全量追蹤 **10 大 HxG 主戰場聯賽（8 歐洲夜波＋2 亞太晏晝波）** 預測精度 vs 馬會 Power-Devig 收盤價、全球尖端盤共振，同時審計 12 個閘口）
 - 👉 返回：[雙分區主看板 (autopilot_latest.md)](./autopilot_latest.md) ｜ [實戰戰績與 CLV (results.md)](./results.md) ｜ [5 組盲測資料包 (daily_raw_packet.md)](./daily_raw_packet.md)
 
 ![Argon v5.0 雙向閉環自學進度看板](./learning_chart.svg)
