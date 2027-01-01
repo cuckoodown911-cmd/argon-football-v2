@@ -42,21 +42,10 @@
       "reason": "近4輪聯賽0勝"
     }
   ],
-  "last_run_utc": "2027-01-01T07:10:34.473276+00:00",
+  "last_run_utc": "2027-01-01T08:23:11.580049+00:00",
   "last_heartbeat_date": "2027-01-01",
-  "radar_sig": "FB1058,FB1059,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082",
+  "radar_sig": "FB1059,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1076,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082",
   "upcoming_radar": [
-    {
-      "fid": "FB1058",
-      "kickOffTime": "2027-01-01T16:00:00.000+08:00",
-      "ko_hkt": "01-01 16:00",
-      "league_zh": "澳職",
-      "match_zh": "西悉尼流浪者 v FC麥克阿瑟",
-      "had": "1.5 / 4.2 / 4.4",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB1076",
       "kickOffTime": "2027-01-01T20:30:00.000+08:00",
@@ -85,7 +74,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "布里斯托城 v 韋斯咸",
-      "had": "4.75 / 3.65 / 1.54",
+      "had": "4.8 / 3.7 / 1.53",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -107,7 +96,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "西布朗 v 史篤城",
-      "had": "2.01 / 3.05 / 3.25",
+      "had": "2.03 / 2.96 / 3.3",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
@@ -140,7 +129,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "諾域治 v 林肯城",
-      "had": "1.53 / 3.7 / 4.8",
+      "had": "1.53 / 3.7 / 4.75",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -162,7 +151,7 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "史雲斯 v 查爾頓",
-      "had": "1.48 / 3.8 / 5.1",
+      "had": "1.48 / 3.85 / 5.0",
       "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": true
@@ -214,31 +203,6 @@
   ],
   "upcoming_preview": [],
   "raw_odds_open": {
-    "FB1058": {
-      "kickOffTime": "2027-01-01T16:00:00.000+08:00",
-      "first_seen_hkt": "12-30 22:52",
-      "had": {
-        "H": 1.46,
-        "A": 4.65,
-        "D": 4.3
-      },
-      "hil_u": {
-        "3.5": 1.69,
-        "3.0/3.5": 1.88,
-        "4.5": 1.27
-      },
-      "hil_o": {
-        "3.5": 2.04,
-        "3.0/3.5": 1.82,
-        "4.5": 3.35
-      },
-      "hdc": {
-        "-1.0:H": 1.9,
-        "-1.0:A": 1.86,
-        "-0.5/-1.0:H": 1.76,
-        "-0.5/-1.0:A": 2.02
-      }
-    },
     "FB1051": {
       "kickOffTime": "2027-01-01T20:50:00.000+08:00",
       "first_seen_hkt": "12-31 03:37",
@@ -2754,11 +2718,11 @@
       "league_zh": "英冠",
       "match_zh": "西布朗 v 史篤城",
       "team_zh": "西布朗",
-      "odds": 2.01,
+      "odds": 2.03,
       "luck_delta": -7.17,
       "xgd": 4.17,
       "gd": -3,
-      "summary": "西布朗 @ 2.01（近6場真實HxG淨勝 +4.17 但實際僅 -3 球｜運氣背離 -7.17）"
+      "summary": "西布朗 @ 2.03（近6場真實HxG淨勝 +4.17 但實際僅 -3 球｜運氣背離 -7.17）"
     },
     {
       "kind": "OVERPERFORM_FAV",
