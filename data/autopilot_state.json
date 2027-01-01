@@ -22,23 +22,48 @@
       "match_zh": "皇家蘇斯達 v 奧沙辛拿",
       "fav_zh": "皇家蘇斯達 @ 1.48",
       "reason": "抽水過重(EV -21.5%)"
+    },
+    {
+      "fid": "FB1104",
+      "kickOffTime": "2027-01-03T03:45:00.000+08:00",
+      "ko_hkt": "01-03 03:45",
+      "league_zh": "意甲",
+      "match_zh": "蒙沙 v AC米蘭",
+      "fav_zh": "AC米蘭 @ 1.66",
+      "reason": "抽水過重(EV -23.1%)"
+    },
+    {
+      "fid": "FB1117",
+      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
+      "ko_hkt": "01-03 04:00",
+      "league_zh": "西甲",
+      "match_zh": "愛斯賓奴 v 巴塞隆拿",
+      "fav_zh": "巴塞隆拿 @ 1.09",
+      "reason": "抽水過重(EV -15.1%)"
+    },
+    {
+      "fid": "FB1098",
+      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
+      "ko_hkt": "01-03 04:00",
+      "league_zh": "法甲",
+      "match_zh": "摩納哥 v 尼斯",
+      "fav_zh": "摩納哥 @ 1.69",
+      "reason": "抽水過重(EV -12.4%)"
+    },
+    {
+      "fid": "FB1095",
+      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
+      "ko_hkt": "01-03 04:00",
+      "league_zh": "法甲",
+      "match_zh": "圖盧茲 v 昂熱",
+      "fav_zh": "圖盧茲 @ 1.35",
+      "reason": "抽水過重(EV -14.5%)"
     }
   ],
-  "last_run_utc": "2027-01-01T19:22:10.399473+00:00",
+  "last_run_utc": "2027-01-01T20:01:05.580237+00:00",
   "last_heartbeat_date": "2027-01-01",
-  "radar_sig": "FB1059,FB1063,FB1100,FB1105,FB1106,FB1109,FB1110,FB1113,FB1115,FB1116,FB1122,FB1123,FB1124,FB1125,FB1126,FB1141,FB1142,FB1144",
+  "radar_sig": "FB1059,FB1095,FB1096,FB1097,FB1098,FB1100,FB1104,FB1105,FB1106,FB1109,FB1110,FB1113,FB1115,FB1116,FB1117,FB1122,FB1123,FB1124,FB1125,FB1126,FB1141,FB1142,FB1144",
   "upcoming_radar": [
-    {
-      "fid": "FB1063",
-      "kickOffTime": "2027-01-02T04:00:00.000+08:00",
-      "ko_hkt": "01-02 04:00",
-      "league_zh": "英超",
-      "match_zh": "列斯聯 v 愛華頓",
-      "had": "1.67 / 3.3 / 4.4",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB1059",
       "kickOffTime": "2027-01-02T12:00:00.000+08:00",
@@ -46,7 +71,7 @@
       "league_zh": "澳職",
       "match_zh": "威靈頓鳳凰 v 紐卡素噴射機",
       "had": "1.78 / 3.85 / 3.2",
-      "stage_note": "將於 01-02 04:00 HKT 起啟動 T-6h",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -225,6 +250,39 @@
       "stage_note": "將於 01-02 17:30 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
+    },
+    {
+      "fid": "FB1104",
+      "kickOffTime": "2027-01-03T03:45:00.000+08:00",
+      "ko_hkt": "01-03 03:45",
+      "league_zh": "意甲",
+      "match_zh": "蒙沙 v AC米蘭",
+      "had": "4.1 / 3.5 / 1.66",
+      "stage_note": "將於 01-02 19:45 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
+    },
+    {
+      "fid": "FB1117",
+      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
+      "ko_hkt": "01-03 04:00",
+      "league_zh": "西甲",
+      "match_zh": "愛斯賓奴 v 巴塞隆拿",
+      "had": "13.0 / 7.5 / 1.09",
+      "stage_note": "將於 01-02 20:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
+    },
+    {
+      "fid": "FB1098",
+      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
+      "ko_hkt": "01-03 04:00",
+      "league_zh": "法甲",
+      "match_zh": "摩納哥 v 尼斯",
+      "had": "1.69 / 3.6 / 3.8",
+      "stage_note": "將於 01-02 20:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [
@@ -322,29 +380,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB1063": {
-      "kickOffTime": "2027-01-02T04:00:00.000+08:00",
-      "first_seen_hkt": "12-31 10:51",
-      "had": {
-        "H": 1.71,
-        "A": 4.15,
-        "D": 3.3
-      },
-      "hil_u": {
-        "2.5": 1.72,
-        "2.0/2.5": 1.95,
-        "3.5": 1.24
-      },
-      "hil_o": {
-        "2.5": 2.0,
-        "2.0/2.5": 1.75,
-        "3.5": 3.55
-      },
-      "hdc": {
-        "-0.5/-1.0:H": 2.07,
-        "-0.5/-1.0:A": 1.72
-      }
-    },
     "FB1059": {
       "kickOffTime": "2027-01-02T12:00:00.000+08:00",
       "first_seen_hkt": "12-31 15:05",
@@ -2378,154 +2413,6 @@
     }
   },
   "stage_tracker": {
-    "FB0998": {
-      "fid": "FB0998",
-      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
-      "ko_hkt": "12-30 03:30",
-      "league": "EPL",
-      "league_zh": "英超",
-      "espn_slug": "eng.1",
-      "home_en": "Tottenham",
-      "away_en": "Brighton",
-      "home_ch": "熱刺",
-      "away_ch": "白禮頓",
-      "settled": true,
-      "final_status": "GO",
-      "final_reason": "🟡 主隊輪換缺 5 人，但盤口企穩／順勢（1.82→1.78），降 0.5u 輕注；主正選核實（缺火力 52%｜Top2後衛齊整｜龍門 Antonín Kinsky）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Bart Verbruggen）",
-      "stages": {
-        "EARLY": {
-          "action": "BUY",
-          "hkt": "12-29 03:34",
-          "pick_label": "入球細 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.8,
-          "model_p": 0.6081,
-          "ev_pct": 10.5,
-          "closing_odds": 1.78
-        },
-        "T6H": {
-          "action": "BUY",
-          "hkt": "12-29 19:59",
-          "pick_label": "入球細 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.82,
-          "model_p": 0.6118,
-          "ev_pct": 12.3,
-          "closing_odds": 1.78
-        },
-        "T2H": {
-          "action": "BUY",
-          "hkt": "12-30 00:25",
-          "pick_label": "入球細 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.86,
-          "model_p": 0.6118,
-          "ev_pct": 14.7,
-          "closing_odds": 1.78
-        },
-        "T45M": {
-          "action": "BUY",
-          "hkt": "12-30 03:18",
-          "pick_label": "入球細 2.5/3.0 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.75,
-          "cond": "2.5/3.0",
-          "backed_side": "BOTH",
-          "odds": 1.78,
-          "model_p": 0.6118,
-          "ev_pct": 12.3,
-          "reason": "🟡 主隊輪換缺 5 人，但盤口企穩／順勢（1.82→1.78），降 0.5u 輕注；主正選核實（缺火力 52%｜Top2後衛齊整｜龍門 Antonín Kinsky）；客正選核實（缺火力 4%｜Top2後衛齊整｜龍門 Bart Verbruggen）"
-        }
-      },
-      "settlement_score": "1-1"
-    },
-    "FB0997": {
-      "fid": "FB0997",
-      "kickOffTime": "2026-12-30T03:30:00.000+08:00",
-      "ko_hkt": "12-30 03:30",
-      "league": "EPL",
-      "league_zh": "英超",
-      "espn_slug": "eng.1",
-      "home_en": "Hull City",
-      "away_en": "Leeds",
-      "home_ch": "侯城",
-      "away_ch": "列斯聯",
-      "settled": true,
-      "final_status": "CANCEL",
-      "final_reason": "主隊大輪換缺 4 常規主力（Nobel Mendy, Lucas Gourna-Douath, Brooke Norton-Cuffy, Lewie Coyle）",
-      "stages": {
-        "EARLY": {
-          "action": "BUY",
-          "hkt": "12-29 03:34",
-          "pick_label": "入球細 2.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.5,
-          "cond": "2.5",
-          "backed_side": "BOTH",
-          "odds": 1.72,
-          "model_p": 0.6209,
-          "ev_pct": 6.8,
-          "closing_odds": 1.75
-        },
-        "T6H": {
-          "action": "BUY",
-          "hkt": "12-29 19:59",
-          "pick_label": "入球細 2.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.5,
-          "cond": "2.5",
-          "backed_side": "BOTH",
-          "odds": 1.71,
-          "model_p": 0.6197,
-          "ev_pct": 6.0,
-          "closing_odds": 1.75
-        },
-        "T2H": {
-          "action": "BUY",
-          "hkt": "12-30 00:25",
-          "pick_label": "入球細 2.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.5,
-          "cond": "2.5",
-          "backed_side": "BOTH",
-          "odds": 1.71,
-          "model_p": 0.6197,
-          "ev_pct": 6.0,
-          "closing_odds": 1.75
-        },
-        "T45M": {
-          "action": "CANCEL",
-          "hkt": "12-30 03:18",
-          "pick_label": "入球細 2.5 球",
-          "market": "HIL",
-          "side": "Under",
-          "line": 2.5,
-          "cond": "2.5",
-          "backed_side": "BOTH",
-          "odds": 1.75,
-          "model_p": 0.6197,
-          "ev_pct": 8.5,
-          "reason": "主隊大輪換缺 4 常規主力（Nobel Mendy, Lucas Gourna-Douath, Brooke Norton-Cuffy, Lewie Coyle）"
-        }
-      },
-      "settlement_score": "0-5"
-    },
     "FB1040": {
       "fid": "FB1040",
       "kickOffTime": "2026-12-31T03:30:00.000+08:00",
@@ -2791,6 +2678,20 @@
       "xgd": 1.59,
       "gd": -4,
       "summary": "般尼茅夫 @ 2.10（近6場真實HxG淨勝 +1.59 但實際僅 -4 球｜運氣背離 -5.59）"
+    },
+    {
+      "kind": "OVERPERFORM_FAV",
+      "fid": "FB1104",
+      "kickOffTime": "2027-01-03T03:45:00.000+08:00",
+      "ko_hkt": "01-03 03:45",
+      "league_zh": "意甲",
+      "match_zh": "蒙沙 v AC米蘭",
+      "team_zh": "AC米蘭",
+      "odds": 1.66,
+      "luck_delta": 5.16,
+      "xgd": 1.84,
+      "gd": 7,
+      "summary": "勿盲追 AC米蘭 @ 1.66（近6場實際 +7 球遠超真實HxG +1.84｜運氣超額 +5.16）"
     },
     {
       "kind": "OVERPERFORM_FAV",
