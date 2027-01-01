@@ -11,8 +11,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "米杜士堡 v 普雷斯頓",
-      "fav_zh": "米杜士堡 @ 1.22",
-      "reason": "抽水過重(EV -19.2%)"
+      "fav_zh": "米杜士堡 @ 1.21",
+      "reason": "抽水過重(EV -19.8%)"
     },
     {
       "fid": "FB1071",
@@ -20,8 +20,17 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "伯明翰 v 樸茨茅夫",
-      "fav_zh": "伯明翰 @ 1.52",
-      "reason": "抽水過重(EV -22.6%)"
+      "fav_zh": "伯明翰 @ 1.51",
+      "reason": "抽水過重(EV -23.1%)"
+    },
+    {
+      "fid": "FB1075",
+      "kickOffTime": "2027-01-01T23:00:00.000+08:00",
+      "ko_hkt": "01-01 23:00",
+      "league_zh": "英冠",
+      "match_zh": "諾域治 v 林肯城",
+      "fav_zh": "諾域治 @ 1.52",
+      "reason": "抽水過重(EV -13.5%)"
     },
     {
       "fid": "FB1078",
@@ -31,11 +40,20 @@
       "match_zh": "史雲斯 v 查爾頓",
       "fav_zh": "史雲斯 @ 1.48",
       "reason": "近4輪聯賽0勝"
+    },
+    {
+      "fid": "FB1113",
+      "kickOffTime": "2027-01-02T21:00:00.000+08:00",
+      "ko_hkt": "01-02 21:00",
+      "league_zh": "西甲",
+      "match_zh": "華歷簡奴 v 馬德里體育會",
+      "fav_zh": "馬德里體育會 @ 1.53",
+      "reason": "抽水過重(EV -12.9%)"
     }
   ],
-  "last_run_utc": "2027-01-01T12:52:38.088814+00:00",
+  "last_run_utc": "2027-01-01T13:56:46.097060+00:00",
   "last_heartbeat_date": "2027-01-01",
-  "radar_sig": "FB1059,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082,FB1105,FB1123,FB1126",
+  "radar_sig": "FB1059,FB1063,FB1071,FB1072,FB1073,FB1074,FB1075,FB1077,FB1078,FB1079,FB1080,FB1081,FB1082,FB1105,FB1113,FB1123,FB1126",
   "upcoming_radar": [
     {
       "fid": "FB1080",
@@ -43,8 +61,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "域斯咸 v 保頓",
-      "had": "1.8 / 3.3 / 3.65",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.82 / 3.3 / 3.55",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -54,8 +72,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "布里斯托城 v 韋斯咸",
-      "had": "5.0 / 3.75 / 1.5",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "5.3 / 3.8 / 1.47",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -65,8 +83,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "米杜士堡 v 普雷斯頓",
-      "had": "1.22 / 5.2 / 8.0",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.21 / 5.3 / 8.25",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -77,7 +95,7 @@
       "league_zh": "英冠",
       "match_zh": "西布朗 v 史篤城",
       "had": "2.03 / 2.96 / 3.3",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -87,8 +105,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "伯明翰 v 樸茨茅夫",
-      "had": "1.52 / 3.6 / 5.0",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.51 / 3.65 / 5.1",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -98,8 +116,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "打比郡 v 布力般流浪",
-      "had": "2.19 / 2.96 / 2.94",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "2.18 / 3.0 / 2.92",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -109,10 +127,10 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "諾域治 v 林肯城",
-      "had": "1.55 / 3.7 / 4.6",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.52 / 3.75 / 4.75",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
-      "has_trap": false
+      "has_trap": true
     },
     {
       "fid": "FB1074",
@@ -120,8 +138,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "修咸頓 v 卡迪夫城",
-      "had": "1.74 / 3.95 / 3.25",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "1.73 / 4.05 / 3.25",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -132,7 +150,7 @@
       "league_zh": "英冠",
       "match_zh": "史雲斯 v 查爾頓",
       "had": "1.48 / 3.85 / 5.0",
-      "stage_note": "正在 T2H 覆核窗口",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": true
     },
@@ -142,8 +160,8 @@
       "ko_hkt": "01-01 23:00",
       "league_zh": "英冠",
       "match_zh": "屈福特 v 昆士柏流浪",
-      "had": "2.75 / 3.1 / 2.24",
-      "stage_note": "正在 T2H 覆核窗口",
+      "had": "2.74 / 3.1 / 2.24",
+      "stage_note": "正在 T45M 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -154,7 +172,7 @@
       "league_zh": "英冠",
       "match_zh": "般尼 v 錫菲聯",
       "had": "2.94 / 3.05 / 2.15",
-      "stage_note": "正在 T6H 覆核窗口",
+      "stage_note": "待 22:00 HKT 起進入 T-2h",
       "has_preview": false,
       "has_trap": false
     },
@@ -212,6 +230,17 @@
       "stage_note": "將於 01-02 12:30 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB1113",
+      "kickOffTime": "2027-01-02T21:00:00.000+08:00",
+      "ko_hkt": "01-02 21:00",
+      "league_zh": "西甲",
+      "match_zh": "華歷簡奴 v 馬德里體育會",
+      "had": "4.7 / 3.75 / 1.53",
+      "stage_note": "將於 01-02 13:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [],
@@ -236,7 +265,9 @@
       },
       "hdc": {
         "0.0/+0.5:H": 1.93,
-        "0.0/+0.5:A": 1.83
+        "0.0/+0.5:A": 1.83,
+        "+0.5/+1.0:H": 1.81,
+        "+0.5/+1.0:A": 1.96
       }
     },
     "FB1065": {
@@ -308,33 +339,6 @@
         "-0.5/-1.0:A": 1.72
       }
     },
-    "FB1092": {
-      "kickOffTime": "2027-01-01T21:15:00.000+08:00",
-      "first_seen_hkt": "12-31 12:39",
-      "had": {
-        "H": 2.05,
-        "A": 2.85,
-        "D": 3.4
-      },
-      "hil_u": {
-        "2.5": 2.1,
-        "2.5/3.0": 1.87,
-        "3.5": 1.4,
-        "3.0/3.5": 1.62
-      },
-      "hil_o": {
-        "2.5": 1.65,
-        "2.5/3.0": 1.83,
-        "3.5": 2.68,
-        "3.0/3.5": 2.15
-      },
-      "hdc": {
-        "0.0/-0.5:H": 1.89,
-        "0.0/-0.5:A": 1.87,
-        "-0.5/-1.0:H": 2.05,
-        "-0.5/-1.0:A": 1.74
-      }
-    },
     "FB1080": {
       "kickOffTime": "2027-01-01T23:00:00.000+08:00",
       "first_seen_hkt": "12-31 12:39",
@@ -355,7 +359,9 @@
       },
       "hdc": {
         "-0.5/-1.0:H": 2.02,
-        "-0.5/-1.0:A": 1.76
+        "-0.5/-1.0:A": 1.76,
+        "0.0/-0.5:H": 1.68,
+        "0.0/-0.5:A": 2.12
       }
     },
     "FB1072": {
@@ -3161,11 +3167,11 @@
       "league_zh": "英冠",
       "match_zh": "諾域治 v 林肯城",
       "team_zh": "諾域治",
-      "odds": 1.55,
+      "odds": 1.52,
       "luck_delta": 5.15,
       "xgd": -2.15,
       "gd": 3,
-      "summary": "勿盲追 諾域治 @ 1.55（近6場實際 +3 球遠超真實HxG -2.15｜運氣超額 +5.15）"
+      "summary": "勿盲追 諾域治 @ 1.52（近6場實際 +3 球遠超真實HxG -2.15｜運氣超額 +5.15）"
     },
     {
       "kind": "OVERPERFORM_FAV",
