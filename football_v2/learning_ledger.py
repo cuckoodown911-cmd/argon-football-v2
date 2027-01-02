@@ -1,9 +1,9 @@
-"""Argon Football v4.0 — 全量 8 大聯賽預測＋雙向閘口反事實學習帳本（Dual-Sided Learning Ledger）。
+"""Argon Football v5.0 — 全量 10 大聯賽預測＋雙向閘口反事實學習帳本（Dual-Sided Learning Ledger）。
 
 核心設計（100% 純 Python 標準庫）：
 1. Power-Method Devig（馬會收盤價去水法）：精準計出市場隱含真實 1X2 機率與 Market RPS 基準線，
    正面檢驗 Argon 模型有冇真正比馬會收盤價估得更準。
-2. 全量鎖定（40–80 場/週）：所有 8 大真實 HxG 主戰場聯賽進入開波前 24 小時即鎖定完整預測與盤口。
+2. 全量鎖定（40–80 場/週）：所有 10 大真實 HxG 主戰場聯賽進入開波前 24 小時即鎖定完整預測與盤口。
 3. 12 個標準化閘口代碼（GATE_CODES）＋ sole_blocker / co_blocker 分層審計：
    - 記錄每一張 EV >= +4% 但被閘口攔截嘅「影子候選」，精確標記 sole_blocker（單一阻攔）定 co_blocker（聯同防線漏水／走水等紅線共同阻攔）。
    - 完場後全量結算預測誤差（Model RPS vs Market RPS、O/U Brier、入球誤差）＋每條閘口嘅「避雷值 vs 走寶值」！
@@ -24,20 +24,20 @@ from football_v2.lineup_guard import fetch_official_boxscore
 HKT = timezone(timedelta(hours=8))
 LEARNING_LEDGER_PATH = DATA_DIR / "learning_ledger.jsonl"
 
-# 12 個標準化閘口代碼（9 個核心 v4.0 代碼 + Gemini 週末實測新增 3 個代碼）
+# 12 個標準化閘口代碼（v5.0 同步全球尖端盤去水走水 >= 3.0% 與 22 人正選重算紅線）
 GATE_CODE_LABELS: dict[str, str] = {
     "BAN_UNDERDOG_HDC": "封殺受讓盤 (HDC > 0)",
     "BAN_AWAY_DEEP_HDC": "封殺作客深讓 (-1.25 或更深)",
     "EV_CAP_EXCEEDED": "帳面 EV 超過安全上限 (>22%)",
-    "ODDS_OUT_OF_RANGE": "賠率超出主區範圍",
-    "PROB_BELOW_FLOOR": "有效勝率低於門檻",
+    "ODDS_OUT_OF_RANGE": "賠率超出主區 (1.78–2.25) 或深大盤 (>3.0)",
+    "PROB_BELOW_FLOOR": "條件贏面或後驗 EV 低於門檻",
     "LEAKY_DEFENSE_GA": "防線漏水 (主客場均失>=1.60 / 近5>=1.80)",
     "LOW_L4_WINS": "近 4 輪勝場數不足",
-    "HIL_L5_TEMPO_MISMATCH": "大小球與近 5 場節奏／大炒背離",
+    "HIL_L5_TEMPO_MISMATCH": "大小球與雙邊近 5 場節奏／低位死守背離",
     "UNDER_LINE_FLOOR": "低線細波攔截 (2.5 球且組合λ>2.40)",
-    "FATIGUE_CONTINENTAL": "5 日內歐戰疲勞",
-    "LINE_DRIFT_AGAINST": "臨場異常逆向走水 (>= +0.07)",
-    "T45M_LINEUP_CANCEL": "T-45m 正選龍門／核心火力／Top2後衛紅線",
+    "FATIGUE_CONTINENTAL": "5 日內歐戰疲勞或快車短休 (<=3日禁大球)",
+    "LINE_DRIFT_AGAINST": "全球／馬會去水逆向走水 (>= 3.0%) 或臨場異常升水",
+    "T45M_LINEUP_CANCEL": "T-45m 22人正選重算／龍門／火力／雙後衛紅線",
 }
 
 ALL_GATE_CODES: tuple[str, ...] = tuple(GATE_CODE_LABELS.keys())

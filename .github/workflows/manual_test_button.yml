@@ -1,4 +1,4 @@
-name: Argon v3.0 One-Click Front Page Test Button
+name: Argon v5.0 One-Click Front Page Test Button
 
 on:
   issues:
@@ -20,16 +20,16 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - name: Run Argon v3.0 scan & force push test alert to Telegram + Muse
+      - name: Run Argon v5.0 scan & force push test alert to Telegram + Muse
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -37,9 +37,9 @@ jobs:
           SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
           MUSE_EMAIL_TO: ${{ secrets.MUSE_EMAIL_TO }}
         run: |
-          python3 -m football_v2.autopilot --mode auto --force-notify | tee /tmp/test_run.log
+          timeout 360 python3 -m football_v2.autopilot --mode auto --force-notify | tee /tmp/test_run.log
 
-      - name: Commit refreshed v4.0 dashboard, raw packet, learning report & charts
+      - name: Commit refreshed v5.0 dashboard, raw packet, learning report & charts
         run: |
           git config user.name "Argon Football Autopilot"
           git config user.email "actions@users.noreply.github.com"
@@ -47,9 +47,11 @@ jobs:
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(test-button): manual v4.0 scan, learning update & Telegram/Muse push"
-            git pull --rebase origin main || true
-            git push
+            git commit -m "chore(test-button): manual v5.0 scan, learning update & Telegram/Muse push [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 5
+            done
           fi
 
       - name: Reply with test result and auto-close test issue
@@ -59,11 +61,11 @@ jobs:
         run: |
           LOG_TAIL="$(tail -n 6 /tmp/test_run.log)"
           cat <<EOF > /tmp/test_reply.md
-          ✅ **Argon v3.0 雲端即時測試完成！**
+          ✅ **Argon v5.0 雲端即時測試完成！**
 
-          - 已重新掃描 8 大真實 HxG 主戰場及更新雙分區看板
+          - 已重新掃描 10 大真實 HxG 主戰場並套用全球尖端盤後驗共振與第二層球員情報
           - 已即時推送測試快報到 **Telegram** 及 **Muse**
-          - 👉 返回雙分區主看板：[docs/autopilot_latest.md](https://github.com/${{ github.repository }}/blob/main/docs/autopilot_latest.md)
+          - 👉 返回主看板：[docs/autopilot_latest.md](https://github.com/${{ github.repository }}/blob/main/docs/autopilot_latest.md)
           - 📊 戰績與 CLV 圖表：[docs/results.md](https://github.com/${{ github.repository }}/blob/main/docs/results.md)
 
           \`\`\`text

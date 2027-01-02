@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import re
+import socket
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -115,7 +116,7 @@ def _fmt_hkt(ts: str) -> str:
 
 
 def classify_stage_window(mins_to_ko: float) -> str | None:
-    """按距離開波分鐘數判定該場賽事所處的自動覆核階段（已兼容 GitHub 免費 cron 偶發延遲）。"""
+    """按距離開波分鐘數判定自動覆核階段（T45M 覆蓋 10–80 分鐘，完整包覆核心 30–65 分鐘正選窗口並吸收 GitHub cron 延遲）。"""
     if 10.0 <= mins_to_ko <= 80.0:
         return "T45M"
     if 85.0 <= mins_to_ko <= 210.0:
@@ -1459,7 +1460,7 @@ def run_multistage_pipeline(
     dry_run: bool = False,
     force_heartbeat: bool = False,
 ) -> dict[str, Any]:
-    """Argon v4.0 每 15 分鐘主巡邏：8 大聯賽獨立自學參數＋全量雙向學習帳本＋雙分區雷達＋CLV 鎖定。"""
+    """Argon v5.0 多階段主巡邏：10 大聯賽第二層球員情報＋全球尖端盤後驗共振＋T-45m 22人正選重算＋雙向自學帳本。"""
     now_utc = _now_utc()
     now_hkt = now_utc.astimezone(HKT)
     as_of_str = now_hkt.strftime("%Y-%m-%d")
@@ -2206,21 +2207,26 @@ def run_multistage_pipeline(
         ordered_learning = sorted(learning_by_fid.values(), key=lambda x: x.get("kickOffTime", ""))
         save_learning_ledger(ordered_learning, LEARNING_LEDGER_PATH)
 
-    # 6. 自動產出 100% 純客觀、無模型結論之全賽程原始資料包（視野擴闊至未來 42 小時，週五中午即睇晒週六大戰！）
-    if not fatigue_map and all_hkjc:
-        fatigue_map = detect_midweek_continental_fatigue(now_utc)
-    raw_info = build_and_write_raw_packet(
-        all_hkjc=all_hkjc,
-        leagues_cfg=leagues_cfg,
-        existing_histories=histories,
-        fatigue_map=fatigue_map,
-        state=state,
-        now_utc=now_utc,
-        fuzzy_match_fn=_fuzzy_match_team,
-        season_splits_fn=_season_splits,
-        red_rate_fn=_team_red_card_rate,
-        horizon_hours=42.0,
-    )
+    # 6. 自動產出 100% 純客觀、無模型結論之全賽程原始資料包（視野擴闊至未來 42 小時，異常時軟降級避免阻斷主巡邏）
+    raw_info: dict[str, Any] = {}
+    try:
+        if not fatigue_map and all_hkjc:
+            fatigue_map = detect_midweek_continental_fatigue(now_utc)
+        raw_info = build_and_write_raw_packet(
+            all_hkjc=all_hkjc,
+            leagues_cfg=leagues_cfg,
+            existing_histories=histories,
+            fatigue_map=fatigue_map,
+            state=state,
+            now_utc=now_utc,
+            fuzzy_match_fn=_fuzzy_match_team,
+            season_splits_fn=_season_splits,
+            red_rate_fn=_team_red_card_rate,
+            horizon_hours=42.0,
+        )
+    except Exception as exc:
+        print(f"[WARN] build_and_write_raw_packet failed transiently: {type(exc).__name__}: {exc}")
+        raw_info = {"error": str(exc)}
 
     return {
         "upcoming_24h": len(upcoming_24h),
@@ -2681,15 +2687,36 @@ def _write_latest_markdown(state: dict[str, Any]) -> None:
 
 
 def main() -> None:
+    socket.setdefaulttimeout(20.0)
     parser = argparse.ArgumentParser(description="Argon Football v5.0 Four-Layer Intelligence & Sharp Market Posterior Autopilot")
     parser.add_argument("--mode", choices=["auto", "scan", "precheck", "settle"], default="auto")
     parser.add_argument("--dry-run", action="store_true", help="Do not send Telegram messages, print summary only")
     parser.add_argument("--force-notify", action="store_true", help="Force sending a 24h overview heartbeat immediately")
+    parser.add_argument(
+        "--min-gap-minutes",
+        type=float,
+        default=0.0,
+        help="Skip patrol if last successful run was less than N minutes ago (used by peak-hour backup workflow)",
+    )
     args = parser.parse_args()
 
     state = _load_state()
-    settled = run_settle(state, dry_run=args.dry_run)
-    print(f"[SETTLE] settled={len(settled)}")
+    if args.min_gap_minutes > 0.0 and not args.force_notify:
+        last_dt = _parse_iso(str(state.get("last_run_utc") or ""))
+        if last_dt is not None:
+            gap_mins = (_now_utc() - last_dt).total_seconds() / 60.0
+            if gap_mins < args.min_gap_minutes:
+                print(
+                    f"[SKIP] Last patrol ran {gap_mins:.1f}m ago (< {args.min_gap_minutes:.1f}m threshold) "
+                    "— primary schedule healthy, skipping backup run."
+                )
+                return
+
+    try:
+        settled = run_settle(state, dry_run=args.dry_run)
+        print(f"[SETTLE] settled={len(settled)}")
+    except Exception as exc:
+        print(f"[WARN] run_settle failed transiently: {type(exc).__name__}: {exc}")
 
     skipped_transient = False
     if args.mode in ("auto", "scan", "precheck"):
@@ -2712,8 +2739,19 @@ def main() -> None:
     _save_state(state)
     if not skipped_transient:
         _write_latest_markdown(state)
-    chart_info = generate_results_artifacts()
-    learn_info = generate_learning_artifacts()
+
+    try:
+        chart_info = generate_results_artifacts()
+    except Exception as exc:
+        print(f"[WARN] generate_results_artifacts failed transiently: {type(exc).__name__}: {exc}")
+        chart_info = {"total": 0, "all_stats": {"net_u": 0.0}, "strict_stats": {"net_u": 0.0}}
+
+    try:
+        learn_info = generate_learning_artifacts()
+    except Exception as exc:
+        print(f"[WARN] generate_learning_artifacts failed transiently: {type(exc).__name__}: {exc}")
+        learn_info = {"diagnostics": {"total_logged": 0, "settled_n": 0, "avg_model_rps": None, "avg_market_rps": None}}
+
     ld = learn_info["diagnostics"]
     print(
         f"[RESULTS] total={chart_info['total']} all_net={chart_info['all_stats']['net_u']:+.2f}u "

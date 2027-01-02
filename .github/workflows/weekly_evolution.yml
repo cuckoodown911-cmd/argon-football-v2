@@ -1,8 +1,8 @@
-name: Argon v4.0 Weekly 8-League Walk-Forward Self-Evolution
+name: Argon v5.0 Weekly 10-League Walk-Forward Self-Evolution
 
 on:
   schedule:
-    # 每逢星期二 09:05 HKT（週一 UTC 01:05）完晒成輪 8 大聯賽後自動重訓各聯賽獨立參數
+    # 每逢星期二 09:05 HKT（週一 UTC 01:05）完晒成輪 10 大聯賽後自動重訓各聯賽獨立參數
     - cron: "5 1 * * 2"
   workflow_dispatch:
 
@@ -19,16 +19,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - name: Run 8-League Independent Walk-Forward Evolution
+      - name: Run 10-League Independent Walk-Forward Evolution
         run: |
           python3 -m football_v2.learning_engine
           python3 -c "from football_v2.learning_chart import generate_learning_artifacts; generate_learning_artifacts()"
@@ -41,7 +41,9 @@ jobs:
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(evolution): weekly v4.0 8-league walk-forward parameter update"
-            git pull --rebase origin main || true
-            git push
+            git commit -m "chore(evolution): weekly v5.0 10-league walk-forward parameter update [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 5
+            done
           fi

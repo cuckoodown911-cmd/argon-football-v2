@@ -1,0 +1,67 @@
+name: Argon v5.0 Peak-Hour T-45m Safety-Net Backup
+
+on:
+  schedule:
+    # 獨立備援排程：專防 GitHub Actions 免費主 cron 喺歐洲夜波高峰（19:00–04:59 HKT = 11–20 UTC）掉單超過 30 分鐘！
+    # 與主排程（:03/:18/:33/:48）錯開 +8 分鐘，並透過 --min-gap-minutes 10 自動判定：
+    # 若主排程過去 10 分鐘內已正常運行則 2 秒內靜默跳過；若主排程被 GitHub 跳單則即時接力補跑 T-45m 安檢！
+    - cron: "11,41 11-20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: argon-autopilot-247
+  cancel-in-progress: false
+
+jobs:
+  peak_backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Run Argon v5.0 Peak Safety-Net Patrol (skip if ran < 10m ago)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          MUSE_EMAIL_TO: ${{ secrets.MUSE_EMAIL_TO }}
+        run: |
+          set +e
+          timeout 360 python3 -m football_v2.autopilot --mode auto --min-gap-minutes 10
+          EXIT_CODE=$?
+          if [ "$EXIT_CODE" -eq 124 ]; then
+            echo "::warning::Peak backup autopilot timed out after 360s."
+            exit 0
+          elif [ "$EXIT_CODE" -ne 0 ]; then
+            echo "::error::Peak backup autopilot exited with code $EXIT_CODE"
+            exit "$EXIT_CODE"
+          fi
+
+      - name: Commit updated v5.0 state if backup patrol executed
+        if: always()
+        run: |
+          git config user.name "Argon Football Autopilot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in data/autopilot_state.json data/autopilot_ledger.jsonl data/stage_ledger.jsonl data/learning_ledger.jsonl data/espn_boxscore_cache.json docs/autopilot_latest.md docs/daily_raw_packet.md docs/results.md docs/results_chart.svg docs/stage_chart.svg docs/learning_report.md docs/learning_chart.svg; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(autopilot-backup): update v5.0 state, ledgers & charts [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              echo "[WARN] git push attempt $attempt failed; retrying in 5s..."
+              sleep 5
+            done
+          fi
