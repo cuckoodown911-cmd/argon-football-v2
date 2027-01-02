@@ -38,8 +38,8 @@
       "ko_hkt": "01-03 03:45",
       "league_zh": "意甲",
       "match_zh": "蒙沙 v AC米蘭",
-      "fav_zh": "AC米蘭 @ 1.66",
-      "reason": "抽水過重(EV -23.1%)"
+      "fav_zh": "AC米蘭 @ 1.68",
+      "reason": "抽水過重(EV -22.2%)"
     },
     {
       "fid": "FB1117",
@@ -60,7 +60,7 @@
       "reason": "抽水過重(EV -12.4%)"
     }
   ],
-  "last_run_utc": "2027-01-02T04:07:21.823127+00:00",
+  "last_run_utc": "2027-01-02T04:51:33.934719+00:00",
   "last_heartbeat_date": "2027-01-02",
   "radar_sig": "FB1095,FB1096,FB1097,FB1098,FB1100,FB1104,FB1105,FB1106,FB1109,FB1110,FB1113,FB1115,FB1116,FB1117,FB1122,FB1123,FB1124,FB1125,FB1126,FB1137,FB1141,FB1142,FB1144",
   "upcoming_radar": [
@@ -70,8 +70,8 @@
       "ko_hkt": "01-02 16:40",
       "league_zh": "澳職",
       "match_zh": "FC悉尼 v 布里斯班獅吼",
-      "had": "1.55 / 3.7 / 4.6",
-      "stage_note": "正在 T6H 覆核窗口",
+      "had": "1.57 / 3.65 / 4.5",
+      "stage_note": "待 13:10 HKT 起進入 T-2h",
       "has_preview": false,
       "has_trap": false
     },
@@ -92,8 +92,8 @@
       "ko_hkt": "01-02 20:30",
       "league_zh": "英超",
       "match_zh": "白禮頓 v 曼聯",
-      "had": "1.72 / 3.8 / 3.55",
-      "stage_note": "將於 01-02 12:30 HKT 起啟動 T-6h",
+      "had": "1.69 / 3.8 / 3.7",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -136,7 +136,7 @@
       "ko_hkt": "01-02 23:00",
       "league_zh": "英超",
       "match_zh": "利物浦 v 高雲地利",
-      "had": "1.11 / 7.0 / 12.0",
+      "had": "1.11 / 6.9 / 11.5",
       "stage_note": "將於 01-02 15:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
@@ -169,7 +169,7 @@
       "ko_hkt": "01-02 23:00",
       "league_zh": "英超",
       "match_zh": "諾定咸森林 v 富咸",
-      "had": "1.81 / 3.3 / 3.65",
+      "had": "1.75 / 3.35 / 3.85",
       "stage_note": "將於 01-02 15:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
@@ -213,9 +213,9 @@
       "ko_hkt": "01-03 01:00",
       "league_zh": "意甲",
       "match_zh": "羅馬 v 費辛隆尼",
-      "had": "1.34 / 5.2 / 5.1",
+      "had": "1.29 / 5.5 / 5.6",
       "stage_note": "將於 01-02 17:00 HKT 起啟動 T-6h",
-      "has_preview": true,
+      "has_preview": false,
       "has_trap": false
     },
     {
@@ -226,7 +226,7 @@
       "match_zh": "般尼茅夫 v 阿士東維拉",
       "had": "2.1 / 3.4 / 2.8",
       "stage_note": "將於 01-02 17:30 HKT 起啟動 T-6h",
-      "has_preview": false,
+      "has_preview": true,
       "has_trap": false
     },
     {
@@ -246,7 +246,7 @@
       "ko_hkt": "01-03 03:45",
       "league_zh": "意甲",
       "match_zh": "蒙沙 v AC米蘭",
-      "had": "4.1 / 3.5 / 1.66",
+      "had": "3.95 / 3.5 / 1.68",
       "stage_note": "將於 01-02 19:45 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
@@ -286,52 +286,6 @@
     }
   ],
   "upcoming_preview": [
-    {
-      "fid": "FB1109",
-      "kickOffTime": "2027-01-03T01:00:00.000+08:00",
-      "ko_hkt": "01-03 01:00",
-      "t6_hkt": "01-02 17:00",
-      "league": "SERIEA",
-      "league_zh": "意甲",
-      "match_zh": "羅馬 v 費辛隆尼",
-      "pick": {
-        "market": "HDC",
-        "side": "H",
-        "cond": "-1.0/-1.5",
-        "line": -1.25,
-        "label": "羅馬 讓球 (-1.25)",
-        "odds": 1.84,
-        "eff_p": 0.5942,
-        "win_share": 0.6033,
-        "push_weight": 0.0882,
-        "ev_pct": 10.0,
-        "post_p": 0.5643,
-        "post_ev_pct": 3.49,
-        "hkjc_vig_pct": 6.43,
-        "steam_confirmed": false,
-        "hkjc_lag_edge_pct": null,
-        "score": 24.130740000000003,
-        "backed_side": "H",
-        "rationale": "決勝負贏面 60%（後驗EV +3.5%），今季主場場均失 1.00 球（低抽水亞洲盤）"
-      },
-      "sim_summary": {
-        "minute_weight": 0.5,
-        "ht_draw_pct": 26.3,
-        "ht_00_pct": 10.2,
-        "late_76_90_xg": 1.08,
-        "red_risk_pct": 12.1,
-        "if_ht_00_u25_pct": 44.3,
-        "phase_xg": {
-          "0-15'": 0.648,
-          "16-30'": 0.748,
-          "31-45'": 0.841,
-          "46-60'": 0.833,
-          "61-75'": 0.93,
-          "76-90+'": 1.084
-        },
-        "top3_scores": "3:1(7%) / 4:1(6%) / 2:1(6%)"
-      }
-    },
     {
       "fid": "FB1100",
       "kickOffTime": "2027-01-03T00:00:00.000+08:00",
@@ -376,6 +330,52 @@
           "76-90+'": 0.726
         },
         "top3_scores": "1:1(11%) / 2:1(9%) / 1:2(8%)"
+      }
+    },
+    {
+      "fid": "FB1125",
+      "kickOffTime": "2027-01-03T01:30:00.000+08:00",
+      "ko_hkt": "01-03 01:30",
+      "t6_hkt": "01-02 17:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "match_zh": "般尼茅夫 v 阿士東維拉",
+      "pick": {
+        "market": "HDC",
+        "side": "H",
+        "cond": "0.0/-0.5",
+        "line": -0.25,
+        "label": "般尼茅夫 讓球 (-0.25)",
+        "odds": 1.95,
+        "eff_p": 0.5371,
+        "win_share": 0.5425,
+        "push_weight": 0.1285,
+        "ev_pct": 5.1,
+        "post_p": 0.5192,
+        "post_ev_pct": 1.08,
+        "hkjc_vig_pct": 5.34,
+        "steam_confirmed": false,
+        "hkjc_lag_edge_pct": null,
+        "score": 16.907400000000003,
+        "backed_side": "H",
+        "rationale": "決勝負贏面 54%（後驗EV +1.1%），今季主場場均失 0.78 球（低抽水亞洲盤）"
+      },
+      "sim_summary": {
+        "minute_weight": 0.5,
+        "ht_draw_pct": 39.1,
+        "ht_00_pct": 24.8,
+        "late_76_90_xg": 0.69,
+        "red_risk_pct": 14.9,
+        "if_ht_00_u25_pct": 72.9,
+        "phase_xg": {
+          "0-15'": 0.397,
+          "16-30'": 0.464,
+          "31-45'": 0.526,
+          "46-60'": 0.524,
+          "61-75'": 0.591,
+          "76-90+'": 0.687
+        },
+        "top3_scores": "1:1(12%) / 2:1(9%) / 2:2(7%)"
       }
     }
   ],
@@ -2649,6 +2649,36 @@
           "ev_pct": 10.0
         }
       }
+    },
+    "FB1125": {
+      "fid": "FB1125",
+      "kickOffTime": "2027-01-03T01:30:00.000+08:00",
+      "ko_hkt": "01-03 01:30",
+      "league": "EPL",
+      "league_zh": "英超",
+      "espn_slug": "eng.1",
+      "home_en": "Bournemouth",
+      "away_en": "Aston Villa",
+      "home_ch": "般尼茅夫",
+      "away_ch": "阿士東維拉",
+      "settled": false,
+      "final_status": "TRACKING",
+      "final_reason": "",
+      "stages": {
+        "EARLY": {
+          "action": "BUY",
+          "hkt": "01-02 12:51",
+          "pick_label": "般尼茅夫 讓球 (-0.25)",
+          "market": "HDC",
+          "side": "H",
+          "line": -0.25,
+          "cond": "0.0/-0.5",
+          "backed_side": "H",
+          "odds": 1.95,
+          "model_p": 0.5371,
+          "ev_pct": 5.1
+        }
+      }
     }
   },
   "xg_radar": [
@@ -2688,11 +2718,11 @@
       "league_zh": "意甲",
       "match_zh": "蒙沙 v AC米蘭",
       "team_zh": "AC米蘭",
-      "odds": 1.66,
+      "odds": 1.68,
       "luck_delta": 5.16,
       "xgd": 1.84,
       "gd": 7,
-      "summary": "勿盲追 AC米蘭 @ 1.66（近6場實際 +7 球遠超真實HxG +1.84｜運氣超額 +5.16）"
+      "summary": "勿盲追 AC米蘭 @ 1.68（近6場實際 +7 球遠超真實HxG +1.84｜運氣超額 +5.16）"
     },
     {
       "kind": "OVERPERFORM_FAV",
@@ -2702,11 +2732,11 @@
       "league_zh": "英超",
       "match_zh": "白禮頓 v 曼聯",
       "team_zh": "白禮頓",
-      "odds": 1.72,
+      "odds": 1.69,
       "luck_delta": 3.62,
       "xgd": 5.38,
       "gd": 9,
-      "summary": "勿盲追 白禮頓 @ 1.72（近6場實際 +9 球遠超真實HxG +5.38｜運氣超額 +3.62）"
+      "summary": "勿盲追 白禮頓 @ 1.69（近6場實際 +9 球遠超真實HxG +5.38｜運氣超額 +3.62）"
     },
     {
       "kind": "OVERPERFORM_FAV",
