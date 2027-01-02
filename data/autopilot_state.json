@@ -11,8 +11,8 @@
       "ko_hkt": "01-02 21:00",
       "league_zh": "西甲",
       "match_zh": "華歷簡奴 v 馬德里體育會",
-      "fav_zh": "馬德里體育會 @ 1.51",
-      "reason": "抽水過重(EV -14.0%)"
+      "fav_zh": "馬德里體育會 @ 1.50",
+      "reason": "抽水過重(EV -14.6%)"
     },
     {
       "fid": "FB1122",
@@ -60,21 +60,10 @@
       "reason": "抽水過重(EV -12.4%)"
     }
   ],
-  "last_run_utc": "2027-01-02T03:18:06.432988+00:00",
+  "last_run_utc": "2027-01-02T04:07:21.823127+00:00",
   "last_heartbeat_date": "2027-01-02",
-  "radar_sig": "FB1059,FB1095,FB1096,FB1097,FB1098,FB1100,FB1104,FB1105,FB1106,FB1109,FB1110,FB1113,FB1115,FB1116,FB1117,FB1122,FB1123,FB1124,FB1125,FB1126,FB1137,FB1141,FB1142,FB1144",
+  "radar_sig": "FB1095,FB1096,FB1097,FB1098,FB1100,FB1104,FB1105,FB1106,FB1109,FB1110,FB1113,FB1115,FB1116,FB1117,FB1122,FB1123,FB1124,FB1125,FB1126,FB1137,FB1141,FB1142,FB1144",
   "upcoming_radar": [
-    {
-      "fid": "FB1059",
-      "kickOffTime": "2027-01-02T12:00:00.000+08:00",
-      "ko_hkt": "01-02 12:00",
-      "league_zh": "澳職",
-      "match_zh": "威靈頓鳳凰 v 紐卡素噴射機",
-      "had": "1.61 / 4.1 / 3.7",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB1126",
       "kickOffTime": "2027-01-02T16:40:00.000+08:00",
@@ -93,7 +82,7 @@
       "league_zh": "意甲",
       "match_zh": "卡利亞里 v 熱拿亞",
       "had": "2.52 / 2.78 / 2.66",
-      "stage_note": "將於 01-02 11:30 HKT 起啟動 T-6h",
+      "stage_note": "正在 T6H 覆核窗口",
       "has_preview": false,
       "has_trap": false
     },
@@ -114,7 +103,7 @@
       "ko_hkt": "01-02 21:00",
       "league_zh": "西甲",
       "match_zh": "華歷簡奴 v 馬德里體育會",
-      "had": "4.85 / 3.75 / 1.51",
+      "had": "4.95 / 3.75 / 1.5",
       "stage_note": "將於 01-02 13:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
@@ -125,7 +114,7 @@
       "ko_hkt": "01-02 22:00",
       "league_zh": "意甲",
       "match_zh": "費倫天拿 v 拉素",
-      "had": "3.2 / 3.55 / 1.85",
+      "had": "3.3 / 3.55 / 1.82",
       "stage_note": "將於 01-02 14:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
@@ -136,7 +125,7 @@
       "ko_hkt": "01-02 22:00",
       "league_zh": "意甲",
       "match_zh": "拖連奴 v 威尼斯",
-      "had": "1.99 / 3.15 / 3.2",
+      "had": "2.03 / 3.15 / 3.1",
       "stage_note": "將於 01-02 14:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
@@ -147,7 +136,7 @@
       "ko_hkt": "01-02 23:00",
       "league_zh": "英超",
       "match_zh": "利物浦 v 高雲地利",
-      "had": "1.11 / 6.8 / 11.5",
+      "had": "1.11 / 7.0 / 12.0",
       "stage_note": "將於 01-02 15:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
@@ -158,7 +147,7 @@
       "ko_hkt": "01-02 23:00",
       "league_zh": "英超",
       "match_zh": "阿仙奴 v 葉士域治",
-      "had": "1.08 / 7.25 / 16.0",
+      "had": "1.08 / 7.0 / 17.0",
       "stage_note": "將於 01-02 15:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
@@ -169,7 +158,7 @@
       "ko_hkt": "01-02 23:00",
       "league_zh": "英超",
       "match_zh": "賓福特 v 水晶宮",
-      "had": "1.46 / 4.1 / 5.0",
+      "had": "1.44 / 4.15 / 5.2",
       "stage_note": "將於 01-02 15:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
@@ -283,6 +272,17 @@
       "stage_note": "將於 01-02 20:00 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": true
+    },
+    {
+      "fid": "FB1097",
+      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
+      "ko_hkt": "01-03 04:00",
+      "league_zh": "法甲",
+      "match_zh": "特魯瓦 v 雷恩",
+      "had": "3.2 / 3.65 / 1.83",
+      "stage_note": "將於 01-02 20:00 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
     }
   ],
   "upcoming_preview": [
@@ -346,19 +346,19 @@
         "cond": "0.0",
         "line": 0.0,
         "label": "比斯特 讓球 (+0)",
-        "odds": 1.96,
+        "odds": 1.98,
         "eff_p": 0.5342,
         "win_share": 0.5457,
         "push_weight": 0.252,
-        "ev_pct": 5.2,
-        "post_p": 0.5163,
-        "post_ev_pct": 0.89,
-        "hkjc_vig_pct": 6.27,
+        "ev_pct": 6.0,
+        "post_p": 0.5159,
+        "post_ev_pct": 1.6,
+        "hkjc_vig_pct": 5.45,
         "steam_confirmed": false,
         "hkjc_lag_edge_pct": null,
-        "score": 16.67402,
+        "score": 18.150260000000003,
         "backed_side": "H",
-        "rationale": "決勝負贏面 55%（後驗EV +0.9%），今季主場場均失 1.00 球（低抽水亞洲盤）"
+        "rationale": "決勝負贏面 55%（後驗EV +1.6%），今季主場場均失 1.00 球（低抽水亞洲盤）"
       },
       "sim_summary": {
         "minute_weight": 0.5,
@@ -380,29 +380,6 @@
     }
   ],
   "raw_odds_open": {
-    "FB1059": {
-      "kickOffTime": "2027-01-02T12:00:00.000+08:00",
-      "first_seen_hkt": "12-31 15:05",
-      "had": {
-        "H": 1.78,
-        "A": 3.2,
-        "D": 3.85
-      },
-      "hil_u": {
-        "3.5": 1.73,
-        "3.5/4.0": 1.56,
-        "4.5": 1.28
-      },
-      "hil_o": {
-        "3.5": 1.98,
-        "3.5/4.0": 2.27,
-        "4.5": 3.25
-      },
-      "hdc": {
-        "-0.5/-1.0:H": 2.11,
-        "-0.5/-1.0:A": 1.69
-      }
-    },
     "FB1070": {
       "kickOffTime": "2027-01-02T13:50:00.000+08:00",
       "first_seen_hkt": "12-31 15:05",
@@ -2683,11 +2660,11 @@
       "league_zh": "意甲",
       "match_zh": "費倫天拿 v 拉素",
       "team_zh": "拉素",
-      "odds": 1.85,
+      "odds": 1.82,
       "luck_delta": 9.14,
       "xgd": -0.14,
       "gd": 9,
-      "summary": "勿盲追 拉素 @ 1.85（近6場實際 +9 球遠超真實HxG -0.14｜運氣超額 +9.14）"
+      "summary": "勿盲追 拉素 @ 1.82（近6場實際 +9 球遠超真實HxG -0.14｜運氣超額 +9.14）"
     },
     {
       "kind": "REBOUND",
