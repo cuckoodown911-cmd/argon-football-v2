@@ -6,15 +6,6 @@
   "active_picks": {},
   "recent_traps": [
     {
-      "fid": "FB1117",
-      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
-      "ko_hkt": "01-03 04:00",
-      "league_zh": "西甲",
-      "match_zh": "愛斯賓奴 v 巴塞隆拿",
-      "fav_zh": "巴塞隆拿 @ 1.09",
-      "reason": "抽水過重(EV -15.0%)"
-    },
-    {
       "fid": "FB1137",
       "kickOffTime": "2027-01-03T04:30:00.000+08:00",
       "ko_hkt": "01-03 04:30",
@@ -58,67 +49,21 @@
       "match_zh": "里爾 v 斯特拉斯堡",
       "fav_zh": "里爾 @ 1.68",
       "reason": "抽水過重(EV -15.0%)＋近4輪聯賽0勝"
+    },
+    {
+      "fid": "FB1102",
+      "kickOffTime": "2027-01-04T00:15:00.000+08:00",
+      "ko_hkt": "01-04 00:15",
+      "league_zh": "法甲",
+      "match_zh": "巴黎FC v 勒哈弗爾",
+      "fav_zh": "巴黎FC @ 1.23",
+      "reason": "抽水過重(EV -21.1%)"
     }
   ],
-  "last_run_utc": "2027-01-02T19:43:07.801556+00:00",
+  "last_run_utc": "2027-01-02T19:59:14.797024+00:00",
   "last_heartbeat_date": "2027-01-02",
-  "radar_sig": "FB1064,FB1095,FB1096,FB1097,FB1098,FB1101,FB1102,FB1103,FB1107,FB1108,FB1112,FB1114,FB1117,FB1119,FB1120,FB1121,FB1133,FB1134,FB1135,FB1137,FB1143",
+  "radar_sig": "FB1064,FB1099,FB1101,FB1102,FB1103,FB1107,FB1108,FB1111,FB1112,FB1114,FB1119,FB1120,FB1121,FB1133,FB1134,FB1135,FB1137,FB1143",
   "upcoming_radar": [
-    {
-      "fid": "FB1117",
-      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
-      "ko_hkt": "01-03 04:00",
-      "league_zh": "西甲",
-      "match_zh": "愛斯賓奴 v 巴塞隆拿",
-      "had": "13.0 / 7.5 / 1.09",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": true
-    },
-    {
-      "fid": "FB1098",
-      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
-      "ko_hkt": "01-03 04:00",
-      "league_zh": "法甲",
-      "match_zh": "摩納哥 v 尼斯",
-      "had": "1.85 / 3.45 / 3.3",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB1096",
-      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
-      "ko_hkt": "01-03 04:00",
-      "league_zh": "法甲",
-      "match_zh": "羅連安特 v 歐塞爾",
-      "had": "1.56 / 3.55 / 4.75",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB1095",
-      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
-      "ko_hkt": "01-03 04:00",
-      "league_zh": "法甲",
-      "match_zh": "圖盧茲 v 昂熱",
-      "had": "1.42 / 4.1 / 5.4",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
-    {
-      "fid": "FB1097",
-      "kickOffTime": "2027-01-03T04:00:00.000+08:00",
-      "ko_hkt": "01-03 04:00",
-      "league_zh": "法甲",
-      "match_zh": "特魯瓦 v 雷恩",
-      "had": "3.2 / 3.7 / 1.82",
-      "stage_note": "正在 T45M 覆核窗口",
-      "has_preview": false,
-      "has_trap": false
-    },
     {
       "fid": "FB1137",
       "kickOffTime": "2027-01-03T04:30:00.000+08:00",
@@ -283,6 +228,39 @@
       "stage_note": "將於 01-03 17:30 HKT 起啟動 T-6h",
       "has_preview": false,
       "has_trap": false
+    },
+    {
+      "fid": "FB1119",
+      "kickOffTime": "2027-01-04T01:30:00.000+08:00",
+      "ko_hkt": "01-04 01:30",
+      "league_zh": "西甲",
+      "match_zh": "桑坦德 v 畢爾包",
+      "had": "3.8 / 4.1 / 1.6",
+      "stage_note": "將於 01-03 17:30 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB1111",
+      "kickOffTime": "2027-01-04T03:45:00.000+08:00",
+      "ko_hkt": "01-04 03:45",
+      "league_zh": "意甲",
+      "match_zh": "博洛尼亞 v 祖雲達斯",
+      "had": "3.65 / 3.2 / 1.83",
+      "stage_note": "將於 01-03 19:45 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": false
+    },
+    {
+      "fid": "FB1099",
+      "kickOffTime": "2027-01-04T03:45:00.000+08:00",
+      "ko_hkt": "01-04 03:45",
+      "league_zh": "法甲",
+      "match_zh": "朗斯 v 巴黎聖日耳門",
+      "had": "4.65 / 4.3 / 1.46",
+      "stage_note": "將於 01-03 19:45 HKT 起啟動 T-6h",
+      "has_preview": false,
+      "has_trap": true
     }
   ],
   "upcoming_preview": [
@@ -535,29 +513,6 @@
       "hdc": {
         "+1.0:H": 1.88,
         "+1.0:A": 1.88
-      }
-    },
-    "FB1104": {
-      "kickOffTime": "2027-01-03T03:45:00.000+08:00",
-      "first_seen_hkt": "12-31 20:17",
-      "had": {
-        "H": 4.1,
-        "A": 1.66,
-        "D": 3.5
-      },
-      "hil_u": {
-        "2.5": 1.97,
-        "2.5/3.0": 1.75,
-        "3.5": 1.36
-      },
-      "hil_o": {
-        "2.5": 1.74,
-        "2.5/3.0": 1.95,
-        "3.5": 2.85
-      },
-      "hdc": {
-        "+0.5/+1.0:H": 1.8,
-        "+0.5/+1.0:A": 1.97
       }
     },
     "FB1117": {
@@ -1755,6 +1710,20 @@
       "xgd": 2.71,
       "gd": 8,
       "summary": "勿盲追 車路士 @ 1.61（近6場實際 +8 球遠超真實HxG +2.71｜運氣超額 +5.29）"
+    },
+    {
+      "kind": "OVERPERFORM_FAV",
+      "fid": "FB1099",
+      "kickOffTime": "2027-01-04T03:45:00.000+08:00",
+      "ko_hkt": "01-04 03:45",
+      "league_zh": "法甲",
+      "match_zh": "朗斯 v 巴黎聖日耳門",
+      "team_zh": "巴黎聖日耳門",
+      "odds": 1.46,
+      "luck_delta": 2.99,
+      "xgd": 9.01,
+      "gd": 12,
+      "summary": "勿盲追 巴黎聖日耳門 @ 1.46（近6場實際 +12 球遠超真實HxG +9.01｜運氣超額 +2.99）"
     }
   ],
   "hkjc_consecutive_failures": 0
